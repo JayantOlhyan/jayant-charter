@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/content/repository";
+import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "How Jayant Charter works as a founder-led private aviation inquiry desk for private jets, group charters, and helicopters.",
-  alternates: { canonical: "/about" },
-};
+    "How Jayant Charter works as a founder-led global private aviation inquiry desk for private jets, group charters, helicopters, and special missions.",
+  canonicalPath: "/about",
+  ogImage,
+});
 
 const AUDIENCE_NOTES = [
   {
@@ -34,7 +38,7 @@ export default function AboutPage() {
 
   return (
     <div>
-      <section data-surface="dark" className="surface-dark py-16 md:py-24">
+      <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-16 md:py-24">
         <div className="jc-container">
           <Breadcrumbs
             surface="dark"

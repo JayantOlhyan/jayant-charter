@@ -1,0 +1,775 @@
+[
+  {
+    "id": "new-york-to-london",
+    "slug": "new-york-to-london",
+    "originCity": "New York",
+    "originCode": "KTEB",
+    "originDestinationSlug": "new-york",
+    "destinationCity": "London",
+    "destinationCode": "EGLF",
+    "destinationDestinationSlug": "london",
+    "regionBand": "Transatlantic",
+    "indicativeDistanceNm": "3,010 nm",
+    "indicativeFlightTime": "6h 45m to 7h 30m",
+    "headline": "New York to London private jet charter: Teterboro to Farnborough and Biggin Hill.",
+    "summary": "The world's flagship corporate and family transatlantic corridor. Compare heavy and ultra-long-range options, eastbound tailwinds vs westbound headwinds, and private FBO clearance.",
+    "citableOverview": "The New York (KTEB / KHPN) to London (EGLF / EGKB / EGGW) private jet corridor spans roughly 3,010 nautical miles, typically flown in 6h 45m eastbound and 7h 30m westbound. Non-stop crossings require heavy or ultra-long-range jets with North Atlantic Track clearances, while winter westbound headwinds occasionally affect payload limits on mid-size long-range airframes. Jayant Charter verifies tail endurance, UK TCO permits, and FBO slots before quoting.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Heavy Long-Range Jets",
+        "typicalEndurance": "4,000 to 5,200 nm",
+        "cabinFit": "10 to 14 passengers; ideal for eastbound overnight crossings and normal westbound loads."
+      },
+      {
+        "category": "Ultra-Long-Range Jets",
+        "typicalEndurance": "6,000 to 7,500 nm",
+        "cabinFit": "12 to 16 passengers with multi-zone lie-flat berths and zero winter westbound fuel-stop risk."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Teterboro (KTEB)", "Westchester County (KHPN)", "JFK VIP Terminal (KJFK)"],
+      "arrivalOptions": ["Farnborough (EGLF)", "London Biggin Hill (EGKB)", "London Luton (EGGW)"]
+    },
+    "operationalConsiderations": [
+      "Winter North Atlantic jet streams are strongest westbound (London to New York), making aircraft range margins critical.",
+      "Eastbound overnight departures from Teterboro often leave early evening to clear London morning curfews cleanly.",
+      "Farnborough (EGLF) and Biggin Hill (EGKB) offer UK Pet Travel Scheme clearance for eligible cabin pets.",
+      "US CBP eAPIS and UK GAR passenger manifests are coordinated directly with your licensed operator."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: New York to London",
+    "recommendedServiceSlugs": ["private-jets", "ultra-long-range", "executive-roadshows", "pet-friendly-charter"],
+    "heroMediaId": "jesko-sky-daylight",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "New York to London Private Jet Charter",
+      "description": "Arrange private jet charters between New York (Teterboro/Westchester) and London (Farnborough/Biggin Hill/Luton) with verified transatlantic feasibility.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "london-to-dubai",
+    "slug": "london-to-dubai",
+    "originCity": "London",
+    "originCode": "EGLF",
+    "originDestinationSlug": "london",
+    "destinationCity": "Dubai",
+    "destinationCode": "OMDW",
+    "destinationDestinationSlug": "dubai",
+    "regionBand": "Middle East & Europe",
+    "indicativeDistanceNm": "2,980 nm",
+    "indicativeFlightTime": "6h 40m to 7h 20m",
+    "headline": "London to Dubai private jet charter: non-stop Europe-to-Gulf flights.",
+    "summary": "Fly non-stop between London's executive airfields and Dubai Al Maktoum (OMDW) or DXB in super midsize, heavy, or ultra-long-range aircraft.",
+    "citableOverview": "The London (EGLF / EGGW) to Dubai (OMDW / OMDB) corridor covers approximately 2,980 nautical miles across Europe and the Middle East, averaging 6 hours 40 minutes eastbound and 7 hours 20 minutes westbound. Heavy and ultra-long-range jets complete the leg comfortably year-round, while super midsize aircraft are evaluated carefully against passenger load and seasonal routing permits.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Super Midsize Jets",
+        "typicalEndurance": "3,200 to 3,600 nm",
+        "cabinFit": "7 to 9 passengers; subject to payload/wind verification on westbound winter returns."
+      },
+      {
+        "category": "Heavy & Ultra-Long-Range Jets",
+        "typicalEndurance": "4,500 to 7,000 nm",
+        "cabinFit": "10 to 16 passengers with stand-up cabins, full galleys, and guaranteed non-stop capability."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Farnborough (EGLF)", "London Luton (EGGW)", "Biggin Hill (EGKB)"],
+      "arrivalOptions": ["Dubai Al Maktoum (OMDW)", "Dubai International VIP (OMDB)"]
+    },
+    "operationalConsiderations": [
+      "Middle East and Eastern European overflight permits require advance lead time by the operating carrier.",
+      "Al Maktoum (OMDW) offers faster private terminal clearance and unrestricted parking compared with OMDB.",
+      "Heavy luggage for family seasonal stays is best matched to wide-hold heavy jets.",
+      "Same-week repositioning empty legs frequently appear between Europe and the UAE."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: London to Dubai",
+    "recommendedServiceSlugs": ["private-jets", "ultra-long-range", "empty-legs", "pet-friendly-charter"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "London to Dubai Private Jet Charter",
+      "description": "Coordinate non-stop private jet charters from London to Dubai (DWC/DXB) with overflight permit checks and VIP terminal handling.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "london-to-geneva",
+    "slug": "london-to-geneva",
+    "originCity": "London",
+    "originCode": "EGLF",
+    "originDestinationSlug": "london",
+    "destinationCity": "Geneva",
+    "destinationCode": "LSGG",
+    "destinationDestinationSlug": "geneva",
+    "regionBand": "Europe",
+    "indicativeDistanceNm": "405 nm",
+    "indicativeFlightTime": "1h 25m to 1h 40m",
+    "headline": "London to Geneva private jet charter: banking, diplomacy, and ski connections.",
+    "summary": "Europe's highest-frequency executive and winter ski route, linking Farnborough, Biggin Hill, or Luton directly to Geneva's private terminals.",
+    "citableOverview": "London to Geneva is continental Europe's busiest private aviation shuttle at roughly 405 nautical miles (1 hour 25 minutes flight time). Very light, light, and midsize jets cover the leg effortlessly for single-day financial meetings, UN diplomacy, and winter Alpine ski weekends connecting onward by helicopter to Verbier, Gstaad, and Courchevel.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Very Light Jets",
+        "typicalEndurance": "1,200 to 1,900 nm",
+        "cabinFit": "4 to 7 passengers; cost-efficient for quick financial day-returns."
+      },
+      {
+        "category": "Midsize & Super Midsize Jets",
+        "typicalEndurance": "2,500 to 3,500 nm",
+        "cabinFit": "7 to 9 passengers with taller luggage holds suited for winter ski bags."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Farnborough (EGLF)", "Biggin Hill (EGKB)", "London Luton (EGGW)"],
+      "arrivalOptions": ["Geneva Cointrin FBO (LSGG)", "Annecy Reliever (LFLP)"]
+    },
+    "operationalConsiderations": [
+      "Winter Saturday arrivals into Geneva require early slot allocation and ski-baggage hold planning.",
+      "Both UK and Schengen border checks are completed inside private FBO lounges within minutes.",
+      "Frequent empty leg movements occur along this corridor throughout the year.",
+      "Helicopter connections onward to Alpine resorts depend on daytime mountain visibility."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: London to Geneva",
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "yacht-resort-transfers", "empty-legs"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "London to Geneva Private Jet Charter",
+      "description": "Book light, midsize, or super midsize private jets between London and Geneva (LSGG) for banking day-returns, diplomacy, and Alpine ski transfers.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "london-to-nice",
+    "slug": "london-to-nice",
+    "originCity": "London",
+    "originCode": "EGLF",
+    "originDestinationSlug": "london",
+    "destinationCity": "Nice & Monaco",
+    "destinationCode": "LFMN",
+    "destinationDestinationSlug": "nice-monaco",
+    "regionBand": "Europe",
+    "indicativeDistanceNm": "565 nm",
+    "indicativeFlightTime": "1h 50m to 2h 05m",
+    "headline": "London to Nice and Monaco charter: Riviera gateways and yacht transfers.",
+    "summary": "Direct flights from London FBOs to Nice Cote d'Azur or Cannes, paired with 7-minute helicopter shuttles into Monaco.",
+    "citableOverview": "Flying roughly 565 nautical miles in just under two hours, London to Nice Cote d'Azur (LFMN) or Cannes-Mandelieu (LFMD) connects UK travellers directly to the French Riviera and Monaco. Jayant Charter coordinates both fixed-wing slots and synchronized 7-minute twin-engine helicopter transfers from the Nice private apron into Monaco Heliport.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Midsize Jets",
+        "typicalEndurance": "1,400 to 2,600 nm",
+        "cabinFit": "5 to 8 passengers; able to access Cannes-Mandelieu as well as Nice."
+      },
+      {
+        "category": "Super Midsize & Large-Cabin Jets",
+        "typicalEndurance": "3,200 to 4,500 nm",
+        "cabinFit": "8 to 14 passengers into Nice (LFMN) for larger families and summer luggage."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Farnborough (EGLF)", "Biggin Hill (EGKB)", "Luton (EGGW)"],
+      "arrivalOptions": ["Nice Cote d'Azur (LFMN)", "Cannes-Mandelieu (LFMD)", "Monaco Heli (LNMC)"]
+    },
+    "operationalConsiderations": [
+      "Monaco Grand Prix, Cannes Film Festival, and summer weekends require advance Nice ramp parking.",
+      "Cannes-Mandelieu applies strict takeoff weight and noise limits compared with Nice.",
+      "Nice FBOs allow direct apron transfers into waiting Monaco helicopters during daylight hours.",
+      "Frequent seasonal empty leg opportunities emerge from May through September."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: London to Nice & Monaco",
+    "recommendedServiceSlugs": ["private-jets", "yacht-resort-transfers", "helicopters", "empty-legs"],
+    "heroMediaId": "helicopter-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "London to Nice & Monaco Private Jet Charter",
+      "description": "Coordinate private jet flights from London to Nice (LFMN) or Cannes (LFMD) with synchronized 7-minute Monaco helicopter transfers.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "paris-to-geneva",
+    "slug": "paris-to-geneva",
+    "originCity": "Paris",
+    "originCode": "LFPB",
+    "originDestinationSlug": "paris",
+    "destinationCity": "Geneva",
+    "destinationCode": "LSGG",
+    "destinationDestinationSlug": "geneva",
+    "regionBand": "Europe",
+    "indicativeDistanceNm": "225 nm",
+    "indicativeFlightTime": "55m to 1h 05m",
+    "headline": "Paris Le Bourget to Geneva private jet and turboprop hops.",
+    "summary": "Under-one-hour executive and diplomatic transfers between Paris-Le Bourget and Geneva Cointrin.",
+    "citableOverview": "Paris-Le Bourget (LFPB) to Geneva (LSGG) is a short 225-nautical-mile hop completed in under an hour by very light jets, turboprops, or midsize aircraft. Popular with executives, diplomats, and families heading toward Alpine resorts, the sector avoids airport congestion by using dedicated private aviation terminals at both ends.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Turboprops & Very Light Jets",
+        "typicalEndurance": "1,000 to 1,500 nm",
+        "cabinFit": "4 to 7 passengers; quick climb and economical point-to-point efficiency."
+      },
+      {
+        "category": "Midsize Jets",
+        "typicalEndurance": "2,200 to 3,000 nm",
+        "cabinFit": "7 to 9 passengers with comfortable stand-up headroom and luggage hold."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Paris-Le Bourget (LFPB)"],
+      "arrivalOptions": ["Geneva Cointrin FBO (LSGG)", "Annecy (LFLP)"]
+    },
+    "operationalConsiderations": [
+      "Because Switzerland is in Schengen while outside EU customs union, simple FBO customs declarations apply to certain goods.",
+      "Night curfews apply at both Le Bourget and Geneva.",
+      "Easy pairing with onward Alpine helicopter transfers to Chamonix, Megeve, or Verbier."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Paris to Geneva",
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "yacht-resort-transfers"],
+    "heroMediaId": "hawker-parked",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Paris to Geneva Private Jet Charter",
+      "description": "Book fast 1-hour private jet and turboprop charters between Paris-Le Bourget (LFPB) and Geneva (LSGG).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "new-york-to-miami",
+    "slug": "new-york-to-miami",
+    "originCity": "New York",
+    "originCode": "KTEB",
+    "originDestinationSlug": "new-york",
+    "destinationCity": "Miami",
+    "destinationCode": "KOPF",
+    "destinationDestinationSlug": "miami",
+    "regionBand": "North America",
+    "indicativeDistanceNm": "955 nm",
+    "indicativeFlightTime": "2h 40m to 3h 00m",
+    "headline": "New York to Miami & Palm Beach private jet corridor.",
+    "summary": "North America's highest-volume private jet corridor connecting Teterboro and Westchester to Opa Locka, Fort Lauderdale, and Palm Beach.",
+    "citableOverview": "New York (KTEB / KHPN) to Miami (KOPF / KFXE / KPBI) spans roughly 955 nautical miles and under three hours of flight time, making it the busiest private charter route in the Americas. Light, midsize, and super midsize jets dominate daily movements, with frequent empty leg positioning opportunities during winter, Art Basel, and holiday travel peaks.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Midsize Jets",
+        "typicalEndurance": "1,600 to 2,600 nm",
+        "cabinFit": "6 to 8 passengers; ideal non-stop performance for regular East Coast hops."
+      },
+      {
+        "category": "Super Midsize & Heavy Jets",
+        "typicalEndurance": "3,200 to 4,800 nm",
+        "cabinFit": "8 to 14 passengers with generous golf, luggage, and family-pet cabin space."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Teterboro (KTEB)", "Westchester (KHPN)", "Farmingdale (KFRG)"],
+      "arrivalOptions": ["Miami-Opa Locka (KOPF)", "Fort Lauderdale Exec (KFXE)", "Palm Beach (KPBI)"]
+    },
+    "operationalConsiderations": [
+      "Winter Thursday-Friday southbound and Sunday-Monday northbound peaks tighten aircraft availability.",
+      "High empty leg frequency makes flexible one-way inquiries worthwhile outside major holiday blackouts.",
+      "Both Teterboro and Opa Locka offer dedicated private FBO lounges with ramp-side vehicle access."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: New York to Miami",
+    "recommendedServiceSlugs": ["private-jets", "empty-legs", "pet-friendly-charter"],
+    "heroMediaId": "cabin-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "New York to Miami Private Jet Charter",
+      "description": "Arrange private jets and empty leg checks between New York (Teterboro/Westchester) and Miami (Opa Locka), Fort Lauderdale, or Palm Beach.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "new-york-to-los-angeles",
+    "slug": "new-york-to-los-angeles",
+    "originCity": "New York",
+    "originCode": "KTEB",
+    "originDestinationSlug": "new-york",
+    "destinationCity": "Los Angeles",
+    "destinationCode": "KVNY",
+    "destinationDestinationSlug": "los-angeles",
+    "regionBand": "North America",
+    "indicativeDistanceNm": "2,135 nm",
+    "indicativeFlightTime": "4h 50m to 5h 45m",
+    "headline": "Coast-to-coast private jet charter from Teterboro to Van Nuys.",
+    "summary": "Non-stop transcontinental executive, entertainment, and family flights bridging New York and Los Angeles.",
+    "citableOverview": "The transcontinental US corridor between New York (KTEB / KHPN) and Los Angeles (KVNY / KBUR) covers approximately 2,135 nautical miles, taking 4 hours 50 minutes eastbound and up to 5 hours 45 minutes westbound against strong winter jet streams. Super midsize and heavy jets are favored to guarantee non-stop westbound range with full passenger and luggage loads.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Super Midsize Jets",
+        "typicalEndurance": "3,200 to 3,800 nm",
+        "cabinFit": "8 to 10 passengers; reliable non-stop coast-to-coast capability even against winter headwinds."
+      },
+      {
+        "category": "Heavy & Large-Cabin Jets",
+        "typicalEndurance": "4,200 to 6,000 nm",
+        "cabinFit": "10 to 16 passengers with flat-bed sleeping comfort and high-speed inflight connectivity."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Teterboro (KTEB)", "Westchester County (KHPN)"],
+      "arrivalOptions": ["Van Nuys (KVNY)", "Hollywood Burbank (KBUR)", "LAX Private FBO (KLAX)"]
+    },
+    "operationalConsiderations": [
+      "Strong winter westbound winds can challenge shorter-range midsize jets; super midsize or heavy tails avoid fuel stops.",
+      "Both KTEB and KVNY enforce noise-abatement guidelines affecting late-night older airframes.",
+      "Discreet hangar boarding is available at Van Nuys for entertainment and principal arrivals."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: New York to Los Angeles",
+    "recommendedServiceSlugs": ["private-jets", "music-entertainment-tours", "executive-roadshows", "pet-friendly-charter"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "New York to Los Angeles Private Jet Charter",
+      "description": "Book non-stop coast-to-coast super midsize and heavy private jets between New York (KTEB) and Los Angeles (Van Nuys KVNY).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "dubai-to-mumbai",
+    "slug": "dubai-to-mumbai",
+    "originCity": "Dubai",
+    "originCode": "OMDW",
+    "originDestinationSlug": "dubai",
+    "destinationCity": "Mumbai",
+    "destinationCode": "VABB",
+    "destinationDestinationSlug": "mumbai",
+    "regionBand": "Middle East & Asia",
+    "indicativeDistanceNm": "1,045 nm",
+    "indicativeFlightTime": "2h 50m to 3h 15m",
+    "headline": "Dubai to Mumbai private jet and group charter across the Arabian Sea.",
+    "summary": "Fast three-hour executive, family, and medical charter flights connecting Dubai South (OMDW) and Mumbai's General Aviation Terminal (VABB).",
+    "citableOverview": "Dubai (OMDW / OMDB) to Mumbai (VABB) covers roughly 1,045 nautical miles in three hours, forming one of the strongest business and family aviation links between the Gulf and South Asia. Light, midsize, and heavy jets operate year-round alongside group wedding charters and air ambulance repatriations, subject to UAE GCAA and Indian DGCA YA charter permits.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Midsize & Super Midsize Jets",
+        "typicalEndurance": "2,400 to 3,600 nm",
+        "cabinFit": "7 to 9 passengers; swift non-stop corporate and family crossings."
+      },
+      {
+        "category": "Heavy Jets & Group Airliners",
+        "typicalEndurance": "4,000+ nm",
+        "cabinFit": "10 to 16 executive seats or larger wedding and corporate delegation aircraft."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Dubai Al Maktoum (OMDW)", "Dubai International (OMDB)"],
+      "arrivalOptions": ["Mumbai CSIA GA Terminal (VABB)"]
+    },
+    "operationalConsiderations": [
+      "Indian DGCA YA landing clearance is required for foreign-registered non-scheduled charters.",
+      "Mumbai (VABB) slot discipline favors early filing of preferred arrival and parking windows.",
+      "Foreign-registered aircraft arriving from Dubai may not operate domestic onward legs inside India.",
+      "High air ambulance and urgent AOG cargo utility along this three-hour Gulf corridor."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Dubai to Mumbai",
+    "recommendedServiceSlugs": ["private-jets", "group-charter", "air-ambulance", "cargo-charter"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Dubai to Mumbai Private Jet Charter",
+      "description": "Coordinate private jets, wedding group charters, cargo, and air ambulance flights between Dubai (OMDW) and Mumbai (VABB).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "dubai-to-geneva",
+    "slug": "dubai-to-geneva",
+    "originCity": "Dubai",
+    "originCode": "OMDW",
+    "originDestinationSlug": "dubai",
+    "destinationCity": "Geneva",
+    "destinationCode": "LSGG",
+    "destinationDestinationSlug": "geneva",
+    "regionBand": "Middle East & Europe",
+    "indicativeDistanceNm": "2,650 nm",
+    "indicativeFlightTime": "6h 15m to 6h 55m",
+    "headline": "Dubai to Geneva private jet charter for diplomacy, family offices, and Alpine travel.",
+    "summary": "Direct non-stop flights connecting Dubai's VIP terminals to Geneva (LSGG) with optional helicopter transfers into Swiss and French ski resorts.",
+    "citableOverview": "The 2,650-nautical-mile route linking Dubai (OMDW) and Geneva (LSGG) takes roughly 6 hours 15 minutes to 6 hours 55 minutes and serves family offices, diplomatic summits, and seasonal Swiss holidays. Super midsize, heavy, and ultra-long-range aircraft cover the sector non-stop while pairing cleanly with Geneva ramp helicopter transfers.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Super Midsize Jets",
+        "typicalEndurance": "3,200 to 3,600 nm",
+        "cabinFit": "7 to 9 passengers; capable non-stop sector for moderate payloads."
+      },
+      {
+        "category": "Heavy & Ultra-Long-Range Jets",
+        "typicalEndurance": "4,500 to 6,500 nm",
+        "cabinFit": "10 to 16 passengers with stand-up cabins, stateroom privacy, and ample winter luggage."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Dubai Al Maktoum (OMDW)", "Dubai International (OMDB)"],
+      "arrivalOptions": ["Geneva Cointrin FBO (LSGG)"]
+    },
+    "operationalConsiderations": [
+      "Geneva night curfews (22:00-06:00) dictate departure timing out of Dubai.",
+      "Multi-country Middle East and Mediterranean overflight permits are verified in advance.",
+      "Heavy family luggage and ski equipment require careful cargo hold checks on midsize frames."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Dubai to Geneva",
+    "recommendedServiceSlugs": ["private-jets", "ultra-long-range", "diplomatic-government", "yacht-resort-transfers"],
+    "heroMediaId": "hawker-boarding",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Dubai to Geneva Private Jet Charter",
+      "description": "Book non-stop super midsize and heavy private jets between Dubai (OMDW) and Geneva (LSGG) with Alpine helicopter connections.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "dubai-to-riyadh",
+    "slug": "dubai-to-riyadh",
+    "originCity": "Dubai",
+    "originCode": "OMDW",
+    "originDestinationSlug": "dubai",
+    "destinationCity": "Riyadh",
+    "destinationCode": "OERK",
+    "destinationDestinationSlug": "riyadh",
+    "regionBand": "Middle East & Asia",
+    "indicativeDistanceNm": "470 nm",
+    "indicativeFlightTime": "1h 35m to 1h 50m",
+    "headline": "Dubai to Riyadh private jet shuttle for Gulf executives and delegations.",
+    "summary": "Fast 100-minute executive charters connecting Dubai South and Riyadh's Private Aviation Terminal with GACA permit support.",
+    "citableOverview": "At roughly 470 nautical miles (1 hour 40 minutes), Dubai (OMDW / OMDB) to Riyadh (OERK) is the Middle East's highest-frequency corporate shuttle. Light, midsize, and heavy jets operate daily for sovereign advisors, financial leadership, and energy teams, utilizing dedicated VIP terminals at both cities alongside Saudi GACA landing clearances.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Midsize Jets",
+        "typicalEndurance": "1,400 to 2,600 nm",
+        "cabinFit": "5 to 9 passengers; agile same-day executive returns."
+      },
+      {
+        "category": "Heavy Jets & Group Shuttles",
+        "typicalEndurance": "4,000+ nm",
+        "cabinFit": "10 to 20+ passengers for large ministerial or corporate delegations."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Dubai Al Maktoum (OMDW)", "Dubai International (OMDB)"],
+      "arrivalOptions": ["Riyadh King Khalid Private Terminal (OERK)"]
+    },
+    "operationalConsiderations": [
+      "Saudi GACA landing permits are mandatory for all non-scheduled flights.",
+      "High summer heat in Riyadh and Dubai affects takeoff weight margins on smaller light jets.",
+      "Seamless same-day return scheduling avoids multi-night crew layovers."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Dubai to Riyadh",
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "diplomatic-government", "oil-gas-mining"],
+    "heroMediaId": "hawker-parked",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Dubai to Riyadh Private Jet Charter",
+      "description": "Arrange rapid executive private jet shuttles between Dubai (OMDW/OMDB) and Riyadh (OERK) with full GACA permit coordination.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "delhi-to-mumbai",
+    "slug": "delhi-to-mumbai",
+    "originCity": "Delhi NCR",
+    "originCode": "VIDP",
+    "originDestinationSlug": "delhi-ncr",
+    "destinationCity": "Mumbai",
+    "destinationCode": "VABB",
+    "destinationDestinationSlug": "mumbai",
+    "regionBand": "South Asia",
+    "indicativeDistanceNm": "615 nm",
+    "indicativeFlightTime": "1h 45m to 2h 05m",
+    "headline": "Delhi NCR to Mumbai private jet charter for same-day board returns.",
+    "summary": "India's flagship corporate corridor connecting VIDP and VABB General Aviation Terminals on your meeting timetable.",
+    "citableOverview": "Delhi NCR (VIDP) to Mumbai (VABB) spans roughly 615 nautical miles (1 hour 50 minutes), serving as India's premier executive charter corridor. Operating through standalone General Aviation Terminals in both cities with DGCA-licensed NSOP carriers, same-day morning-out and evening-back returns allow principals to complete full meeting schedules without commercial delays.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Midsize Jets",
+        "typicalEndurance": "1,400 to 2,400 nm",
+        "cabinFit": "5 to 8 passengers; ideal for agile same-day executive returns."
+      },
+      {
+        "category": "Super Midsize & Large-Cabin Jets",
+        "typicalEndurance": "3,000+ nm",
+        "cabinFit": "8 to 14 passengers for board delegations requiring stand-up conference space."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Delhi IGI General Aviation Terminal (VIDP)"],
+      "arrivalOptions": ["Mumbai CSIA General Aviation Terminal (VABB)"]
+    },
+    "operationalConsiderations": [
+      "Both airports enforce strict slot discipline; confirming return windows early protects ramp turnaround.",
+      "Winter fog at Delhi (Dec-Jan) and monsoon weather at Mumbai (Jun-Sep) require instrument-capable crews.",
+      "Domestic operations between Indian cities are performed strictly by Indian DGCA NSOP carriers."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Delhi NCR to Mumbai",
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "group-charter"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Delhi NCR to Mumbai Private Jet Charter",
+      "description": "Coordinate same-day private jet returns and group charters between New Delhi (VIDP) and Mumbai (VABB) General Aviation Terminals.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "mumbai-to-udaipur",
+    "slug": "mumbai-to-udaipur",
+    "originCity": "Mumbai",
+    "originCode": "VABB",
+    "originDestinationSlug": "mumbai",
+    "destinationCity": "Rajasthan (Udaipur)",
+    "destinationCode": "VAUD",
+    "destinationDestinationSlug": "rajasthan-udaipur-jaipur",
+    "regionBand": "South Asia",
+    "indicativeDistanceNm": "335 nm",
+    "indicativeFlightTime": "1h 05m to 1h 20m",
+    "headline": "Mumbai to Udaipur private jets and 22+ guest destination wedding charters.",
+    "summary": "Move close family or 22 to 180+ wedding guests together into Udaipur (VAUD) on fixed celebration timelines.",
+    "citableOverview": "Mumbai (VABB) to Udaipur (VAUD) covers roughly 335 nautical miles in just over an hour, making it India's busiest luxury wedding and heritage resort air corridor. Because Udaipur faces tight apron parking limits during October-to-March peak weekends, Jayant Charter plans drop-and-reposition parking and coordinates group guest aircraft for 22 to 180+ passengers well ahead of celebration dates.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Light & Midsize Private Jets",
+        "typicalEndurance": "1,400 to 2,400 nm",
+        "cabinFit": "5 to 8 guests; intimate private departures for elders and immediate family."
+      },
+      {
+        "category": "Group Regional Aircraft & Narrowbodies (22 to 180+ seats)",
+        "typicalEndurance": "1,000 to 2,500 nm",
+        "cabinFit": "Consolidated wedding party departures with dedicated baggage volume for ceremonial attire."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Mumbai CSIA GA / Commercial Charter Terminal (VABB)"],
+      "arrivalOptions": ["Udaipur Maharana Pratap Airport (VAUD)"]
+    },
+    "operationalConsiderations": [
+      "Peak wedding dates frequently exhaust Udaipur overnight parking bays; aircraft may drop guests and park at Jaipur or Ahmedabad.",
+      "Group charters carrying 22+ passengers are scoped on appropriate regional or commercial airliners, never on 8-seat jets.",
+      "Optional palace helicopter transfers require separate venue and civil clearance checks."
+    ],
+    "inquiryServiceKey": "group-charter",
+    "inquiryTopic": "Route: Mumbai to Udaipur",
+    "recommendedServiceSlugs": ["wedding-event-charter", "group-charter", "private-jets", "helicopters"],
+    "heroMediaId": "group-charter-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Mumbai to Udaipur Private & Group Charter",
+      "description": "Arrange private jets and 22+ guest destination wedding group charters from Mumbai (VABB) to Udaipur (VAUD) with slot and parking planning.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "delhi-to-london",
+    "slug": "delhi-to-london",
+    "originCity": "Delhi NCR",
+    "originCode": "VIDP",
+    "originDestinationSlug": "delhi-ncr",
+    "destinationCity": "London",
+    "destinationCode": "EGLF",
+    "destinationDestinationSlug": "london",
+    "regionBand": "Middle East & Asia",
+    "indicativeDistanceNm": "3,630 nm",
+    "indicativeFlightTime": "8h 20m to 9h 15m",
+    "headline": "Delhi NCR to London non-stop long-range private jet charter.",
+    "summary": "Connect New Delhi's General Aviation Terminal directly to Farnborough, Biggin Hill, or Luton in heavy and ultra-long-range jets.",
+    "citableOverview": "Delhi (VIDP) to London (EGLF / EGGW) spans approximately 3,630 nautical miles, flown non-stop in 8 hours 20 minutes to 9 hours 15 minutes depending on seasonal winds. Heavy and ultra-long-range aircraft cover the route reliably without fuel stops, supported by Indian YA clearance, Middle Eastern and European overflight permits, and private UK FBO clearance.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Heavy Long-Range Jets",
+        "typicalEndurance": "4,500 to 5,600 nm",
+        "cabinFit": "10 to 14 passengers; strong non-stop performance with crew rest considerations."
+      },
+      {
+        "category": "Ultra-Long-Range Jets",
+        "typicalEndurance": "6,000 to 7,500 nm",
+        "cabinFit": "12 to 16 passengers with private aft staterooms and generous intercontinental payload."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Delhi IGI General Aviation Terminal (VIDP)"],
+      "arrivalOptions": ["Farnborough (EGLF)", "London Luton (EGGW)", "Biggin Hill (EGKB)"]
+    },
+    "operationalConsiderations": [
+      "Overflight permits across Central Asia, Gulf, and Eastern European corridors require multi-day lead time.",
+      "UK Third Country Operator (TCO) permit compliance is verified on the operating carrier.",
+      "Delhi winter fog hours or London curfews govern optimal departure scheduling."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Delhi to London",
+    "recommendedServiceSlugs": ["ultra-long-range", "private-jets", "diplomatic-government", "air-ambulance"],
+    "heroMediaId": "jesko-sky-daylight",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Delhi to London Private Jet Charter",
+      "description": "Coordinate non-stop heavy and ultra-long-range private jets between New Delhi (VIDP) and London (EGLF/EGGW).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "singapore-to-tokyo",
+    "slug": "singapore-to-tokyo",
+    "originCity": "Singapore",
+    "originCode": "WSSS",
+    "originDestinationSlug": "singapore",
+    "destinationCity": "Tokyo",
+    "destinationCode": "RJTT",
+    "destinationDestinationSlug": "tokyo",
+    "regionBand": "Asia-Pacific",
+    "indicativeDistanceNm": "2,870 nm",
+    "indicativeFlightTime": "6h 25m to 7h 10m",
+    "headline": "Singapore to Tokyo private jet charter linking ASEAN and Japan.",
+    "summary": "Non-stop super midsize, heavy, and ultra-long-range crossings between Singapore and Tokyo Haneda or Narita.",
+    "citableOverview": "Singapore (WSSS / WSSL) to Tokyo (RJTT / RJAA) covers roughly 2,870 nautical miles (6h 30m to 7h 10m), bridging Asia-Pacific's top financial and technology centers. Because Japan's JCAB requires multi-day lead times for charter landing permits and Haneda restricts extended overnight stays, Jayant Charter coordinates operator permits and Narita parking pairs early.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Super Midsize Jets",
+        "typicalEndurance": "3,300 to 3,600 nm",
+        "cabinFit": "7 to 9 passengers; subject to winter headwind checks westbound from Tokyo."
+      },
+      {
+        "category": "Heavy & Ultra-Long-Range Jets",
+        "typicalEndurance": "4,500 to 7,000 nm",
+        "cabinFit": "10 to 16 passengers with year-round non-stop margin and spacious cabins."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Singapore Changi VIP (WSSS)", "Seletar Airport (WSSL)"],
+      "arrivalOptions": ["Tokyo Haneda Premier Gate (RJTT)", "Narita Premier Gate (RJAA)"]
+    },
+    "operationalConsiderations": [
+      "JCAB commercial landing permit lead times make early inquiry essential.",
+      "Fully loaded ultra-long-range departures favor Changi's longer runways over Seletar.",
+      "Narita pairing or Nagoya repositioning may be required when Haneda parking is unavailable."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Singapore to Tokyo",
+    "recommendedServiceSlugs": ["private-jets", "ultra-long-range", "executive-roadshows"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Singapore to Tokyo Private Jet Charter",
+      "description": "Book non-stop private jets between Singapore (WSSS/WSSL) and Tokyo (Haneda RJTT / Narita RJAA) with advance JCAB permit planning.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "singapore-to-hong-kong",
+    "slug": "singapore-to-hong-kong",
+    "originCity": "Singapore",
+    "originCode": "WSSL",
+    "originDestinationSlug": "singapore",
+    "destinationCity": "Hong Kong",
+    "destinationCode": "VHHH",
+    "destinationDestinationSlug": "hong-kong",
+    "regionBand": "Asia-Pacific",
+    "indicativeDistanceNm": "1,385 nm",
+    "indicativeFlightTime": "3h 15m to 3h 40m",
+    "headline": "Singapore to Hong Kong private jet corridor for Asian financial leadership.",
+    "summary": "Direct executive flights linking Seletar (WSSL) and Hong Kong Business Aviation Centre (VHHH).",
+    "citableOverview": "Singapore (WSSL / WSSS) to Hong Kong (VHHH) is Asia-Pacific's core financial corridor at roughly 1,385 nautical miles (3 hours 20 minutes). Light, midsize, and heavy jets operate daily through Seletar and HKBAC, providing private boardroom cabins and rapid VIP border clearance while bypassing major commercial terminal delays.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Midsize & Super Midsize Jets",
+        "typicalEndurance": "2,400 to 3,600 nm",
+        "cabinFit": "7 to 9 passengers; optimal range and speed for same-day or overnight roadshows."
+      },
+      {
+        "category": "Heavy Long-Range Jets",
+        "typicalEndurance": "4,500+ nm",
+        "cabinFit": "10 to 14 passengers for multi-city Asia itineraries continuing onward to Tokyo or Sydney."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Seletar Airport (WSSL)", "Singapore Changi VIP (WSSS)"],
+      "arrivalOptions": ["Hong Kong HKBAC (VHHH)", "Macau Reliever (VMMC)"]
+    },
+    "operationalConsiderations": [
+      "Hong Kong slot and parking permits should be requested early during major finance summits.",
+      "Macau (VMMC) provides a convenient 24-hour parking alternate during congested Hong Kong periods.",
+      "Typhoon season requires flexible flight-planning alternates."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Singapore to Hong Kong",
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "cargo-charter"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Singapore to Hong Kong Private Jet Charter",
+      "description": "Coordinate private jet flights between Singapore Seletar (WSSL) and Hong Kong HKBAC (VHHH) for financial roadshows and executive travel.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "singapore-to-sydney",
+    "slug": "singapore-to-sydney",
+    "originCity": "Singapore",
+    "originCode": "WSSS",
+    "originDestinationSlug": "singapore",
+    "destinationCity": "Sydney",
+    "destinationCode": "YSSY",
+    "destinationDestinationSlug": "sydney",
+    "regionBand": "Asia-Pacific",
+    "indicativeDistanceNm": "3,400 nm",
+    "indicativeFlightTime": "7h 20m to 8h 05m",
+    "headline": "Singapore to Sydney non-stop heavy and ultra-long-range jet charter.",
+    "summary": "Connect Southeast Asia and Australia non-stop with curfew-compliant arrivals into Sydney Kingsford Smith (YSSY).",
+    "citableOverview": "Singapore (WSSS) to Sydney (YSSY) spans roughly 3,400 nautical miles (7 hours 20 minutes to 8 hours 05 minutes), requiring heavy or ultra-long-range aircraft for reliable non-stop service across Indonesia and northern Australia. Jayant Charter aligns departures with Sydney's strict 23:00-06:00 night curfew and Australian CASA/biosecurity entry rules.",
+    "recommendedAircraftClasses": [
+      {
+        "category": "Heavy Long-Range Jets",
+        "typicalEndurance": "4,500 to 5,600 nm",
+        "cabinFit": "10 to 14 passengers; reliable non-stop endurance across the Timor Sea."
+      },
+      {
+        "category": "Ultra-Long-Range Jets",
+        "typicalEndurance": "6,000 to 7,500 nm",
+        "cabinFit": "12 to 16 passengers with flat-bed stateroom comfort for overnight southbound legs."
+      }
+    ],
+    "airportPairing": {
+      "departureOptions": ["Singapore Changi VIP (WSSS)", "Seletar Airport (WSSL - load dependent)"],
+      "arrivalOptions": ["Sydney Kingsford Smith FBO (YSSY)"]
+    },
+    "operationalConsiderations": [
+      "Sydney enforces a strict 23:00-06:00 jet curfew; overnight departures from Singapore target post-06:00 landings.",
+      "Australian border biosecurity and cabin disinsection certificates are required for international arrivals.",
+      "Perth (YPPH) or Darwin (YPDN) serve as convenient refueling stops if flying midsize equipment."
+    ],
+    "inquiryServiceKey": "private-jet",
+    "inquiryTopic": "Route: Singapore to Sydney",
+    "recommendedServiceSlugs": ["ultra-long-range", "private-jets", "oil-gas-mining", "sports-team-charter"],
+    "heroMediaId": "jesko-sky-daylight",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Singapore to Sydney Private Jet Charter",
+      "description": "Book non-stop heavy and ultra-long-range private jets between Singapore (WSSS) and Sydney (YSSY) with curfew and CASA compliance.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  }
+]

@@ -3,17 +3,45 @@
     "id": "private-jets",
     "slug": "private-jets",
     "inquiryServiceKey": "private-jet",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
     "title": "Private jets",
+    "shortSummary": "On-demand light, midsize, super midsize, and heavy business jets worldwide.",
     "headline": "Private jets arranged around your schedule, not an airline timetable.",
-    "summary": "Executive travel, family trips, and multi-stop itineraries planned through a single contact. Aircraft suitability, range, luggage space, and airports are confirmed for your exact leg.",
+    "summary": "Executive travel, family trips, and multi-stop itineraries planned worldwide through a single contact. Aircraft suitability, range, luggage space, and airports are confirmed for your exact leg.",
+    "citableDefinition": "Jayant Charter arranges on-demand private jet inquiries across every continent through a single founder-led desk. Light, midsize, super midsize, and heavy jets are sourced worldwide from licensed Part 135, EASA, UK CAA, GCAA, DGCA, and ICAO-certified operators after verifying runway length, payload range, crew duty limits, and slot clearances for each specific itinerary.",
+    "inquiryTopic": "Private Jet Charter",
     "editorialIntro": [
-      "Private jet charter starts with the trip itself: where you need to land, when your schedule actually locks, how many people are travelling, and how much luggage comes aboard. Rather than pushing a preset fleet list, Jayant takes your brief first and has the aviation team check feasible aircraft options for that specific day and route.",
-      "One-way flights, same-day executive returns, and multi-city roadshows are all supported. Operating range, runway suitability, crew duty limits, and permits are verified by the aviation team and licensed operating carrier before you receive a quote."
+      "Private jet charter starts with the trip itself: where you need to land, when your schedule actually locks, how many people are travelling, and how much luggage comes aboard. Rather than pushing a preset aircraft list, Jayant takes your brief first and checks feasible options worldwide for that specific day and route.",
+      "One-way flights, same-day executive returns, and multi-city international roadshows are all supported across North America, Europe, the Middle East, South Asia, and Asia-Pacific. Operating range, runway suitability, crew duty limits, and landing permits are verified by the aviation team and licensed operating carrier before you receive a written quote."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Very Light & Light Jets",
+        "role": "Short regional hops for 4 to 7 passengers into smaller executive airfields.",
+        "typicalRange": "1,200 to 2,000 nm"
+      },
+      {
+        "name": "Midsize & Super Midsize Jets",
+        "role": "Stand-up cabins for 7 to 9 passengers across continental sectors such as London to Dubai or Mumbai to Singapore.",
+        "typicalRange": "2,400 to 3,600 nm"
+      },
+      {
+        "name": "Large-Cabin & Heavy Jets",
+        "role": "Wide-body comfort for 10 to 16 passengers with generous baggage holds and transoceanic endurance.",
+        "typicalRange": "4,000 to 6,000 nm"
+      }
+    ],
+    "globalRegions": ["North America", "Europe", "Middle East", "South Asia", "Asia-Pacific"],
+    "operationalStandards": [
+      "Every tail is vetted for valid Air Operator Certificate (AOC) authority in its operating jurisdiction.",
+      "Runway length, altitude temperature performance, and FBO handling hours are confirmed prior to quoting.",
+      "Overflight and landing permits for multi-country itineraries are coordinated directly with licensed operators."
     ],
     "useCases": [
       {
         "title": "Fixed-date executive travel",
-        "detail": "Same-day board meetings, investor visits, and multi-city schedules where missing a window is costly."
+        "detail": "Same-day board meetings, investor visits, and multi-city schedules across continents where missing a window is costly."
       },
       {
         "title": "Family and private leisure journeys",
@@ -21,24 +49,28 @@
       },
       {
         "title": "Multi-stop and changing itineraries",
-        "detail": "Custom routing across several cities with coordinated ground handling and clear visibility on schedule adjustments."
+        "detail": "Custom routing across several cities with coordinated private terminal handling and clear visibility on schedule adjustments."
       }
     ],
     "inquiryChecklist": [
-      "Origin, destination, and any intermediate stops (free text or airports)",
+      "Origin, destination, and any intermediate stops (cities or ICAO airport codes)",
       "Preferred travel date or flexibility window",
       "Approximate passenger count and notable luggage needs",
       "Any aircraft class or model preference (optional)"
     ],
     "heroMediaId": "hawker-hero",
     "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["ultra-long-range", "executive-roadshows", "empty-legs"],
+    "relatedDestinationSlugs": ["london", "new-york", "dubai", "mumbai"],
+    "relatedRouteSlugs": ["new-york-to-london", "london-to-dubai", "delhi-to-mumbai"],
     "availabilityQualifier": "Aircraft examples displayed on this site are illustrative exterior models. Specific tail availability, non-stop route feasibility, cabin layout, and final pricing are confirmed only in your written quote from the operating party.",
     "ctaLabel": "Ask about a private jet",
     "faqIds": ["custom-route", "choose-aircraft", "minimum-info", "availability-confirmed"],
     "featuredOrder": 1,
+    "reviewedAt": "2026-11-29",
     "seo": {
-      "title": "Private Jet Charter Inquiries | Jayant Charter",
-      "description": "Arrange one-way, return, and multi-stop private jet charters with Jayant as your single first point of contact. Custom routes checked for feasibility before quoting.",
+      "title": "Private Jet Charter Worldwide",
+      "description": "Arrange one-way, return, and multi-stop private jet charters worldwide with Jayant as your single point of contact. Custom routes checked for feasibility before quoting.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"
@@ -47,42 +79,74 @@
     "id": "group-charter",
     "slug": "group-charter",
     "inquiryServiceKey": "group-charter",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
     "title": "Group charter",
+    "shortSummary": "Regional turboprops, VIP airliners, and widebody aircraft for 22 to 400+ guests.",
     "headline": "Move an entire group together on one coordinated timetable.",
-    "summary": "Corporate offsites, destination wedding parties, and fixed-date events where arriving together matters. Share your guest count, including 22 or more passengers on one aircraft, to start feasibility checks.",
+    "summary": "Corporate offsites, destination wedding parties, and fixed-date global events where arriving together matters. Share your guest count, from 22 passengers up to 400+ on commercial airliners, to start feasibility checks.",
+    "citableDefinition": "Group air charter coordinates commercial airliners, regional jets, and turboprops so 22 to 400+ passengers travel together on a custom timetable. Jayant Charter scopes corporate conferences, incentive trips, summit delegations, and destination weddings globally, matching baggage volume, airport slots, dedicated check-in desks, and ground transport through licensed commercial charter carriers.",
+    "inquiryTopic": "Group & Airliner Charter",
     "editorialIntro": [
-      "Moving a leadership team, board delegation, or wedding party across separate commercial flights creates staggered arrivals, missed transfers, and unnecessary friction. Group charter aligns departure times, baggage capacity, and terminal coordination around one schedule.",
-      "Requests such as 22 passengers on a single aircraft, or larger multi-aircraft movements, are captured as planning requirements and checked directly with suitable operators. Mid-size jets shown elsewhere on this website are illustrative executive aircraft and are not presented as 22-passenger configurations."
+      "Moving a leadership team, conference delegation, or wedding party across separate commercial flights creates staggered arrivals, missed transfers, and unnecessary friction. Group charter aligns departure times, baggage capacity, and terminal coordination around one dedicated schedule.",
+      "Requests from 22 passengers on a single regional aircraft up to full narrowbody or widebody airliner movements are captured as planning requirements and checked directly with suitable licensed operators worldwide. Mid-size jets shown elsewhere on this website are illustrative executive aircraft and are not presented as 22-passenger configurations."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Regional Jets & Turboprops (19 to 78 seats)",
+        "role": "Short and medium-haul shuttles into regional resorts, islands, and secondary airfields.",
+        "typicalRange": "800 to 1,800 nm"
+      },
+      {
+        "name": "Narrowbody Airliners (100 to 220 seats)",
+        "role": "Corporate delegations, conferences, and large wedding guest blocks in all-economy or two-class layouts.",
+        "typicalRange": "2,200 to 3,500 nm"
+      },
+      {
+        "name": "VIP & Widebody Airliners (50 to 400+ seats)",
+        "role": "Long-haul international incentives, state delegations, and multi-continent group movements.",
+        "typicalRange": "5,000 to 7,500 nm"
+      }
+    ],
+    "globalRegions": ["Europe", "North America", "Middle East", "South Asia", "Asia-Pacific"],
+    "operationalStandards": [
+      "Dedicated airport check-in counters, group boarding coordination, and baggage manifest planning.",
+      "Slot and parking coordination at slot-restricted international hubs and seasonal resort airports.",
+      "Custom catering and headrest branding requests coordinated with licensed commercial operators."
     ],
     "useCases": [
       {
         "title": "Destination wedding guest movements",
-        "detail": "Coordinated departures for close family and guests travelling together into cities such as Udaipur, Jaipur, Jodhpur, or Goa."
+        "detail": "Coordinated departures for family and guests travelling together into cities such as Udaipur, Jaipur, Goa, Lake Como, or Nice."
       },
       {
-        "title": "Corporate offsites and leadership delegations",
-        "detail": "Single-aircraft planning for 16 to 22+ travellers or larger delegations operating on a tight conference or board schedule."
+        "title": "Corporate offsites and incentive delegations",
+        "detail": "Single-aircraft planning for 22 to 300+ travellers operating on a tight conference or board schedule."
       },
       {
-        "title": "Event production and hospitality transfers",
-        "detail": "Dedicated group movements synchronized with venue check-ins, baggage logistics, and ground transport."
+        "title": "Event production and hospitality shuttles",
+        "detail": "Dedicated group movements synchronized with venue check-ins, stage cargo, and ground transport."
       }
     ],
     "inquiryChecklist": [
       "Departure city, arrival city, and whether the trip is one-way or return",
-      "Target passenger count (including 22+ on one aircraft or multi-aircraft preferences)",
+      "Target passenger count (22+ on one aircraft, 100+ airliner, or multi-aircraft)",
       "Fixed event dates and preferred arrival timing",
-      "Heavy luggage or event equipment considerations"
+      "Heavy luggage, wardrobe trunks, or event equipment considerations"
     ],
     "heroMediaId": "group-charter-editorial",
     "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["wedding-event-charter", "sports-team-charter", "acmi-wet-lease"],
+    "relatedDestinationSlugs": ["rajasthan-udaipur-jaipur", "goa", "dubai", "london"],
+    "relatedRouteSlugs": ["mumbai-to-udaipur", "dubai-to-mumbai", "london-to-nice"],
     "availabilityQualifier": "Group capacity, single-aircraft sizing (including 22+ passenger requests), baggage allowances, and airport slots depend on route and aircraft availability on your dates and are confirmed by the aviation team during feasibility review.",
     "ctaLabel": "Plan a group charter",
     "faqIds": ["group-capacity", "custom-route", "minimum-info", "availability-confirmed"],
     "featuredOrder": 2,
+    "reviewedAt": "2026-11-29",
     "seo": {
-      "title": "Group Charter Inquiries | Jayant Charter",
-      "description": "Coordinated group charter for corporate teams, destination weddings, and event movements, including planning for 22 or more passengers on one aircraft.",
+      "title": "Group & Airliner Charter Worldwide",
+      "description": "Coordinated group charter for corporate teams, delegations, and destination weddings worldwide, from 22 passengers up to full commercial airliners.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"
@@ -91,12 +155,35 @@
     "id": "helicopters",
     "slug": "helicopters",
     "inquiryServiceKey": "helicopter",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
     "title": "Helicopters",
-    "headline": "Helicopter transfers and wedding arrivals checked from the ground up.",
-    "summary": "Airport-to-venue hops, private regional transfers, and wedding arrivals for one, two, or more guests. State a single-engine or twin-engine preference and share the venue so landing feasibility is verified first.",
+    "shortSummary": "City transfers, resort and alpine landings, and wedding arrivals checked from the ground up.",
+    "headline": "Helicopter transfers and venue arrivals checked from the ground up.",
+    "summary": "Airport-to-venue hops, alpine and island transfers, and wedding arrivals worldwide for one, two, or more guests. State a single-engine or twin-engine preference and share the venue so landing feasibility is verified first.",
+    "citableDefinition": "Private helicopter charter provides point-to-point vertical lift connecting major international airports directly to resorts, alpine chalets, yacht helidecks, corporate campuses, and wedding venues. Jayant Charter verifies property dimensions, obstacle clearances, local civil aviation landing permits, daytime VFR limits, and single-engine or twin-engine requirements with licensed rotorcraft operators before quoting.",
+    "inquiryTopic": "Helicopter Charter & Transfers",
     "editorialIntro": [
-      "Helicopter charters solve short-distance road congestion and bring quiet precision to resort arrivals and destination weddings. Whether you are planning a transfer for one or two guests or coordinating a larger party across multiple shuttles, the operator determines the right aircraft seating and crew complement.",
-      "Unlike fixed-wing airport flights, every non-airport helicopter landing requires venue inspection, local landing permissions, obstacle clearance, and weather approval. Share the city, property name, and travel window so the aviation team can verify operational feasibility before quoting."
+      "Helicopter charters solve road congestion between private terminals and final destinations, bringing quiet precision to alpine ski transfers, coastal island hops, and destination weddings. Whether you are planning a transfer for one or two guests or coordinating multiple shuttles, the operator determines the right seating and performance margin.",
+      "Unlike fixed-wing airport flights, every non-airport helicopter landing requires venue inspection, local landing permissions, obstacle clearance, and weather approval. Share the city, property name, and travel window anywhere in the world so operational feasibility is verified before quoting."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Light Single-Engine Helicopters (4 to 5 seats)",
+        "role": "Agile daytime hops between regional airfields, estates, and golf or resort pads.",
+        "typicalRange": "250 to 350 nm"
+      },
+      {
+        "name": "Light & Medium Twin-Engine Helicopters (6 to 12 seats)",
+        "role": "Overwater, alpine, urban heliport, and VIP arrivals where dual-engine redundancy is preferred or mandated.",
+        "typicalRange": "350 to 500 nm"
+      }
+    ],
+    "globalRegions": ["Europe & Alps", "North America", "South Asia", "Middle East", "Asia-Pacific"],
+    "operationalStandards": [
+      "Pre-flight ground survey and property owner permission verification for off-airport landing zones.",
+      "Twin-engine performance class compliance where required over urban areas, mountains, or open water.",
+      "Synchronized ramp-to-helipad timing aligned with arriving private jet tails."
     ],
     "useCases": [
       {
@@ -105,28 +192,1107 @@
       },
       {
         "title": "Airport-to-venue transfers",
-        "detail": "Direct transfers connecting private jet arrivals or major airports to remote estates, resorts, and coastal properties."
+        "detail": "Direct transfers connecting private jet arrivals at major hubs to Monaco, St. Moritz, the Hamptons, Rajasthan palaces, or coastal resorts."
       },
       {
         "title": "Short regional hops and site visits",
-        "detail": "Point-to-point daytime movements where road travel would consume half the working day."
+        "detail": "Point-to-point daytime movements for infrastructure inspections, vineyard visits, and multi-plant executive tours."
       }
     ],
     "inquiryChecklist": [
       "Departure airport or city and destination venue name",
-      "Guest count (one or two guests, or larger party sizes)",
+      "Guest count (one or two guests, or larger shuttle party sizes)",
       "Preferred travel date and approximate daytime window",
       "Optional engine preference: no preference, single-engine, or twin-engine"
     ],
     "heroMediaId": "helicopter-editorial",
     "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["yacht-resort-transfers", "wedding-event-charter", "private-jets"],
+    "relatedDestinationSlugs": ["nice-monaco", "new-york", "rajasthan-udaipur-jaipur", "london"],
+    "relatedRouteSlugs": ["london-to-nice", "mumbai-to-udaipur"],
     "availabilityQualifier": "Visual scenes are illustrative and do not indicate a pre-approved helipad. Engine preference is captured as a request rather than a guarantee. Venue suitability, landing clearances, daytime visibility, weather, and aircraft seating are confirmed by the licensed operator.",
     "ctaLabel": "Ask about a helicopter",
     "faqIds": ["helicopter-landing", "helicopter-engine", "minimum-info", "availability-confirmed"],
     "featuredOrder": 3,
+    "reviewedAt": "2026-11-29",
     "seo": {
-      "title": "Helicopter Charter & Wedding Transfers | Jayant Charter",
-      "description": "Arrange private helicopter transfers and destination wedding arrivals with venue feasibility checks and optional single-engine or twin-engine preferences.",
+      "title": "Helicopter Charter & Venue Transfers Worldwide",
+      "description": "Arrange private helicopter transfers, alpine and yacht hops, and wedding arrivals worldwide with venue feasibility checks and engine preference support.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "executive-roadshows",
+    "slug": "executive-roadshows",
+    "inquiryServiceKey": "private-jet",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
+    "title": "Corporate & financial roadshows",
+    "shortSummary": "Multi-city investor tours, M&A diligence flights, and C-suite multi-stop schedules.",
+    "headline": "Multi-city corporate roadshows engineered around tight meeting windows.",
+    "summary": "Hit three or four financial centers in a single day or span continents over a week. Dedicated standby aircraft, rapid FBO turnarounds, and standby crew planning keep leadership teams on schedule.",
+    "citableDefinition": "Corporate and financial roadshow charter provides dedicated standby business jets with multi-leg scheduling for IPO tours, investor presentations, board reviews, and M&A site visits. Jayant Charter coordinates secondary executive airfields near financial districts, quick-turn refueling, and dual-crew duty planning so leadership teams complete multiple city meetings without commercial airline delays.",
+    "inquiryTopic": "Corporate & Financial Roadshow",
+    "editorialIntro": [
+      "Investor roadshows, cross-border due diligence, and multi-plant board inspections rarely survive commercial airline schedules. A single delayed connection can derail an entire week of institutional meetings.",
+      "We structure multi-leg itineraries around the exact meeting addresses, selecting secondary private airfields closer to financial districts and industrial hubs while planning crew duty limits so aircraft wait on standby when meetings run long."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Light & Midsize Jets",
+        "role": "High-frequency single-day multi-hop regional tours across Europe, North America, or India.",
+        "typicalRange": "1,600 to 2,600 nm"
+      },
+      {
+        "name": "Super Midsize & Heavy Jets",
+        "role": "Standing cabins with Wi-Fi connectivity and conference seating for preparation between meetings.",
+        "typicalRange": "3,400 to 5,500 nm"
+      }
+    ],
+    "globalRegions": ["New York & Northeast", "London & European Financial Hubs", "Middle East", "Asia-Pacific"],
+    "operationalStandards": [
+      "Multi-leg slot coordination across secondary business airports such as Teterboro, Farnborough, and Le Bourget.",
+      "Crew duty and augmented-crew feasibility checks for late-running investor sessions.",
+      "Confidential passenger manifest handling and private FBO vehicle ramp access where permitted."
+    ],
+    "useCases": [
+      {
+        "title": "IPO and institutional investor tours",
+        "detail": "Back-to-back city schedules connecting London, Zurich, Frankfurt, Paris, or New York, Boston, and Chicago."
+      },
+      {
+        "title": "M&A and industrial site diligence",
+        "detail": "Reaching remote manufacturing plants or energy assets using regional runways paired with helicopter last-mile hops."
+      },
+      {
+        "title": "Board and leadership multi-country summits",
+        "detail": "Quiet cabin workspaces enabling confidential briefings while moving between regional headquarters."
+      }
+    ],
+    "inquiryChecklist": [
+      "Full list of target cities and meeting dates",
+      "Estimated ground time between meetings at each stop",
+      "Passenger count and onboard Wi-Fi or workspace needs",
+      "Whether standby flexibility is required if meetings overrun"
+    ],
+    "heroMediaId": "falcon-hero",
+    "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["private-jets", "ultra-long-range", "helicopters"],
+    "relatedDestinationSlugs": ["new-york", "london", "zurich", "singapore"],
+    "relatedRouteSlugs": ["new-york-to-london", "london-to-geneva", "singapore-to-hong-kong"],
+    "availabilityQualifier": "Multi-stop turnaround times, FBO ramp access, Wi-Fi availability, and standby crew limits vary by airport and operating carrier and are verified prior to written quotation.",
+    "ctaLabel": "Plan a roadshow itinerary",
+    "faqIds": ["custom-route", "choose-aircraft", "availability-confirmed"],
+    "featuredOrder": 4,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Corporate & Financial Roadshow Jet Charter",
+      "description": "Multi-city private jet roadshows for investor tours, M&A diligence, and executive leadership schedules worldwide with secondary FBO coordination.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "empty-legs",
+    "slug": "empty-legs",
+    "inquiryServiceKey": "private-jet",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
+    "title": "Empty leg & repositioning flights",
+    "shortSummary": "Monitor global repositioning sectors for flexible one-way private jet opportunities.",
+    "headline": "Repositioning and empty leg opportunities checked for flexible travellers.",
+    "summary": "When an operator positions an aircraft empty before or after a confirmed trip, that sector may become available at reduced charter pricing. Share your corridor and date window to check real repositioning availability.",
+    "citableDefinition": "Empty leg flights occur when a private jet flies without passengers to reposition for a confirmed charter or return to its home base. Because empty legs depend on the primary client's schedule, Jayant Charter checks live operator positioning logs against flexible traveller corridors and advises clearly on cancellation, schedule-shift, and routing constraints before confirmation.",
+    "inquiryTopic": "Empty Leg / Repositioning Inquiry",
+    "editorialIntro": [
+      "Because commercial operators frequently reposition aircraft empty across major corridors such as London-Geneva, New York-Miami, Dubai-Mumbai, or Singapore-Hong Kong, empty leg sectors can offer meaningful savings on one-way private travel.",
+      "Unlike fabricated static 'deal boards' that list expired legs, we check real operator positioning schedules against your actual dates and explain clearly where a sector is firm versus dependent on a primary charter schedule."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Light & Midsize Repositioning Sectors",
+        "role": "Frequent short-notice hops between European capitals, US East Coast hubs, and Indian metros.",
+        "typicalRange": "800 to 2,500 nm"
+      },
+      {
+        "name": "Heavy & Long-Range Transits",
+        "role": "Intercontinental ferry legs between seasonal hubs such as Europe, the Gulf, North America, and Southeast Asia.",
+        "typicalRange": "3,500 to 6,000 nm"
+      }
+    ],
+    "globalRegions": ["Europe", "North America", "Middle East", "South Asia", "Asia-Pacific"],
+    "operationalStandards": [
+      "Transparent disclosure of primary-flight schedule dependency before any commitment.",
+      "Clear comparison between true one-way charter pricing and available empty leg positioning.",
+      "Fast verification of slight route deviations if an operator accepts paid add-on sectors."
+    ],
+    "useCases": [
+      {
+        "title": "Flexible weekend or leisure one-ways",
+        "detail": "Travellers with 24 to 72 hours of schedule flexibility along popular seasonal routes."
+      },
+      {
+        "title": "Seasonal fleet migration corridors",
+        "detail": "Transatlantic and Europe-to-Middle East aircraft repositioning at seasonal peak transitions."
+      },
+      {
+        "title": "Last-minute short-sector positioning",
+        "detail": "Same-week regional movements where an operator is already returning empty to base."
+      }
+    ],
+    "inquiryChecklist": [
+      "Target route or general corridor (e.g. London to Nice, New York to South Florida)",
+      "Earliest and latest acceptable departure dates",
+      "Passenger count and flexibility on nearby airports",
+      "Whether you would like a standard charter backup quote alongside empty leg checks"
+    ],
+    "heroMediaId": "cabin-editorial",
+    "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["private-jets", "ultra-long-range", "pet-friendly-charter"],
+    "relatedDestinationSlugs": ["london", "geneva", "new-york", "miami"],
+    "relatedRouteSlugs": ["new-york-to-miami", "london-to-geneva", "london-to-nice"],
+    "availabilityQualifier": "Empty leg availability changes continuously and remains subject to the primary charter itinerary until contracted in writing. No empty leg price or schedule is guaranteed prior to operator confirmation.",
+    "ctaLabel": "Check empty leg options",
+    "faqIds": ["empty-leg-rules", "custom-route", "availability-confirmed"],
+    "featuredOrder": 5,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Empty Leg & Repositioning Flight Inquiries",
+      "description": "Request live checks on private jet empty legs and repositioning sectors worldwide with transparent guidance on schedule flexibility and operator terms.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "ultra-long-range",
+    "slug": "ultra-long-range",
+    "inquiryServiceKey": "private-jet",
+    "category": "passenger",
+    "categoryLabel": "Passenger & Executive",
+    "title": "Ultra-long-range global charter",
+    "shortSummary": "Non-stop intercontinental missions across oceans and time zones up to 7,500+ nm.",
+    "headline": "Non-stop intercontinental reach across every ocean and hemisphere.",
+    "summary": "Connect New York to Dubai, London to Singapore, or Los Angeles to Tokyo non-stop in flat-bed cabin zones with dedicated flight attendants and transoceanic ETOPS planning.",
+    "citableDefinition": "Ultra-long-range private jet charter connects intercontinental city pairs up to 7,500+ nautical miles non-stop, accommodating 12 to 18 passengers across multi-zone cabins with full galley kitchens and lie-flat berths. Jayant Charter verifies headwind fuel margins, crew rest requirements, overflight permits, and polar or oceanic routing with certified heavy-jet operators.",
+    "inquiryTopic": "Ultra-Long-Range Global Jet",
+    "editorialIntro": [
+      "True intercontinental flying demands more than catalog range numbers: seasonal jet-stream headwinds, passenger load, baggage volume, and diplomatic overflight routing all govern whether a sector flies non-stop or requires a technical fuel stop.",
+      "We evaluate long-range heavy and ultra-long-range cabins worldwide, confirming stateroom layouts, crew augmentation, customs pre-clearance options, and high-altitude satellite connectivity before presenting written quotes."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Heavy Long-Range Jets (4,500 to 5,900 nm)",
+        "role": "Transatlantic and Europe-to-Middle East non-stop missions with 10 to 14 seats.",
+        "typicalRange": "4,500 to 5,900 nm"
+      },
+      {
+        "name": "Ultra-Long-Range Jets (6,000 to 7,700+ nm)",
+        "role": "Multi-zone cabins with dedicated aft staterooms for transpacific and ultra-long global sectors.",
+        "typicalRange": "6,000 to 7,700 nm"
+      }
+    ],
+    "globalRegions": ["Transatlantic", "Transpacific", "Europe to Asia", "Middle East to Americas"],
+    "operationalStandards": [
+      "Seasonal wind-adjusted non-stop feasibility checks rather than brochure maximum range.",
+      "Augmented flight crew duty scheduling and onboard cabin attendant coordination.",
+      "International overflight permits, customs APIS filing, and VIP arrival lounge handling."
+    ],
+    "useCases": [
+      {
+        "title": "Transoceanic family and principal travel",
+        "detail": "Overnight lie-flat crossings from London or Geneva to Singapore, New York, or Los Angeles."
+      },
+      {
+        "title": "Global summit and multi-continent tours",
+        "detail": "Multi-week world itineraries where the aircraft and crew remain positioned to support shifting priorities."
+      },
+      {
+        "title": "High-privacy head-of-family movements",
+        "detail": "Private terminal boarding and direct ramp transfers minimizing public airport exposure."
+      }
+    ],
+    "inquiryChecklist": [
+      "Origin and destination cities (plus any preferred technical stop preferences)",
+      "Number of passengers needing lie-flat sleeping berths",
+      "Estimated baggage and catering requirements",
+      "Exact travel dates or multi-week itinerary outline"
+    ],
+    "heroMediaId": "jesko-sky-daylight",
+    "relatedAircraftIds": ["falcon-2000-classic", "hawker-4000"],
+    "relatedServiceSlugs": ["private-jets", "diplomatic-government", "executive-roadshows"],
+    "relatedDestinationSlugs": ["new-york", "london", "dubai", "singapore", "tokyo"],
+    "relatedRouteSlugs": ["new-york-to-london", "delhi-to-london", "singapore-to-tokyo"],
+    "availabilityQualifier": "Non-stop capability depends on seasonal winds, payload, runway temperature, and routing permits; technical fuel stops are disclosed transparently if required for your dates.",
+    "ctaLabel": "Inquire on long-range jets",
+    "faqIds": ["custom-route", "choose-aircraft", "availability-confirmed"],
+    "featuredOrder": 6,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Ultra-Long-Range Intercontinental Jet Charter",
+      "description": "Book non-stop ultra-long-range private jets worldwide across transatlantic, transpacific, and Europe-to-Asia sectors with wind-adjusted feasibility checks.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "air-ambulance",
+    "slug": "air-ambulance",
+    "inquiryServiceKey": "decide",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Air ambulance & medical evacuation",
+    "shortSummary": "Bed-to-bed ICU medevac aircraft, medical repatriation, and critical organ logistics.",
+    "headline": "Bed-to-bed medical evacuation and air ambulance coordination worldwide.",
+    "summary": "Time-critical medical flights arranged with accredited aeromedical operators equipped with ICU stretchers, life-support equipment, and specialist flight physicians or nurses across international borders.",
+    "citableDefinition": "Air ambulance and medevac charter provides medically configured aircraft functioning as airborne intensive care units for emergency evacuations, hospital-to-hospital transfers, and international patient repatriation. Jayant Charter coordinates rapid inquiries with accredited aeromedical carriers supplying medical stretchers, oxygen, ventilators, onboard doctors, and bed-to-bed ground ambulance handoffs worldwide.",
+    "inquiryTopic": "Air Ambulance & Medevac (Urgent)",
+    "editorialIntro": [
+      "When a patient needs urgent hospital transfer across borders or home repatriation, families and medical coordinators cannot afford slow call centers or unclear aircraft suitability. Speed, clinical configuration, and receiving-hospital coordination are everything.",
+      "We capture your immediate clinical context, departure and receiving hospital cities, and fit-to-fly status, then coordinate directly with accredited aeromedical operators capable of sea-level cabin pressurization, ICU equipment fitment, and priority air traffic clearances."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Turboprop & Light Medevac Aircraft",
+        "role": "Rapid regional bed-to-bed evacuations from remote clinics and short runways.",
+        "typicalRange": "1,000 to 1,800 nm"
+      },
+      {
+        "name": "Midsize & Heavy ICU Air Ambulances",
+        "role": "Dedicated dual-stretcher or critical-care long-range repatriations with sea-level pressurization capability.",
+        "typicalRange": "2,500 to 5,500 nm"
+      }
+    ],
+    "globalRegions": ["Worldwide Cross-Border", "Europe & UK", "Middle East", "South Asia", "North America & Asia-Pacific"],
+    "operationalStandards": [
+      "Fit-to-fly medical review coordinated between sending physicians and the operator's flight medical director.",
+      "Bed-to-bed tarmac ground ambulance synchronization at both origin and destination airports.",
+      "Expedited diplomatic overflight, landing, and customs medical clearance support."
+    ],
+    "useCases": [
+      {
+        "title": "International medical repatriation",
+        "detail": "Returning injured or ill travellers home safely with specialist critical-care physicians and family escorts."
+      },
+      {
+        "title": "Hospital-to-hospital specialist transfers",
+        "detail": "Moving patients requiring tertiary cardiac, trauma, neonatal, or neurosurgical facilities in another city or country."
+      },
+      {
+        "title": "Remote work-site and maritime medevac",
+        "detail": "Coordinating helicopter extraction to regional airfields for onward fixed-wing ICU transport."
+      }
+    ],
+    "inquiryChecklist": [
+      "Current patient location (city and hospital) and destination hospital city",
+      "Number of accompanying family members or medical escorts",
+      "General urgency window and whether ground ambulances are needed at each end",
+      "Please do not upload sensitive medical records online; share clinical details verbally with Jayant and the flight physician"
+    ],
+    "heroMediaId": "hawker-boarding",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["emergency-evacuation", "helicopters", "private-jets"],
+    "relatedDestinationSlugs": ["london", "dubai", "singapore", "delhi-ncr"],
+    "relatedRouteSlugs": ["dubai-to-mumbai", "london-to-geneva", "delhi-to-london"],
+    "availabilityQualifier": "Medical flight dispatch, ICU equipment fitment, sea-level cabin capability, and ground ambulance synchronization are confirmed exclusively by accredited aeromedical carriers following physician fit-to-fly review.",
+    "ctaLabel": "Request urgent medevac callback",
+    "faqIds": ["medevac-coordination", "minimum-info", "availability-confirmed"],
+    "featuredOrder": 7,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Air Ambulance & Medical Evacuation Charter",
+      "description": "Arrange urgent bed-to-bed air ambulance, ICU medevac, and international medical repatriation flights worldwide with accredited aeromedical operators.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "cargo-charter",
+    "slug": "cargo-charter",
+    "inquiryServiceKey": "decide",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Air cargo, heavy freight & AOG",
+    "shortSummary": "Time-critical freight, AOG aircraft spares, outsized cargo, and humanitarian relief lifts.",
+    "headline": "Time-critical air cargo, AOG spares, and heavy freight charters worldwide.",
+    "summary": "Move grounded aircraft parts, manufacturing line stoppers, pharmaceuticals, high-value art, or outsized industrial cargo on dedicated freighters when scheduled belly cargo is too slow.",
+    "citableDefinition": "Dedicated air cargo charter mobilizes freighter aircraft ranging from light courier turboprops to heavy nose-loading widebody freighters for time-critical manufacturing logistics, Aircraft on Ground (AOG) parts, dangerous goods, temperature-controlled pharmaceuticals, and outsized industrial equipment. Jayant Charter checks pallet dimensions, weight limits, and customs traffic rights with licensed cargo carriers worldwide.",
+    "inquiryTopic": "Air Cargo & AOG Freight Charter",
+    "editorialIntro": [
+      "A halted assembly line, an Aircraft on Ground (AOG) engine change, or a critical energy component waiting at port can cost hundreds of thousands of dollars per day. Dedicated cargo charter puts an aircraft solely on your shipping clock.",
+      "Share approximate crate dimensions, gross weight, origin, and destination anywhere in the world. We coordinate with licensed cargo operators to verify door sizes, floor-loading limits, dangerous goods declarations, and fifth-freedom traffic rights."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Light Freighters & Courier Turboprops",
+        "role": "Rapid AOG spares, urgent automotive parts, and time-critical medical or lab parcels up to 2,000 kg.",
+        "typicalRange": "800 to 1,800 nm"
+      },
+      {
+        "name": "Narrowbody & Regional Freighters",
+        "role": "Palletized industrial goods, pharmaceuticals, and high-value electronics from 5 to 25 metric tons.",
+        "typicalRange": "1,800 to 3,200 nm"
+      },
+      {
+        "name": "Heavy Widebody & Ramp Freighters",
+        "role": "Outsized machinery, oilfield equipment, helicopters, and humanitarian bulk loads up to 100+ tons.",
+        "typicalRange": "4,000 to 6,000 nm"
+      }
+    ],
+    "globalRegions": ["Global Manufacturing Hubs", "Europe", "Middle East", "North America", "Asia-Pacific"],
+    "operationalStandards": [
+      "Piece-by-piece door-dimension and floor-bearing load verification before quoting.",
+      "IATA Dangerous Goods (DGR) and temperature-controlled handling checks where applicable.",
+      "Loadmaster supervision and tarmac transfer coordination with freight forwarders."
+    ],
+    "useCases": [
+      {
+        "title": "AOG & automotive line-stopper recovery",
+        "detail": "Immediate dispatch of spare turbines, tooling, or assembly modules to prevent plant shutdowns."
+      },
+      {
+        "title": "Outsized energy & aerospace equipment",
+        "detail": "Nose-loading and rear-ramp freighters engineered for non-palletized heavy machinery."
+      },
+      {
+        "title": "High-value art, bullion & exhibition freight",
+        "detail": "High-security tarmac supervision for museum collections, touring hardware, and sensitive instruments."
+      }
+    ],
+    "inquiryChecklist": [
+      "Origin and destination airports or nearest cities",
+      "Total weight and dimensions (L x W x H) of the largest piece",
+      "Cargo type and whether dangerous goods or temperature control apply",
+      "Target uplift date and delivery deadline"
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["oil-gas-mining", "emergency-evacuation", "acmi-wet-lease"],
+    "relatedDestinationSlugs": ["dubai", "london", "new-york", "singapore"],
+    "relatedRouteSlugs": ["new-york-to-london", "dubai-to-mumbai", "singapore-to-tokyo"],
+    "availabilityQualifier": "Freighter suitability, traffic rights, customs clearances, and dangerous-goods acceptance are confirmed exclusively by licensed cargo air carriers based on verified packing lists.",
+    "ctaLabel": "Request cargo charter callback",
+    "faqIds": ["cargo-requirements", "custom-route", "availability-confirmed"],
+    "featuredOrder": 8,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Air Cargo, Heavy Freight & AOG Charter",
+      "description": "Dedicated air cargo charters worldwide for AOG aircraft spares, automotive line-stoppers, outsized industrial freight, and humanitarian relief.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "diplomatic-government",
+    "slug": "diplomatic-government",
+    "inquiryServiceKey": "private-jet",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Diplomatic & government charter",
+    "shortSummary": "High-discretion state delegations, diplomatic overflight coordination, and summit airlift.",
+    "headline": "High-discretion diplomatic and government aviation coordination.",
+    "summary": "Confidential air charter for ministries, embassies, multilateral summits, and official delegations requiring strict security protocols, protocol handling, and multi-aircraft readiness.",
+    "citableDefinition": "Diplomatic and government air charter arranges high-security, confidential executive jets and delegation airliners for ministers, ambassadors, state agencies, and multilateral summits. Jayant Charter maintains strict inquiry confidentiality, coordinates with protocol-experienced operators for diplomatic overflight clearances and VIP ramp access, and never displays client names publicly.",
+    "inquiryTopic": "Diplomatic & Government Charter",
+    "editorialIntro": [
+      "State visits, multilateral summits, and sensitive bilateral missions demand operational discretion from the very first phone call. Public tracking, shared terminal queues, and leaked itineraries are unacceptable.",
+      "We act as a calm, confidential first desk, confirming explicit permission before any route brief is shared with vetted operators experienced in diplomatic clearance numbers, protocol tarmac handling, and multi-timezone standby."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Heavy & Ultra-Long-Range Executive Jets",
+        "role": "Principal cabins with separate staff compartments and private staterooms.",
+        "typicalRange": "4,500 to 7,500 nm"
+      },
+      {
+        "name": "VIP-Configured Airliners",
+        "role": "Large official delegations, press pools, and security teams travelling together.",
+        "typicalRange": "4,000 to 6,500 nm"
+      }
+    ],
+    "globalRegions": ["Geneva & Davos", "London & Brussels", "New York & Washington", "Middle East", "Global Summits"],
+    "operationalStandards": [
+      "Strict compartmentalized handling with zero public client attribution or browser tracking.",
+      "Support for diplomatic overflight and landing permit workflows via operator flight-dispatch teams.",
+      "Coordinated VIP apron parking, security escort access, and secondary backup aircraft planning."
+    ],
+    "useCases": [
+      {
+        "title": "Multilateral summit delegations",
+        "detail": "Dedicated arrivals and tight slot windows into Geneva, Zurich, London, New York, Riyadh, and New Delhi."
+      },
+      {
+        "title": "Bilateral official missions",
+        "detail": "Multi-capital itineraries requiring rapid diplomatic clearance changes and flexible standby."
+      },
+      {
+        "title": "Embassy and consular movements",
+        "detail": "Secure personnel rotation and official courier logistics across restricted corridors."
+      }
+    ],
+    "inquiryChecklist": [
+      "Protocol coordinator contact name and reachable international phone number",
+      "Approximate delegation size and whether separate staff seating is needed",
+      "Target capitals or summit dates",
+      "Confirmation on any special security or privacy protocols (shared verbally)"
+    ],
+    "heroMediaId": "falcon-hero",
+    "relatedAircraftIds": ["falcon-2000-classic", "hawker-4000"],
+    "relatedServiceSlugs": ["ultra-long-range", "group-charter", "emergency-evacuation"],
+    "relatedDestinationSlugs": ["geneva", "zurich", "london", "new-york", "riyadh"],
+    "relatedRouteSlugs": ["london-to-geneva", "dubai-to-geneva", "new-york-to-london"],
+    "availabilityQualifier": "Diplomatic clearances, state-flight exemptions, and security apron permissions are governed by civil and foreign ministry authorities and verified per mission by the operating carrier.",
+    "ctaLabel": "Start confidential inquiry",
+    "faqIds": ["who-contacts", "custom-route", "availability-confirmed"],
+    "featuredOrder": 9,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Diplomatic & Government Delegation Charter",
+      "description": "Confidential private jet and VIP airliner coordination for diplomatic missions, official delegations, and international summits worldwide.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "emergency-evacuation",
+    "slug": "emergency-evacuation",
+    "inquiryServiceKey": "decide",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Emergency evacuation & humanitarian airlift",
+    "shortSummary": "Rapid personnel extraction, disaster relief flights, and NGO mobilization worldwide.",
+    "headline": "Rapid evacuation and humanitarian relief airlift when hours matter.",
+    "summary": "Mobilize fixed-wing aircraft and helicopters for corporate crisis extraction, natural disaster response, and NGO relief deployments into challenging regional airfields worldwide.",
+    "citableDefinition": "Emergency evacuation and humanitarian charter mobilizes aircraft rapidly during civil unrest, severe weather events, or natural disasters to extract stranded personnel and deliver relief supplies. Jayant Charter coordinates urgent inquiries with experienced special-mission operators capable of short-notice crew dispatch, austere airfield operations, and high-capacity passenger or cargo airlifts.",
+    "inquiryTopic": "Emergency Evacuation & Relief",
+    "editorialIntro": [
+      "When regional airspace tightens, commercial flights cancel overnight, or a natural disaster cuts road links, organizations need rapid, realistic answers on which airfields remain open and which aircraft can reach them safely.",
+      "Jayant serves as an immediate single contact for corporate security teams, embassies, and relief agencies to assess safe extraction corridors, multi-sector shuttle capacity, and helicopter extraction points."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Twin-Engine Utility Helicopters & Turboprops",
+        "role": "Short-field and unimproved-runway evacuations moving personnel to safe regional staging hubs.",
+        "typicalRange": "400 to 1,400 nm"
+      },
+      {
+        "name": "High-Capacity Narrowbody & Widebody Airliners",
+        "role": "Bulk personnel evacuation and rapid relief-team deployment from safe staging airports.",
+        "typicalRange": "2,500 to 6,000 nm"
+      }
+    ],
+    "globalRegions": ["Global Crisis Response", "Middle East", "Asia-Pacific", "Africa & Americas", "Europe"],
+    "operationalStandards": [
+      "Immediate verification of NOTAMs, runway status, fuel availability, and war-risk insurance coverage.",
+      "Dual-mode planning combining helicopter or turboprop feeder legs with main-line airliner uplifts.",
+      "Clear communication of staging hub options if primary airports are closed."
+    ],
+    "useCases": [
+      {
+        "title": "Corporate crisis personnel extraction",
+        "detail": "Moving expatriate staff and families out of disrupted regions to safe regional hubs."
+      },
+      {
+        "title": "Disaster relief teams & medical supplies",
+        "detail": "Rapid deployment of rescue teams, water systems, generators, and emergency clinics."
+      },
+      {
+        "title": "Stranded passenger airliner recovery",
+        "detail": "High-capacity sub-charter flights rescuing large groups when scheduled airlines halt operations."
+      }
+    ],
+    "inquiryChecklist": [
+      "Exact location of personnel or relief cargo and safe target hub",
+      "Headcount (and whether luggage or aid cargo must accompany)",
+      "Current airfield status or nearest accessible open airport if known",
+      "Direct 24-hour coordinator phone number"
+    ],
+    "heroMediaId": "helicopter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["air-ambulance", "cargo-charter", "group-charter"],
+    "relatedDestinationSlugs": ["dubai", "riyadh", "singapore", "london"],
+    "relatedRouteSlugs": ["dubai-to-riyadh", "dubai-to-mumbai"],
+    "availabilityQualifier": "Crisis and humanitarian operations depend strictly on airspace status, security risk assessments, insurance underwriters, and operator flight-safety sign-off.",
+    "ctaLabel": "Request urgent dispatch call",
+    "faqIds": ["minimum-info", "custom-route", "availability-confirmed"],
+    "featuredOrder": 10,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Emergency Evacuation & Humanitarian Airlift",
+      "description": "Rapid emergency personnel evacuation and humanitarian relief aircraft charter inquiries worldwide with licensed special-mission carriers.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "oil-gas-mining",
+    "slug": "oil-gas-mining",
+    "inquiryServiceKey": "group-charter",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Energy, oil & gas & crew rotation",
+    "shortSummary": "FIFO mine crew rotations, offshore helicopter staging, and remote energy logistics.",
+    "headline": "Dependable crew rotations and remote energy logistics across continents.",
+    "summary": "Keep offshore platforms, remote mining camps, and engineering projects staffed on schedule with fixed-wing FIFO shuttles and offshore-capable twin-engine helicopter support.",
+    "citableDefinition": "Energy, oil, gas, and mining aviation charter manages recurring fly-in fly-out (FIFO) workforce rotations, engineering mobilization, and urgent equipment airlifts into remote airstrips and offshore staging hubs. Jayant Charter coordinates inquiries with operators holding strict IOGP and industrial safety compliance for turboprops, regional jets, and twin-engine helicopters.",
+    "inquiryTopic": "Energy, Oil & Gas & Crew Rotation",
+    "editorialIntro": [
+      "Missed crew changes on offshore rigs or remote mining concessions cascade immediately into costly operational downtime. Energy and resource teams need dependable aircraft that match austere strip lengths and strict HSE safety audits.",
+      "We help operations managers plan single project mobilizations and recurring crew-change rotations worldwide, linking international hub arrivals directly to regional turboprops or twin-engine helicopters."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Rugged Turboprops & Regional Jets (19 to 70 seats)",
+        "role": "Short, gravel, or hot-and-high airstrip FIFO crew rotations.",
+        "typicalRange": "800 to 1,600 nm"
+      },
+      {
+        "name": "Offshore & Utility Twin Helicopters",
+        "role": "Helideck and remote camp shuttles meeting strict dual-engine safety requirements.",
+        "typicalRange": "300 to 480 nm"
+      }
+    ],
+    "globalRegions": ["Middle East & Gulf", "Australia & Asia-Pacific", "North Sea & Europe", "Americas"],
+    "operationalStandards": [
+      "Verification of operator safety audit status and remote airstrip performance margins.",
+      "Baggage planning for industrial PPE, safety boots, and technical toolkits.",
+      "Synchronized commercial-to-charter crew change windows."
+    ],
+    "useCases": [
+      {
+        "title": "Fly-in fly-out (FIFO) mining rotations",
+        "detail": "Weekly or bi-weekly crew changes linking capital hubs like Perth, Sydney, or Johannesburg to remote sites."
+      },
+      {
+        "title": "Offshore energy crew staging",
+        "detail": "Charter flights feeding regional heliports serving rigs and offshore wind installations."
+      },
+      {
+        "title": "Engineering inspection & urgent spares",
+        "detail": "Combined passenger-plus-equipment runs to restore remote infrastructure."
+      }
+    ],
+    "inquiryChecklist": [
+      "Staging hub city and remote site or heliport coordinates",
+      "Crew count per rotation and PPE/equipment baggage weight",
+      "One-off project flight or recurring rotation schedule",
+      "Any mandatory operator HSE or safety audit standards"
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["cargo-charter", "helicopters", "group-charter"],
+    "relatedDestinationSlugs": ["dubai", "riyadh", "sydney", "singapore"],
+    "relatedRouteSlugs": ["dubai-to-riyadh", "singapore-to-sydney"],
+    "availabilityQualifier": "Remote strip feasibility, offshore helideck certifications, and operator HSE approvals are verified with the licensed carrier prior to contracting.",
+    "ctaLabel": "Discuss crew logistics",
+    "faqIds": ["group-capacity", "custom-route", "availability-confirmed"],
+    "featuredOrder": 11,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Oil, Gas & Mining Crew Rotation Charter",
+      "description": "Coordinate FIFO mine crew rotations, remote energy charters, and offshore helicopter staging worldwide with vetted aviation operators.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "acmi-wet-lease",
+    "slug": "acmi-wet-lease",
+    "inquiryServiceKey": "group-charter",
+    "category": "mission-critical",
+    "categoryLabel": "Urgent & Mission-Critical",
+    "title": "Aircraft leasing, ACMI & sub-charter",
+    "shortSummary": "Short-term airline AOG recovery, seasonal ACMI wet-leases, and capacity protection.",
+    "headline": "ACMI wet-lease and rapid sub-charter protection for airlines and tour operators.",
+    "summary": "Cover sudden fleet AOG disruptions, seasonal peak demand, or scheduled maintenance gaps with vetted ACMI (Aircraft, Crew, Maintenance, Insurance) and ad-hoc sub-charter capacity.",
+    "citableDefinition": "ACMI wet-lease and airline sub-charter provide commercial operators and tour companies with complete aircraft, flight crew, maintenance, and hull insurance on short-term or seasonal contracts to cover unscheduled AOG events or peak traffic spikes. Jayant Charter scopes capacity inquiries worldwide and connects operations desks with licensed commercial carriers holding matching fleet types.",
+    "inquiryTopic": "ACMI Wet-Lease & Sub-Charter",
+    "editorialIntro": [
+      "When a scheduled airline aircraft goes AOG or a tour operator faces unexpected seasonal capacity shortfalls, passenger re-accommodation costs escalate by the hour.",
+      "We work directly with airline operations desks and travel groups to source rapid ad-hoc sub-charter rescue flights or multi-week ACMI placements worldwide, matching seat configuration, crew qualification, and local traffic rights."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Regional Jets & Narrowbody Airliners (70 to 220 seats)",
+        "role": "Immediate AOG recovery and short-haul peak season wet-lease backfill.",
+        "typicalRange": "1,500 to 3,400 nm"
+      },
+      {
+        "name": "Long-Haul Widebody Aircraft (250 to 400+ seats)",
+        "role": "Intercontinental capacity protection and seasonal charter programs.",
+        "typicalRange": "5,000 to 7,500 nm"
+      }
+    ],
+    "globalRegions": ["Europe & Mediterranean", "North America", "Middle East", "South Asia & Asia-Pacific"],
+    "operationalStandards": [
+      "Verification of EASA, FAA, IOSA, or national CAA wet-lease eligibility and traffic rights.",
+      "Clear breakdown of ACMI block-hour minimums, positioning ferry legs, and per-diem terms.",
+      "Rapid 24-hour operations desk coordination for urgent AOG rescue sectors."
+    ],
+    "useCases": [
+      {
+        "title": "Unplanned airline AOG rescue flights",
+        "detail": "Same-day sub-charter mobilization to clear stranded scheduled passengers."
+      },
+      {
+        "title": "Seasonal summer or winter peak ACMI",
+        "detail": "Multi-week or multi-month capacity additions without permanent fleet acquisition."
+      },
+      {
+        "title": "C-check and scheduled maintenance cover",
+        "detail": "Bridging planned heavy maintenance windows across regional and narrowbody fleets."
+      }
+    ],
+    "inquiryChecklist": [
+      "Required seat count or preferred aircraft family",
+      "Operating base, route sectors, and contract start/end dates",
+      "Estimated monthly block hours (for multi-week ACMI)",
+      "Lessee AOC jurisdiction and regulatory wet-lease requirements"
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["group-charter", "cargo-charter", "emergency-evacuation"],
+    "relatedDestinationSlugs": ["london", "dubai", "paris", "delhi-ncr"],
+    "relatedRouteSlugs": ["london-to-dubai", "delhi-to-mumbai"],
+    "availabilityQualifier": "ACMI and sub-charter placements require bilateral aviation authority approvals, lessee insurance endorsements, and formal wet-lease contracting directly between licensed carriers.",
+    "ctaLabel": "Request ACMI / sub-charter",
+    "faqIds": ["group-capacity", "minimum-info", "availability-confirmed"],
+    "featuredOrder": 12,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "ACMI Wet-Lease & Airline Sub-Charter",
+      "description": "Source rapid airline AOG sub-charter rescue flights and seasonal ACMI wet-lease aircraft capacity worldwide through vetted commercial carriers.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "wedding-event-charter",
+    "slug": "wedding-event-charter",
+    "inquiryServiceKey": "group-charter",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Destination weddings & private events",
+    "shortSummary": "Synchronized guest airliners, family private jets, and palace or estate helicopter arrivals.",
+    "headline": "Coordinated wedding guest airlift and bespoke arrival aviation worldwide.",
+    "summary": "Move close family, bridal parties, and 22 to 300+ celebration guests seamlessly into Udaipur, Lake Como, Nice, Goa, Napa, or Marrakech with aligned baggage and ground logistics.",
+    "citableDefinition": "Destination wedding and private event aviation combines private jets for immediate family, group charter airliners for 22 to 300+ guests, and helicopter arrivals into vetted celebration venues. Jayant Charter acts as one calm contact for wedding planners and families worldwide, aligning flight slots, oversized ceremonial luggage, and airport-to-resort ground transfers.",
+    "inquiryTopic": "Destination Wedding & Event Aviation",
+    "editorialIntro": [
+      "Destination celebrations bring guests together from multiple countries on tight ceremonial timelines. Staggered commercial connections, lost luggage, and congested resort roads add unnecessary stress to milestone weekends.",
+      "We coordinate full multi-tier aviation plans for planners and families: private jets for principals and elders, group charters for guest blocks, and venue-checked helicopter arrivals where permissions allow."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Midsize & Heavy Private Jets",
+        "role": "Immediate family, elders, and VIP guests arriving directly from domestic or international hubs.",
+        "typicalRange": "2,000 to 5,000 nm"
+      },
+      {
+        "name": "Group Regional Aircraft & Narrowbody Airliners",
+        "role": "Consolidated 22 to 200+ guest movements with oversized garment and gift luggage capacity.",
+        "typicalRange": "1,000 to 3,200 nm"
+      },
+      {
+        "name": "Twin & Single-Engine Helicopters",
+        "role": "Direct airport-to-palace or resort transfers subject to local venue permissions.",
+        "typicalRange": "150 to 400 nm"
+      }
+    ],
+    "globalRegions": ["Rajasthan & Goa", "Italian Lakes & French Riviera", "Middle East", "Caribbean & North America", "Southeast Asia"],
+    "operationalStandards": [
+      "Oversized wedding wardrobe and ceremonial luggage volume planned upfront.",
+      "Parking-slot reservations secured early for peak-season airports like Udaipur, Nice, and Aspen.",
+      "Dedicated off-airport helipad surveys completed well ahead of celebration dates."
+    ],
+    "useCases": [
+      {
+        "title": "Royal palace & heritage resort weddings",
+        "detail": "Group guest shuttles into Udaipur, Jaipur, Jodhpur, and Goa paired with private terminal meet-and-greet."
+      },
+      {
+        "title": "Mediterranean & alpine milestone gatherings",
+        "detail": "Private jets into Nice, Milan, or Zurich paired with coastal or mountain helicopter hops."
+      },
+      {
+        "title": "Art, fashion & private gala weekends",
+        "detail": "Synchronized guest charters around Art Basel, Cannes, Monaco Grand Prix, or private island buyouts."
+      }
+    ],
+    "inquiryChecklist": [
+      "Origin hub(s) and wedding or event destination venue",
+      "Estimated guest count (split between VIP family jets and group guest airlift)",
+      "Celebration dates and key ceremony arrival deadlines",
+      "Whether helicopter transfers or extra wardrobe baggage space are needed"
+    ],
+    "heroMediaId": "helicopter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["group-charter", "helicopters", "private-jets"],
+    "relatedDestinationSlugs": ["rajasthan-udaipur-jaipur", "goa", "nice-monaco", "mumbai"],
+    "relatedRouteSlugs": ["mumbai-to-udaipur", "london-to-nice", "dubai-to-mumbai"],
+    "availabilityQualifier": "Peak-season airport parking slots and venue helicopter clearances require advance operator verification and local authority sign-off.",
+    "ctaLabel": "Plan event aviation",
+    "faqIds": ["group-capacity", "helicopter-landing", "availability-confirmed"],
+    "featuredOrder": 13,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Destination Wedding & Private Event Charter",
+      "description": "Coordinate destination wedding aviation worldwide: group guest charters, family private jets, and venue-checked helicopter arrivals.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "sports-team-charter",
+    "slug": "sports-team-charter",
+    "inquiryServiceKey": "group-charter",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Sports team & league charter",
+    "shortSummary": "Custom airliners and team jets engineered for athletes, coaching staff, and kit.",
+    "headline": "Sports team, franchise, and tournament aviation built around recovery.",
+    "summary": "Transport entire squads, medical staff, broadcast crews, and oversized team equipment directly between tournament host cities on departure windows timed to final whistles.",
+    "citableDefinition": "Sports team and league charter arranges dedicated regional jets, narrowbodies, and widebody aircraft tailored for professional clubs, national federations, motorsport teams, and tournament organizers. Jayant Charter coordinates late-night post-match departures, extra legroom seating, athletic nutrition catering, and bulky team equipment holds through licensed commercial operators worldwide.",
+    "inquiryTopic": "Sports Team & Tournament Charter",
+    "editorialIntro": [
+      "Tight match fixtures leave zero margin for missed commercial flights or overnight airport delays that erode player recovery. Teams need aircraft parked and ready immediately after post-match media duties.",
+      "We arrange both single-fixture charters and full-season tournament travel worldwide across cricket, football, rugby, motorsport, tennis, and golf tours, ensuring generous legroom, team nutrition menus, and cargo space for kit trunks."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "All-Business or Extra-Legroom Regional Jets (30 to 70 seats)",
+        "role": "Short-haul domestic and European cup ties with high-comfort pitch spacing.",
+        "typicalRange": "1,200 to 2,200 nm"
+      },
+      {
+        "name": "Widebody & Long-Haul Team Airliners (120 to 300+ seats)",
+        "role": "International tours carrying full squads, physio beds, management, and sponsors.",
+        "typicalRange": "3,500 to 7,000 nm"
+      }
+    ],
+    "globalRegions": ["Europe & UK", "South Asia & Middle East", "North America", "Australia & Asia-Pacific"],
+    "operationalStandards": [
+      "Night curfew and extra-time contingency planning for post-match departure flexibility.",
+      "Baggage hold planning for medical gear, ice baths, broadcast cases, and team trunks.",
+      "Private tarmac team-coach boarding away from public terminal crowds."
+    ],
+    "useCases": [
+      {
+        "title": "Franchise & league fixture rotations",
+        "detail": "Fast recovery turnarounds between domestic stadium cities."
+      },
+      {
+        "title": "Motorsport & racing paddock travel",
+        "detail": "Moving drivers, engineers, and spare telemetry crates to Grand Prix circuits worldwide."
+      },
+      {
+        "title": "Sponsor & VIP hospitality airlifts",
+        "detail": "Dedicated group flights bringing corporate guests directly to major championship finals."
+      }
+    ],
+    "inquiryChecklist": [
+      "Tournament cities, match dates, and earliest post-match departure timing",
+      "Total travelling party (athletes, coaching staff, media, sponsors)",
+      "Estimated bulky equipment weight or kit trunk count",
+      "Specific seating configuration or sports nutrition preferences"
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["group-charter", "music-entertainment-tours", "cargo-charter"],
+    "relatedDestinationSlugs": ["london", "mumbai", "dubai", "sydney"],
+    "relatedRouteSlugs": ["delhi-to-mumbai", "london-to-nice", "singapore-to-sydney"],
+    "availabilityQualifier": "Night-curfew waivers, private coach ramp access, and custom cabin seating layouts depend on airport authority rules and carrier configuration.",
+    "ctaLabel": "Plan sports team charter",
+    "faqIds": ["group-capacity", "custom-route", "availability-confirmed"],
+    "featuredOrder": 14,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Sports Team, Motorsport & League Air Charter",
+      "description": "Dedicated charter flights for professional sports teams, motorsport paddocks, and tournament delegations worldwide with post-match flexibility.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "music-entertainment-tours",
+    "slug": "music-entertainment-tours",
+    "inquiryServiceKey": "private-jet",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Music tours, film & entertainment",
+    "shortSummary": "Concert tour routing, film unit location moves, and freight support for instruments.",
+    "headline": "Touring aviation for artists, film crews, and live production schedules.",
+    "summary": "Keep headliners, touring bands, camera units, and fragile instruments moving effortlessly between stadium dates and remote film locations across multiple continents.",
+    "citableDefinition": "Music tour and film production aviation coordinates private jets for talent, group charter aircraft for crew and orchestra personnel, and dedicated cargo lifts for delicate instruments, lighting, and cinema camera packages. Jayant Charter aligns late-night concert wrap departures, curfew-free alternate airports, and discreet private ramp transfers worldwide.",
+    "inquiryTopic": "Music Tour & Film Production Aviation",
+    "editorialIntro": [
+      "Arena tours and international film shoots run on relentless overnight clocks. After an encore wraps at midnight, talent and production leads need to clear quiet FBO ramps and wake up in the next festival city without missing soundcheck.",
+      "We coordinate multi-leg tour itineraries worldwide, pairing executive jets for lead artists with group aircraft for backing bands, crew, and climate-sensitive acoustic or camera equipment."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Super Midsize & Heavy Executive Jets",
+        "role": "Late-night post-show departures for artists, directors, and senior producers.",
+        "typicalRange": "3,000 to 5,500 nm"
+      },
+      {
+        "name": "Regional Crew Aircraft & Combi Freighters",
+        "role": "Moving production units, film gear, and road cases together between festival stops.",
+        "typicalRange": "1,500 to 3,500 nm"
+      }
+    ],
+    "globalRegions": ["North America", "Europe & UK Festivals", "Middle East", "Asia-Pacific & Australia"],
+    "operationalStandards": [
+      "Late-night airport curfew checks and nearby 24-hour alternate FBO planning.",
+      "Secure private ramp access for discreet artist vehicle transfers.",
+      "Baggage and flight-case dimension checks for instruments and cinema gear."
+    ],
+    "useCases": [
+      {
+        "title": "Multi-city stadium & festival tours",
+        "detail": "Sequenced overnight hops across European, North American, or Asian tour routing."
+      },
+      {
+        "title": "Film unit & remote location shoots",
+        "detail": "Chartering helicopters for aerial plates and shuttling cast and camera packages to remote sets."
+      },
+      {
+        "title": "Press junket & premiere circuits",
+        "detail": "High-speed multi-city promotional tours across London, Los Angeles, New York, and Tokyo."
+      }
+    ],
+    "inquiryChecklist": [
+      "Tour or shoot itinerary cities and performance or call-sheet dates",
+      "Passenger count split (VIP talent vs production crew)",
+      "Dimensions and weight of instruments, wardrobe, or camera cases",
+      "Expected late-night departure windows after shows"
+    ],
+    "heroMediaId": "hawker-parked",
+    "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["private-jets", "cargo-charter", "helicopters"],
+    "relatedDestinationSlugs": ["los-angeles", "london", "new-york", "tokyo"],
+    "relatedRouteSlugs": ["new-york-to-los-angeles", "new-york-to-london", "singapore-to-tokyo"],
+    "availabilityQualifier": "Overnight FBO hours, noise curfews, and cabin storage for instruments are verified with each operating carrier for your specific tour dates.",
+    "ctaLabel": "Discuss tour aviation",
+    "faqIds": ["custom-route", "choose-aircraft", "availability-confirmed"],
+    "featuredOrder": 15,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Music Tour & Film Production Jet Charter",
+      "description": "Coordinate private jets, crew charters, and production logistics for concert tours, festivals, and international film shoots worldwide.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "pet-friendly-charter",
+    "slug": "pet-friendly-charter",
+    "inquiryServiceKey": "private-jet",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Pet-friendly private jet charter",
+    "shortSummary": "Keep dogs, cats, and companion animals beside you in the cabin across borders.",
+    "headline": "Fly with your pets beside you in the cabin, never in cargo holds.",
+    "summary": "Travel comfortably across regions or oceans with your dogs and cats inside a vetted pet-friendly cabin, with operator pet policies and international veterinary arrival rules checked upfront.",
+    "citableDefinition": "Pet-friendly private jet charter allows dogs, cats, and approved companion animals to travel directly inside the pressurized passenger cabin alongside their owners rather than in cargo holds. Jayant Charter confirms pet-friendly operator approvals, cabin cleaning terms, and international border entry requirements such as UK DEFRA or EU health certificates before booking.",
+    "inquiryTopic": "Pet-Friendly Private Jet Charter",
+    "editorialIntro": [
+      "Long relocations and family holidays are stressful when commercial airlines restrict cabin pet sizes or require animals to travel in cargo holds. On vetted private charters, your pets remain beside you from private terminal lounge to landing.",
+      "Because international animal entry rules and individual aircraft-owner pet policies vary sharply by country and tail, we verify both operator cabin acceptance and approved border-entry FBOs (such as UK Pet Travel Scheme airfields) before quoting."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Light & Midsize Pet-Friendly Cabins",
+        "role": "Comfortable regional trips for families travelling with one or two pets.",
+        "typicalRange": "1,400 to 3,200 nm"
+      },
+      {
+        "name": "Heavy & Long-Range Cabins",
+        "role": "Spacious floor area and cross-ocean range for multi-pet family relocations.",
+        "typicalRange": "4,000 to 6,500 nm"
+      }
+    ],
+    "globalRegions": ["North America", "UK & Europe", "Middle East", "Asia-Pacific"],
+    "operationalStandards": [
+      "Advance confirmation of aircraft owner pet approval and any refundable cabin protection deposit.",
+      "Verification of authorized animal-entry FBOs (e.g., Farnborough or Biggin Hill for UK arrivals).",
+      "Clear checklist of veterinary microchips, rabies titers, and export/import permits needed."
+    ],
+    "useCases": [
+      {
+        "title": "International family relocations with large dogs",
+        "detail": "Transatlantic and Europe-to-Gulf moves where commercial airlines cannot accommodate larger breeds in-cabin."
+      },
+      {
+        "title": "Seasonal holiday travel to second homes",
+        "detail": "Stress-free flights to Aspen, Miami, Nice, Geneva, or Goa with the whole household together."
+      },
+      {
+        "title": "Multi-pet household journeys",
+        "detail": "Coordinating cabins sized comfortably for multiple dogs or cats alongside family luggage."
+      }
+    ],
+    "inquiryChecklist": [
+      "Origin, destination, and travel dates",
+      "Number, breed, and approximate weight of pets travelling",
+      "Passenger count and luggage volume",
+      "Confirmation on whether international pet import paperwork is already underway"
+    ],
+    "heroMediaId": "cabin-editorial",
+    "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["private-jets", "ultra-long-range", "empty-legs"],
+    "relatedDestinationSlugs": ["london", "geneva", "new-york", "dubai"],
+    "relatedRouteSlugs": ["new-york-to-london", "london-to-geneva", "new-york-to-miami"],
+    "availabilityQualifier": "Pet acceptance requires explicit operator and aircraft-owner approval per tail, and international animal entry remains subject to national veterinary and customs authorities.",
+    "ctaLabel": "Inquire for pet-friendly jet",
+    "faqIds": ["pet-travel-rules", "custom-route", "availability-confirmed"],
+    "featuredOrder": 16,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Pet-Friendly Private Jet Charter Worldwide",
+      "description": "Fly with your dogs and cats inside the cabin on vetted pet-friendly private jets worldwide, with UK, EU, US, and Gulf animal-entry FBO checks.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "yacht-resort-transfers",
+    "slug": "yacht-resort-transfers",
+    "inquiryServiceKey": "helicopter",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Superyacht, island & alpine heli transfers",
+    "shortSummary": "Synchronized jet-to-helicopter hops connecting FBOs to yachts, islands, and ski chalets.",
+    "headline": "Seamless jet-to-helicopter connections to yachts, islands, and alpine peaks.",
+    "summary": "Step off your private jet and lift straight toward Mediterranean anchorages, Caribbean islands, or European ski resorts with synchronized twin-engine helicopter transfers.",
+    "citableDefinition": "Superyacht, island, and alpine helicopter transfers synchronize private jet arrivals with twin-engine rotorcraft hops directly to coastal heliports, ski-resort pads, or certified yacht helidecks. Jayant Charter coordinates timing, baggage weight limits, yacht captain clearance, and mountain weather contingencies across Mediterranean, Alpine, Caribbean, and Indian Ocean corridors.",
+    "inquiryTopic": "Yacht, Island & Alpine Heli Transfer",
+    "editorialIntro": [
+      "The final hour of a leisure journey often takes half a day by mountain switchback or coastal traffic. Synchronizing a waiting helicopter directly on the FBO apron turns a three-hour road transfer into a fifteen-minute flight.",
+      "We coordinate timing between fixed-wing arrival slots and rotorcraft operators across Nice, Monaco, Sardinia, Geneva, Zurich, Miami, and coastal island hubs, verifying luggage payload limits and yacht deck certifications upfront."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Twin-Engine Offshore & Alpine Helicopters",
+        "role": "Certified dual-engine performance for open-water crossings, yacht approaches, and high-altitude resorts.",
+        "typicalRange": "300 to 480 nm"
+      },
+      {
+        "name": "Paired Light or Heavy Jets + Helicopter Shuttle",
+        "role": "End-to-end itinerary planning under one contact with coordinated luggage van backup if weather shifts.",
+        "typicalRange": "Global jet + last-mile heli"
+      }
+    ],
+    "globalRegions": ["French Riviera & Mediterranean", "Swiss & French Alps", "Caribbean & Bahamas", "Indian Ocean & Coastal Resorts"],
+    "operationalStandards": [
+      "Yacht helideck certification, deck dimensions, and vessel GPS position verified with captain and operator.",
+      "Honest luggage capacity checks and ground luggage-van coordination for ski bags or trunks.",
+      "Pre-planned ground transfer backup if alpine visibility or sea state prevents visual landing."
+    ],
+    "useCases": [
+      {
+        "title": "Mediterranean superyacht rendez-vous",
+        "detail": "Direct hops between Nice, Olbia, or Palma FBOs and coastal heliports or certified yacht decks."
+      },
+      {
+        "title": "Alpine ski resort transfers",
+        "detail": "Fast connections from Geneva, Zurich, or Chambery to Courchevel, Gstaad, Verbier, or St. Moritz."
+      },
+      {
+        "title": "Island resort & coastal estate arrivals",
+        "detail": "Bypassing ferry bottlenecks in the Bahamas, Greek islands, Goa, or Southeast Asian archipelagos."
+      }
+    ],
+    "inquiryChecklist": [
+      "Arrival airport (or yacht/resort name and coordinates)",
+      "Guest count and ski/dive/wardrobe luggage volume",
+      "Daytime arrival window (civil twilight limits apply to VFR heliports)",
+      "Twin-engine preference and backup ground transport request"
+    ],
+    "heroMediaId": "helicopter-editorial",
+    "relatedAircraftIds": [],
+    "relatedServiceSlugs": ["helicopters", "private-jets", "wedding-event-charter"],
+    "relatedDestinationSlugs": ["nice-monaco", "geneva", "zurich", "miami"],
+    "relatedRouteSlugs": ["london-to-nice", "paris-to-geneva", "london-to-geneva"],
+    "availabilityQualifier": "Yacht deck landings, alpine altiports, and coastal helipads require strict captain sign-off, daytime VFR weather, and operator performance approval.",
+    "ctaLabel": "Plan heli transfer",
+    "faqIds": ["helicopter-landing", "helicopter-engine", "availability-confirmed"],
+    "featuredOrder": 17,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Superyacht, Island & Alpine Helicopter Transfers",
+      "description": "Synchronize private jet arrivals with twin-engine helicopter transfers to Mediterranean superyachts, alpine ski resorts, and island estates.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "bespoke-anything-missions",
+    "slug": "bespoke-anything-missions",
+    "inquiryServiceKey": "decide",
+    "category": "events-lifestyle",
+    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "title": "Custom & special-mission aviation",
+    "shortSummary": "Pilgrimage charters, aerial survey, polar & expedition flights, multi-aircraft ops, and any unique mission.",
+    "headline": "Any aircraft, any mission, anywhere in the world.",
+    "summary": "From religious pilgrimages and multi-aircraft round-the-world expeditions to aerial photography, scientific logistics, and unconventional freight, tell Jayant what you need flown and we will check feasibility.",
+    "citableDefinition": "Custom and special-mission aviation handles non-standard flight requirements anywhere in the world that fall outside routine point-to-point passenger trips, including pilgrimage circuits, multi-aircraft expedition logistics, aerial survey platforms, scientific supply lifts, and multi-modal jet-plus-helicopter journeys. Jayant Charter scopes every brief directly and checks operator, permit, and aircraft suitability globally.",
+    "inquiryTopic": "Custom / Special-Mission Aviation",
+    "editorialIntro": [
+      "Not every aviation requirement fits neatly into a standard booking category. You may need three synchronized jets and two helicopters across four countries, a customized pilgrimage circuit such as Char Dham or Umrah group movements, an aerial cinematography platform, or an urgent aircraft combination nobody lists on a menu.",
+      "Because we work across the full global spectrum of fixed-wing jets, turboprops, commercial airliners, freighters, and helicopters, tell us what you need accomplished anywhere on Earth. Jayant will scope the operational reality directly with vetted operators."
+    ],
+    "typicalAircraftClasses": [
+      {
+        "name": "Multi-Aircraft Combined Formations",
+        "role": "Synchronized fleets pairing widebody airliners, executive jets, and feeder helicopters.",
+        "typicalRange": "Global multi-sector"
+      },
+      {
+        "name": "Special-Mission Utility & Survey Platforms",
+        "role": "Configured helicopters, STOL turboprops, and expedition aircraft matched to terrain and payload.",
+        "typicalRange": "Mission-specific"
+      }
+    ],
+    "globalRegions": ["All Continents", "High-Altitude & Remote Regions", "Global Maritime & Polar Gateways"],
+    "operationalStandards": [
+      "Bespoke mission scoping starting directly with Jayant rather than rigid automated forms.",
+      "Cross-operator feasibility verification covering specialized permits, staging fuel, and backup tails.",
+      "Transparent written scoping outlining what is operationally feasible and which carrier operates each leg."
+    ],
+    "useCases": [
+      {
+        "title": "Pilgrimage & heritage multi-stop circuits",
+        "detail": "Coordinated group and helicopter circuits across sacred or remote regional sites."
+      },
+      {
+        "title": "Round-the-world & expedition logistics",
+        "detail": "Multi-week global routing combining long-range jets with remote turboprops and rotorcraft."
+      },
+      {
+        "title": "Aerial filming, survey & bespoke requests",
+        "detail": "Gyro-stabilized camera ship coordination, scientific equipment flights, or unconventional transport briefs."
+      }
+    ],
+    "inquiryChecklist": [
+      "Plain-language description of what needs to move, where, and when",
+      "People, cargo, or special equipment involved",
+      "Target regions, airfields, or remote coordinates",
+      "Preferred timeline or urgency level"
+    ],
+    "heroMediaId": "hawker-hero",
+    "relatedAircraftIds": ["hawker-4000", "falcon-2000-classic"],
+    "relatedServiceSlugs": ["private-jets", "group-charter", "cargo-charter"],
+    "relatedDestinationSlugs": ["london", "new-york", "dubai", "delhi-ncr", "tokyo"],
+    "relatedRouteSlugs": ["new-york-to-london", "london-to-dubai", "delhi-to-london"],
+    "availabilityQualifier": "Every custom and special-mission flight is subject to local civil aviation permits, terrain and weather safety margins, and licensed operator acceptance.",
+    "ctaLabel": "Describe your custom mission",
+    "faqIds": ["custom-route", "minimum-info", "who-contacts", "availability-confirmed"],
+    "featuredOrder": 18,
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Custom & Special-Mission Aviation Worldwide",
+      "description": "Tell Jayant Charter what you need flown anywhere in the world: multi-aircraft logistics, pilgrimage circuits, aerial filming, expeditions, and bespoke charters.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"

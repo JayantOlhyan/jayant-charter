@@ -32,6 +32,11 @@ interface ProgressiveInquiryFormProps {
   aircraftOptions: AircraftRecord[];
   defaultService?: "private-jet" | "group-charter" | "helicopter" | "decide";
   defaultAircraftId?: string | null;
+  defaultTopic?: string | null;
+  defaultFrom?: string | null;
+  defaultTo?: string | null;
+  defaultVenue?: string | null;
+  defaultPassengers?: number | null;
   entryPage: string;
   embedded?: boolean;
 }
@@ -82,12 +87,25 @@ export function ProgressiveInquiryForm({
   aircraftOptions,
   defaultService = "decide",
   defaultAircraftId = null,
+  defaultTopic = null,
+  defaultFrom = null,
+  defaultTo = null,
+  defaultVenue = null,
+  defaultPassengers = null,
   entryPage,
   embedded = false,
 }: ProgressiveInquiryFormProps) {
   const formId = useId();
+  const [missionTopic, setMissionTopic] = useState<string | null>(defaultTopic ?? null);
   const [detailsOpen, setDetailsOpen] = useState<boolean>(
-    Boolean(defaultAircraftId || defaultService !== "decide")
+    Boolean(
+      defaultAircraftId ||
+        defaultService !== "decide" ||
+        defaultFrom ||
+        defaultTo ||
+        defaultVenue ||
+        defaultPassengers
+    )
   );
   const [submissionKey, setSubmissionKey] = useState<string>(() => createSubmissionKey());
   const [submitState, setSubmitState] = useState<SubmissionState>({ kind: "idle" });
@@ -113,12 +131,19 @@ export function ProgressiveInquiryForm({
       trip: {
         service: defaultService,
         type: "one-way",
-        legs: [{ from: "", to: "", localDate: "", localTimeWindow: "" }],
+        legs: [
+          {
+            from: defaultFrom ?? "",
+            to: defaultTo ?? "",
+            localDate: "",
+            localTimeWindow: "",
+          },
+        ],
         returnDate: "",
         flexibleDates: false,
         timezone: settings.timezone,
-        passengers: null,
-        venue: "",
+        passengers: defaultPassengers ?? null,
+        venue: defaultVenue ?? "",
         enginePreference: "no-preference",
         aircraftPreferenceId: defaultAircraftId,
         notes: "",
@@ -179,6 +204,29 @@ export function ProgressiveInquiryForm({
     }
   }, [defaultAircraftId, setValue]);
 
+  useEffect(() => {
+    setMissionTopic(defaultTopic ?? null);
+  }, [defaultTopic]);
+
+  useEffect(() => {
+    if (defaultFrom) {
+      setValue("trip.legs.0.from", defaultFrom);
+      setDetailsOpen(true);
+    }
+    if (defaultTo) {
+      setValue("trip.legs.0.to", defaultTo);
+      setDetailsOpen(true);
+    }
+    if (defaultVenue) {
+      setValue("trip.venue", defaultVenue);
+      setDetailsOpen(true);
+    }
+    if (typeof defaultPassengers === "number") {
+      setValue("trip.passengers", defaultPassengers);
+      setDetailsOpen(true);
+    }
+  }, [defaultFrom, defaultTo, defaultVenue, defaultPassengers, setValue]);
+
   // Populate client timezone & session attribution once mounted
   useEffect(() => {
     try {
@@ -216,14 +264,35 @@ export function ProgressiveInquiryForm({
   const onSubmit = async (values: CreateInquiryInput) => {
     setSubmitState({ kind: "submitting" });
 
+    // Strip orphaned multi-stop legs when user switches back to one-way or return
+    const normalizedLegs =
+      values.trip.type === "multi-stop"
+        ? values.trip.legs
+        : values.trip.legs.slice(0, 1);
+
+    // Attach mission focus cleanly into notes without requiring backend schema changes
+    const topicPrefix = missionTopic ? `[Service focus: ${missionTopic}]` : "";
+    const trimmedNotes = values.trip.notes?.trim() ?? "";
+    const combinedNotes =
+      topicPrefix && !trimmedNotes.includes(topicPrefix)
+        ? (trimmedNotes ? `${topicPrefix} ${trimmedNotes}` : topicPrefix).slice(0, 1200)
+        : trimmedNotes;
+
+    const payload: CreateInquiryInput = {
+      ...values,
+      submissionKey,
+      trip: {
+        ...values.trip,
+        legs: normalizedLegs,
+        notes: combinedNotes,
+      },
+    };
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...values,
-          submissionKey,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = (await response.json().catch(() => ({}))) as {
@@ -305,6 +374,13 @@ export function ProgressiveInquiryForm({
   const handleStartAnother = () => {
     const nextKey = createSubmissionKey();
     setSubmissionKey(nextKey);
+    let detectedTz = settings.timezone;
+    try {
+      detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone || settings.timezone;
+    } catch {
+      detectedTz = settings.timezone;
+    }
+    setMissionTopic(defaultTopic ?? null);
     reset({
       submissionKey: nextKey,
       honeypot: "",
@@ -312,14 +388,21 @@ export function ProgressiveInquiryForm({
       trip: {
         service: defaultService,
         type: "one-way",
-        legs: [{ from: "", to: "", localDate: "", localTimeWindow: "" }],
+        legs: [
+          {
+            from: defaultFrom ?? "",
+            to: defaultTo ?? "",
+            localDate: "",
+            localTimeWindow: "",
+          },
+        ],
         returnDate: "",
         flexibleDates: false,
-        timezone: settings.timezone,
-        passengers: null,
-        venue: "",
+        timezone: detectedTz,
+        passengers: defaultPassengers ?? null,
+        venue: defaultVenue ?? "",
         enginePreference: "no-preference",
-        aircraftPreferenceId: null,
+        aircraftPreferenceId: defaultAircraftId ?? null,
         notes: "",
       },
       consents: {
@@ -412,10 +495,15 @@ export function ProgressiveInquiryForm({
     );
   }
 
+  const firstLegDateError = Array.isArray(errors.trip?.legs)
+    ? errors.trip.legs.find((l) => l?.localDate?.message)?.localDate?.message
+    : undefined;
+
   const errorEntries = [
     errors.contact?.name?.message && { id: `${formId}-name`, text: errors.contact.name.message },
     errors.contact?.phone?.message && { id: `${formId}-phone`, text: errors.contact.phone.message },
     errors.contact?.email?.message && { id: `${formId}-email`, text: errors.contact.email.message },
+    firstLegDateError && { id: `${formId}-date-0`, text: firstLegDateError },
     errors.trip?.returnDate?.message && {
       id: `${formId}-return-date`,
       text: errors.trip.returnDate.message,
@@ -423,6 +511,10 @@ export function ProgressiveInquiryForm({
     errors.trip?.passengers?.message && {
       id: `${formId}-passengers`,
       text: errors.trip.passengers.message,
+    },
+    errors.trip?.notes?.message && {
+      id: `${formId}-notes`,
+      text: errors.trip.notes.message,
     },
     errors.consents?.inquiryContact?.message && {
       id: `${formId}-consent`,
@@ -578,6 +670,24 @@ export function ProgressiveInquiryForm({
         </div>
       </fieldset>
 
+      {/* Removable Mission / Route Focus Badge */}
+      {missionTopic && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] px-5 py-3 text-[14px]">
+          <div>
+            <span className="text-[var(--jc-muted)]">Mission focus: </span>
+            <strong className="font-semibold text-[var(--jc-ink)]">{missionTopic}</strong>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMissionTopic(null)}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 text-[13px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)] cursor-pointer"
+          >
+            <X aria-hidden="true" className="size-3.5" />
+            <span>Remove</span>
+          </button>
+        </div>
+      )}
+
       {/* Removable Aircraft Preference Badge (AC04) */}
       {selectedAircraft && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] px-5 py-3.5 text-[14px]">
@@ -661,7 +771,7 @@ export function ProgressiveInquiryForm({
 
             {/* Dynamic Route Legs */}
             <div className="space-y-4">
-              {legFields.map((field, index) => (
+              {(watchedTripType === "multi-stop" ? legFields : legFields.slice(0, 1)).map((field, index) => (
                 <div
                   key={field.id}
                   className="rounded-[14px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)]/60 p-4 sm:p-5"
@@ -942,6 +1052,9 @@ export function ProgressiveInquiryForm({
               )
             }
             aria-invalid={Boolean(errors.consents?.inquiryContact)}
+            aria-describedby={
+              errors.consents?.inquiryContact ? `${formId}-consent-err` : undefined
+            }
             className="mt-0.5"
           />
           <Label
@@ -958,7 +1071,10 @@ export function ProgressiveInquiryForm({
             . Your contact details are not forwarded to an operating partner without your separate permission.
           </Label>
         </div>
-        <p className="mt-1.5 min-h-[1.15rem] pl-8 text-[12.5px] text-[var(--jc-danger)]">
+        <p
+          id={`${formId}-consent-err`}
+          className="mt-1.5 min-h-[1.15rem] pl-8 text-[12.5px] text-[var(--jc-danger)]"
+        >
           {errors.consents?.inquiryContact?.message || ""}
         </p>
       </div>

@@ -13,6 +13,7 @@ import type { AircraftRecord, MediaAsset } from "@/content/schemas";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AircraftStudioViewer } from "@/features/aircraft/AircraftStudioViewer";
 import { ConfigurationCompareSlider } from "@/features/aircraft/ConfigurationCompareSlider";
+import { buildAircraftJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface AircraftDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -29,16 +30,13 @@ export async function generateMetadata({
   const aircraft = getAircraftBySlug(slug);
   if (!aircraft) return {};
   const og = getMediaAsset(aircraft.seo.ogImageId);
-  return {
+  return buildPageMetadata({
     title: aircraft.seo.title,
     description: aircraft.seo.description,
-    alternates: { canonical: `/aircraft/${aircraft.slug}` },
-    openGraph: {
-      title: aircraft.seo.title,
-      description: aircraft.seo.description,
-      images: [{ url: og.path, width: og.width, height: og.height, alt: og.alt }],
-    },
-  };
+    canonicalPath: `/aircraft/${aircraft.slug}`,
+    ogImage: og,
+    noIndex: aircraft.seo.noIndex,
+  });
 }
 
 export default async function AircraftDetailPage({
@@ -69,11 +67,16 @@ export default async function AircraftDetailPage({
   const related = aircraft.relatedAircraftIds
     .map((id) => getAircraftById(id))
     .filter((item): item is AircraftRecord => Boolean(item));
+  const aircraftLd = buildAircraftJsonLd(aircraft, getMediaAsset(aircraft.posterId));
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aircraftLd) }}
+      />
       {/* Top 3D Studio Section */}
-      <section data-surface="dark" className="surface-dark py-12 md:py-16">
+      <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-12 md:py-16">
         <div className="jc-container">
           <Breadcrumbs
             surface="dark"

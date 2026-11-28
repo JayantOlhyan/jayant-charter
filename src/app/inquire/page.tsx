@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getPublishedAircraft, getSiteSettings } from "@/content/repository";
+import { getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquirePageClient } from "@/features/inquiry/InquirePageClient";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request a Callback",
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Inquiry Center & Callback Desk",
   description:
-    "Start a private jet, group charter, or helicopter inquiry with Jayant Charter. Only your name, reachable phone number, and contact permission are required.",
-  alternates: { canonical: "/inquire" },
-};
+    "Start a worldwide private jet, group charter, helicopter, air ambulance, cargo, or custom aviation inquiry with Jayant Charter. Only your name, phone number, and contact permission are required.",
+  canonicalPath: "/inquire",
+  ogImage,
+});
 
 export default function InquirePage() {
   const settings = getSiteSettings();
@@ -17,7 +21,7 @@ export default function InquirePage() {
 
   return (
     <div>
-      <section data-surface="dark" className="surface-dark py-14 md:py-20">
+      <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-14 md:py-20">
         <div className="jc-container">
           <Breadcrumbs
             surface="dark"

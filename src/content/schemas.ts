@@ -126,12 +126,28 @@ export const AircraftSchema = z.object({
 
 export const ServiceSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  slug: z.enum(["private-jets", "group-charter", "helicopters"]),
-  inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter"]),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter", "decide"]),
+  category: z.enum(["passenger", "mission-critical", "events-lifestyle"]),
+  categoryLabel: z.string().min(3).max(80),
   title: z.string().min(3).max(80),
+  shortSummary: z.string().min(15).max(200),
   headline: z.string().min(10).max(140),
   summary: z.string().min(20).max(320),
+  citableDefinition: z.string().min(80).max(1100),
+  inquiryTopic: z.string().min(3).max(90),
   editorialIntro: z.array(z.string().min(20).max(520)).min(1),
+  typicalAircraftClasses: z
+    .array(
+      z.object({
+        name: z.string().min(3).max(100),
+        role: z.string().min(10).max(240),
+        typicalRange: z.string().min(3).max(100),
+      })
+    )
+    .min(2),
+  globalRegions: z.array(z.string().min(2).max(80)).min(3),
+  operationalStandards: z.array(z.string().min(10).max(260)).min(3),
   useCases: z
     .array(
       z.object({
@@ -143,10 +159,105 @@ export const ServiceSchema = z.object({
   inquiryChecklist: z.array(z.string().min(8).max(180)).min(3),
   heroMediaId: z.string().min(1),
   relatedAircraftIds: z.array(z.string()),
+  relatedServiceSlugs: z.array(z.string().min(2)).min(2),
+  relatedDestinationSlugs: z.array(z.string().min(2)).default([]),
+  relatedRouteSlugs: z.array(z.string().min(2)).default([]),
   availabilityQualifier: z.string().min(20).max(360),
   ctaLabel: z.string().min(4).max(60),
   faqIds: z.array(z.string().min(1)).min(2),
   featuredOrder: z.number().int().nonnegative(),
+  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  seo: SeoMetadataSchema,
+  status: PublicationStatusSchema,
+});
+
+export const GlobalAirportSchema = z.object({
+  name: z.string().min(3).max(120),
+  icao: z.string().regex(/^[A-Z0-9]{4}$/),
+  iata: z.string().regex(/^[A-Z0-9]{3}$/),
+  role: z.string().min(3).max(80),
+  fboNotes: z.string().min(10).max(260),
+});
+
+export const GlobalDestinationSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  city: z.string().min(2).max(80),
+  country: z.string().min(2).max(80),
+  region: z.enum([
+    "Europe",
+    "Middle East",
+    "North America",
+    "South Asia",
+    "Asia-Pacific",
+    "Oceania",
+  ]),
+  lat: z.number(),
+  lng: z.number(),
+  headline: z.string().min(10).max(140),
+  summary: z.string().min(20).max(340),
+  citableOverview: z.string().min(80).max(1100),
+  airports: z.array(GlobalAirportSchema).min(1),
+  regulatoryFramework: z.string().min(4).max(160),
+  operationalNotes: z.array(z.string().min(15).max(320)).min(3),
+  missionProfiles: z
+    .array(
+      z.object({
+        title: z.string().min(4).max(100),
+        detail: z.string().min(15).max(280),
+      })
+    )
+    .min(3),
+  connectedRouteSlugs: z.array(z.string().min(2)).min(1),
+  recommendedServiceSlugs: z.array(z.string().min(2)).min(3),
+  heroMediaId: z.string().min(1),
+  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  seo: SeoMetadataSchema,
+  status: PublicationStatusSchema,
+});
+
+export const GlobalRouteSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  originCity: z.string().min(2).max(80),
+  originCode: z.string().min(3).max(12),
+  originDestinationSlug: z.string().regex(/^[a-z0-9-]+$/),
+  destinationCity: z.string().min(2).max(80),
+  destinationCode: z.string().min(3).max(12),
+  destinationDestinationSlug: z.string().regex(/^[a-z0-9-]+$/),
+  regionBand: z.enum([
+    "Transatlantic",
+    "Europe",
+    "Middle East & Europe",
+    "Middle East & Asia",
+    "North America",
+    "South Asia",
+    "Asia-Pacific",
+  ]),
+  indicativeDistanceNm: z.string().min(3).max(60),
+  indicativeFlightTime: z.string().min(3).max(60),
+  headline: z.string().min(10).max(140),
+  summary: z.string().min(20).max(340),
+  citableOverview: z.string().min(80).max(1100),
+  recommendedAircraftClasses: z
+    .array(
+      z.object({
+        category: z.string().min(3).max(100),
+        typicalEndurance: z.string().min(3).max(100),
+        cabinFit: z.string().min(10).max(240),
+      })
+    )
+    .min(2),
+  airportPairing: z.object({
+    departureOptions: z.array(z.string().min(3).max(140)).min(1),
+    arrivalOptions: z.array(z.string().min(3).max(140)).min(1),
+  }),
+  operationalConsiderations: z.array(z.string().min(15).max(320)).min(3),
+  inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter", "decide"]),
+  inquiryTopic: z.string().min(3).max(90),
+  recommendedServiceSlugs: z.array(z.string().min(2)).min(2),
+  heroMediaId: z.string().min(1),
+  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   seo: SeoMetadataSchema,
   status: PublicationStatusSchema,
 });
@@ -168,9 +279,7 @@ export const FaqItemSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   question: z.string().min(10).max(180),
   answer: z.string().min(20).max(520),
-  scopes: z.array(
-    z.enum(["home", "private-jets", "group-charter", "helicopters", "how-it-works"])
-  ),
+  scopes: z.array(z.string().min(2)),
 });
 
 export const CaseStudySchema = z.object({
@@ -290,6 +399,9 @@ export type SiteSettings = z.infer<typeof SiteSettingsSchema>;
 export type MediaAsset = z.infer<typeof MediaAssetSchema>;
 export type AircraftRecord = z.infer<typeof AircraftSchema>;
 export type ServiceRecord = z.infer<typeof ServiceSchema>;
+export type GlobalAirport = z.infer<typeof GlobalAirportSchema>;
+export type GlobalDestination = z.infer<typeof GlobalDestinationSchema>;
+export type GlobalRoute = z.infer<typeof GlobalRouteSchema>;
 export type ExampleScenario = z.infer<typeof ExampleScenarioSchema>;
 export type FaqItem = z.infer<typeof FaqItemSchema>;
 export type CaseStudyRecord = z.infer<typeof CaseStudySchema>;

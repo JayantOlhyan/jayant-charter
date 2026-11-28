@@ -13,15 +13,13 @@ import gsap from "gsap";
 import { Plane, X } from "lucide-react";
 import type { AircraftRecord, SiteSettings } from "@/content/schemas";
 import { ProgressiveInquiryForm } from "@/features/inquiry/ProgressiveInquiryForm";
+import type { InquiryPrefillOptions, ServicePref } from "@/lib/inquire-links";
 import { cn } from "@/lib/utils";
 
-type ServicePref = "private-jet" | "group-charter" | "helicopter" | "decide";
+export type { InquiryPrefillOptions, ServicePref };
 
 interface DrawerContextValue {
-  openDrawer: (opts?: {
-    service?: ServicePref;
-    aircraftId?: string | null;
-  }) => void;
+  openDrawer: (opts?: InquiryPrefillOptions) => void;
   closeDrawer: () => void;
   isOpen: boolean;
 }
@@ -61,6 +59,11 @@ export function CallbackDrawerProvider({
   const [isOpen, setIsOpen] = useState(false);
   const [defaultService, setDefaultService] = useState<ServicePref>("decide");
   const [defaultAircraftId, setDefaultAircraftId] = useState<string | null>(null);
+  const [defaultTopic, setDefaultTopic] = useState<string | null>(null);
+  const [defaultFrom, setDefaultFrom] = useState<string | null>(null);
+  const [defaultTo, setDefaultTo] = useState<string | null>(null);
+  const [defaultVenue, setDefaultVenue] = useState<string | null>(null);
+  const [defaultPassengers, setDefaultPassengers] = useState<number | null>(null);
   const [formKey, setFormKey] = useState(0);
   const [hiddenBySection, setHiddenBySection] = useState(false);
   const [hoverTick, setHoverTick] = useState(0);
@@ -68,21 +71,28 @@ export function CallbackDrawerProvider({
   const magneticRef = useRef<HTMLButtonElement>(null);
   const drawerOverlayRef = useRef<HTMLDivElement>(null);
   const drawerPanelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const labelRow1Ref = useRef<HTMLSpanElement>(null);
   const labelRow2Ref = useRef<HTMLSpanElement>(null);
   const plane1Ref = useRef<HTMLSpanElement>(null);
   const plane2Ref = useRef<HTMLSpanElement>(null);
   const hoverAnimatingRef = useRef(false);
 
-  const openDrawer = useCallback(
-    (opts?: { service?: ServicePref; aircraftId?: string | null }) => {
-      if (opts?.service) setDefaultService(opts.service);
-      if (opts?.aircraftId !== undefined) setDefaultAircraftId(opts.aircraftId);
-      setFormKey((k) => k + 1);
-      setIsOpen(true);
-    },
-    []
-  );
+  const openDrawer = useCallback((opts?: InquiryPrefillOptions) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    setDefaultService(opts?.service ?? "decide");
+    setDefaultAircraftId(opts?.aircraftId ?? null);
+    setDefaultTopic(opts?.topic ?? null);
+    setDefaultFrom(opts?.from ?? null);
+    setDefaultTo(opts?.to ?? null);
+    setDefaultVenue(opts?.venue ?? null);
+    setDefaultPassengers(
+      typeof opts?.passengers === "number" ? opts.passengers : null
+    );
+    setFormKey((k) => k + 1);
+    setIsOpen(true);
+  }, []);
 
   const closeDrawer = useCallback(() => {
     setIsOpen(false);
@@ -93,12 +103,16 @@ export function CallbackDrawerProvider({
     setIsOpen(false);
   }, [pathname]);
 
-  // Escape key & body scroll lock while slide-up drawer is open
+  // Escape key, focus management & body scroll lock while slide-up drawer is open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.body.setAttribute("data-lenis-prevent", "");
+
+    const rafFocus = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -122,9 +136,13 @@ export function CallbackDrawerProvider({
     }
 
     return () => {
+      window.cancelAnimationFrame(rafFocus);
       document.body.style.overflow = prevOverflow;
       document.body.removeAttribute("data-lenis-prevent");
       window.removeEventListener("keydown", onKeyDown);
+      if (previousFocusRef.current && previousFocusRef.current.isConnected) {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen]);
 
@@ -417,6 +435,7 @@ export function CallbackDrawerProvider({
                 </p>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close inquiry drawer"
@@ -441,6 +460,11 @@ export function CallbackDrawerProvider({
               aircraftOptions={aircraftOptions}
               defaultService={defaultService}
               defaultAircraftId={defaultAircraftId}
+              defaultTopic={defaultTopic}
+              defaultFrom={defaultFrom}
+              defaultTo={defaultTo}
+              defaultVenue={defaultVenue}
+              defaultPassengers={defaultPassengers}
               entryPage={pathname || "/"}
               embedded
             />

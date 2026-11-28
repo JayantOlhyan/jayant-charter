@@ -2,11 +2,11 @@
   "brandName": "Jayant Charter",
   "brandMarkFirst": "Jayant",
   "brandMarkSecond": "Charter",
-  "descriptor": "Private jets, group charter, and helicopters arranged around your itinerary.",
+  "descriptor": "Worldwide private jets, group airliners, helicopters, medevac, cargo, and custom charter around your itinerary.",
   "legalEntity": "Jayant Charter (working public brand; final entity registration details to be confirmed prior to public launch)",
   "jurisdictionNotice": "Operating entity, retention schedule, and local regulatory disclosures are finalized when live contact channels are activated.",
-  "roleDisclosure": "Jayant Charter is a founder-led private aviation inquiry service. Flights are quoted, contracted, and operated by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.",
-  "corridorsNote": "Custom itineraries and multi-stop routes are welcomed worldwide. Current relationship focus includes Delhi NCR and Mumbai, alongside wedding and event movements in Rajasthan and Goa.",
+  "roleDisclosure": "Jayant Charter is a founder-led global private aviation inquiry service. Flights are quoted, contracted, and operated worldwide by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.",
+  "corridorsNote": "Custom itineraries, urgent missions, and multi-stop routes are arranged worldwide across Europe, North America, the Middle East, Asia-Pacific, South Asia, and beyond.",
   "timezone": "Asia/Kolkata",
   "responseHoursConfigured": false,
   "responseHoursLabel": null,
@@ -25,8 +25,8 @@
     "enableSmoothScroll": true
   },
   "defaultSeo": {
-    "title": "Jayant Charter: Private charter for your itinerary",
-    "description": "Private jets, group charters, and helicopters arranged around custom itineraries. Speak directly with Jayant to begin feasibility checks and aircraft sourcing.",
+    "title": "Jayant Charter: Global Private Aviation & Charter Desk",
+    "description": "Worldwide private jets, group airliner charters, helicopters, air ambulance, cargo, diplomatic, and bespoke aviation missions arranged around your itinerary. Speak directly with Jayant.",
     "ogImageId": "hawker-hero-og"
   }
 }

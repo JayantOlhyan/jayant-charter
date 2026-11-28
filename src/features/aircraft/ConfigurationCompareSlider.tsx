@@ -89,10 +89,21 @@ export function ConfigurationCompareSlider({
             />
           </div>
 
-          {/* Crisp vertical divider & tactile handle */}
+          {/* Accessible range input spanning entire interactive surface */}
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={splitPercent}
+            aria-label="Slide to compare Hawker 4000 parked closed and boarding airstair configurations"
+            onChange={(e) => setSplitPercent(Number(e.target.value))}
+            className="peer absolute inset-0 z-20 m-0 h-full w-full cursor-ew-resize opacity-0"
+          />
+
+          {/* Crisp vertical divider & tactile handle (shows instant focus ring when slider is focused via keyboard) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-[var(--jc-teal)]"
+            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-[var(--jc-teal)] peer-focus-visible:[&>div]:outline peer-focus-visible:[&>div]:outline-[3px] peer-focus-visible:[&>div]:outline-offset-2 peer-focus-visible:[&>div]:outline-[var(--jc-gold)]"
             style={{ left: `${splitPercent}%` }}
           >
             <div className="absolute left-1/2 top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[var(--jc-gold)] bg-[var(--jc-teal)] text-[var(--jc-ivory)] sm:size-12">
@@ -109,17 +120,6 @@ export function ConfigurationCompareSlider({
             <span className="sm:hidden">Parked</span>
             <span className="hidden sm:inline">Parked (entry closed)</span>
           </span>
-
-          {/* Accessible range input spanning entire interactive surface */}
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={splitPercent}
-            aria-label="Slide to compare Hawker 4000 parked closed and boarding airstair configurations"
-            onChange={(e) => setSplitPercent(Number(e.target.value))}
-            className="absolute inset-0 z-20 m-0 h-full w-full cursor-ew-resize opacity-0"
-          />
         </div>
       </div>
 

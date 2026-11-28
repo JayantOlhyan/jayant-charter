@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "london",
+    "slug": "london",
+    "city": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "lat": 51.5072,
+    "lng": -0.1276,
+    "headline": "Private aviation and air charter through London's executive airports.",
+    "summary": "Coordinate executive jets, transatlantic departures, group airliners, and helicopter transfers across Farnborough, Biggin Hill, Luton, Stansted, and Battersea Heliport.",
+    "citableOverview": "London is Europe's busiest private aviation hub, served by dedicated executive airfields including Farnborough (EGLF), London Biggin Hill (EGKB), Luton (EGGW), and Stansted (EGSS), alongside London Heliport at Battersea (EGLW). Jayant Charter coordinates UK CAA and EASA-compliant flights out of London for transatlantic crossings, European financial roadshows, pet-friendly DEFRA arrivals, and urgent cargo or medevac movements.",
+    "airports": [
+      {
+        "name": "Farnborough Airport",
+        "icao": "EGLF",
+        "iata": "FAB",
+        "role": "Dedicated 100% business aviation",
+        "fboNotes": "Premier heavy-jet FBOs, fast discreet customs clearance, and UK Pet Travel Scheme approval."
+      },
+      {
+        "name": "London Biggin Hill Airport",
+        "icao": "EGKB",
+        "iata": "BQH",
+        "role": "Executive & short-field hub",
+        "fboNotes": "Close to Canary Wharf and Central London with 6-minute heli transfer capability to Battersea."
+      },
+      {
+        "name": "London Luton Airport",
+        "icao": "EGGW",
+        "iata": "LTN",
+        "role": "24-hour executive & widebody",
+        "fboNotes": "Multiple VIP FBOs supporting late-night departures, heavy jets, and group airliners."
+      },
+      {
+        "name": "London Heliport (Battersea)",
+        "icao": "EGLW",
+        "iata": "LHR",
+        "role": "Central London vertical lift",
+        "fboNotes": "Twin-engine river-corridor helicopter pad linking outer executive airfields to Central London."
+      }
+    ],
+    "regulatoryFramework": "UK CAA & international EASA foreign carrier permit oversight",
+    "operationalNotes": [
+      "UK Third Country Operator (TCO) permits apply to non-UK carriers operating commercial charters into London.",
+      "Battersea Heliport requires twin-engine helicopters and advance slot reservations during daytime windows.",
+      "Farnborough and Biggin Hill hold approved border inspection support for cabin pet arrivals."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Transatlantic & Gulf departures",
+        "detail": "Non-stop heavy and ultra-long-range departures connecting London to New York, Dubai, Riyadh, and Delhi."
+      },
+      {
+        "title": "Financial & M&A European roadshows",
+        "detail": "Early-morning Farnborough or Biggin Hill departures to Geneva, Zurich, Paris, and Frankfurt."
+      },
+      {
+        "title": "Battersea helicopter shuttles",
+        "detail": "Twin-engine connections cutting West End and Mayfair transit time from outer FBOs."
+      }
+    ],
+    "connectedRouteSlugs": ["new-york-to-london", "london-to-dubai", "london-to-geneva", "london-to-nice", "delhi-to-london"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "pet-friendly-charter", "helicopters"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "London Private Jet & Air Charter Hub",
+      "description": "Arrange private jets, helicopters, group charters, and pet-friendly flights through London Farnborough, Biggin Hill, Luton, and Battersea.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "new-york",
+    "slug": "new-york",
+    "city": "New York",
+    "country": "United States",
+    "region": "North America",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "headline": "Private aviation through Teterboro, Westchester, Farmingdale, and Manhattan heliports.",
+    "summary": "Arrange domestic US, transatlantic, corporate roadshow, and Manhattan helicopter transfers across Teterboro, White Plains, and Republic airports.",
+    "citableOverview": "New York serves as North America's primary private aviation gateway, anchored by Teterboro (KTEB) in New Jersey, Westchester County (KHPN), Republic Airport (KFRG), and Manhattan's Hudson and East River heliports. Jayant Charter scopes FAA Part 135 and international long-range flights out of New York, coordinating FBO slots, US CBP customs pre-clearance, and seasonal East Hampton or Nantucket transfers.",
+    "airports": [
+      {
+        "name": "Teterboro Airport",
+        "icao": "KTEB",
+        "iata": "TEB",
+        "role": "Primary Manhattan executive hub",
+        "fboNotes": "Minutes from Midtown Manhattan via Lincoln Tunnel or helicopter; extensive light-to-ultra-long-range FBO network."
+      },
+      {
+        "name": "Westchester County Airport",
+        "icao": "KHPN",
+        "iata": "HPN",
+        "role": "Northern metro & Connecticut gateway",
+        "fboNotes": "Preferred by Greenwich and Westchester families with private FBO terminals and customs."
+      },
+      {
+        "name": "Republic Airport (Farmingdale)",
+        "icao": "KFRG",
+        "iata": "FRG",
+        "role": "Long Island & East Coast reliever",
+        "fboNotes": "Convenient Long Island departure option avoiding Teterboro peak-hour congestion."
+      },
+      {
+        "name": "John F. Kennedy International (VIP FBO)",
+        "icao": "KJFK",
+        "iata": "JFK",
+        "role": "24-hour widebody & group airliner",
+        "fboNotes": "Supports large commercial group charters, diplomatic widebodies, and heavy freighters."
+      }
+    ],
+    "regulatoryFramework": "FAA Part 135 (domestic) & DOT foreign air carrier charter rules",
+    "operationalNotes": [
+      "Teterboro noise and ramp weight restrictions apply to certain older heavy airframes.",
+      "High-volume summer weekends into East Hampton, Nantucket, and Miami require early slot and parking requests.",
+      "Manhattan heliport transfers significantly shorten Friday afternoon highway delays."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Transatlantic executive crossings",
+        "detail": "Direct overnight heavy jets from Teterboro or Westchester into London, Geneva, and Paris."
+      },
+      {
+        "title": "US East & West Coast shuttles",
+        "detail": "Frequent midsize, super midsize, and heavy flights between New York, Miami, Aspen, and Los Angeles."
+      },
+      {
+        "title": "Manhattan heliport connections",
+        "detail": "Short helicopter transfers connecting private FBO ramps to Manhattan pads or Hamptons venues."
+      }
+    ],
+    "connectedRouteSlugs": ["new-york-to-london", "new-york-to-miami", "new-york-to-los-angeles"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "ultra-long-range", "empty-legs"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "New York Private Jet & Air Charter Hub",
+      "description": "Coordinate private jet, group airliner, and helicopter charters through Teterboro (KTEB), Westchester (KHPN), JFK, and Manhattan heliports.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "dubai",
+    "slug": "dubai",
+    "city": "Dubai",
+    "country": "United Arab Emirates",
+    "region": "Middle East",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "headline": "24-hour Gulf aviation hub connecting Europe, Asia, and Africa.",
+    "summary": "Operate seamlessly through Dubai-Al Maktoum (OMDW) Jetex and ExecuJet VIP terminals or DXB for private jets, widebody group charters, cargo, and air ambulance staging.",
+    "citableOverview": "Dubai is the Middle East's central long-haul aviation crossroads, anchored by dedicated VIP terminals at Al Maktoum International Airport (OMDW) alongside Dubai International (OMDB). With 24-hour curfew-free runways, flagship private terminals, and strategic mid-point positioning between London, Geneva, Mumbai, and Singapore, Jayant Charter coordinates passenger, group, cargo, and medical evacuation flights through Dubai year-round.",
+    "airports": [
+      {
+        "name": "Al Maktoum International (Dubai South)",
+        "icao": "OMDW",
+        "iata": "DWC",
+        "role": "Primary dedicated VIP & cargo hub",
+        "fboNotes": "Curfew-free runways with ultra-private VIP terminals, rapid immigration, and widebody freighter ramps."
+      },
+      {
+        "name": "Dubai International",
+        "icao": "OMDB",
+        "iata": "DXB",
+        "role": "VIP Executive Flight Centre & commercial transfer",
+        "fboNotes": "Convenient when connecting directly onto scheduled international widebodies, subject to slot windows."
+      }
+    ],
+    "regulatoryFramework": "UAE GCAA charter and landing permit regulations",
+    "operationalNotes": [
+      "Al Maktoum (OMDW) offers superior ramp availability and zero slot pressure compared with OMDB.",
+      "Winter peak events (Formula 1 Abu Dhabi, COP summits, holiday weeks) require early parking confirmation.",
+      "High summer ambient temperatures can affect maximum takeoff payload on smaller airframes."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Gulf-to-Europe executive & family travel",
+        "detail": "Direct midsize and heavy sectors linking Dubai to Geneva, London, Paris, and Nice."
+      },
+      {
+        "title": "Middle East & South Asia shuttles",
+        "detail": "Frequent executive and family movements connecting Dubai with Riyadh, Mumbai, and New Delhi."
+      },
+      {
+        "title": "Urgent air ambulance & cargo staging",
+        "detail": "24-hour medical refuel/handoff hub and time-critical oilfield or AOG freight dispatch."
+      }
+    ],
+    "connectedRouteSlugs": ["london-to-dubai", "dubai-to-mumbai", "dubai-to-geneva", "dubai-to-riyadh"],
+    "recommendedServiceSlugs": ["private-jets", "ultra-long-range", "cargo-charter", "air-ambulance"],
+    "heroMediaId": "hawker-parked",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Dubai Private Jet & Air Charter Hub",
+      "description": "Arrange private jets, widebody group charters, cargo, and medevac flights via Dubai Al Maktoum (DWC) and DXB VIP terminals.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "geneva",
+    "slug": "geneva",
+    "city": "Geneva",
+    "country": "Switzerland",
+    "region": "Europe",
+    "lat": 46.2044,
+    "lng": 6.1432,
+    "headline": "Diplomatic, private banking, and Alpine winter aviation through Geneva (LSGG).",
+    "summary": "Coordinate executive jets, diplomatic delegations, and seamless Alpine helicopter transfers to Gstaad, Verbier, and Courchevel from Geneva's private terminals.",
+    "citableOverview": "Geneva Airport (LSGG) anchors Swiss private banking, United Nations diplomatic summits, and Western European Alpine ski charters. Featuring dedicated C3 and private FBO aprons with both Swiss and French sector access, Geneva handles intense winter ski peaks and diplomatic movements. Jayant Charter coordinates LSGG jet slots alongside onward twin-engine helicopter hops to alpine resorts.",
+    "airports": [
+      {
+        "name": "Geneva Cointrin Airport",
+        "icao": "LSGG",
+        "iata": "GVA",
+        "role": "Primary diplomatic, banking & Alpine FBO hub",
+        "fboNotes": "Dedicated general aviation terminals with quick customs and direct tarmac helicopter staging."
+      },
+      {
+        "name": "Annecy Mont-Blanc Airport",
+        "icao": "LFLP",
+        "iata": "NCY",
+        "role": "Nearby French Alpine reliever",
+        "fboNotes": "Useful light-to-midsize alternate when LSGG winter weekend parking slots are saturated."
+      }
+    ],
+    "regulatoryFramework": "Swiss FOCA & EASA European aviation standards",
+    "operationalNotes": [
+      "Winter ski Saturdays (December through March) face strict slot and overnight parking caps at LSGG.",
+      "Night curfew operates between 22:00 and 06:00 local time with rare exceptions.",
+      "Helicopter transfers to Gstaad, Verbier, and Courchevel depend on daytime mountain weather visibility."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Alpine resort jet-plus-helicopter trips",
+        "detail": "Seamless ramp transfer from arriving business jets into twin-engine helicopters bound for ski chalets."
+      },
+      {
+        "title": "Diplomatic & multilateral summit travel",
+        "detail": "Discreet protocol arrivals for international organizations, ministries, and Davos delegates."
+      },
+      {
+        "title": "Private banking & family office shuttles",
+        "detail": "High-frequency routes linking Geneva with London, Paris, Dubai, and Milan."
+      }
+    ],
+    "connectedRouteSlugs": ["london-to-geneva", "paris-to-geneva", "dubai-to-geneva"],
+    "recommendedServiceSlugs": ["private-jets", "yacht-resort-transfers", "diplomatic-government", "helicopters"],
+    "heroMediaId": "cabin-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Geneva Private Jet & Alpine Charter Hub",
+      "description": "Coordinate private jets, diplomatic charters, and Alpine helicopter ski transfers through Geneva Airport (LSGG).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "paris",
+    "slug": "paris",
+    "city": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "headline": "Europe's flagship dedicated private aviation hub at Paris-Le Bourget.",
+    "summary": "Fly directly into Paris-Le Bourget (LFPB) for luxury fashion weeks, diplomatic meetings, international roadshows, and group charters.",
+    "citableOverview": "Paris-Le Bourget (LFPB) is continental Europe's premier airport dedicated exclusively to business and private aviation, located 12 kilometers northeast of central Paris. With multiple flagship FBOs, 24-hour operational support for modern quiet-chapter jets, and dedicated customs facilities, Le Bourget hosts fashion weeks, aerospace events, and global family travel coordinated by Jayant Charter.",
+    "airports": [
+      {
+        "name": "Paris-Le Bourget Airport",
+        "icao": "LFPB",
+        "iata": "LBG",
+        "role": "Dedicated 100% business aviation",
+        "fboNotes": "Numerous luxury FBO lounges, fast private customs, and year-round heavy-jet parking."
+      },
+      {
+        "name": "Paris-Orly / Charles de Gaulle",
+        "icao": "LFPG",
+        "iata": "CDG",
+        "role": "Large commercial group airliners",
+        "fboNotes": "Used for widebody group charters and cargo aircraft exceeding LFPB runway limits."
+      }
+    ],
+    "regulatoryFramework": "French DGAC & EASA regulatory framework",
+    "operationalNotes": [
+      "Le Bourget enforces strict noise-stage limits between 22:15 and 06:00 local time.",
+      "Paris Fashion Week, Paris Air Show, and major sporting finals require early slot and ramp reservations.",
+      "Issy-les-Moulineaux heliport handles central Paris helicopter arrivals for approved twin-engine rotorcraft."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Fashion, luxury & art week travel",
+        "detail": "Discreet arrivals with oversized wardrobe trunks and direct tarmac chauffeur transfers."
+      },
+      {
+        "title": "European corporate shuttles",
+        "detail": "Fast morning-out, evening-back legs connecting Paris to London, Geneva, Milan, and Madrid."
+      },
+      {
+        "title": "Long-haul family & diplomatic flights",
+        "detail": "Wide-cabin departures linking Paris to New York, Dubai, and Asia."
+      }
+    ],
+    "connectedRouteSlugs": ["paris-to-geneva", "new-york-to-london", "london-to-nice"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "music-entertainment-tours", "pet-friendly-charter"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Paris Le Bourget Private Jet Charter Hub",
+      "description": "Book private jets and group charters via Paris-Le Bourget (LFPB) and CDG for business roadshows, fashion weeks, and international travel.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "zurich",
+    "slug": "zurich",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "region": "Europe",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "headline": "Swiss financial & World Economic Forum aviation gateway via Zurich (LSZH).",
+    "summary": "Arrange private jet slots, Davos-season helicopter links to St. Moritz and Klosters, and corporate roadshow departures through Zurich Airport.",
+    "citableOverview": "Zurich Airport (LSZH) serves Switzerland's financial center and acts as the primary international jet gateway for Davos, Klosters, and Engadin Valley transfers via Samedan (LSZS). Operating with dedicated General Aviation Sectors and strict slot controls during January's World Economic Forum week, Zurich requires early feasibility verification coordinated through Jayant Charter.",
+    "airports": [
+      {
+        "name": "Zurich Airport (General Aviation Center)",
+        "icao": "LSZH",
+        "iata": "ZRH",
+        "role": "Primary Swiss financial & WEF hub",
+        "fboNotes": "Dedicated GAC terminal with rapid customs and immediate helicopter staging pads."
+      },
+      {
+        "name": "Engadin Airport (Samedan / St. Moritz)",
+        "icao": "LSZS",
+        "iata": "SMV",
+        "role": "High-altitude Alpine private airfield",
+        "fboNotes": "Europe's highest airfield (5,600 ft); daytime visual/IFR rules and winter performance checks apply."
+      }
+    ],
+    "regulatoryFramework": "Swiss FOCA & Skyguide slot control",
+    "operationalNotes": [
+      "World Economic Forum (January) imposes strict slot lotteries and limited overnight parking at LSZH.",
+      "Night curfew runs 23:30 to 06:00 local time.",
+      "Samedan (LSZS) operations require pilot high-altitude briefing and clear winter valley visibility."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Davos & WEF executive logistics",
+        "detail": "Combined LSZH or Dubendorf arrivals paired with direct helicopter flights to Davos helipads."
+      },
+      {
+        "title": "St. Moritz & Engadin ski holidays",
+        "detail": "Direct approaches into Samedan or quick helicopter hops from Zurich in variable winter weather."
+      },
+      {
+        "title": "Zurich banking roadshows",
+        "detail": "Efficient single-day schedules linking Zurich, London, Frankfurt, and Milan."
+      }
+    ],
+    "connectedRouteSlugs": ["london-to-geneva", "dubai-to-geneva"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "helicopters", "diplomatic-government"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Zurich Private Jet & Davos Heli Charter Hub",
+      "description": "Coordinate private jet charters and Alpine helicopter transfers through Zurich (LSZH) and Samedan (LSZS) for finance, Davos, and ski travel.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "nice-monaco",
+    "slug": "nice-monaco",
+    "city": "Nice & Monaco",
+    "country": "France / Monaco",
+    "region": "Europe",
+    "lat": 43.7102,
+    "lng": 7.262,
+    "headline": "French Riviera private jet arrivals paired with 7-minute Monaco heli hops.",
+    "summary": "Arrive at Nice Cote d'Azur (LFMN) or Cannes-Mandelieu (LFMD) and transfer straight to Monaco Heliport (LNMC) or coastal superyachts.",
+    "citableOverview": "Nice Cote d'Azur Airport (LFMN) is the Mediterranean's premier private aviation gateway for Monaco, Cap Ferrat, Antibes, and Saint-Tropez, supported by Cannes-Mandelieu (LFMD) for light-to-midsize aircraft and Monaco Heliport (LNMC) in Fontvieille. Jayant Charter coordinates peak Riviera summer slots alongside 7-minute twin-engine helicopter transfers and superyacht rendezvous.",
+    "airports": [
+      {
+        "name": "Nice Cote d'Azur Airport",
+        "icao": "LFMN",
+        "iata": "NCE",
+        "role": "Primary Riviera heavy-jet & VIP hub",
+        "fboNotes": "Dedicated Terminal Aviation Generale with fast border clearance and direct apron heli boarding."
+      },
+      {
+        "name": "Cannes-Mandelieu Airport",
+        "icao": "LFMD",
+        "iata": "CEQ",
+        "role": "Dedicated general aviation reliever",
+        "fboNotes": "Minutes from Cannes Croisette and yachts; runway and noise limits govern max aircraft size."
+      },
+      {
+        "name": "Monaco Heliport",
+        "icao": "LNMC",
+        "iata": "MCM",
+        "role": "Principality vertical hub",
+        "fboNotes": "7-minute coastal shuttle from Nice FBOs with chauffeur links anywhere in Monte Carlo."
+      }
+    ],
+    "regulatoryFramework": "French DGAC, Monaco Civil Aviation & EASA standards",
+    "operationalNotes": [
+      "Cannes Film Festival, Monaco Grand Prix, and Monaco Yacht Show create intense ramp congestion requiring early slot planning.",
+      "Cannes-Mandelieu excludes aircraft above strict maximum takeoff weight and noise limits.",
+      "Monaco helicopter transfers operate during daylight civil-twilight hours only."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Jet-to-Monaco heli shuttles",
+        "detail": "Seamless ramp transfer from Nice private terminal directly to Fontvieille heliport."
+      },
+      {
+        "title": "Grand Prix, Cannes & Yacht Show travel",
+        "detail": "Coordinated group and private jet arrivals during Europe's busiest Riviera calendar weeks."
+      },
+      {
+        "title": "Saint-Tropez & Riviera villa hops",
+        "detail": "Light jets into La Mole (LFTZ) or Nice arrivals paired with coastal helicopter transfers."
+      }
+    ],
+    "connectedRouteSlugs": ["london-to-nice", "paris-to-geneva"],
+    "recommendedServiceSlugs": ["yacht-resort-transfers", "helicopters", "private-jets", "wedding-event-charter"],
+    "heroMediaId": "helicopter-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Nice & Monaco Private Jet & Heli Charter Hub",
+      "description": "Fly via Nice Cote d'Azur (LFMN) or Cannes (LFMD) with 7-minute Monaco helicopter transfers, superyacht staging, and Riviera event slots.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "miami",
+    "slug": "miami",
+    "city": "Miami",
+    "country": "United States",
+    "region": "North America",
+    "lat": 25.7617,
+    "lng": -80.1918,
+    "headline": "Gateway to South Florida, the Bahamas, Caribbean, and Latin America.",
+    "summary": "Arrange private jets, island turboprops, and superyacht helicopter transfers out of Miami-Opa Locka (KOPF), Fort Lauderdale Executive (KFXE), and Palm Beach (KPBI).",
+    "citableOverview": "Miami-Opa Locka Executive Airport (KOPF) and Fort Lauderdale Executive (KFXE) serve as North America's primary springboard to the Bahamas, Caribbean islands, and Latin America, complemented by Palm Beach (KPBI) and Miami International (KMIA). Jayant Charter coordinates FAA Part 135 charters, Art Basel peak slots, island-hopping seaplanes/helicopters, and empty leg checks along the US East Coast.",
+    "airports": [
+      {
+        "name": "Miami-Opa Locka Executive Airport",
+        "icao": "KOPF",
+        "iata": "OPF",
+        "role": "Dedicated South Florida VIP hub",
+        "fboNotes": "Flagship private FBO campuses minutes from Brickell, Miami Beach, and Fisher Island."
+      },
+      {
+        "name": "Fort Lauderdale Executive",
+        "icao": "KFXE",
+        "iata": "FXE",
+        "role": "Yachting & Bahamas gateway",
+        "fboNotes": "24-hour FBO operations with US Customs clearance close to major superyacht marinas."
+      },
+      {
+        "name": "Palm Beach International",
+        "icao": "KPBI",
+        "iata": "PBI",
+        "role": "Palm Beach & winter season hub",
+        "fboNotes": "High-capacity winter executive terminals; seasonal airspace restrictions apply periodically."
+      }
+    ],
+    "regulatoryFramework": "FAA Part 135 & US CBP international eAPIS clearance",
+    "operationalNotes": [
+      "Art Basel Miami, Formula 1 Miami, and winter holidays require early FBO hangar and ramp reservations.",
+      "Presidential TFR airspace closures around Palm Beach can restrict KPB/KLNA departures without TSA gateway screening.",
+      "Short Bahamas/Turks & Caicos island strips favor light jets or amphibious/turboprop aircraft."
+    ],
+    "missionProfiles": [
+      {
+        "title": "New York to South Florida commutes",
+        "detail": "Frequent light, midsize, and heavy jet charters and empty leg checks between Teterboro and Opa Locka."
+      },
+      {
+        "title": "Bahamas & Caribbean island hops",
+        "detail": "Direct FBO customs clearance onward to Nassau, Exuma, St. Barths (via St. Maarten), and Anguilla."
+      },
+      {
+        "title": "Latin America & art-week movements",
+        "detail": "Long-range flights connecting Miami to Sao Paulo, Bogota, Mexico City, and Buenos Aires."
+      }
+    ],
+    "connectedRouteSlugs": ["new-york-to-miami", "new-york-to-los-angeles"],
+    "recommendedServiceSlugs": ["private-jets", "empty-legs", "yacht-resort-transfers", "pet-friendly-charter"],
+    "heroMediaId": "cabin-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Miami & South Florida Private Jet Charter Hub",
+      "description": "Coordinate private jet and Caribbean island charters via Miami-Opa Locka (KOPF), Fort Lauderdale Executive (KFXE), and Palm Beach (KPBI).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "los-angeles",
+    "slug": "los-angeles",
+    "city": "Los Angeles",
+    "country": "United States",
+    "region": "North America",
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "headline": "Entertainment, West Coast corporate, and transpacific aviation via Van Nuys.",
+    "summary": "Fly discreetly through Van Nuys (KVNY), Burbank (KBUR), or Santa Monica (KSMO) for studio tours, transcontinental business, and Hawaii or Asia departures.",
+    "citableOverview": "Los Angeles private aviation centers on Van Nuys Airport (KVNY), one of the world's busiest general aviation hubs, supported by Hollywood Burbank (KBUR), Santa Monica (KSMO), and Thermal (KTRM) for Palm Springs. Jayant Charter coordinates discreet entertainment-industry departures, coast-to-coast executive crossings, and transpacific heavy-jet missions out of Southern California.",
+    "airports": [
+      {
+        "name": "Van Nuys Airport",
+        "icao": "KVNY",
+        "iata": "VNY",
+        "role": "Primary LA entertainment & heavy-jet hub",
+        "fboNotes": "Multiple premier FBOs with private hangar boarding for maximum talent discretion."
+      },
+      {
+        "name": "Hollywood Burbank Airport",
+        "icao": "KBUR",
+        "iata": "BUR",
+        "role": "Studio & central-valley hub",
+        "fboNotes": "Immediate proximity to major film studios and Beverly Hills via Coldwater/Laurel canyons."
+      },
+      {
+        "name": "Los Angeles International (PS / Private FBO)",
+        "icao": "KLAX",
+        "iata": "LAX",
+        "role": "International widebody & cargo hub",
+        "fboNotes": "Full international customs and widebody group airliner/freighter capability."
+      }
+    ],
+    "regulatoryFramework": "FAA Part 135 & strict local noise-abatement programs",
+    "operationalNotes": [
+      "Van Nuys and Burbank enforce strict noise-abatement departure curfews for older stage aircraft.",
+      "Santa Monica Airport runway length restricts operations to light and select midsize jets.",
+      "Oscars, Coachella (KTRM), and Super Bowl weeks drive severe West Coast FBO ramp demand."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Coast-to-coast executive & studio travel",
+        "detail": "Non-stop super midsize and heavy sectors linking Van Nuys with Teterboro and Aspen."
+      },
+      {
+        "title": "Film production & concert tour charters",
+        "detail": "Discreet private hangar boarding and multi-city production crew airlift."
+      },
+      {
+        "title": "Transpacific & Hawaii crossings",
+        "detail": "Long-range heavy jets bridging California to Honolulu, Tokyo, and Sydney."
+      }
+    ],
+    "connectedRouteSlugs": ["new-york-to-los-angeles", "singapore-to-tokyo"],
+    "recommendedServiceSlugs": ["music-entertainment-tours", "private-jets", "ultra-long-range", "pet-friendly-charter"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Los Angeles Van Nuys Private Jet Charter Hub",
+      "description": "Book discreet private jets and tour charters via Van Nuys (KVNY), Burbank (KBUR), and LAX for entertainment, executive travel, and Pacific routes.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "riyadh",
+    "slug": "riyadh",
+    "city": "Riyadh",
+    "country": "Saudi Arabia",
+    "region": "Middle East",
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "headline": "Executive, ministerial, and mega-project aviation across Saudi Arabia.",
+    "summary": "Arrange private jets, Vision 2030 mega-project rotations, diplomatic delegations, and regional shuttles through King Khalid International Executive Terminal (OERK).",
+    "citableOverview": "Riyadh's King Khalid International Airport (OERK) serves as Saudi Arabia's primary executive and diplomatic private aviation gateway, anchored by dedicated Private Aviation Terminals handling sovereign, corporate, and Vision 2030 infrastructure traffic. Jayant Charter coordinates GACA overflight and landing permits with licensed operators for Gulf shuttles, international heavy jets, and remote project rotations to NEOM and Red Sea.",
+    "airports": [
+      {
+        "name": "King Khalid International Airport (Private Terminal)",
+        "icao": "OERK",
+        "iata": "RUH",
+        "role": "Primary capital executive & diplomatic hub",
+        "fboNotes": "Dedicated Private Aviation Terminal handling all head-of-state, corporate, and charter arrivals."
+      },
+      {
+        "name": "King Abdulaziz International (Jeddah)",
+        "icao": "OEJN",
+        "iata": "JED",
+        "role": "Western Coast & Red Sea / pilgrimage gateway",
+        "fboNotes": "Dedicated executive terminal supporting Red Sea project travel and pilgrimage group charters."
+      }
+    ],
+    "regulatoryFramework": "Saudi GACA landing & overflight permit regulations",
+    "operationalNotes": [
+      "Advance GACA landing permits and operator charter approvals are mandatory prior to dispatch.",
+      "High summer temperatures require careful takeoff performance planning on fully loaded jets.",
+      "Domestic project sectors link Riyadh cleanly with AlUla, NEOM Bay, and Red Sea International."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Riyadh-Dubai-London executive corridors",
+        "detail": "Frequent shuttle flights for sovereign wealth funds, infrastructure advisors, and energy executives."
+      },
+      {
+        "title": "Mega-project & energy site logistics",
+        "detail": "Coordinated group and private movements into Red Sea, AlUla, and industrial zones."
+      },
+      {
+        "title": "Diplomatic & summit delegations",
+        "detail": "Protocol-grade private terminal handling for ministerial and bilateral visits."
+      }
+    ],
+    "connectedRouteSlugs": ["dubai-to-riyadh", "london-to-dubai"],
+    "recommendedServiceSlugs": ["private-jets", "diplomatic-government", "oil-gas-mining", "group-charter"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Riyadh Private Jet & Charter Hub",
+      "description": "Arrange private jets, diplomatic delegations, and energy project charters via Riyadh (OERK) with full Saudi GACA permit coordination.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "delhi-ncr",
+    "slug": "delhi-ncr",
+    "city": "Delhi NCR",
+    "country": "India",
+    "region": "South Asia",
+    "lat": 28.6139,
+    "lng": 77.209,
+    "headline": "Northern India's premier general aviation and international charter gateway.",
+    "summary": "Fly out of Delhi IGI (VIDP) General Aviation Terminal for domestic executive returns, international long-range departures, diplomatic missions, and medical transfers.",
+    "citableOverview": "Indira Gandhi International Airport (VIDP) in New Delhi houses India's purpose-built General Aviation Terminal with dedicated private lounges, security screening, and customs counters for charter passengers. Jayant Charter coordinates DGCA-compliant domestic flights and international non-stop sectors from Delhi NCR to Mumbai, Rajasthan, Dubai, London, and Singapore alongside urgent medevac and helicopter links.",
+    "airports": [
+      {
+        "name": "Indira Gandhi International (GA Terminal)",
+        "icao": "VIDP",
+        "iata": "DEL",
+        "role": "Dedicated private aviation terminal",
+        "fboNotes": "Standalone GA lounge with rapid private security, customs, and direct tarmac transfers."
+      },
+      {
+        "name": "Hindon Airport",
+        "icao": "VIDX",
+        "iata": "HDO",
+        "role": "NCR regional civil reliever",
+        "fboNotes": "Selective civil slot availability subject to defense authority coordination."
+      }
+    ],
+    "regulatoryFramework": "Indian DGCA NSOP (domestic) & YA foreign charter permit rules",
+    "operationalNotes": [
+      "Winter dense fog (December-January) requires CAT-III capable crews or flexible morning departure windows.",
+      "Foreign-registered private jets cannot carry domestic passengers between two Indian cities (cabotage law); Indian NSOP operators handle domestic sectors.",
+      "Peak corporate and wedding weekends require advance VIDP GA parking slot requests."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Delhi-Mumbai same-day board returns",
+        "detail": "Early-morning executive departures with late-evening return flights timed to meetings."
+      },
+      {
+        "title": "International departures to London & Dubai",
+        "detail": "Non-stop heavy and ultra-long-range flights out of VIDP General Aviation Terminal."
+      },
+      {
+        "title": "Pilgrimage & regional helicopter circuits",
+        "detail": "Fixed-wing links to Dehradun or regional bases paired with approved rotorcraft flights."
+      }
+    ],
+    "connectedRouteSlugs": ["delhi-to-mumbai", "delhi-to-london", "mumbai-to-udaipur"],
+    "recommendedServiceSlugs": ["private-jets", "diplomatic-government", "bespoke-anything-missions", "air-ambulance"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Delhi NCR Private Jet & Charter Hub",
+      "description": "Coordinate private jets, group charters, medevac, and international departures through New Delhi IGI (VIDP) General Aviation Terminal.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "mumbai",
+    "slug": "mumbai",
+    "city": "Mumbai",
+    "country": "India",
+    "region": "South Asia",
+    "lat": 19.076,
+    "lng": 72.8777,
+    "headline": "India's financial capital private aviation hub at VABB General Aviation Terminal.",
+    "summary": "Coordinate executive jets, 22+ guest wedding charters to Udaipur and Goa, and international hops to Dubai, London, and Singapore from Mumbai CSIA.",
+    "citableOverview": "Chhatrapati Shivaji Maharaj International Airport (VABB) in Mumbai features a dedicated General Aviation Terminal serving India's financial, industrial, and entertainment leaders. With tight runway slot discipline and heavy seasonal movement toward Rajasthan and Goa, Jayant Charter plans Mumbai departures early with DGCA-licensed domestic NSOP and international charter carriers.",
+    "airports": [
+      {
+        "name": "Chhatrapati Shivaji Maharaj International (GA Terminal)",
+        "icao": "VABB",
+        "iata": "BOM",
+        "role": "Primary Mumbai corporate & VIP terminal",
+        "fboNotes": "Dedicated general aviation terminal with private customs and direct airside chauffeur access."
+      },
+      {
+        "name": "Juhu Aerodrome",
+        "icao": "VAJJ",
+        "iata": "BOM",
+        "role": "Dedicated helicopter & offshore hub",
+        "fboNotes": "India's primary rotorcraft base for offshore energy flights and regional helipad transfers."
+      }
+    ],
+    "regulatoryFramework": "Indian DGCA NSOP domestic rules & international YA clearances",
+    "operationalNotes": [
+      "VABB is one of the world's busiest single-runway-at-a-time hubs; general aviation slots and overnight parking are tightly controlled.",
+      "Monsoon season (June-September) requires careful weather alternates for coastal and helicopter sectors.",
+      "Wedding guest blocks (22 to 180+ passengers) require early slot coordination into Udaipur and Goa."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Mumbai-Dubai & Gulf executive hops",
+        "detail": "Short 3-hour private jet crossings connecting Bandra-Kurla executives to Dubai South."
+      },
+      {
+        "title": "Rajasthan & Goa wedding airlifts",
+        "detail": "Family private jets and full group guest charters departing together on celebration dates."
+      },
+      {
+        "title": "Offshore & Pune/Alibaug helicopter transfers",
+        "detail": "Daytime rotorcraft flights staging out of Juhu Aerodrome."
+      }
+    ],
+    "connectedRouteSlugs": ["delhi-to-mumbai", "dubai-to-mumbai", "mumbai-to-udaipur"],
+    "recommendedServiceSlugs": ["private-jets", "group-charter", "wedding-event-charter", "helicopters"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Mumbai Private Jet & Charter Hub",
+      "description": "Arrange private jets, 22+ guest wedding charters, and helicopters via Mumbai VABB General Aviation Terminal and Juhu Aerodrome.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "rajasthan-udaipur-jaipur",
+    "slug": "rajasthan-udaipur-jaipur",
+    "city": "Rajasthan",
+    "country": "India",
+    "region": "South Asia",
+    "lat": 24.5854,
+    "lng": 73.7125,
+    "headline": "Udaipur, Jaipur, and Jodhpur aviation for palace weddings and heritage retreats.",
+    "summary": "Coordinate private jets, large wedding guest charters, and venue-checked helicopter arrivals across Udaipur (VAUD), Jaipur (VIJP), and Jodhpur (VIJO).",
+    "citableOverview": "Rajasthan's palace destinations - Udaipur (VAUD), Jaipur (VIJP), and Jodhpur (VIJO) - see intense private and group charter demand throughout the October-to-March wedding and heritage travel season. Limited parking bays at Udaipur and strict heritage-property helicopter permissions require early planning. Jayant Charter scopes slot, parking, and palace-landing feasibility before quoting.",
+    "airports": [
+      {
+        "name": "Maharana Pratap Airport, Udaipur",
+        "icao": "VAUD",
+        "iata": "UDR",
+        "role": "Primary Lake-City palace wedding airport",
+        "fboNotes": "Popular private and group charter arrival point; limited apron parking bays during peak wedding dates."
+      },
+      {
+        "name": "Jaipur International Airport",
+        "icao": "VIJP",
+        "iata": "JAI",
+        "role": "24-hour customs & wide-apron hub",
+        "fboNotes": "Supports international customs arrivals and acts as an alternate parking base when Udaipur ramps are full."
+      },
+      {
+        "name": "Jodhpur Airport",
+        "icao": "VIJO",
+        "iata": "JDH",
+        "role": "Marwar & desert fort gateway",
+        "fboNotes": "Civil enclave operating alongside air force control; daytime civil slot permissions required."
+      }
+    ],
+    "regulatoryFramework": "Indian DGCA & Airports Authority / defense enclave permissions",
+    "operationalNotes": [
+      "Peak wedding weekends (November-February) frequently require aircraft to drop guests at Udaipur and reposition to Jaipur or Ahmedabad for parking.",
+      "Palace and fort helipads require local district magistrate, police, fire, and operator site clearances.",
+      "Jodhpur (VIJO) operates strict civil watch hours requiring advance slot clearance."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Wedding guest group charters (22 to 180+ pax)",
+        "detail": "Direct group departures from Mumbai, Delhi, or Bengaluru landing together for sangeet check-ins."
+      },
+      {
+        "title": "Venue-checked helicopter entries",
+        "detail": "Single or twin-engine transfers from airports to vetted palace lawns."
+      },
+      {
+        "title": "International arrival into Jaipur",
+        "detail": "Direct customs clearance for international guests continuing regionally."
+      }
+    ],
+    "connectedRouteSlugs": ["mumbai-to-udaipur", "delhi-to-mumbai"],
+    "recommendedServiceSlugs": ["wedding-event-charter", "group-charter", "helicopters", "private-jets"],
+    "heroMediaId": "helicopter-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Rajasthan (Udaipur, Jaipur, Jodhpur) Charter Hub",
+      "description": "Coordinate destination wedding guest charters, private jets, and helicopter arrivals into Udaipur (VAUD), Jaipur (VIJP), and Jodhpur (VIJO).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "goa",
+    "slug": "goa",
+    "city": "Goa",
+    "country": "India",
+    "region": "South Asia",
+    "lat": 15.2993,
+    "lng": 74.124,
+    "headline": "Coastal private jet and celebration aviation via Mopa (VOGA) and Dabolim (VOGO).",
+    "summary": "Fly directly into Goa's modern Manohar International Airport (VOGA) in North Goa or Dabolim (VOGO) in the south for family retreats, weddings, and coastal events.",
+    "citableOverview": "Goa now serves private aviation through two complementary gateways: North Goa's modern Manohar International Airport at Mopa (VOGA), offering dedicated general aviation aprons without naval slot curfews, and South Goa's Dabolim (VOGO), convenient to southern resorts within naval watch hours. Jayant Charter coordinates private jets, empty legs, and group arrivals into both airfields.",
+    "airports": [
+      {
+        "name": "Manohar International Airport, Mopa",
+        "icao": "VOGA",
+        "iata": "GOX",
+        "role": "Primary North Goa 24-hour GA hub",
+        "fboNotes": "Ample general aviation parking, customs clearance, and uninterrupted civil slot access."
+      },
+      {
+        "name": "Goa International Airport, Dabolim",
+        "icao": "VOGO",
+        "iata": "GOI",
+        "role": "South Goa coastal resort gateway",
+        "fboNotes": "Closer to South Goa resorts; morning naval closure windows apply daily."
+      }
+    ],
+    "regulatoryFramework": "Indian DGCA civil rules (VOGA) & naval enclave coordination (VOGO)",
+    "operationalNotes": [
+      "Mopa (VOGA) eliminates the morning runway closure that affects Dabolim (VOGO), making it preferred for flexible schedules.",
+      "December-January New Year peak creates intense parking demand across both Goa airports.",
+      "Monsoon winds (June-September) affect coastal resort helicopter visibility."
+    ],
+    "missionProfiles": [
+      {
+        "title": "North & South Goa family retreats",
+        "detail": "Direct weekend departures from Mumbai, Delhi, Bengaluru, and Hyderabad."
+      },
+      {
+        "title": "Coastal wedding & festival groups",
+        "detail": "Group airliners into Mopa paired with synchronized villa and resort shuttles."
+      },
+      {
+        "title": "International Dubai-to-Goa flights",
+        "detail": "Direct international charters landing through VOGA customs."
+      }
+    ],
+    "connectedRouteSlugs": ["mumbai-to-udaipur", "dubai-to-mumbai"],
+    "recommendedServiceSlugs": ["private-jets", "group-charter", "wedding-event-charter", "empty-legs"],
+    "heroMediaId": "cabin-editorial",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Goa (Mopa GOX & Dabolim GOI) Charter Hub",
+      "description": "Arrange private jets and group charters into North Goa Mopa (VOGA) and South Goa Dabolim (VOGO) for leisure retreats and coastal weddings.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "singapore",
+    "slug": "singapore",
+    "city": "Singapore",
+    "country": "Singapore",
+    "region": "Asia-Pacific",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "headline": "Southeast Asia's dedicated private aviation hub at Seletar (WSSL) and Changi.",
+    "summary": "Coordinate regional business jets, transpacific heavy flights, air ambulance staging, and AOG cargo through Seletar Aerospace Park (WSSL) and Changi CIP.",
+    "citableOverview": "Singapore anchors Southeast Asian private aviation through Seletar Airport (WSSL) - dedicated to business jets, regional turboprops, and maintenance - alongside Singapore Changi (WSSS) for widebody airliners, freighters, and ultra-long-range customs arrivals. Jayant Charter arranges CAAS-compliant flights out of Singapore for regional corporate boards, family offices, Formula 1 arrivals, and medical repatriations.",
+    "airports": [
+      {
+        "name": "Seletar Airport (JetQuay / Seletar Business Aviation)",
+        "icao": "WSSL",
+        "iata": "XSP",
+        "role": "Dedicated Southeast Asian business jet hub",
+        "fboNotes": "Private executive lounges, swift immigration, and MRO proximity for regional jets."
+      },
+      {
+        "name": "Singapore Changi Airport (JetQuay CIP)",
+        "icao": "WSSS",
+        "iata": "SIN",
+        "role": "Ultra-long-range, group & freighter hub",
+        "fboNotes": "24-hour widebody capacity, dedicated CIP terminal, and global AOG cargo facilities."
+      }
+    ],
+    "regulatoryFramework": "CAAS Singapore Civil Aviation permit framework",
+    "operationalNotes": [
+      "Seletar (WSSL) runway length (1,836 m) limits takeoff weight on heavily loaded ultra-long-range jets; Changi handles max-weight long-haul departures.",
+      "Singapore Grand Prix week creates high FBO slot demand across both WSSL and WSSS.",
+      "Advance CAAS operating permits are mandatory for commercial non-scheduled charters."
+    ],
+    "missionProfiles": [
+      {
+        "title": "ASEAN & North Asia corporate flights",
+        "detail": "Direct links connecting Singapore to Hong Kong, Jakarta, Bangkok, Tokyo, and Sydney."
+      },
+      {
+        "title": "Singapore medical evacuation staging",
+        "detail": "Tertiary hospital transfers into Mount Elizabeth or SGH via Seletar or Changi."
+      },
+      {
+        "title": "Electronics & marine AOG cargo",
+        "detail": "Urgent spare-parts airlift into Singapore's semiconductor and shipping hubs."
+      }
+    ],
+    "connectedRouteSlugs": ["singapore-to-tokyo", "singapore-to-hong-kong", "singapore-to-sydney"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "air-ambulance", "cargo-charter"],
+    "heroMediaId": "hawker-parked",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Singapore Private Jet & Air Charter Hub",
+      "description": "Coordinate private jets, regional charters, medevac, and cargo flights through Singapore Seletar (WSSL) and Changi (WSSS) VIP terminals.",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "tokyo",
+    "slug": "tokyo",
+    "city": "Tokyo",
+    "country": "Japan",
+    "region": "Asia-Pacific",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "headline": "Premier Business Aviation Terminals at Tokyo Haneda (RJTT) and Narita (RJAA).",
+    "summary": "Navigate Japanese JCAB landing permits and slot windows cleanly at Haneda and Narita for executive tours, alpine ski connections, and transpacific jets.",
+    "citableOverview": "Tokyo Haneda (RJTT) and Narita (RJAA) feature dedicated Premier Gate Business Aviation Terminals serving Japan's corporate and transpacific private traffic. Because Japan's JCAB enforces strict lead times for non-scheduled charter landing permits and Haneda limits business jet parking durations, Jayant Charter coordinates slot feasibility and Narita or Sapporo pairing well before departure.",
+    "airports": [
+      {
+        "name": "Tokyo Haneda Airport (Premier Gate)",
+        "icao": "RJTT",
+        "iata": "HND",
+        "role": "Close-in executive arrival gateway",
+        "fboNotes": "25 minutes from central Tokyo; strict slot allocation and limited extended parking."
+      },
+      {
+        "name": "Narita International Airport (Premier Gate)",
+        "icao": "RJAA",
+        "iata": "NRT",
+        "role": "Long-term parking, widebody & cargo hub",
+        "fboNotes": "Dedicated business aviation terminal with reliable extended parking and helicopter transfers to Tokyo."
+      }
+    ],
+    "regulatoryFramework": "Japan Civil Aviation Bureau (JCAB) landing permit rules",
+    "operationalNotes": [
+      "JCAB commercial charter permits typically require 3 to 10 business days of advance filing depending on operator history.",
+      "Haneda frequently requires aircraft to drop passengers and reposition to Narita or Nagoya for overnight parking.",
+      "Narita-to-central Tokyo helicopter shuttles reduce ground traffic transit to under 25 minutes."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Transpacific & East Asia executive travel",
+        "detail": "Non-stop sectors linking Tokyo with Singapore, Hong Kong, Los Angeles, and New York."
+      },
+      {
+        "title": "Hokkaido (Niseko) winter ski connections",
+        "detail": "Direct private flights into New Chitose (RJCC) paired with private resort transfers."
+      },
+      {
+        "title": "Semiconductor & industrial AOG freight",
+        "detail": "Time-critical manufacturing spares cleared rapidly via Narita cargo ramps."
+      }
+    ],
+    "connectedRouteSlugs": ["singapore-to-tokyo", "new-york-to-los-angeles"],
+    "recommendedServiceSlugs": ["ultra-long-range", "private-jets", "executive-roadshows", "helicopters"],
+    "heroMediaId": "hawker-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Tokyo (Haneda & Narita) Private Jet Charter Hub",
+      "description": "Arrange private jets, JCAB permit coordination, and Tokyo helicopter transfers through Haneda (RJTT) and Narita (RJAA).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "hong-kong",
+    "slug": "hong-kong",
+    "city": "Hong Kong",
+    "country": "Hong Kong SAR",
+    "region": "Asia-Pacific",
+    "lat": 22.3193,
+    "lng": 114.1694,
+    "headline": "North Asia corporate and banking hub at Hong Kong Business Aviation Centre (VHHH).",
+    "summary": "Coordinate private jets, Greater Bay Area executive shuttles, and long-haul departures through HKIA's dedicated Business Aviation Centre.",
+    "citableOverview": "Hong Kong International Airport (VHHH) hosts the dedicated Hong Kong Business Aviation Centre (HKBAC), providing standalone customs, immigration, and hangar services for corporate boards, family offices, and international visitors. Because VHHH enforces slot discipline and parking caps during major financial conferences, Jayant Charter coordinates slots and nearby Macau alternates in advance.",
+    "airports": [
+      {
+        "name": "Hong Kong International (HKBAC)",
+        "icao": "VHHH",
+        "iata": "HKG",
+        "role": "Primary North Asia VIP terminal",
+        "fboNotes": "Dedicated HKBAC terminal with private CIQ clearance and direct tarmac limousine access."
+      },
+      {
+        "name": "Macau International Airport",
+        "icao": "VMMC",
+        "iata": "MFM",
+        "role": "Greater Bay Area parking & resort hub",
+        "fboNotes": "Useful 24-hour FBO alternate when VHHH parking bays reach capacity."
+      }
+    ],
+    "regulatoryFramework": "Hong Kong CAD slot & landing permit coordination",
+    "operationalNotes": [
+      "HKBAC requires slot clearance and limits multi-day overnight parking during peak events.",
+      "Typhoon season (June-October) requires flexible scheduling and weather alternates.",
+      "Frequent pairing with Shenzhen, Shanghai, Tokyo, and Singapore executive flights."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Greater Bay Area & North Asia roadshows",
+        "detail": "Rapid executive hops connecting Hong Kong, Tokyo, Seoul, Singapore, and Taipei."
+      },
+      {
+        "title": "Intercontinental long-range departures",
+        "detail": "Direct ultra-long-range flights linking Hong Kong with London, Geneva, and New York."
+      },
+      {
+        "title": "Macau & regional yacht hospitality",
+        "detail": "Discreet private arrivals coordinated with coastal resort transfers."
+      }
+    ],
+    "connectedRouteSlugs": ["singapore-to-hong-kong", "singapore-to-tokyo"],
+    "recommendedServiceSlugs": ["private-jets", "executive-roadshows", "ultra-long-range", "cargo-charter"],
+    "heroMediaId": "falcon-hero",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Hong Kong HKBAC Private Jet Charter Hub",
+      "description": "Arrange private jets and corporate roadshows via Hong Kong Business Aviation Centre (VHHH) and Macau (VMMC).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  },
+  {
+    "id": "sydney",
+    "slug": "sydney",
+    "city": "Sydney",
+    "country": "Australia",
+    "region": "Oceania",
+    "lat": -33.8688,
+    "lng": 151.2093,
+    "headline": "Australia & Oceania corporate, FIFO mining, and long-range charter hub.",
+    "summary": "Coordinate executive jets, regional mining rotations, and sports charters through Sydney Kingsford Smith (YSSY) and Bankstown (YSBK).",
+    "citableOverview": "Sydney anchors Australian and South Pacific private aviation via Sydney Kingsford Smith Airport (YSSY) and Bankstown Airport (YSBK), linking corporate centers in Melbourne, Brisbane, and Perth with Singapore, Tokyo, and North America. With strict night curfews at Kingsford Smith (23:00 to 06:00), Jayant Charter plans curfew-compliant departures and secondary alternates upfront.",
+    "airports": [
+      {
+        "name": "Sydney Kingsford Smith Airport",
+        "icao": "YSSY",
+        "iata": "SYD",
+        "role": "Primary international & heavy-jet hub",
+        "fboNotes": "Dedicated VIP FBO terminals with international customs and Australian Border Force biosecurity."
+      },
+      {
+        "name": "Bankstown Airport",
+        "icao": "YSBK",
+        "iata": "BWU",
+        "role": "Curfew-free domestic & helicopter hub",
+        "fboNotes": "Supports domestic turboprops, helicopters, and light jets outside YSSY curfew hours."
+      }
+    ],
+    "regulatoryFramework": "Australian CASA charter rules & strict biosecurity compliance",
+    "operationalNotes": [
+      "Sydney (YSSY) enforces a strict 23:00-06:00 jet curfew; late-evening arrivals divert or stage via Bankstown/Brisbane.",
+      "Australia enforces strict international biosecurity and cabin disinsection rules on arriving charters.",
+      "Long transcontinental distances across Australia favor super midsize and heavy jets or specialized FIFO turboprops."
+    ],
+    "missionProfiles": [
+      {
+        "title": "Sydney-Singapore & Asia-Pacific links",
+        "detail": "Direct long-range business jets bridging Australia with Singapore, Hong Kong, and Tokyo."
+      },
+      {
+        "title": "FIFO mining & resource charters",
+        "detail": "Connecting Sydney or Perth engineering teams directly to remote mine airstrips."
+      },
+      {
+        "title": "Trans-Tasman & Great Barrier Reef trips",
+        "detail": "Private family and executive flights to Queenstown, Auckland, and Hamilton Island."
+      }
+    ],
+    "connectedRouteSlugs": ["singapore-to-sydney"],
+    "recommendedServiceSlugs": ["private-jets", "oil-gas-mining", "sports-team-charter", "ultra-long-range"],
+    "heroMediaId": "hawker-boarding",
+    "reviewedAt": "2026-11-29",
+    "seo": {
+      "title": "Sydney Private Jet & Charter Hub",
+      "description": "Coordinate private jets, resource rotations, and long-range charters through Sydney Kingsford Smith (YSSY) and Bankstown (YSBK).",
+      "ogImageId": "hawker-hero-og"
+    },
+    "status": "published"
+  }
+]

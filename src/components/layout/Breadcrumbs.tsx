@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getSiteUrl } from "@/lib/seo";
 
 export interface BreadcrumbItem {
   label: string;
@@ -11,7 +12,7 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items, surface = "dark" }: BreadcrumbsProps) {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
 
   const ld = {
     "@context": "https://schema.org",

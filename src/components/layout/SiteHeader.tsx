@@ -22,21 +22,59 @@ interface SiteHeaderProps {
   showInsights: boolean;
 }
 
-const SERVICE_LINKS = [
+const CORE_SERVICE_LINKS = [
   {
     href: "/services/private-jets",
     label: "Private jets",
-    detail: "Executive, family, and multi-stop journeys",
+    detail: "On-demand jets worldwide",
   },
   {
     href: "/services/group-charter",
     label: "Group charter",
-    detail: "Corporate teams and 22+ guest movements",
+    detail: "22 to 400+ guests together",
   },
   {
     href: "/services/helicopters",
     label: "Helicopters",
-    detail: "Wedding arrivals and airport-to-venue transfers",
+    detail: "Venue, yacht & alpine transfers",
+  },
+  {
+    href: "/services/ultra-long-range",
+    label: "Ultra-long-range",
+    detail: "Non-stop intercontinental cabins",
+  },
+  {
+    href: "/services/empty-legs",
+    label: "Empty legs",
+    detail: "Flexible repositioning flights",
+  },
+];
+
+const SPECIALIST_SERVICE_LINKS = [
+  {
+    href: "/services/air-ambulance",
+    label: "Air ambulance & medevac",
+    detail: "Bed-to-bed ICU transfers",
+  },
+  {
+    href: "/services/cargo-charter",
+    label: "Cargo, freight & AOG",
+    detail: "Time-critical global airlift",
+  },
+  {
+    href: "/services/diplomatic-government",
+    label: "Diplomatic & government",
+    detail: "Confidential state delegations",
+  },
+  {
+    href: "/services/wedding-event-charter",
+    label: "Weddings & private events",
+    detail: "Coordinated celebration airlift",
+  },
+  {
+    href: "/services/bespoke-anything-missions",
+    label: "Custom & special missions",
+    detail: "Any aircraft, anywhere on Earth",
   },
 ];
 
@@ -45,11 +83,13 @@ function RollLink({
   label,
   active,
   lightTheme,
+  className,
 }: {
   href: string;
   label: string;
   active: boolean;
   lightTheme: boolean;
+  className?: string;
 }) {
   return (
     <Link
@@ -62,7 +102,8 @@ function RollLink({
             : "text-[var(--jc-muted)] hover:text-[var(--jc-ink)]"
           : active
             ? "text-[var(--jc-ivory)]"
-            : "text-[var(--jc-ivory-soft)] hover:text-[var(--jc-ivory)]"
+            : "text-[var(--jc-ivory-soft)] hover:text-[var(--jc-ivory)]",
+        className
       )}
     >
       <span className="relative inline-flex h-[1.25em] overflow-hidden leading-[1.25]">
@@ -101,7 +142,7 @@ export function SiteHeader({
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Track scroll & active light/dark section beneath the header midpoint (Jesko initThemeChange parity)
+  // Track scroll & active light/dark section beneath the header midpoint
   useEffect(() => {
     const evaluateHeaderTheme = () => {
       setScrolled(window.scrollY > 40);
@@ -130,9 +171,13 @@ export function SiteHeader({
     };
 
     evaluateHeaderTheme();
+    const rafId = window.requestAnimationFrame(evaluateHeaderTheme);
+    const settleTimer = window.setTimeout(evaluateHeaderTheme, 120);
     window.addEventListener("scroll", evaluateHeaderTheme, { passive: true });
     window.addEventListener("resize", evaluateHeaderTheme, { passive: true });
     return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(settleTimer);
       window.removeEventListener("scroll", evaluateHeaderTheme);
       window.removeEventListener("resize", evaluateHeaderTheme);
     };
@@ -178,10 +223,10 @@ export function SiteHeader({
       )}
     >
       <div className="mx-auto grid h-[var(--header-height)] w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-[var(--gutter)] sm:gap-4">
-        {/* Left: Compact Jesko-proportioned navigation */}
+        {/* Left: Compact global navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           <div className="relative" ref={menuRef}>
             <button
@@ -214,34 +259,109 @@ export function SiteHeader({
               <div
                 id="services-desktop-menu"
                 data-surface="dark"
-                className="absolute left-0 top-full mt-2 w-[330px] rounded-[8px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)] p-2 text-[var(--jc-ivory)]"
+                className="absolute left-0 top-full mt-2 w-[610px] rounded-[10px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)] p-4 text-[var(--jc-ivory)] shadow-2xl"
               >
-                <ul className="m-0 list-none p-0">
-                  {SERVICE_LINKS.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          "block rounded-[6px] px-4 py-3 transition-colors duration-150",
-                          pathname === item.href
-                            ? "bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
-                            : "text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                        )}
-                      >
-                        <span className="block text-[14px] font-medium">
-                          {item.label}
-                        </span>
-                        <span className="mt-0.5 block text-[13px] text-[var(--jc-ivory-soft)]">
-                          {item.detail}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <p className="px-3 pb-2 m-0 text-[12px] font-medium text-[var(--jc-ivory-muted)]">
+                      Core &amp; Executive
+                    </p>
+                    <ul className="m-0 list-none p-0">
+                      {CORE_SERVICE_LINKS.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setServicesOpen(false)}
+                            className={cn(
+                              "block rounded-[6px] px-3 py-2 transition-colors duration-150",
+                              pathname === item.href
+                                ? "bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
+                                : "text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+                            )}
+                          >
+                            <span className="block text-[14px] font-medium">
+                              {item.label}
+                            </span>
+                            <span className="block text-[12.5px] text-[var(--jc-ivory-soft)]">
+                              {item.detail}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="px-3 pb-2 m-0 text-[12px] font-medium text-[var(--jc-ivory-muted)]">
+                      Mission-Critical &amp; Bespoke
+                    </p>
+                    <ul className="m-0 list-none p-0">
+                      {SPECIALIST_SERVICE_LINKS.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setServicesOpen(false)}
+                            className={cn(
+                              "block rounded-[6px] px-3 py-2 transition-colors duration-150",
+                              pathname === item.href
+                                ? "bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
+                                : "text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+                            )}
+                          >
+                            <span className="block text-[14px] font-medium">
+                              {item.label}
+                            </span>
+                            <span className="block text-[12.5px] text-[var(--jc-ivory-soft)]">
+                              {item.detail}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-4 border-t border-[var(--jc-line-dark)] px-3 pt-3 text-[13px]">
+                  <Link
+                    href="/services"
+                    onClick={() => setServicesOpen(false)}
+                    className="font-semibold text-[var(--jc-gold)] underline underline-offset-4 hover:text-[var(--jc-gold-hover)]"
+                  >
+                    View all 18 charter services
+                  </Link>
+                  <div className="flex items-center gap-4 text-[var(--jc-ivory-soft)]">
+                    <Link
+                      href="/destinations"
+                      onClick={() => setServicesOpen(false)}
+                      className="hover:text-[var(--jc-ivory)]"
+                    >
+                      18 global hubs
+                    </Link>
+                    <Link
+                      href="/routes"
+                      onClick={() => setServicesOpen(false)}
+                      className="hover:text-[var(--jc-ivory)]"
+                    >
+                      16 corridors
+                    </Link>
+                  </div>
+                </div>
               </div>
             )}
           </div>
 
+          <RollLink
+            href="/destinations"
+            label="Hubs"
+            active={pathname.startsWith("/destinations")}
+            lightTheme={lightTheme}
+          />
+          <RollLink
+            href="/routes"
+            label="Routes"
+            active={pathname.startsWith("/routes")}
+            lightTheme={lightTheme}
+          />
           <RollLink
             href="/aircraft"
             label="Aircraft"
@@ -253,6 +373,7 @@ export function SiteHeader({
             label="How it works"
             active={pathname === "/how-it-works"}
             lightTheme={lightTheme}
+            className="hidden xl:inline-flex"
           />
           <RollLink
             href="/about"
@@ -294,7 +415,7 @@ export function SiteHeader({
         </Link>
 
         {/* Right: Visitor local clock + Direct callback trigger + mobile menu */}
-        <div className="flex items-center justify-end gap-6">
+        <div className="flex items-center justify-end gap-5 xl:gap-6">
           {localClock.ready && localClock.headerText && (
             <span
               className={cn(
@@ -348,17 +469,21 @@ export function SiteHeader({
                 aria-label="Mobile navigation"
                 className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 sm:py-5"
               >
-                <p className="px-3 pb-1 text-[13px] text-[var(--jc-ivory-muted)]">
-                  Services
-                </p>
-                {SERVICE_LINKS.map((item) => (
+                <Link
+                  href="/services"
+                  className="flex min-h-12 items-center justify-between rounded-[6px] px-3 text-[16px] font-semibold text-[var(--jc-gold)] hover:bg-[var(--jc-teal)]"
+                >
+                  <span>All 18 charter services</span>
+                </Link>
+
+                {CORE_SERVICE_LINKS.slice(0, 3).map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     className="flex min-h-12 flex-col justify-center rounded-[6px] px-3 py-2 text-[var(--jc-ivory)] transition-colors hover:bg-[var(--jc-teal)]"
                   >
-                    <span className="text-[16px] font-medium">{item.label}</span>
-                    <span className="text-[13px] text-[var(--jc-ivory-soft)]">
+                    <span className="text-[15.5px] font-medium">{item.label}</span>
+                    <span className="text-[12.5px] text-[var(--jc-ivory-soft)]">
                       {item.detail}
                     </span>
                   </Link>
@@ -366,6 +491,18 @@ export function SiteHeader({
 
                 <div className="my-3 h-px bg-[var(--jc-line-dark)]" />
 
+                <Link
+                  href="/destinations"
+                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+                >
+                  Global aviation hubs
+                </Link>
+                <Link
+                  href="/routes"
+                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+                >
+                  Charter corridors
+                </Link>
                 <Link
                   href="/aircraft"
                   className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"

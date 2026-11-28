@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/content/repository";
+import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Role Disclosure",
   description:
     "Terms governing use of the Jayant Charter website, illustrative aircraft presentations, and intermediary charter inquiry disclosures.",
-  alternates: { canonical: "/terms" },
-};
+  canonicalPath: "/terms",
+  ogImage,
+});
 
 export default function TermsPage() {
   const settings = getSiteSettings();

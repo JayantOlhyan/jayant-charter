@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteSettings } from "@/content/repository";
+import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Notice",
   description:
     "How Jayant Charter collects, stores, and protects contact and itinerary information submitted through charter inquiries.",
-  alternates: { canonical: "/privacy" },
-};
+  canonicalPath: "/privacy",
+  ogImage,
+});
 
 export default function PrivacyPage() {
   const settings = getSiteSettings();

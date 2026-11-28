@@ -93,6 +93,7 @@ export function AircraftStudioViewer({
 
   const [configId, setConfigId] = useState<"flight" | "parked" | "boarding">("flight");
   const [activePresetId, setActivePresetId] = useState<string>("hero");
+  const activePresetIdRef = useRef<string>("hero");
   const [activeHotspotId, setActiveHotspotId] = useState<string | null>(null);
   const [viewerActivated, setViewerActivated] = useState<boolean>(false);
   const [status, setStatus] = useState<ViewerStatus>("poster");
@@ -257,21 +258,6 @@ export function AircraftStudioViewer({
     if (!mv) return;
 
     const token = ++requestSeqRef.current;
-    setStatus("loading");
-    loadStartRef.current = performance.now();
-    clearPendingTimeout();
-    timeoutRef.current = window.setTimeout(() => {
-      if (requestSeqRef.current !== token) return;
-      setStatus("timeout");
-      setStatusAnnouncement(
-        "Loading timed out after 10 seconds. High-resolution studio renders remain active."
-      );
-      trackSafeEvent({
-        name: "viewer_failed",
-        errorCode: "LOAD_TIMEOUT",
-        assetId: `${aircraft.id}-${activeConfig.id}`,
-      });
-    }, LOAD_TIMEOUT_MS);
 
     const onLoad = () => {
       if (requestSeqRef.current !== token) return;
@@ -290,7 +276,7 @@ export function AircraftStudioViewer({
 
       // Re-apply active preset camera safely
       const preset =
-        aircraft.cameraPresets.find((p) => p.id === activePresetId) ||
+        aircraft.cameraPresets.find((p) => p.id === activePresetIdRef.current) ||
         aircraft.cameraPresets[0];
       if (preset) {
         mv.cameraTarget = preset.target;
@@ -298,6 +284,28 @@ export function AircraftStudioViewer({
         mv.fieldOfView = preset.fieldOfView;
       }
     };
+
+    // Guard against re-entering loading state if the exact modelSrc is already loaded
+    if (mv.loaded && mv.getAttribute("src") === modelSrc) {
+      onLoad();
+      return;
+    }
+
+    setStatus("loading");
+    loadStartRef.current = performance.now();
+    clearPendingTimeout();
+    timeoutRef.current = window.setTimeout(() => {
+      if (requestSeqRef.current !== token) return;
+      setStatus("timeout");
+      setStatusAnnouncement(
+        "Loading timed out after 10 seconds. High-resolution studio renders remain active."
+      );
+      trackSafeEvent({
+        name: "viewer_failed",
+        errorCode: "LOAD_TIMEOUT",
+        assetId: `${aircraft.id}-${activeConfig.id}`,
+      });
+    }, LOAD_TIMEOUT_MS);
 
     const onError = () => {
       if (requestSeqRef.current !== token) return;
@@ -354,7 +362,6 @@ export function AircraftStudioViewer({
   }, [
     activeConfig.id,
     activeConfig.label,
-    activePresetId,
     aircraft.cameraPresets,
     aircraft.displayTitle,
     aircraft.id,
@@ -366,6 +373,7 @@ export function AircraftStudioViewer({
   const applyPreset = (presetId: string) => {
     const preset = aircraft.cameraPresets.find((p) => p.id === presetId);
     if (!preset) return;
+    activePresetIdRef.current = preset.id;
     setActivePresetId(preset.id);
     setAutoRotateEnabled(false);
 
@@ -396,6 +404,7 @@ export function AircraftStudioViewer({
     if (nextId === selectedAircraftId) return;
     setSelectedAircraftId(nextId);
     setConfigId("flight");
+    activePresetIdRef.current = "hero";
     setActivePresetId("hero");
     setActiveHotspotId(null);
     setAutoRotateEnabled(false);
@@ -405,6 +414,7 @@ export function AircraftStudioViewer({
   const handleSelectConfig = (nextConfigId: "flight" | "parked" | "boarding") => {
     if (nextConfigId === configId) return;
     setConfigId(nextConfigId);
+    activePresetIdRef.current = "hero";
     setActivePresetId("hero");
     setActiveHotspotId(null);
     trackSafeEvent({

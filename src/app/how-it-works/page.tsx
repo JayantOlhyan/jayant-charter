@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getFaqsByScope, getSiteSettings } from "@/content/repository";
+import { getFaqsByScope, getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
   title: "How It Works",
   description:
     "Step-by-step overview of how a charter inquiry moves from your first callback request with Jayant to feasibility review, quotation, and confirmation with a licensed operator.",
-  alternates: { canonical: "/how-it-works" },
-};
+  canonicalPath: "/how-it-works",
+  ogImage,
+});
 
 const STAGES = [
   {
@@ -45,7 +49,7 @@ export default function HowItWorksPage() {
 
   return (
     <div>
-      <section data-surface="dark" className="surface-dark py-16 md:py-24">
+      <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-16 md:py-24">
         <div className="jc-container">
           <Breadcrumbs
             surface="dark"

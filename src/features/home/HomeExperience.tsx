@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type {
   AircraftRecord,
   CaseStudyRecord,
-  ExampleScenario,
   FaqItem,
   MediaAsset,
   SceneRecord,
@@ -32,8 +31,6 @@ interface HomeExperienceProps {
   services: ServiceRecord[];
   aircraftList: AircraftRecord[];
   arrivalScene: SceneRecord;
-  hangarScene: SceneRecord;
-  scenarios: ExampleScenario[];
   faqs: FaqItem[];
   caseStudies: CaseStudyRecord[];
   testimonials: TestimonialRecord[];
@@ -81,6 +78,12 @@ export function HomeExperience({
   const privateJetsSvc = services.find((s) => s.slug === "private-jets");
   const groupSvc = services.find((s) => s.slug === "group-charter");
   const heliSvc = services.find((s) => s.slug === "helicopters");
+  const specialistServices = services.filter(
+    (s) =>
+      s.slug !== "private-jets" &&
+      s.slug !== "group-charter" &&
+      s.slug !== "helicopters"
+  );
 
   // Editorial curtain-wipe + gentle de-zoom reveal on service visual frames
   useEffect(() => {
@@ -354,6 +357,53 @@ export function HomeExperience({
                 </div>
               </article>
             )}
+          </div>
+
+          {/* Full-Spectrum Worldwide Aviation Capabilities (links to all 15 specialist landing pages + hubs) */}
+          <div className="mt-16 pt-12">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+                  Worldwide special missions
+                </p>
+                <h3 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+                  Every aviation requirement, anywhere on Earth.
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/services" className="jc-btn-teal">
+                  Explore all 18 services
+                </Link>
+                <Link href="/destinations" className="jc-btn-outline-dark">
+                  Global hubs
+                </Link>
+                <Link href="/routes" className="jc-btn-outline-dark">
+                  Charter routes
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {specialistServices.map((svc) => (
+                <Link
+                  key={svc.slug}
+                  href={`/services/${svc.slug}`}
+                  className="jc-editorial-card group flex flex-col justify-between border border-[var(--jc-line-light)] p-6 transition-colors hover:border-[var(--jc-teal)]"
+                >
+                  <div>
+                    <span className="block text-[12px] font-medium text-[var(--jc-muted)]">
+                      {svc.categoryLabel}
+                    </span>
+                    <span className="mt-1.5 block font-serif text-[21px] leading-snug text-[var(--jc-ink)] group-hover:text-[var(--jc-teal)]">
+                      {svc.title}
+                    </span>
+                    <p className="mt-2 mb-0 text-[14px] leading-relaxed text-[var(--jc-muted)]">
+                      {svc.shortSummary}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -26,7 +26,7 @@ export function SiteFooter({
       className="border-t border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] text-[var(--jc-ivory-soft)]"
     >
       <div className="jc-container py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.15fr)_minmax(0,0.9fr)]">
           <div>
             <Link
               href="/"
@@ -42,12 +42,20 @@ export function SiteFooter({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             <div>
               <h2 className="font-sans text-[14px] font-semibold text-[var(--jc-ivory)]">
-                Charter
+                Services
               </h2>
-              <ul className="mt-4 space-y-2.5 text-[14px]">
+              <ul className="mt-4 space-y-2 text-[14px]">
+                <li>
+                  <Link
+                    href="/services"
+                    className="inline-block py-1 font-medium text-[var(--jc-gold)] transition-colors hover:text-[var(--jc-gold-hover)]"
+                  >
+                    All 18 services
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/services/private-jets"
@@ -74,10 +82,18 @@ export function SiteFooter({
                 </li>
                 <li>
                   <Link
-                    href="/aircraft"
+                    href="/services/ultra-long-range"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Aircraft examples
+                    Ultra-long-range
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/empty-legs"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Empty legs
                   </Link>
                 </li>
               </ul>
@@ -85,9 +101,89 @@ export function SiteFooter({
 
             <div>
               <h2 className="font-sans text-[14px] font-semibold text-[var(--jc-ivory)]">
-                Desk
+                Specialist
               </h2>
-              <ul className="mt-4 space-y-2.5 text-[14px]">
+              <ul className="mt-4 space-y-2 text-[14px]">
+                <li>
+                  <Link
+                    href="/services/air-ambulance"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Air ambulance
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/cargo-charter"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Air cargo &amp; AOG
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/diplomatic-government"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Diplomatic
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/wedding-event-charter"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Weddings
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/pet-friendly-charter"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Pet-friendly
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/services/bespoke-anything-missions"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Custom missions
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-sans text-[14px] font-semibold text-[var(--jc-ivory)]">
+                Network &amp; Desk
+              </h2>
+              <ul className="mt-4 space-y-2 text-[14px]">
+                <li>
+                  <Link
+                    href="/destinations"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Global hubs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/routes"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Charter routes
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/aircraft"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Aircraft 3D
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/how-it-works"
@@ -109,7 +205,7 @@ export function SiteFooter({
                     href="/inquire"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Request a callback
+                    Inquiry Center
                   </Link>
                 </li>
                 {showCaseStudies && (
@@ -144,7 +240,10 @@ export function SiteFooter({
               Every inquiry begins through our online callback form so your trip details and contact permission stay recorded cleanly.
             </p>
             <div className="mt-5">
-              <Link href="/inquire" className="jc-btn-outline-light !min-h-[44px] !text-[14px]">
+              <Link
+                href="/inquire"
+                className="jc-btn-outline-light !min-h-[44px] !text-[14px]"
+              >
                 Start an inquiry
               </Link>
             </div>
@@ -187,7 +286,7 @@ export function SiteFooter({
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[var(--jc-line-dark)] pt-6 text-[13px] text-[var(--jc-ivory-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0">
-            2026 {settings.brandName}. Working public identity; flights operated by licensed carriers.
+            2026 {settings.brandName}. Working public identity; flights operated worldwide by licensed carriers.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">

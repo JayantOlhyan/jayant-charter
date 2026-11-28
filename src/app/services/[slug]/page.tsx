@@ -4,13 +4,23 @@ import { notFound } from "next/navigation";
 import {
   getAircraftById,
   getFaqsByIds,
+  getGlobalDestinationBySlug,
+  getGlobalRouteBySlug,
   getMediaAsset,
   getPublishedServices,
   getServiceBySlug,
 } from "@/content/repository";
-import type { AircraftRecord } from "@/content/schemas";
+import type {
+  AircraftRecord,
+  GlobalDestination,
+  GlobalRoute,
+  ServiceRecord,
+} from "@/content/schemas";
+import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
+import { buildInquireHref } from "@/lib/inquire-links";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -27,16 +37,13 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
   const og = getMediaAsset(service.seo.ogImageId);
-  return {
+  return buildPageMetadata({
     title: service.seo.title,
     description: service.seo.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: {
-      title: service.seo.title,
-      description: service.seo.description,
-      images: [{ url: og.path, width: og.width, height: og.height, alt: og.alt }],
-    },
-  };
+    canonicalPath: `/services/${service.slug}`,
+    ogImage: og,
+    noIndex: service.seo.noIndex,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
@@ -49,41 +56,70 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     .map((id) => getAircraftById(id))
     .filter((item): item is AircraftRecord => Boolean(item));
   const faqs = getFaqsByIds(service.faqIds);
-  const otherServices = getPublishedServices().filter((s) => s.slug !== service.slug);
+  const relatedServices = service.relatedServiceSlugs
+    .map((s) => getServiceBySlug(s))
+    .filter((item): item is ServiceRecord => Boolean(item));
+  const relatedDestinations = service.relatedDestinationSlugs
+    .map((d) => getGlobalDestinationBySlug(d))
+    .filter((item): item is GlobalDestination => Boolean(item));
+  const relatedRoutes = service.relatedRouteSlugs
+    .map((r) => getGlobalRouteBySlug(r))
+    .filter((item): item is GlobalRoute => Boolean(item));
 
   const isTransparentRender = heroMedia.type === "render";
+  const serviceLd = buildServiceJsonLd(service);
+
+  const inquiryPrefill = {
+    service: service.inquiryServiceKey,
+    topic: service.inquiryTopic,
+  };
+  const fallbackInquireHref = buildInquireHref(inquiryPrefill);
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
+      />
+
       {/* Hero */}
-      <section data-surface="dark" className="surface-dark py-16 md:py-24">
+      <section
+        data-nav-theme="dark"
+        data-surface="dark"
+        className="surface-dark py-16 md:py-24"
+      >
         <div className="jc-container">
           <Breadcrumbs
             surface="dark"
             items={[
               { label: "Home", href: "/" },
-              { label: "Services", href: "/#services" },
+              { label: "Services", href: "/services" },
               { label: service.title },
             ]}
           />
 
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
             <div>
-              <h1 className="jc-display-hero text-[var(--jc-ivory)]">
+              <p className="m-0 text-[13px] font-medium text-[var(--jc-gold)]">
+                {service.categoryLabel}
+              </p>
+              <h1 className="jc-display-hero mt-2 text-[var(--jc-ivory)]">
                 {service.headline}
               </h1>
               <p className="mt-6 max-w-[50ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
                 {service.summary}
               </p>
               <div className="mt-8 flex flex-wrap gap-3.5">
+                <InquiryTriggerButton
+                  label={service.ctaLabel}
+                  prefill={inquiryPrefill}
+                  variant="gold"
+                />
                 <Link
-                  href={`/inquire?service=${service.inquiryServiceKey}`}
-                  className="jc-btn-gold"
+                  href={fallbackInquireHref}
+                  className="jc-btn-outline-light"
                 >
-                  {service.ctaLabel}
-                </Link>
-                <Link href="/how-it-works" className="jc-btn-outline-light">
-                  How inquiries work
+                  Open full inquiry form
                 </Link>
               </div>
             </div>
@@ -121,13 +157,20 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      {/* Editorial overview & inquiry checklist */}
-      <section className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-28">
+      {/* GEO Executive Summary, Editorial Overview & Inquiry Checklist */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-28"
+      >
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <h2 className="jc-display-section text-[var(--jc-ink)]">
-              How {service.title.toLowerCase()} are arranged
+              How {service.title.toLowerCase()} are arranged worldwide
             </h2>
+            <p className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]">
+              {service.citableDefinition}
+            </p>
             <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-[var(--jc-muted)]">
               {service.editorialIntro.map((paragraph) => (
                 <p key={paragraph} className="m-0 max-w-[60ch]">
@@ -135,9 +178,25 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 </p>
               ))}
             </div>
+
+            <div className="mt-8 border-t border-[var(--jc-line-light)] pt-6">
+              <p className="m-0 text-[13px] font-semibold text-[var(--jc-ink)]">
+                Global operational coverage
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {service.globalRegions.map((region) => (
+                  <span
+                    key={region}
+                    className="rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 py-1.5 text-[13px] text-[var(--jc-ink)]"
+                  >
+                    {region}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <aside className="jc-editorial-card p-7 sm:p-9">
+          <aside className="jc-editorial-card h-fit p-7 sm:p-9">
             <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
               Helpful details to share
             </h3>
@@ -149,23 +208,84 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <div className="mt-7">
+            <div className="mt-7 space-y-3">
+              <InquiryTriggerButton
+                label="Request a callback"
+                prefill={inquiryPrefill}
+                variant="teal"
+                className="w-full"
+              />
               <Link
-                href={`/inquire?service=${service.inquiryServiceKey}`}
-                className="jc-btn-teal w-full"
+                href={fallbackInquireHref}
+                className="jc-btn-outline-dark w-full"
               >
-                Request a callback
+                Add full itinerary details
               </Link>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Use cases */}
-      <section className="surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-24">
+      {/* Aircraft Classes & Operational Verification Standards */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-24"
+      >
+        <div className="jc-container">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+            <div>
+              <h2 className="jc-display-section text-[var(--jc-ink)]">
+                Typical aircraft classes sourced
+              </h2>
+              <p className="mt-3 max-w-[56ch] text-[15px] text-[var(--jc-muted)]">
+                Categories below illustrate how licensed operators match airframes to this mission; exact tail assignment depends on route, payload, and date availability.
+              </p>
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                {service.typicalAircraftClasses.map((cls) => (
+                  <div
+                    key={cls.name}
+                    className="jc-editorial-card border border-[var(--jc-line-light)] p-6"
+                  >
+                    <h3 className="font-serif text-[22px] text-[var(--jc-ink)]">
+                      {cls.name}
+                    </h3>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
+                      {cls.role}
+                    </p>
+                    <p className="mt-4 mb-0 border-t border-[var(--jc-line-light)] pt-3 text-[13px] font-semibold text-[var(--jc-teal)] tabular-nums">
+                      Typical endurance: {cls.typicalRange}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="jc-display-section text-[var(--jc-ink)]">
+                Verification standards
+              </h2>
+              <ul className="mt-8 space-y-4 border-t border-[var(--jc-line-strong)] pt-6 text-[15.5px] leading-relaxed text-[var(--jc-ink)]">
+                {service.operationalStandards.map((std) => (
+                  <li key={std} className="border-b border-[var(--jc-line-light)] pb-4">
+                    {std}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Common Mission Scenarios */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-24"
+      >
         <div className="jc-container">
           <h2 className="jc-display-section text-[var(--jc-ink)]">
-            Common trip requirements
+            Common mission requirements
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {service.useCases.map((useCase, idx) => (
@@ -190,7 +310,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       {/* Relevant aircraft examples (poster cards only; omitted for group & helicopter per PRD) */}
       {relatedAircraft.length > 0 && (
-        <section className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-28">
+        <section
+          data-nav-theme="light"
+          data-surface="light"
+          className="surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-28"
+        >
           <div className="jc-container">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -226,7 +350,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-7">
                       <div>
-                        <p className="m-0 text-[13px] text-[var(--jc-muted)]">{ac.variant}</p>
+                        <p className="m-0 text-[13px] text-[var(--jc-muted)]">
+                          {ac.variant}
+                        </p>
                         <h3 className="mt-1.5 font-serif text-[28px] text-[var(--jc-ink)]">
                           {ac.displayTitle}
                         </h3>
@@ -234,16 +360,23 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                           {ac.summary}
                         </p>
                       </div>
-                      <div className="mt-6 flex flex-wrap gap-3 pt-4 border-t border-[var(--jc-line-light)]">
-                        <Link href={`/aircraft/${ac.slug}`} className="jc-btn-teal !min-h-[44px]">
+                      <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--jc-line-light)] pt-4">
+                        <Link
+                          href={`/aircraft/${ac.slug}`}
+                          className="jc-btn-teal !min-h-[44px]"
+                        >
                           Explore in 3D
                         </Link>
-                        <Link
-                          href={`/inquire?service=private-jet&aircraft=${ac.id}`}
-                          className="jc-btn-outline-dark !min-h-[44px]"
-                        >
-                          Ask about this model
-                        </Link>
+                        <InquiryTriggerButton
+                          label="Ask about this model"
+                          prefill={{
+                            service: "private-jet",
+                            aircraftId: ac.id,
+                            topic: service.inquiryTopic,
+                          }}
+                          variant="outline-dark"
+                          className="!min-h-[44px]"
+                        />
                       </div>
                     </div>
                   </article>
@@ -254,8 +387,76 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </section>
       )}
 
+      {/* Connected Global Hubs & Charter Corridors */}
+      {(relatedDestinations.length > 0 || relatedRoutes.length > 0) && (
+        <section
+          data-nav-theme="light"
+          data-surface="light"
+          className="surface-ivory border-b border-[var(--jc-line-light)] py-16 md:py-24"
+        >
+          <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-2">
+            {relatedDestinations.length > 0 && (
+              <div>
+                <h2 className="font-serif text-[28px] text-[var(--jc-ink)]">
+                  Key aviation hubs for this service
+                </h2>
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {relatedDestinations.map((dest) => (
+                    <Link
+                      key={dest.slug}
+                      href={`/destinations/${dest.slug}`}
+                      className="jc-editorial-card border border-[var(--jc-line-light)] p-5 transition-colors hover:border-[var(--jc-teal)]"
+                    >
+                      <span className="block text-[12.5px] text-[var(--jc-muted)]">
+                        {dest.country}
+                      </span>
+                      <span className="mt-1 block font-serif text-[22px] text-[var(--jc-ink)]">
+                        {dest.city}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {relatedRoutes.length > 0 && (
+              <div>
+                <h2 className="font-serif text-[28px] text-[var(--jc-ink)]">
+                  Popular global corridors
+                </h2>
+                <div className="mt-6 space-y-3">
+                  {relatedRoutes.map((rt) => (
+                    <Link
+                      key={rt.slug}
+                      href={`/routes/${rt.slug}`}
+                      className="flex items-center justify-between gap-4 rounded-[14px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] px-5 py-4 transition-colors hover:border-[var(--jc-teal)]"
+                    >
+                      <div>
+                        <span className="block font-serif text-[20px] text-[var(--jc-ink)]">
+                          {rt.originCity} to {rt.destinationCity}
+                        </span>
+                        <span className="block text-[13px] text-[var(--jc-muted)] tabular-nums">
+                          {rt.originCode} / {rt.destinationCode} ({rt.indicativeFlightTime})
+                        </span>
+                      </div>
+                      <span className="text-[13px] font-semibold text-[var(--jc-teal)]">
+                        Guide
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Availability qualifier + Service FAQs */}
-      <section className="surface-ivory py-20 md:py-28">
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory py-20 md:py-28"
+      >
         <div className="jc-container">
           <div className="mb-16 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-6 py-5 text-[15px] leading-relaxed text-[var(--jc-ink)]">
             <strong className="font-semibold">Availability and operational review: </strong>
@@ -271,10 +472,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className="mt-20 flex flex-col justify-between gap-6 border-t border-[var(--jc-line-light)] pt-12 md:flex-row md:items-center">
             <div>
               <h2 className="font-serif text-[30px] text-[var(--jc-ink)]">
-                Explore other charter services
+                Explore related charter services
               </h2>
               <div className="mt-3 flex flex-wrap gap-6 text-[15px]">
-                {otherServices.map((other) => (
+                {relatedServices.map((other) => (
                   <Link
                     key={other.slug}
                     href={`/services/${other.slug}`}
@@ -283,14 +484,19 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     {other.title}
                   </Link>
                 ))}
+                <Link
+                  href="/services"
+                  className="font-semibold text-[var(--jc-ink)] underline underline-offset-4"
+                >
+                  All 18 services
+                </Link>
               </div>
             </div>
-            <Link
-              href={`/inquire?service=${service.inquiryServiceKey}`}
-              className="jc-btn-teal"
-            >
-              {service.ctaLabel}
-            </Link>
+            <InquiryTriggerButton
+              label={service.ctaLabel}
+              prefill={inquiryPrefill}
+              variant="teal"
+            />
           </div>
         </div>
       </section>

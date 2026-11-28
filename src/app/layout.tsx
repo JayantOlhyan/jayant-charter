@@ -5,9 +5,11 @@ import "./globals.css";
 import {
   getMediaAsset,
   getPublishedAircraft,
+  getPublishedServices,
   getPublicNavigationVisibility,
   getSiteSettings,
 } from "@/content/repository";
+import { buildOrganizationAndWebsiteJsonLd, getSiteUrl } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScrollProvider } from "@/features/scroll/SmoothScrollProvider";
@@ -42,7 +44,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 const settings = getSiteSettings();
 const defaultOg = getMediaAsset(settings.defaultSeo.ogImageId);
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -86,14 +88,9 @@ export default function RootLayout({
 }>) {
   const navVisibility = getPublicNavigationVisibility();
   const aircraftList = getPublishedAircraft();
+  const servicesList = getPublishedServices();
 
-  const organizationLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: settings.brandName,
-    description: settings.descriptor,
-    url: siteUrl,
-  };
+  const organizationLd = buildOrganizationAndWebsiteJsonLd(settings, servicesList);
 
   return (
     <html

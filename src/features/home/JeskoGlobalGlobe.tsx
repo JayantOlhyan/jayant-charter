@@ -14,29 +14,39 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 const CORRIDOR_CITIES = [
-  { name: "Delhi NCR", lat: 28.6139, lng: 77.209 },
-  { name: "Mumbai", lat: 19.076, lng: 72.8777 },
-  { name: "Rajasthan", lat: 24.5854, lng: 73.7125 },
-  { name: "Goa", lat: 15.2993, lng: 74.124 },
-  { name: "London", lat: 51.5072, lng: -0.1276 },
-  { name: "Geneva", lat: 46.2044, lng: 6.1432 },
-  { name: "Singapore", lat: 1.3521, lng: 103.8198 },
-  { name: "Zurich", lat: 47.3769, lng: 8.5417 },
-  { name: "New York", lat: 40.7128, lng: -74.006 },
-  { name: "Tokyo", lat: 35.6762, lng: 139.6503 },
+  { name: "London", slug: "london", lat: 51.5072, lng: -0.1276 },
+  { name: "New York", slug: "new-york", lat: 40.7128, lng: -74.006 },
+  { name: "Dubai", slug: "dubai", lat: 25.2048, lng: 55.2708 },
+  { name: "Geneva", slug: "geneva", lat: 46.2044, lng: 6.1432 },
+  { name: "Delhi NCR", slug: "delhi-ncr", lat: 28.6139, lng: 77.209 },
+  { name: "Mumbai", slug: "mumbai", lat: 19.076, lng: 72.8777 },
+  { name: "Singapore", slug: "singapore", lat: 1.3521, lng: 103.8198 },
+  { name: "Tokyo", slug: "tokyo", lat: 35.6762, lng: 139.6503 },
+  { name: "Paris", slug: "paris", lat: 48.8566, lng: 2.3522 },
+  { name: "Zurich", slug: "zurich", lat: 47.3769, lng: 8.5417 },
+  { name: "Miami", slug: "miami", lat: 25.7617, lng: -80.1918 },
+  { name: "Los Angeles", slug: "los-angeles", lat: 34.0522, lng: -118.2437 },
+  { name: "Riyadh", slug: "riyadh", lat: 24.7136, lng: 46.6753 },
+  { name: "Hong Kong", slug: "hong-kong", lat: 22.3193, lng: 114.1694 },
+  { name: "Sydney", slug: "sydney", lat: -33.8688, lng: 151.2093 },
+  { name: "Nice & Monaco", slug: "nice-monaco", lat: 43.7102, lng: 7.262 },
+  { name: "Rajasthan", slug: "rajasthan-udaipur-jaipur", lat: 24.5854, lng: 73.7125 },
+  { name: "Goa", slug: "goa", lat: 15.2993, lng: 74.124 },
 ];
 
 const FLIGHT_ARCS = [
-  { startLat: 28.6139, startLng: 77.209, endLat: 19.076, endLng: 72.8777 },
-  { startLat: 28.6139, startLng: 77.209, endLat: 24.5854, endLng: 73.7125 },
-  { startLat: 19.076, startLng: 72.8777, endLat: 15.2993, endLng: 74.124 },
+  { startLat: 40.7128, startLng: -74.006, endLat: 51.5072, endLng: -0.1276 },
+  { startLat: 51.5072, startLng: -0.1276, endLat: 25.2048, endLng: 55.2708 },
+  { startLat: 51.5072, startLng: -0.1276, endLat: 46.2044, endLng: 6.1432 },
+  { startLat: 25.2048, startLng: 55.2708, endLat: 19.076, endLng: 72.8777 },
   { startLat: 28.6139, startLng: 77.209, endLat: 51.5072, endLng: -0.1276 },
-  { startLat: 19.076, startLng: 72.8777, endLat: 46.2044, endLng: 6.1432 },
-  { startLat: 19.076, startLng: 72.8777, endLat: 1.3521, endLng: 103.8198 },
   { startLat: 28.6139, startLng: 77.209, endLat: 1.3521, endLng: 103.8198 },
-  { startLat: 51.5072, startLng: -0.1276, endLat: 40.7128, endLng: -74.006 },
-  { startLat: 46.2044, startLng: 6.1432, endLat: 47.3769, endLng: 8.5417 },
   { startLat: 1.3521, startLng: 103.8198, endLat: 35.6762, endLng: 139.6503 },
+  { startLat: 1.3521, startLng: 103.8198, endLat: -33.8688, endLng: 151.2093 },
+  { startLat: 40.7128, startLng: -74.006, endLat: 25.7617, endLng: -80.1918 },
+  { startLat: 40.7128, startLng: -74.006, endLat: 34.0522, endLng: -118.2437 },
+  { startLat: 25.2048, startLng: 55.2708, endLat: 46.2044, endLng: 6.1432 },
+  { startLat: 48.8566, startLng: 2.3522, endLat: 43.7102, endLng: 7.262 },
 ];
 
 /**
@@ -60,11 +70,16 @@ export function JeskoGlobalGlobe() {
   } | null>(null);
 
   const [activeCityIdx, setActiveCityIdx] = useState(0);
+  const activeCityRef = useRef(CORRIDOR_CITIES[0]);
   const [wheelPaused, setWheelPaused] = useState(false);
   const [globeInView, setGlobeInView] = useState(false);
   const [globeReady, setGlobeReady] = useState(false);
 
   const activeCity = CORRIDOR_CITIES[activeCityIdx];
+
+  useEffect(() => {
+    activeCityRef.current = activeCity;
+  }, [activeCity]);
 
   const formatCoord = (lat: number, lng: number) => {
     const ns = lat >= 0 ? "N" : "S";
@@ -90,14 +105,17 @@ export function JeskoGlobalGlobe() {
     setWheelPaused(true);
     setActiveCityIdx(idx);
     const target = CORRIDOR_CITIES[idx];
-    if (target && globeInstanceRef.current) {
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      globeInstanceRef.current.pointOfView(
-        { lat: target.lat, lng: target.lng, altitude: 1.95 },
-        prefersReduced ? 0 : 950
-      );
+    if (target) {
+      activeCityRef.current = target;
+      if (globeInstanceRef.current) {
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        globeInstanceRef.current.pointOfView(
+          { lat: target.lat, lng: target.lng, altitude: 1.95 },
+          prefersReduced ? 0 : 950
+        );
+      }
     }
   };
 
@@ -191,8 +209,12 @@ export function JeskoGlobalGlobe() {
           mat.needsUpdate = true;
         }
 
-        // Center initial camera over India / Eurasia / International corridors & retain handle for city fly-to
-        globe.pointOfView({ lat: 24, lng: 76, altitude: 2.15 }, 0);
+        // Center initial camera on any selected city (or default global view) & retain handle for city fly-to
+        const initialCity = activeCityRef.current;
+        globe.pointOfView(
+          { lat: initialCity.lat, lng: initialCity.lng, altitude: 2.1 },
+          0
+        );
         globeInstanceRef.current = globe;
 
         const controls = globe.controls() as {
@@ -319,6 +341,23 @@ export function JeskoGlobalGlobe() {
             <p className="mt-2.5 m-0 text-[12px] font-medium text-[var(--jc-gold)] tabular-nums">
               {activeCity.name} / {formatCoord(activeCity.lat, activeCity.lng)}
             </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-[12.5px] lg:justify-end">
+              <Link
+                href={`/destinations/${activeCity.slug}`}
+                className="text-[var(--jc-ivory-soft)] underline underline-offset-4 hover:text-[var(--jc-ivory)]"
+              >
+                Explore {activeCity.name} hub
+              </Link>
+              {wheelPaused && (
+                <button
+                  type="button"
+                  onClick={() => setWheelPaused(false)}
+                  className="text-[var(--jc-gold)] underline underline-offset-4 cursor-pointer"
+                >
+                  Resume wheel
+                </button>
+              )}
+            </div>
           </div>
 
           <div
@@ -435,22 +474,22 @@ export function JeskoGlobalGlobe() {
             </p>
             <div className="mt-5 flex flex-wrap gap-5 border-t border-[var(--jc-line-dark)] pt-4 text-[14px] text-[var(--jc-ivory-soft)] lg:justify-end">
               <Link
-                href="/services/private-jets"
+                href="/services"
                 className="transition-colors hover:text-[var(--jc-ivory)]"
               >
-                Private jets
+                All 18 services
               </Link>
               <Link
-                href="/services/group-charter"
+                href="/destinations"
                 className="transition-colors hover:text-[var(--jc-ivory)]"
               >
-                Group charter
+                Global hubs
               </Link>
               <Link
-                href="/services/helicopters"
+                href="/routes"
                 className="transition-colors hover:text-[var(--jc-ivory)]"
               >
-                Helicopters
+                Charter routes
               </Link>
               <Link
                 href="/inquire"

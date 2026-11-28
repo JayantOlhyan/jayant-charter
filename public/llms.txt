@@ -1,0 +1,36 @@
+# Jayant Charter
+> Founder-led global private aviation inquiry desk arranging private jets, group airliners, helicopters, air ambulance, cargo, diplomatic, and custom aircraft charters worldwide through licensed operating air carriers.
+
+## Service Role & Operating Principles
+- Jayant Charter receives every inquiry directly and verifies route, runway, slot, permit, and payload feasibility before written options are issued.
+- Flights are quoted, contracted, and operated worldwide by licensed air carriers identified clearly before confirmation.
+- Aircraft displayed on the site (Hawker 4000, Dassault Falcon 2000 Classic) are illustrative exterior studies, never an owned fleet claim.
+
+## Core Hubs & Directories
+- [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, and global corridor globe
+- [All 18 Charter Services](/services): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services
+- [18 Global Aviation Hubs](/destinations): Major private jet airports, FBO guidance, and regional charter hubs across Europe, Middle East, North America, South Asia, and Asia-Pacific
+- [16 Flagship Charter Corridors](/routes): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides
+- [Interactive 3D Aircraft Showroom](/aircraft): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies
+- [How It Works](/how-it-works): 5-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow
+- [Inquiry Center](/inquire): Direct callback and itinerary intake
+
+## Worldwide Charter Services (18 Disciplines)
+- [Private Jets Worldwide](/services/private-jets)
+- [Group & Airliner Charter](/services/group-charter)
+- [Helicopter Charter & Venue Transfers](/services/helicopters)
+- [Corporate & Financial Roadshows](/services/executive-roadshows)
+- [Empty Leg & Repositioning Flights](/services/empty-legs)
+- [Ultra-Long-Range Intercontinental Charter](/services/ultra-long-range)
+- [Air Ambulance & Medical Evacuation](/services/air-ambulance)
+- [Air Cargo, Heavy Freight & AOG Charter](/services/cargo-charter)
+- [Diplomatic & Government Charter](/services/diplomatic-government)
+- [Emergency Evacuation & Humanitarian Airlift](/services/emergency-evacuation)
+- [Energy, Oil & Gas & Crew Rotation](/services/oil-gas-mining)
+- [ACMI & Wet-Lease Sub-Charter](/services/acmi-wet-lease)
+- [Destination Wedding & Private Event Aviation](/services/wedding-event-charter)
+- [Sports Team & League Charter](/services/sports-team-charter)
+- [Music Tours & Film Production Aviation](/services/music-entertainment-tours)
+- [Pet-Friendly Private Jet Charter](/services/pet-friendly-charter)
+- [Superyacht, Island & Alpine Heli Transfers](/services/yacht-resort-transfers)
+- [Custom & Special-Mission Aviation](/services/bespoke-anything-missions)

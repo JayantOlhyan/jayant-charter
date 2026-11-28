@@ -1,50 +1,74 @@
 [
   {
     "id": "custom-route",
-    "question": "Can you arrange a custom or multi-stop route?",
-    "answer": "Yes. Share any origin, destination, or multi-stop itinerary. Our current relationship focus centers on Delhi NCR, Mumbai, Rajasthan, and Goa, while custom domestic and international routes are checked for feasibility before quoting.",
-    "scopes": ["home", "private-jets", "group-charter", "how-it-works"]
+    "question": "Can you arrange a custom or multi-stop route anywhere in the world?",
+    "answer": "Yes. Share any origin, destination, or multi-stop itinerary across North America, Europe, the Middle East, South Asia, Asia-Pacific, or beyond. Custom regional and intercontinental routes are checked for runway, permit, and aircraft feasibility before quoting.",
+    "scopes": ["home", "private-jets", "group-charter", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "bespoke-anything-missions"]
   },
   {
     "id": "minimum-info",
     "question": "What information do I need before requesting a callback?",
-    "answer": "Only your name, a reachable phone number with country code, and permission for Jayant to contact you. If you already have your route, travel window, passenger count, or venue, include them so feasibility checks can begin sooner.",
-    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works"]
+    "answer": "Only your name, a reachable phone number with country code, and permission for Jayant to contact you. If you already have your route, travel window, passenger count, cargo dimensions, or venue, include them so feasibility checks can begin sooner.",
+    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works", "air-ambulance", "emergency-evacuation", "acmi-wet-lease", "bespoke-anything-missions"]
   },
   {
     "id": "choose-aircraft",
     "question": "Can I request a specific aircraft model?",
-    "answer": "You can attach an aircraft preference to your inquiry. The Hawker 4000 and Falcon 2000 Classic presented on this website are illustrative exterior examples; actual aircraft availability and tail suitability for your dates are confirmed in your quote.",
-    "scopes": ["home", "private-jets", "how-it-works"]
+    "answer": "You can attach an aircraft preference to your inquiry. The Hawker 4000 and Falcon 2000 Classic presented on this website are illustrative exterior examples; actual aircraft availability and tail suitability across any jet, airliner, freighter, or helicopter category are confirmed in your written quote.",
+    "scopes": ["home", "private-jets", "how-it-works", "executive-roadshows", "ultra-long-range", "music-entertainment-tours"]
   },
   {
     "id": "who-contacts",
     "question": "Who follows up after I submit an inquiry?",
     "answer": "Jayant receives your inquiry directly and makes the first contact to clarify the trip. Your details are shared onward with the aviation sourcing team or an operating party only after you confirm permission for your specific trip.",
-    "scopes": ["home", "how-it-works"]
+    "scopes": ["home", "how-it-works", "diplomatic-government", "bespoke-anything-missions"]
   },
   {
     "id": "availability-confirmed",
     "question": "Does submitting this form reserve an aircraft?",
     "answer": "No. Submitting the form records your inquiry so feasibility can be checked. Availability, aircraft selection, pricing, and the licensed operating carrier are confirmed separately in your quote and booking contract.",
-    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works"]
+    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "air-ambulance", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "yacht-resort-transfers", "bespoke-anything-missions"]
   },
   {
     "id": "group-capacity",
     "question": "Can you check options for 22 or more passengers on one aircraft?",
-    "answer": "Yes. Enter your full guest count in the inquiry form (there is no cap at 22). The aviation team checks appropriate group aircraft availability, baggage volume, and airport slots for your exact dates.",
-    "scopes": ["group-charter"]
+    "answer": "Yes. Enter your full guest count in the inquiry form (from 22 guests up to 400+ on commercial airliners). The aviation team checks appropriate group aircraft availability, baggage volume, and airport slots for your exact dates.",
+    "scopes": ["group-charter", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter"]
   },
   {
     "id": "helicopter-landing",
-    "question": "Are hotel or wedding venue helipads automatically approved?",
-    "answer": "No. Every off-airport landing requires operator verification of venue dimensions, local aviation and ground permissions, daytime operating windows, and weather conditions before confirmation.",
-    "scopes": ["helicopters"]
+    "question": "Are hotel, yacht, or wedding venue helipads automatically approved?",
+    "answer": "No. Every off-airport, mountain, or yacht landing requires operator verification of site dimensions, local aviation and ground permissions, daytime operating windows, and weather conditions before confirmation.",
+    "scopes": ["helicopters", "wedding-event-charter", "yacht-resort-transfers"]
   },
   {
     "id": "helicopter-engine",
     "question": "Can I ask for a single-engine or twin-engine helicopter?",
-    "answer": "Yes. You can select No preference, Single-engine, or Twin-engine in the inquiry form. It is recorded as a planning preference and checked against regional operator availability and mission requirements.",
-    "scopes": ["helicopters"]
+    "answer": "Yes. You can select No preference, Single-engine, or Twin-engine in the inquiry form. It is recorded as a planning preference and checked against regional operator availability, overwater or alpine rules, and mission requirements.",
+    "scopes": ["helicopters", "yacht-resort-transfers"]
+  },
+  {
+    "id": "medevac-coordination",
+    "question": "What happens during an urgent air ambulance or medical evacuation inquiry?",
+    "answer": "Share the origin and destination hospital cities and your direct phone number without uploading sensitive medical files online. Jayant connects promptly with accredited aeromedical operators whose flight medical directors review fit-to-fly readiness and coordinate ICU equipment and ground ambulances.",
+    "scopes": ["air-ambulance"]
+  },
+  {
+    "id": "cargo-requirements",
+    "question": "What details speed up an air cargo or AOG freight charter quote?",
+    "answer": "Include the origin and destination cities, total gross weight, exact dimensions (length, width, height) of the largest crate, whether hazardous or temperature-controlled handling applies, and your required uplift deadline.",
+    "scopes": ["cargo-charter"]
+  },
+  {
+    "id": "empty-leg-rules",
+    "question": "How do empty leg flights differ from a regular private jet charter?",
+    "answer": "Empty legs are repositioning flights tied to another client's confirmed itinerary, so departure times or routing can shift if the primary trip changes. We verify active positioning schedules and clarify whether a leg is firm or contingent before you decide.",
+    "scopes": ["empty-legs"]
+  },
+  {
+    "id": "pet-travel-rules",
+    "question": "Can large dogs fly in the cabin on international private jet charters?",
+    "answer": "On operator-approved pet-friendly aircraft, dogs and cats ride inside the passenger cabin beside you rather than in cargo holds. We verify both aircraft-owner pet approval and country-specific animal entry FBOs such as UK DEFRA-approved ports before quoting.",
+    "scopes": ["pet-friendly-charter"]
   }
 ]

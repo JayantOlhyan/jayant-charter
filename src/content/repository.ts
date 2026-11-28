@@ -10,6 +10,8 @@ import testimonialsRaw from "@content/testimonials.json";
 import editorialRaw from "@content/editorial.json";
 import campaignsRaw from "@content/campaigns.json";
 import scenesRaw from "@content/scenes.json";
+import destinationsRaw from "@content/destinations.json";
+import routesRaw from "@content/routes.json";
 
 import {
   AircraftSchema,
@@ -19,6 +21,8 @@ import {
   EditorialEntrySchema,
   ExampleScenarioSchema,
   FaqItemSchema,
+  GlobalDestinationSchema,
+  GlobalRouteSchema,
   MediaAssetSchema,
   SceneSchema,
   ServiceSchema,
@@ -30,6 +34,8 @@ import {
   type EditorialEntry,
   type ExampleScenario,
   type FaqItem,
+  type GlobalDestination,
+  type GlobalRoute,
   type MediaAsset,
   type SceneRecord,
   type ServiceRecord,
@@ -50,6 +56,10 @@ const testimonialsList: TestimonialRecord[] = z.array(TestimonialSchema).parse(t
 const editorialList: EditorialEntry[] = z.array(EditorialEntrySchema).parse(editorialRaw);
 const campaignsList: CampaignPage[] = z.array(CampaignPageSchema).parse(campaignsRaw);
 const scenesList: SceneRecord[] = z.array(SceneSchema).parse(scenesRaw);
+const globalDestinationsList: GlobalDestination[] = z
+  .array(GlobalDestinationSchema)
+  .parse(destinationsRaw);
+const globalRoutesList: GlobalRoute[] = z.array(GlobalRouteSchema).parse(routesRaw);
 
 const mediaById = new Map<string, MediaAsset>(mediaList.map((m) => [m.id, m]));
 const faqById = new Map<string, FaqItem>(faqsList.map((f) => [f.id, f]));
@@ -139,6 +149,22 @@ export function getPublishedDestinations(): EditorialEntry[] {
 
 export function getDestinationBySlug(slug: string): EditorialEntry | undefined {
   return getPublishedDestinations().find((e) => e.slug === slug);
+}
+
+export function getPublishedGlobalDestinations(): GlobalDestination[] {
+  return globalDestinationsList.filter((d) => d.status === "published");
+}
+
+export function getGlobalDestinationBySlug(slug: string): GlobalDestination | undefined {
+  return getPublishedGlobalDestinations().find((d) => d.slug === slug);
+}
+
+export function getPublishedGlobalRoutes(): GlobalRoute[] {
+  return globalRoutesList.filter((r) => r.status === "published");
+}
+
+export function getGlobalRouteBySlug(slug: string): GlobalRoute | undefined {
+  return getPublishedGlobalRoutes().find((r) => r.slug === slug);
 }
 
 export function getPublishedCampaigns(): CampaignPage[] {

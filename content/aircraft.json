@@ -242,7 +242,7 @@
     ],
     "featuredOrder": 1,
     "seo": {
-      "title": "Hawker 4000 Aircraft Example | Jayant Charter",
+      "title": "Hawker 4000 Aircraft Example",
       "description": "Explore our illustrative 3D Hawker 4000 exterior model in flight, parked, and boarding configurations, then request a callback for your itinerary.",
       "ogImageId": "hawker-hero-og"
     },
@@ -447,7 +447,7 @@
     ],
     "featuredOrder": 2,
     "seo": {
-      "title": "Dassault Falcon 2000 Classic Aircraft Example | Jayant Charter",
+      "title": "Dassault Falcon 2000 Classic Aircraft Example",
       "description": "Inspect our illustrative 3D Dassault Falcon 2000 Classic exterior model in flight and parked configurations, then request a callback for your trip.",
       "ogImageId": "hawker-hero-og"
     },

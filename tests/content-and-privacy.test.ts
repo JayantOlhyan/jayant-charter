@@ -5,6 +5,8 @@ import {
   getAircraftBySlug,
   getPublishedAircraft,
   getPublishedCaseStudies,
+  getPublishedGlobalDestinations,
+  getPublishedGlobalRoutes,
   getPublishedServices,
   getPublicNavigationVisibility,
   getSceneById,
@@ -59,8 +61,25 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
       expect(raw).not.toMatch(/\bour fleet\b/i);
       expect(raw).not.toMatch(/30\s*minutes/i);
     }
-    expect(getPublishedServices()).toHaveLength(3);
+    const services = getPublishedServices();
+    const destinations = getPublishedGlobalDestinations();
+    const routes = getPublishedGlobalRoutes();
+
+    expect(services).toHaveLength(18);
+    expect(destinations).toHaveLength(18);
+    expect(routes).toHaveLength(16);
     expect(getPublishedAircraft()).toHaveLength(2);
+
+    for (const svc of services) {
+      expect(svc.seo.title).not.toMatch(/\|\s*Jayant Charter\s*$/i);
+    }
+    for (const dest of destinations) {
+      expect(dest.airports.length).toBeGreaterThan(0);
+      expect(dest.seo.title).not.toMatch(/\|\s*Jayant Charter\s*$/i);
+    }
+    for (const rt of routes) {
+      expect(rt.seo.title).not.toMatch(/\|\s*Jayant Charter\s*$/i);
+    }
   });
 
   it("Validates reusable 3D scene records, broadside profile keyframes, and lighting modes", () => {

@@ -9,18 +9,22 @@ import {
 import type { MediaAsset } from "@/content/schemas";
 import { AircraftStudioViewer } from "@/features/aircraft/AircraftStudioViewer";
 import { ConfigurationCompareSlider } from "@/features/aircraft/ConfigurationCompareSlider";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Explore Aircraft Examples in 3D",
   description:
     "Explore interactive 3D exterior models of the Hawker 4000 and original Dassault Falcon 2000 Classic across studio lighting modes, compare ramp stances, and request a callback.",
-  alternates: { canonical: "/aircraft" },
-};
+  canonicalPath: "/aircraft",
+  ogImage,
+});
 
 export default function AircraftIndexPage() {
   const settings = getSiteSettings();
   const aircraftList = getPublishedAircraft();
-  const hangarScene = getSceneById("hangar-studio-explorer")!;
+  const hangarScene = getSceneById("hangar-studio-explorer");
 
   const mediaIds = new Set<string>([
     "hawker-hero",

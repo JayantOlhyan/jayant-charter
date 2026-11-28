@@ -65,6 +65,8 @@ export function JeskoPlanformBlueprint({
   const [shouldMount3D, setShouldMount3D] = useState(false);
   const [live3DReady, setLive3DReady] = useState(false);
   const [manualView, setManualView] = useState<"auto" | "exterior" | "blueprint">("auto");
+  const manualViewRef = useRef<"auto" | "exterior" | "blueprint">("auto");
+  const latestProgressRef = useRef<number>(0);
 
   const flightConfig =
     aircraft.configurations.find((c) => c.id === "flight") ||
@@ -133,9 +135,9 @@ export function JeskoPlanformBlueprint({
     };
   }, [shouldMount3D, stageInView]);
 
-  // Apply manual Exterior / Blueprint override cleanly when toggled
+  // Apply manual Exterior / Blueprint override cleanly when toggled (and restore current scroll wipe on "auto")
   useEffect(() => {
-    if (manualView === "auto") return;
+    manualViewRef.current = manualView;
     const ext = exteriorLayerRef.current;
     const bp = blueprintLayerRef.current;
     if (!ext || !bp) return;
@@ -143,10 +145,20 @@ export function JeskoPlanformBlueprint({
       ext.style.clipPath = "inset(0 0 100% 0)";
       bp.style.clipPath = "inset(0% 0 0 0)";
       if (scanBeamRef.current) scanBeamRef.current.style.opacity = "0";
-    } else {
+    } else if (manualView === "exterior") {
       ext.style.clipPath = "inset(0 0 0% 0)";
       bp.style.clipPath = "inset(100% 0 0 0)";
       if (scanBeamRef.current) scanBeamRef.current.style.opacity = "0";
+    } else {
+      const wipeRatio = smoothstep(0.66, 0.94, latestProgressRef.current);
+      const wipePct = wipeRatio * 100;
+      ext.style.clipPath = `inset(0 0 ${wipePct.toFixed(1)}% 0)`;
+      bp.style.clipPath = `inset(${(100 - wipePct).toFixed(1)}% 0 0 0)`;
+      if (scanBeamRef.current) {
+        const beamActive = wipeRatio > 0.02 && wipeRatio < 0.98;
+        scanBeamRef.current.style.opacity = beamActive ? "1" : "0";
+        scanBeamRef.current.style.top = `${(100 - wipePct).toFixed(1)}%`;
+      }
     }
   }, [manualView]);
 
@@ -164,6 +176,7 @@ export function JeskoPlanformBlueprint({
         scrub: 0.6,
         onUpdate: (self) => {
           const p = clamp01(self.progress);
+          latestProgressRef.current = p;
 
           // 1. Overhead aircraft scales from monumental nose entry (1.15) -> poised inspection (0.86)
           if (jetContainerRef.current) {
@@ -196,7 +209,7 @@ export function JeskoPlanformBlueprint({
           }
 
           // 3. X-Ray Blueprint Wipe (0.66 -> 0.94): morphs live exterior top-to-bottom into CAD blueprint with traveling scan hairline!
-          if (manualView === "auto" && exteriorLayerRef.current && blueprintLayerRef.current) {
+          if (manualViewRef.current === "auto" && exteriorLayerRef.current && blueprintLayerRef.current) {
             const wipeRatio = smoothstep(0.66, 0.94, p);
             const wipePct = wipeRatio * 100;
             exteriorLayerRef.current.style.clipPath = `inset(0 0 ${wipePct.toFixed(1)}% 0)`;
@@ -212,7 +225,7 @@ export function JeskoPlanformBlueprint({
     }, track);
 
     return () => ctx.revert();
-  }, [manualView, usePinned]);
+  }, [usePinned]);
 
   // =========================================================================
   // DESKTOP PINNED OVERHEAD FLY-THROUGH & X-RAY BLUEPRINT WIPE
