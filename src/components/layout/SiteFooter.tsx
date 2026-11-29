@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { ReplayIntroButton } from "@/components/brand/ReplayIntroButton";
 import type { SiteSettings } from "@/content/schemas";
 
 interface SiteFooterProps {
@@ -30,9 +32,14 @@ export function SiteFooter({
           <div>
             <Link
               href="/"
-              className="jc-brand-mark text-[24px] leading-none text-[var(--jc-ivory)]"
+              aria-label={`${settings.brandName} - Home`}
+              className="inline-block transition-opacity duration-200 hover:opacity-90"
             >
-              {settings.brandMarkFirst} {settings.brandMarkSecond}
+              <BrandLogo
+                variant="primary"
+                tone="on-dark"
+                className="h-[68px] w-auto sm:h-[78px]"
+              />
             </Link>
             <p className="mt-5 max-w-[48ch] text-[15px] leading-relaxed text-[var(--jc-ivory-soft)]">
               {settings.roleDisclosure}
@@ -289,6 +296,7 @@ export function SiteFooter({
             2026 {settings.brandName}. Working public identity; flights operated worldwide by licensed carriers.
           </p>
           <div className="flex items-center gap-6">
+            <ReplayIntroButton />
             <Link href="/privacy" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">
               Privacy
             </Link>

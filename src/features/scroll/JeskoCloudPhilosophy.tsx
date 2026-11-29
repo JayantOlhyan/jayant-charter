@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Compass } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import type { MediaAsset } from "@/content/schemas";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -190,9 +190,14 @@ export function JeskoCloudPhilosophy({
           <div className="flex items-start gap-4 pt-1 sm:pt-2">
             <span
               aria-hidden="true"
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
+              className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-brand-navy)]/85 p-2"
             >
-              <Compass className="size-5" />
+              <BrandLogo
+                variant="monogram"
+                tone="on-dark"
+                decorative
+                className="h-full w-full"
+              />
             </span>
             <div>
               <p className="jc-brand-mark jc-sky-legible m-0 text-[16px] text-[var(--jc-ivory)]">

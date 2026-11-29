@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { InquirePageClient } from "@/features/inquiry/InquirePageClient";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -50,6 +51,12 @@ export default function InquirePage() {
 
           <aside className="space-y-6">
             <div className="jc-editorial-card p-7 sm:p-8">
+              <BrandLogo
+                variant="monogram"
+                tone="on-light"
+                decorative
+                className="mb-4 h-[28px] w-auto"
+              />
               <h2 className="font-serif text-[24px] text-[var(--jc-ink)]">
                 What happens next
               </h2>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import {
   Sheet,
   SheetContent,
@@ -402,16 +403,33 @@ export function SiteHeader({
 
         <div className="lg:hidden" />
 
-        {/* Center: Sculpted luxury Cinzel Jayant Charter wordmark */}
+        {/* Center: Official Jayant Charter horizontal brand logo with flicker-free dark/light crossfade */}
         <Link
           href="/"
           data-header-logo="true"
-          className={cn(
-            "jc-brand-mark justify-self-center text-[15.5px] leading-none whitespace-nowrap transition-colors duration-300 min-[375px]:text-[18px] sm:text-[21px]",
-            lightTheme ? "text-[var(--jc-ink)]" : "text-[var(--jc-ivory)]"
-          )}
+          aria-label={`${settings.brandName} - Home`}
+          className="relative inline-grid justify-self-center items-center py-1 transition-opacity duration-200 hover:opacity-90"
         >
-          {settings.brandMarkFirst} {settings.brandMarkSecond}
+          <BrandLogo
+            variant="horizontal"
+            tone="on-dark"
+            priority
+            decorative
+            className={cn(
+              "col-start-1 row-start-1 h-[17px] w-auto transition-opacity duration-300 min-[375px]:h-[20px] sm:h-[23px] lg:h-[22px] xl:h-[25px] 2xl:h-[27px]",
+              lightTheme ? "opacity-0" : "opacity-100"
+            )}
+          />
+          <BrandLogo
+            variant="horizontal"
+            tone="on-light"
+            priority
+            decorative
+            className={cn(
+              "col-start-1 row-start-1 h-[17px] w-auto transition-opacity duration-300 min-[375px]:h-[20px] sm:h-[23px] lg:h-[22px] xl:h-[25px] 2xl:h-[27px]",
+              lightTheme ? "opacity-100" : "opacity-0"
+            )}
+          />
         </Link>
 
         {/* Right: Visitor local clock + Direct callback trigger + mobile menu */}
@@ -460,8 +478,14 @@ export function SiteHeader({
               className="w-[min(88vw,360px)] border-l border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] text-[var(--jc-ivory)]"
             >
               <SheetHeader className="border-b border-[var(--jc-line-dark)] px-6 py-5 text-left">
-                <SheetTitle className="jc-brand-mark text-[20px] font-semibold text-[var(--jc-ivory)]">
-                  {settings.brandMarkFirst} {settings.brandMarkSecond}
+                <SheetTitle className="flex items-center">
+                  <BrandLogo
+                    variant="horizontal"
+                    tone="on-dark"
+                    decorative
+                    className="h-[20px] w-auto"
+                  />
+                  <span className="sr-only">{settings.brandName}</span>
                 </SheetTitle>
               </SheetHeader>
 

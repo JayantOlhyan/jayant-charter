@@ -11,6 +11,7 @@ import {
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { Plane, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import type { AircraftRecord, SiteSettings } from "@/content/schemas";
 import { ProgressiveInquiryForm } from "@/features/inquiry/ProgressiveInquiryForm";
 import type { InquiryPrefillOptions, ServicePref } from "@/lib/inquire-links";
@@ -421,9 +422,12 @@ export function CallbackDrawerProvider({
 
             <div className="jc-drawer-header mb-4 flex items-start justify-between gap-4 border-b border-[var(--jc-line-light)] pb-3.5 sm:mb-5 sm:gap-6 sm:pb-4">
               <div>
-                <p className="jc-brand-mark m-0 text-[11px] text-[var(--jc-gold-muted)] sm:text-[12px]">
-                  {settings.brandName}
-                </p>
+                <BrandLogo
+                  variant="horizontal"
+                  tone="on-light"
+                  decorative
+                  className="mb-1.5 h-[18px] w-auto sm:h-[20px]"
+                />
                 <h2
                   id="callback-drawer-title"
                   className="jc-display-title mt-1 m-0 text-[var(--jc-ink)] sm:mt-1.5"

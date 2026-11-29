@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 interface NotFoundFlightProps {
   blueprintPath: string;
@@ -62,6 +63,12 @@ export function NotFoundFlight({
 
       <div className="jc-container relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(240px,360px)_minmax(0,1fr)]">
         <div>
+          <BrandLogo
+            variant="monogram"
+            tone="on-light"
+            decorative
+            className="mb-4 h-[30px] w-auto"
+          />
           <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)] tabular-nums">
             Flight path 404
           </p>

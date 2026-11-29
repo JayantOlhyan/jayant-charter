@@ -90,7 +90,9 @@ export function buildOrganizationAndWebsiteJsonLd(
         url: siteUrl,
         logo: {
           "@type": "ImageObject",
-          url: `${siteUrl}/icon.svg`,
+          url: `${siteUrl}/brand/icon-512.png`,
+          width: 512,
+          height: 512,
         },
         image: og,
         description: settings.descriptor,

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import type { MediaAsset } from "@/content/schemas";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,6 +39,7 @@ export function JeskoOpeningHero({
 }: JeskoOpeningHeroProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
+  const introLogoRef = useRef<HTMLDivElement>(null);
   const leftScaleRef = useRef<HTMLDivElement>(null);
   const rightScaleRef = useRef<HTMLDivElement>(null);
   const flReadoutRef = useRef<HTMLSpanElement>(null);
@@ -74,26 +76,25 @@ export function JeskoOpeningHero({
     return () => window.removeEventListener("resize", syncViewport);
   }, []);
 
-  // Deterministic Altimeter Climb (0.58s) -> Photographic Pleated Shade Pull-Up (finishes cleanly by ~1.4s on all devices)
+  // Deterministic Navy Brand Intro + Altimeter Climb (0 -> FL410) -> Photographic Pleated Shade Pull-Up
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
     const shadeEl = shadeRef.current;
     const dimEl = cabinDimRef.current;
 
-    if (prefersReduced) {
-      if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
-      if (dimEl) gsap.set(dimEl, { opacity: 0 });
-      return;
-    }
+    let rafId: number | null = null;
+    let preTl: gsap.core.Timeline | null = null;
+    let shadeTl: gsap.core.Timeline | null = null;
 
-    let alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem("jc_altimeter_seen") === "1";
-    } catch {
-      alreadySeen = false;
-    }
+    const cleanupTimelines = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      preTl?.kill();
+      preTl = null;
+      shadeTl?.kill();
+      shadeTl = null;
+    };
 
     const startShadeTimeline = (delaySec: number) => {
       const tl = gsap.timeline({ delay: delaySec });
@@ -129,67 +130,136 @@ export function JeskoOpeningHero({
       return tl;
     };
 
-    if (alreadySeen) {
-      const tl = startShadeTimeline(0.12);
-      return () => {
-        tl.kill();
-      };
-    }
+    const runIntroSequence = (isManualReplay = false) => {
+      cleanupTimelines();
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-    setShowAltimeter(true);
-    try {
-      window.sessionStorage.setItem("jc_altimeter_seen", "1");
-    } catch {
-      // ignore private-mode storage errors
-    }
+      if (prefersReduced && !isManualReplay) {
+        setShowAltimeter(false);
+        if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
+        if (dimEl) gsap.set(dimEl, { opacity: 0 });
+        return;
+      }
 
-    let preTl: gsap.core.Timeline | null = null;
-    const shadeTl = startShadeTimeline(0.46);
+      setShowAltimeter(true);
+      try {
+        window.sessionStorage.setItem("jc_intro_seen", "1");
+      } catch {
+        // ignore private-mode storage errors
+      }
 
-    const rafId = window.requestAnimationFrame(() => {
-      const altimeterObj = { fl: 0 };
-      preTl = gsap.timeline({
-        onComplete: () => {
-          setShowAltimeter(false);
-        },
-      });
+      if (prefersReduced && isManualReplay) {
+        if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
+        if (dimEl) gsap.set(dimEl, { opacity: 0 });
+        rafId = window.requestAnimationFrame(() => {
+          if (introLogoRef.current) {
+            gsap.set(introLogoRef.current, { opacity: 1, y: 0 });
+          }
+          if (flReadoutRef.current) {
+            flReadoutRef.current.textContent = "FL410";
+          }
+          preTl = gsap.timeline({
+            onComplete: () => setShowAltimeter(false),
+          });
+          if (preloaderRef.current) {
+            preTl.fromTo(
+              preloaderRef.current,
+              { opacity: 1 },
+              { opacity: 0, duration: 0.35, ease: "power2.out" },
+              0.9
+            );
+          }
+        });
+        return;
+      }
 
-      if (leftScaleRef.current && rightScaleRef.current) {
-        preTl.fromTo(
-          [leftScaleRef.current, rightScaleRef.current],
-          { yPercent: -52 },
-          { yPercent: 0, duration: 0.62, ease: "power3.inOut" },
+      shadeTl = startShadeTimeline(1.32);
+
+      rafId = window.requestAnimationFrame(() => {
+        const altimeterObj = { fl: 0 };
+        preTl = gsap.timeline({
+          onComplete: () => {
+            setShowAltimeter(false);
+          },
+        });
+
+        if (introLogoRef.current) {
+          preTl.fromTo(
+            introLogoRef.current,
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" },
+            0
+          );
+        }
+
+        if (leftScaleRef.current && rightScaleRef.current) {
+          preTl.fromTo(
+            [leftScaleRef.current, rightScaleRef.current],
+            { yPercent: -52 },
+            { yPercent: 0, duration: 1.05, ease: "power3.inOut" },
+            0
+          );
+        }
+
+        preTl.to(
+          altimeterObj,
+          {
+            fl: 410,
+            duration: 1.05,
+            ease: "power2.inOut",
+            onUpdate: () => {
+              if (flReadoutRef.current) {
+                const v = Math.round(altimeterObj.fl);
+                flReadoutRef.current.textContent = `FL${String(v).padStart(3, "0")}`;
+              }
+            },
+          },
           0
         );
+
+        if (preloaderRef.current) {
+          preTl.fromTo(
+            preloaderRef.current,
+            { opacity: 1 },
+            { opacity: 0, duration: 0.48, ease: "power2.inOut" },
+            1.4
+          );
+        }
+      });
+    };
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
+      if (dimEl) gsap.set(dimEl, { opacity: 0 });
+    } else {
+      let alreadySeen = false;
+      try {
+        alreadySeen = window.sessionStorage.getItem("jc_intro_seen") === "1";
+      } catch {
+        alreadySeen = false;
       }
-      preTl.to(
-        altimeterObj,
-        {
-          fl: 410,
-          duration: 0.62,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (flReadoutRef.current) {
-              const v = Math.round(altimeterObj.fl);
-              flReadoutRef.current.textContent = `FL${String(v).padStart(3, "0")}`;
-            }
-          },
-        },
-        0
-      );
-      if (preloaderRef.current) {
-        preTl.to(
-          preloaderRef.current,
-          { opacity: 0, duration: 0.32, ease: "power2.out" },
-          0.54
-        );
+
+      if (alreadySeen) {
+        shadeTl = startShadeTimeline(0.12);
+      } else {
+        runIntroSequence(false);
       }
-    });
+    }
+
+    const handleReplay = () => {
+      runIntroSequence(true);
+    };
+    window.addEventListener("jc:replay-intro", handleReplay);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      preTl?.kill();
-      shadeTl.kill();
+      window.removeEventListener("jc:replay-intro", handleReplay);
+      cleanupTimelines();
     };
   }, []);
 
@@ -358,14 +428,14 @@ export function JeskoOpeningHero({
           : "relative min-h-[100svh] overflow-hidden bg-[var(--jc-cabin-wall)] text-[var(--jc-ivory)]"
       }
     >
-      {/* Symmetric Aviation Altimeter Preloader (~0.6s once per session, non-blocking) */}
+      {/* Midnight-Navy Brand Intro + Aviation Altimeter Climb (once per session or via Replay intro) */}
       {showAltimeter && (
         <div
           ref={preloaderRef}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[var(--z-modal)] flex items-center justify-between bg-[var(--jc-teal-deep)] px-6 text-[var(--jc-ivory)] sm:px-10 md:px-16"
+          className="jc-intro-stage pointer-events-none fixed inset-0 z-[var(--z-preloader)] flex items-center justify-between px-6 text-[var(--jc-ivory)] sm:px-10 md:px-16"
         >
-          <div className="jc-altimeter-mask relative hidden h-[60vh] w-20 overflow-hidden sm:block md:w-24">
+          <div className="jc-altimeter-mask relative hidden h-[60vh] w-20 overflow-hidden opacity-55 sm:block md:w-24">
             <div
               ref={leftScaleRef}
               className="flex flex-col gap-10 py-6 text-[11px] font-medium text-[var(--jc-ivory-muted)] tabular-nums"
@@ -380,22 +450,26 @@ export function JeskoOpeningHero({
             <span className="absolute left-0 top-1/2 -translate-y-1/2 border-y-[4px] border-l-[6px] border-y-transparent border-l-[var(--jc-gold)]" />
           </div>
 
-          <div className="mx-auto text-center">
-            <p className="jc-brand-mark m-0 text-[22px] text-[var(--jc-ivory)] sm:text-[28px]">
-              {brandName}
-            </p>
-            <p className="mt-2 mb-0 text-[12px] text-[var(--jc-ivory-muted)]">
-              Private charter arranged around your itinerary
-            </p>
+          <div
+            ref={introLogoRef}
+            className="mx-auto flex flex-col items-center text-center will-change-transform"
+          >
+            <BrandLogo
+              variant="primary"
+              tone="on-dark"
+              priority
+              alt={brandName}
+              className="h-auto max-h-[38svh] w-[min(78vw,520px)]"
+            />
             <span
               ref={flReadoutRef}
-              className="mt-4 inline-block text-[13px] font-semibold text-[var(--jc-gold)] tabular-nums"
+              className="mt-5 inline-block text-[12px] font-semibold tracking-[0.18em] text-[var(--jc-gold)] tabular-nums"
             >
               FL000
             </span>
           </div>
 
-          <div className="jc-altimeter-mask relative hidden h-[60vh] w-20 overflow-hidden sm:block md:w-24">
+          <div className="jc-altimeter-mask relative hidden h-[60vh] w-20 overflow-hidden opacity-55 sm:block md:w-24">
             <div
               ref={rightScaleRef}
               className="flex flex-col items-end gap-10 py-6 text-[11px] font-medium text-[var(--jc-ivory-muted)] tabular-nums"
@@ -551,19 +625,19 @@ export function JeskoOpeningHero({
           className="hidden lg:block absolute left-1/2 top-[22%] z-30 h-14 w-36 -translate-x-1/2 cursor-grab rounded-full active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-[var(--jc-gold)]"
         />
 
-        {/* Window-centered sculpted Jayant Charter crest (fluidly scaled to both viewport width & height so it stays inside the oval glass on every ratio including 844x390 landscape) */}
+        {/* Window-centered official JC Monogram (fluidly scaled to both viewport width & height so it stays inside the oval glass on every ratio including 844x390 landscape) */}
         <div
           ref={centerWordmarkRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[52%] z-20 flex -translate-y-1/2 items-center justify-center sm:top-[53%] will-change-transform"
         >
-          <div className="inline-flex items-center gap-1.5 px-2 py-1 sm:gap-2.5 sm:px-3">
-            <span className="h-[1.5px] w-2 bg-[var(--jc-gold-muted)] sm:w-4" />
-            <span className="jc-window-brand jc-window-brand-fluid leading-none whitespace-nowrap">
-              {brandName}
-            </span>
-            <span className="h-[1.5px] w-2 bg-[var(--jc-gold-muted)] sm:w-4" />
-          </div>
+          <BrandLogo
+            variant="monogram"
+            tone="on-light"
+            priority
+            decorative
+            className="jc-window-monogram jc-window-monogram-fluid"
+          />
         </div>
 
         {/* LAYER 2: Jesko Monumental Split-Corner Editorial Typography tuned for every aspect ratio */}

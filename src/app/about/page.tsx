@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { buildPageMetadata } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
@@ -71,6 +72,11 @@ export default function AboutPage() {
           </div>
 
           <aside className="jc-editorial-card p-7 sm:p-9">
+            <BrandLogo
+              variant="primary"
+              tone="on-light"
+              className="mb-6 h-[56px] w-auto sm:h-[64px]"
+            />
             <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
               Clear service role
             </h3>

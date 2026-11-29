@@ -287,6 +287,20 @@
   font-size: clamp(9.5px, min(3.15vw, 2.35svh), 23px);
 }
 
+.jc-window-monogram {
+  filter: var(--jc-window-monogram-shadow);
+}
+
+.jc-window-monogram-fluid {
+  width: clamp(58px, min(16vw, 13.5svh), 132px);
+  height: auto;
+}
+
+.jc-intro-stage {
+  background-color: var(--jc-brand-navy);
+  background-image: var(--jc-intro-navy-scrim);
+}
+
 /* Hero split layout tuning for portrait phones, square/portrait tablets, landscape phones, and desktop */
 .jc-hero-shell {
   padding-top: 72px;

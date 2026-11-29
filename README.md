@@ -46,6 +46,10 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
   - **Global SEO / GEO & Zero-Backend Inquiry Center Integration**:
     - Centralized metadata & Schema.org JSON-LD helpers (`src/lib/seo.ts`: `Organization`, `WebSite`, `Service`, `Place`, `Product`, `CollectionPage`, `BreadcrumbList`), AI-crawler-friendly `robots.ts`, complete `sitemap.xml`, and `public/llms.txt`
     - Connected every service, hub, and corridor landing page directly into the existing Inquiry Center (`/inquire` + global `CallbackDrawerProvider`) via `InquiryTriggerButton` and `buildInquireHref` prefill (`service`, `topic`, `from`, `to`, `venue`, `passengers`) with zero backend modifications
+- [x] **Milestone H — Official Brand Identity Kit, Logos, Monograms, Icons & Opening Animation Integration**
+  - **Complete Brand Asset Suite (`public/brand/`, `BrandLogo`)**: Installed all primary (`primary-transparent`, `primary-dark`, `primary-white`, `primary-black`), horizontal (`website-horizontal`, `website-horizontal-dark`), `JC` monogram (`monogram-transparent`, `monogram-dark`, `monogram-white`), and icon assets (`favicon.ico`, `icon-16`–`icon-1080`, `apple-icon.png`, `approved-original.png`), plus regenerated OpenGraph social preview (`public/media/v1/og-default.jpg`) and dynamic PWA `manifest.ts`
+  - **Midnight-Navy Opening Animation & Cabin-Window Monogram (`JeskoOpeningHero`, `ReplayIntroButton`)**: Integrated the `#101C2C` primary logo reveal synced with the `0 → FL410` altimeter climb (`jc_intro_seen`, reduced-motion safe, replayable via `Replay intro` in `SiteFooter`), opening into the sunlit oval cabin window featuring the official `JC` monogram
+  - **Sitewide Surface-Aware Logo Integration**: Added theme-reactive horizontal crossfade logos in `SiteHeader` (`[data-nav-theme]` dark/light), mobile nav drawer, and `CallbackDrawerProvider`; `JC` monograms in `JeskoCloudPhilosophy`, `/inquire`, and `404`; and stacked primary lockups in `SiteFooter` and `/about`
 
 ---
 
