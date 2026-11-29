@@ -3,14 +3,15 @@ import Link from "next/link";
 import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, getActiveSameAsUrls, getSiteUrl } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About",
+  title: "About Jayant Olhyan & Charter Desk",
   description:
-    "How Jayant Charter works as a founder-led global private aviation inquiry desk for private jets, group charters, helicopters, and special missions.",
+    "Learn how Jayant Charter operates as a founder-led global private aviation inquiry desk in Delhi NCR for jets, group airliners, helicopters, and cargo.",
   canonicalPath: "/about",
   ogImage,
 });
@@ -36,9 +37,29 @@ const AUDIENCE_NOTES = [
 
 export default function AboutPage() {
   const settings = getSiteSettings();
+  const siteUrl = getSiteUrl();
+  const sameAs = getActiveSameAsUrls(settings);
+
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${siteUrl}/#founder`,
+    name: settings.founder?.name || "Jayant Olhyan",
+    jobTitle: settings.founder?.role || "Founder, Jayant Charter",
+    description: settings.founder?.bioSummary || settings.roleDisclosure,
+    url: `${siteUrl}/about`,
+    worksFor: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: settings.brandName,
+      url: siteUrl,
+    },
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
 
   return (
     <div>
+      <JsonLd data={personLd} />
       <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-16 md:py-24">
         <div className="jc-container">
           <Breadcrumbs
@@ -58,8 +79,12 @@ export default function AboutPage() {
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div className="space-y-6 text-[17px] leading-relaxed text-[var(--jc-muted)]">
             <h2 className="jc-display-section text-[var(--jc-ink)]">
-              Why the desk starts with Jayant
+              Why the desk starts with {settings.founder?.name || "Jayant"}
             </h2>
+            <p className="m-0 max-w-[60ch]">
+              {settings.founder?.bioSummary ||
+                "Jayant receives every inquiry directly from New Delhi (Delhi NCR) and verifies feasibility before written options are issued."}
+            </p>
             <p className="m-0 max-w-[60ch]">
               Arranging a private aircraft often breaks down before a quote even arrives: generic web forms disappear into call queues, online estimates assume aircraft that are not positioned where you need them, and travellers are rarely told who will actually operate the flight.
             </p>
@@ -69,6 +94,20 @@ export default function AboutPage() {
             <p className="m-0 max-w-[60ch]">
               {settings.corridorsNote}
             </p>
+            <div className="pt-2 flex flex-wrap gap-5 text-[14.5px]">
+              <Link
+                href="/services"
+                className="font-medium text-[var(--jc-teal)] underline underline-offset-4"
+              >
+                Explore 18 charter disciplines
+              </Link>
+              <Link
+                href="/glossary"
+                className="font-medium text-[var(--jc-teal)] underline underline-offset-4"
+              >
+                Read the aviation glossary
+              </Link>
+            </div>
           </div>
 
           <aside className="jc-editorial-card p-7 sm:p-9">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMediaAsset, getPublishedGlobalRoutes } from "@/content/repository";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { RoutesDirectoryClient } from "@/features/routes/RoutesDirectoryClient";
@@ -9,9 +10,9 @@ import { RoutesDirectoryClient } from "@/features/routes/RoutesDirectoryClient";
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Global Private Aviation Corridors & Routes",
+  title: "Global Private Jet Charter Routes",
   description:
-    "Explore flagship private jet and group charter corridors worldwide: New York to London, London to Dubai, Dubai to Mumbai, Singapore to Tokyo, and custom routes anywhere on Earth.",
+    "Explore flagship private jet and group charter corridors worldwide: New York to London, London to Dubai, Dubai to Mumbai, Delhi to London, and custom routes.",
   canonicalPath: "/routes",
   ogImage,
 });
@@ -32,10 +33,7 @@ export default function RoutesHubPage() {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
-      />
+      <JsonLd data={collectionLd} />
 
       <section
         data-nav-theme="dark"

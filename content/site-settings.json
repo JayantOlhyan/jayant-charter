@@ -11,12 +11,39 @@
   "responseHoursConfigured": false,
   "responseHoursLabel": null,
   "contactNoticeVersion": "2026-11-25-v1",
+  "founder": {
+    "name": "Jayant Olhyan",
+    "role": "Founder, Jayant Charter",
+    "credentials": "Direct founder-led private aviation inquiry desk coordinating private jet, group airliner, helicopter, medevac, and cargo charters through licensed air carriers worldwide.",
+    "bioSummary": "Jayant receives every inquiry directly from New Delhi (Delhi NCR), verifies route, runway, permit, and payload feasibility with licensed aviation sourcing teams, and confirms written carrier options with explicit client permission."
+  },
+  "localBusiness": {
+    "locality": "New Delhi",
+    "region": "Delhi NCR",
+    "country": "IN",
+    "postalCode": null,
+    "streetAddress": null,
+    "latitude": 28.5562,
+    "longitude": 77.1,
+    "areaServed": [
+      "Delhi NCR",
+      "Mumbai",
+      "Rajasthan",
+      "Goa",
+      "India",
+      "Worldwide"
+    ],
+    "openingHoursLabel": "Online inquiry desk open daily; live direct phone hours published on launch",
+    "mapEmbedUrl": null
+  },
   "channels": {
     "email": null,
     "phone": null,
     "whatsappUrl": null,
     "linkedinUrl": null,
-    "instagramUrl": null
+    "instagramUrl": null,
+    "xUrl": null,
+    "youtubeUrl": null
   },
   "featureFlags": {
     "enableLive3D": true,
@@ -25,8 +52,8 @@
     "enableSmoothScroll": true
   },
   "defaultSeo": {
-    "title": "Jayant Charter: Global Private Aviation & Charter Desk",
-    "description": "Worldwide private jets, group airliner charters, helicopters, air ambulance, cargo, diplomatic, and bespoke aviation missions arranged around your itinerary. Speak directly with Jayant.",
+    "title": "Global Private Jet & Air Charter Desk | Jayant Charter",
+    "description": "Arrange private jets, group airliners, helicopters, medevac, and cargo charters worldwide. Direct founder-led feasibility review and carrier transparency.",
     "ogImageId": "hawker-hero-og"
   }
 }

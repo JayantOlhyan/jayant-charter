@@ -1,36 +1,83 @@
 # Jayant Charter
-> Founder-led global private aviation inquiry desk arranging private jets, group airliners, helicopters, air ambulance, cargo, diplomatic, and custom aircraft charters worldwide through licensed operating air carriers.
+> Jayant Charter is a founder-led global private aviation inquiry service. Flights are quoted, contracted, and operated worldwide by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.
 
 ## Service Role & Operating Principles
-- Jayant Charter receives every inquiry directly and verifies route, runway, slot, permit, and payload feasibility before written options are issued.
+- Jayant Charter receives every inquiry directly (founder-led desk in New Delhi, Delhi NCR) and verifies route, runway, slot, permit, and payload feasibility before written options are issued.
 - Flights are quoted, contracted, and operated worldwide by licensed air carriers identified clearly before confirmation.
 - Aircraft displayed on the site (Hawker 4000, Dassault Falcon 2000 Classic) are illustrative exterior studies, never an owned fleet claim.
 
-## Core Hubs & Directories
-- [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, and global corridor globe
+## Core Hubs, Tools & Documentation
+- [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe
 - [All 18 Charter Services](/services): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services
-- [18 Global Aviation Hubs](/destinations): Major private jet airports, FBO guidance, and regional charter hubs across Europe, Middle East, North America, South Asia, and Asia-Pacific
+- [18 Global Aviation Hubs](/destinations): Major private jet airports, FBO guidance, and regional charter hubs worldwide
 - [16 Flagship Charter Corridors](/routes): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides
-- [Interactive 3D Aircraft Showroom](/aircraft): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies
-- [How It Works](/how-it-works): 5-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow
-- [Inquiry Center](/inquire): Direct callback and itinerary intake
+- [Interactive 3D Aircraft Showroom](/aircraft): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies and comparison table
+- [Hawker 4000 3D Exterior Study](/aircraft/hawker-4000): A composite-fuselage super mid-size business jet distinguished by its high T-tail, swept wings, and stand-up cabin class. Shown here in three static exterior configurations built from photographic reference.
+- [Dassault Falcon 2000 Classic 3D Exterior Study](/aircraft/falcon-2000-classic): The original Dassault Falcon 2000 Classic configuration, recognized by its wide fuselage cross-section, nine cabin windows per side, clean wing tips without winglets, and mid-fin horizontal tail.
+- [How It Works](/how-it-works): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow
+- [Private Aviation & Charter Glossary](/glossary): 18 plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)
+- [About Jayant Olhyan & Desk](/about): Founder-led inquiry accountability, client profiles, and carrier transparency
+- [Inquiry Center](/inquire): Direct callback and itinerary intake (only name, reachable phone, and consent required)
+- [Privacy Notice](/privacy): Staged permission before onward sharing and minimal data collection rules
+- [Terms and Role Disclosure](/terms): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions
 
 ## Worldwide Charter Services (18 Disciplines)
-- [Private Jets Worldwide](/services/private-jets)
-- [Group & Airliner Charter](/services/group-charter)
-- [Helicopter Charter & Venue Transfers](/services/helicopters)
-- [Corporate & Financial Roadshows](/services/executive-roadshows)
-- [Empty Leg & Repositioning Flights](/services/empty-legs)
-- [Ultra-Long-Range Intercontinental Charter](/services/ultra-long-range)
-- [Air Ambulance & Medical Evacuation](/services/air-ambulance)
-- [Air Cargo, Heavy Freight & AOG Charter](/services/cargo-charter)
-- [Diplomatic & Government Charter](/services/diplomatic-government)
-- [Emergency Evacuation & Humanitarian Airlift](/services/emergency-evacuation)
-- [Energy, Oil & Gas & Crew Rotation](/services/oil-gas-mining)
-- [ACMI & Wet-Lease Sub-Charter](/services/acmi-wet-lease)
-- [Destination Wedding & Private Event Aviation](/services/wedding-event-charter)
-- [Sports Team & League Charter](/services/sports-team-charter)
-- [Music Tours & Film Production Aviation](/services/music-entertainment-tours)
-- [Pet-Friendly Private Jet Charter](/services/pet-friendly-charter)
-- [Superyacht, Island & Alpine Heli Transfers](/services/yacht-resort-transfers)
-- [Custom & Special-Mission Aviation](/services/bespoke-anything-missions)
+- [Private jets](/services/private-jets): On-demand light, midsize, super midsize, and heavy business jets worldwide.
+- [Group charter](/services/group-charter): Regional turboprops, VIP airliners, and widebody aircraft for 22 to 400+ guests.
+- [Helicopters](/services/helicopters): City transfers, resort and alpine landings, and wedding arrivals checked from the ground up.
+- [Corporate & financial roadshows](/services/executive-roadshows): Multi-city investor tours, M&A diligence flights, and C-suite multi-stop schedules.
+- [Empty leg & repositioning flights](/services/empty-legs): Monitor global repositioning sectors for flexible one-way private jet opportunities.
+- [Ultra-long-range global charter](/services/ultra-long-range): Non-stop intercontinental missions across oceans and time zones up to 7,500+ nm.
+- [Air ambulance & medical evacuation](/services/air-ambulance): Bed-to-bed ICU medevac aircraft, medical repatriation, and critical organ logistics.
+- [Air cargo, heavy freight & AOG](/services/cargo-charter): Time-critical freight, AOG aircraft spares, outsized cargo, and humanitarian relief lifts.
+- [Diplomatic & government charter](/services/diplomatic-government): High-discretion state delegations, diplomatic overflight coordination, and summit airlift.
+- [Emergency evacuation & humanitarian airlift](/services/emergency-evacuation): Rapid personnel extraction, disaster relief flights, and NGO mobilization worldwide.
+- [Energy, oil & gas & crew rotation](/services/oil-gas-mining): FIFO mine crew rotations, offshore helicopter staging, and remote energy logistics.
+- [Aircraft leasing, ACMI & sub-charter](/services/acmi-wet-lease): Short-term airline AOG recovery, seasonal ACMI wet-leases, and capacity protection.
+- [Destination weddings & private events](/services/wedding-event-charter): Synchronized guest airliners, family private jets, and palace or estate helicopter arrivals.
+- [Sports team & league charter](/services/sports-team-charter): Custom airliners and team jets engineered for athletes, coaching staff, and kit.
+- [Music tours, film & entertainment](/services/music-entertainment-tours): Concert tour routing, film unit location moves, and freight support for instruments.
+- [Pet-friendly private jet charter](/services/pet-friendly-charter): Keep dogs, cats, and companion animals beside you in the cabin across borders.
+- [Superyacht, island & alpine heli transfers](/services/yacht-resort-transfers): Synchronized jet-to-helicopter hops connecting FBOs to yachts, islands, and ski chalets.
+- [Custom & special-mission aviation](/services/bespoke-anything-missions): Pilgrimage charters, aerial survey, polar & expedition flights, multi-aircraft ops, and any unique mission.
+
+## Global Aviation Hubs (18 Cities & Regions)
+- [London, United Kingdom](/destinations/london): Farnborough Airport (EGLF), London Biggin Hill Airport (EGKB), London Luton Airport (EGGW), London Heliport (Battersea) (EGLW)
+- [New York, United States](/destinations/new-york): Teterboro Airport (KTEB), Westchester County Airport (KHPN), Republic Airport (Farmingdale) (KFRG), John F. Kennedy International (VIP FBO) (KJFK)
+- [Dubai, United Arab Emirates](/destinations/dubai): Al Maktoum International (Dubai South) (OMDW), Dubai International (OMDB)
+- [Geneva, Switzerland](/destinations/geneva): Geneva Cointrin Airport (LSGG), Annecy Mont-Blanc Airport (LFLP)
+- [Paris, France](/destinations/paris): Paris-Le Bourget Airport (LFPB), Paris-Orly / Charles de Gaulle (LFPG)
+- [Zurich, Switzerland](/destinations/zurich): Zurich Airport (General Aviation Center) (LSZH), Engadin Airport (Samedan / St. Moritz) (LSZS)
+- [Nice & Monaco, France / Monaco](/destinations/nice-monaco): Nice Cote d'Azur Airport (LFMN), Cannes-Mandelieu Airport (LFMD), Monaco Heliport (LNMC)
+- [Miami, United States](/destinations/miami): Miami-Opa Locka Executive Airport (KOPF), Fort Lauderdale Executive (KFXE), Palm Beach International (KPBI)
+- [Los Angeles, United States](/destinations/los-angeles): Van Nuys Airport (KVNY), Hollywood Burbank Airport (KBUR), Los Angeles International (PS / Private FBO) (KLAX)
+- [Riyadh, Saudi Arabia](/destinations/riyadh): King Khalid International Airport (Private Terminal) (OERK), King Abdulaziz International (Jeddah) (OEJN)
+- [Delhi NCR, India](/destinations/delhi-ncr): Indira Gandhi International (GA Terminal) (VIDP), Hindon Airport (VIDX)
+- [Mumbai, India](/destinations/mumbai): Chhatrapati Shivaji Maharaj International (GA Terminal) (VABB), Juhu Aerodrome (VAJJ)
+- [Rajasthan, India](/destinations/rajasthan-udaipur-jaipur): Maharana Pratap Airport, Udaipur (VAUD), Jaipur International Airport (VIJP), Jodhpur Airport (VIJO)
+- [Goa, India](/destinations/goa): Manohar International Airport, Mopa (VOGA), Goa International Airport, Dabolim (VOGO)
+- [Singapore, Singapore](/destinations/singapore): Seletar Airport (JetQuay / Seletar Business Aviation) (WSSL), Singapore Changi Airport (JetQuay CIP) (WSSS)
+- [Tokyo, Japan](/destinations/tokyo): Tokyo Haneda Airport (Premier Gate) (RJTT), Narita International Airport (Premier Gate) (RJAA)
+- [Hong Kong, Hong Kong SAR](/destinations/hong-kong): Hong Kong International (HKBAC) (VHHH), Macau International Airport (VMMC)
+- [Sydney, Australia](/destinations/sydney): Sydney Kingsford Smith Airport (YSSY), Bankstown Airport (YSBK)
+
+## Flagship Charter Corridors (16 Routes)
+- [New York to London](/routes/new-york-to-london): 3,010 nm, 6h 45m to 7h 30m (KTEB to EGLF)
+- [London to Dubai](/routes/london-to-dubai): 2,980 nm, 6h 40m to 7h 20m (EGLF to OMDW)
+- [London to Geneva](/routes/london-to-geneva): 405 nm, 1h 25m to 1h 40m (EGLF to LSGG)
+- [London to Nice & Monaco](/routes/london-to-nice): 565 nm, 1h 50m to 2h 05m (EGLF to LFMN)
+- [Paris to Geneva](/routes/paris-to-geneva): 225 nm, 55m to 1h 05m (LFPB to LSGG)
+- [New York to Miami](/routes/new-york-to-miami): 955 nm, 2h 40m to 3h 00m (KTEB to KOPF)
+- [New York to Los Angeles](/routes/new-york-to-los-angeles): 2,135 nm, 4h 50m to 5h 45m (KTEB to KVNY)
+- [Dubai to Mumbai](/routes/dubai-to-mumbai): 1,045 nm, 2h 50m to 3h 15m (OMDW to VABB)
+- [Dubai to Geneva](/routes/dubai-to-geneva): 2,650 nm, 6h 15m to 6h 55m (OMDW to LSGG)
+- [Dubai to Riyadh](/routes/dubai-to-riyadh): 470 nm, 1h 35m to 1h 50m (OMDW to OERK)
+- [Delhi NCR to Mumbai](/routes/delhi-to-mumbai): 615 nm, 1h 45m to 2h 05m (VIDP to VABB)
+- [Mumbai to Rajasthan (Udaipur)](/routes/mumbai-to-udaipur): 335 nm, 1h 05m to 1h 20m (VABB to VAUD)
+- [Delhi NCR to London](/routes/delhi-to-london): 3,630 nm, 8h 20m to 9h 15m (VIDP to EGLF)
+- [Singapore to Tokyo](/routes/singapore-to-tokyo): 2,870 nm, 6h 25m to 7h 10m (WSSS to RJTT)
+- [Singapore to Hong Kong](/routes/singapore-to-hong-kong): 1,385 nm, 3h 15m to 3h 40m (WSSL to VHHH)
+- [Singapore to Sydney](/routes/singapore-to-sydney): 3,400 nm, 7h 20m to 8h 05m (WSSS to YSSY)
+
+## Full Context
+- [Full Site Reference Dump](/llms-full.txt): Complete structured Markdown reference covering every service, airport hub, charter corridor, aircraft study, glossary term, and FAQ.

@@ -9,14 +9,16 @@ import {
 import type { MediaAsset } from "@/content/schemas";
 import { AircraftStudioViewer } from "@/features/aircraft/AircraftStudioViewer";
 import { ConfigurationCompareSlider } from "@/features/aircraft/ConfigurationCompareSlider";
-import { buildPageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Explore Aircraft Examples in 3D",
+  title: "Interactive 3D Jet Charter Models",
   description:
-    "Explore interactive 3D exterior models of the Hawker 4000 and original Dassault Falcon 2000 Classic across studio lighting modes, compare ramp stances, and request a callback.",
+    "Explore interactive 3D exterior models of the Hawker 4000 and Dassault Falcon 2000 Classic across studio lighting modes, ramp stances, and specifications.",
   canonicalPath: "/aircraft",
   ogImage,
 });
@@ -53,8 +55,21 @@ export default function AircraftIndexPage() {
     { label: "Falcon 2000 Classic CFE738", media: mediaById["falcon-engine-detail"] },
   ];
 
+  const collectionLd = buildCollectionJsonLd({
+    name: "Jayant Charter 3D Aircraft Exterior Studies",
+    description:
+      "Illustrative 3D business jet exterior studies for the Hawker 4000 and Dassault Falcon 2000 Classic.",
+    path: "/aircraft",
+    items: aircraftList.map((ac) => ({
+      name: ac.displayTitle,
+      path: `/aircraft/${ac.slug}`,
+    })),
+  });
+
   return (
     <div>
+      <JsonLd data={collectionLd} />
+
       {/* Intro Header */}
       <section
         data-nav-theme="dark"
@@ -62,6 +77,10 @@ export default function AircraftIndexPage() {
         className="jc-dark-espresso py-10 text-[var(--jc-ivory)] md:py-12"
       >
         <div className="jc-container">
+          <Breadcrumbs
+            surface="dark"
+            items={[{ label: "Home", href: "/" }, { label: "Aircraft 3D" }]}
+          />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
             <div>
               <p className="m-0 text-[13px] font-medium text-[var(--jc-ivory-muted)]">
@@ -218,14 +237,62 @@ export default function AircraftIndexPage() {
 
           <div className="mt-14 border border-[var(--jc-line-light)] bg-[var(--jc-stone)] p-7 sm:p-9">
             <h2 className="jc-display-title m-0 text-[var(--jc-ink)]">
-              Planning a 22+ guest group charter or a helicopter arrival?
+              Side-by-side illustrative envelope comparison
             </h2>
             <p className="mt-3 max-w-[66ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
-              The Hawker 4000 and Falcon 2000 Classic are business jet examples and are never represented as 22-passenger aircraft or rotorcraft.
+              Both exterior studies represent mid-to-large business jet categories and are never presented as 22-passenger group aircraft or helicopters.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3.5">
+
+            <div className="jc-editorial-card mt-6 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[14.5px]">
+                <thead>
+                  <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-ivory)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                    <th className="px-5 py-3.5">Model study</th>
+                    <th className="px-5 py-3.5">Category</th>
+                    <th className="px-5 py-3.5">Exterior length</th>
+                    <th className="px-5 py-3.5">Wingspan</th>
+                    <th className="px-5 py-3.5">Tail height</th>
+                    <th className="px-5 py-3.5">3D configurations</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--jc-line-light)]">
+                  {aircraftList.map((ac) => {
+                    const lengthSpec = ac.specifications[0];
+                    const spanSpec = ac.specifications[1];
+                    const heightSpec = ac.specifications[2];
+                    return (
+                      <tr key={ac.id}>
+                        <td className="px-5 py-4 font-serif text-[18px] text-[var(--jc-ink)]">
+                          <Link
+                            href={`/aircraft/${ac.slug}`}
+                            className="underline underline-offset-4 hover:text-[var(--jc-teal)]"
+                          >
+                            {ac.displayTitle}
+                          </Link>
+                        </td>
+                        <td className="px-5 py-4 text-[var(--jc-muted)]">{ac.category}</td>
+                        <td className="px-5 py-4 font-semibold text-[var(--jc-teal)] tabular-nums whitespace-nowrap">
+                          {lengthSpec ? `${lengthSpec.value} ${lengthSpec.unit || ""}` : "Per tail"}
+                        </td>
+                        <td className="px-5 py-4 font-semibold text-[var(--jc-teal)] tabular-nums whitespace-nowrap">
+                          {spanSpec ? `${spanSpec.value} ${spanSpec.unit || ""}` : "Per tail"}
+                        </td>
+                        <td className="px-5 py-4 font-semibold text-[var(--jc-teal)] tabular-nums whitespace-nowrap">
+                          {heightSpec ? `${heightSpec.value} ${heightSpec.unit || ""}` : "Per tail"}
+                        </td>
+                        <td className="px-5 py-4 text-[var(--jc-ink)]">
+                          {ac.configurations.map((c) => c.label).join(", ")}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3.5">
               <Link href="/services/group-charter" className="jc-btn-outline-dark">
-                Group charter guide
+                Group charter guide (22+ pax)
               </Link>
               <Link href="/services/helicopters" className="jc-btn-outline-dark">
                 Helicopters guide

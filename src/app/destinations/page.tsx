@@ -5,6 +5,7 @@ import {
   getPublishedGlobalDestinations,
 } from "@/content/repository";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { DestinationsDirectoryClient } from "@/features/destinations/DestinationsDirectoryClient";
@@ -12,9 +13,9 @@ import { DestinationsDirectoryClient } from "@/features/destinations/Destination
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Global Private Aviation Hubs & Airports",
+  title: "Global Private Aviation Hubs & FBOs",
   description:
-    "Explore private jet airports, FBO guidance, and regulatory requirements across 18 global aviation hubs in Europe, North America, the Middle East, South Asia, and Asia-Pacific.",
+    "Explore private jet airports, FBO guidance, and local regulations across 18 global hubs in Europe, North America, the Middle East, India, and Asia-Pacific.",
   canonicalPath: "/destinations",
   ogImage,
 });
@@ -35,10 +36,7 @@ export default function DestinationsHubPage() {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
-      />
+      <JsonLd data={collectionLd} />
 
       <section
         data-nav-theme="dark"

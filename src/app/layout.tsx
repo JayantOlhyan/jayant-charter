@@ -10,6 +10,8 @@ import {
   getSiteSettings,
 } from "@/content/repository";
 import { buildOrganizationAndWebsiteJsonLd, getSiteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScrollProvider } from "@/features/scroll/SmoothScrollProvider";
@@ -46,6 +48,9 @@ const settings = getSiteSettings();
 const defaultOg = getMediaAsset(settings.defaultSeo.ogImageId);
 const siteUrl = getSiteUrl();
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -53,6 +58,16 @@ export const metadata: Metadata = {
     template: `%s | ${settings.brandName}`,
   },
   description: settings.defaultSeo.description,
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -110,14 +125,20 @@ export default function RootLayout({
       className={`${archivo.variable} ${cinzel.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen flex flex-col">
+        <noscript>
+          <style>
+            {
+              '@layer base{[data-slot="accordion-content"][hidden],[data-slot="accordion-content"]>div,[data-trust-panel][hidden]{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;animation:none!important}}'
+            }
+          </style>
+        </noscript>
+
         <a href="#main-content" className="jc-skip-link">
           Skip to main content
         </a>
 
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
-        />
+        <JsonLd data={organizationLd} />
+        <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
 
         <Suspense fallback={null}>
           <AttributionTracker />

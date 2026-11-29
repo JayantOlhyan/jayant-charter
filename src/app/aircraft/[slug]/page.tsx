@@ -14,6 +14,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { AircraftStudioViewer } from "@/features/aircraft/AircraftStudioViewer";
 import { ConfigurationCompareSlider } from "@/features/aircraft/ConfigurationCompareSlider";
 import { buildAircraftJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 interface AircraftDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -71,10 +72,7 @@ export default async function AircraftDetailPage({
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aircraftLd) }}
-      />
+      <JsonLd data={aircraftLd} />
       {/* Top 3D Studio Section */}
       <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-12 md:py-16">
         <div className="jc-container">

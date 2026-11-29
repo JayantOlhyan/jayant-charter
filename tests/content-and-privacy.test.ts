@@ -3,8 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   getAircraftBySlug,
+  getFaqsByScope,
   getPublishedAircraft,
   getPublishedCaseStudies,
+  getPublishedGlossaryTerms,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
   getPublishedServices,
@@ -100,5 +102,46 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
       "daylight",
       "dusk",
     ]);
+  });
+
+  it("SEO/GEO/AEO: enforces 50-60 char titles, 140-160 char descriptions, 40-60 word answers, and glossary sync", () => {
+    const suffix = " | Jayant Charter";
+    const services = getPublishedServices();
+    const destinations = getPublishedGlobalDestinations();
+    const routes = getPublishedGlobalRoutes();
+    const aircraft = getPublishedAircraft();
+    const glossary = getPublishedGlossaryTerms();
+    const homeFaqs = getFaqsByScope("home");
+
+    expect(glossary.length).toBeGreaterThanOrEqual(10);
+    for (const term of glossary) {
+      const wc = term.shortDefinition.trim().split(/\s+/).length;
+      expect(wc).toBeGreaterThanOrEqual(40);
+      expect(wc).toBeLessThanOrEqual(60);
+    }
+    for (const faq of homeFaqs) {
+      const wc = faq.answer.trim().split(/\s+/).length;
+      expect(wc).toBeGreaterThanOrEqual(40);
+      expect(wc).toBeLessThanOrEqual(60);
+    }
+
+    for (const item of [...services, ...destinations, ...routes, ...aircraft]) {
+      const fullTitleLen = (item.seo.title + suffix).length;
+      expect(fullTitleLen).toBeGreaterThanOrEqual(50);
+      expect(fullTitleLen).toBeLessThanOrEqual(60);
+      expect(item.seo.description.length).toBeGreaterThanOrEqual(140);
+      expect(item.seo.description.length).toBeLessThanOrEqual(160);
+    }
+
+    const llms = fs.readFileSync(path.join(process.cwd(), "public", "llms.txt"), "utf8");
+    const llmsFull = fs.readFileSync(
+      path.join(process.cwd(), "public", "llms-full.txt"),
+      "utf8"
+    );
+    expect(llms).toContain("/glossary");
+    expect(llmsFull.length).toBeGreaterThan(5000);
+    for (const svc of services) expect(llms).toContain(`/services/${svc.slug}`);
+    for (const dest of destinations) expect(llms).toContain(`/destinations/${dest.slug}`);
+    for (const rt of routes) expect(llms).toContain(`/routes/${rt.slug}`);
   });
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type {
   AircraftRecord,
+  GlossaryTerm,
   MediaAsset,
   ServiceRecord,
   SiteSettings,
@@ -28,6 +29,9 @@ export interface BuildMetadataInput {
   ogImage?: MediaAsset;
   noIndex?: boolean;
   keywords?: string[];
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function buildPageMetadata({
@@ -37,6 +41,9 @@ export function buildPageMetadata({
   ogImage,
   noIndex,
   keywords,
+  type = "website",
+  publishedTime,
+  modifiedTime,
 }: BuildMetadataInput): Metadata {
   const normalizedTitle = cleanPageTitle(title);
   const fullTitle = `${normalizedTitle} | Jayant Charter`;
@@ -48,11 +55,13 @@ export function buildPageMetadata({
     alternates: { canonical: canonicalPath },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
-      type: "website",
+      type,
       siteName: "Jayant Charter",
       url: canonicalPath,
       title: fullTitle,
       description,
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
       images: ogImage
         ? [
             {
@@ -73,57 +82,130 @@ export function buildPageMetadata({
   };
 }
 
+export function getActiveSameAsUrls(settings: SiteSettings): string[] {
+  return [
+    settings.channels.linkedinUrl,
+    settings.channels.instagramUrl,
+    settings.channels.xUrl,
+    settings.channels.youtubeUrl,
+  ].filter((url): url is string => Boolean(url));
+}
+
 export function buildOrganizationAndWebsiteJsonLd(
   settings: SiteSettings,
   services: ServiceRecord[]
 ) {
   const siteUrl = getSiteUrl();
   const og = `${siteUrl}/media/v1/og-default.jpg`;
+  const sameAs = getActiveSameAsUrls(settings);
+  const lb = settings.localBusiness;
+
+  const organizationNode: Record<string, unknown> = {
+    "@type": ["Organization", "LocalBusiness"],
+    "@id": `${siteUrl}/#organization`,
+    name: settings.brandName,
+    url: siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/brand/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: og,
+    description: settings.descriptor,
+    ...(settings.founder
+      ? {
+          founder: {
+            "@type": "Person",
+            "@id": `${siteUrl}/#founder`,
+            name: settings.founder.name,
+            jobTitle: settings.founder.role,
+            url: `${siteUrl}/about`,
+          },
+        }
+      : {}),
+    ...(lb
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: lb.locality,
+            addressRegion: lb.region,
+            addressCountry: lb.country,
+            ...(lb.streetAddress ? { streetAddress: lb.streetAddress } : {}),
+            ...(lb.postalCode ? { postalCode: lb.postalCode } : {}),
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: lb.latitude,
+            longitude: lb.longitude,
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+              ],
+              opens: "00:00",
+              closes: "23:59",
+            },
+          ],
+          areaServed: lb.areaServed.map((place) => ({
+            "@type": "Place",
+            name: place,
+          })),
+        }
+      : {
+          areaServed: {
+            "@type": "Place",
+            name: "Worldwide",
+          },
+        }),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: `${siteUrl}/inquire`,
+      availableLanguage: ["English", "Hindi"],
+      ...(settings.channels.email ? { email: settings.channels.email } : {}),
+      ...(settings.channels.phone ? { telephone: settings.channels.phone } : {}),
+    },
+    ...(settings.channels.email ? { email: settings.channels.email } : {}),
+    ...(settings.channels.phone ? { telephone: settings.channels.phone } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    knowsAbout: [
+      "Private Jet Charter",
+      "Group Airliner Charter",
+      "Helicopter Charter",
+      "Air Ambulance and Medical Evacuation",
+      "Air Cargo and AOG Freight Charter",
+      "Diplomatic and Government Aviation",
+      "Empty Leg Charter",
+      "Sports Team and Entertainment Tour Aviation",
+      "Destination Wedding Aviation",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Global Aviation Charter Services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          url: `${siteUrl}/services/${service.slug}`,
+        },
+      })),
+    },
+  };
 
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: settings.brandName,
-        url: siteUrl,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}/brand/icon-512.png`,
-          width: 512,
-          height: 512,
-        },
-        image: og,
-        description: settings.descriptor,
-        areaServed: {
-          "@type": "Place",
-          name: "Worldwide",
-        },
-        knowsAbout: [
-          "Private Jet Charter",
-          "Group Airliner Charter",
-          "Helicopter Charter",
-          "Air Ambulance and Medical Evacuation",
-          "Air Cargo and AOG Freight Charter",
-          "Diplomatic and Government Aviation",
-          "Empty Leg Charter",
-          "Sports Team and Entertainment Tour Aviation",
-          "Destination Wedding Aviation",
-        ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Global Aviation Charter Services",
-          itemListElement: services.map((service) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: service.title,
-              url: `${siteUrl}/services/${service.slug}`,
-            },
-          })),
-        },
-      },
+      organizationNode,
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
@@ -133,8 +215,111 @@ export function buildOrganizationAndWebsiteJsonLd(
         publisher: {
           "@id": `${siteUrl}/#organization`,
         },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${siteUrl}/services?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
+  };
+}
+
+export function buildFaqJsonLd(
+  items: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function buildHowToJsonLd(params: {
+  name: string;
+  description: string;
+  path: string;
+  steps: Array<{ name: string; text: string }>;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: params.name,
+    description: params.description,
+    url: `${siteUrl}${params.path}`,
+    step: params.steps.map((step, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+}
+
+export function buildArticleJsonLd(params: {
+  headline: string;
+  description: string;
+  path: string;
+  imagePath?: string;
+  datePublished: string;
+  dateModified: string;
+  authorName?: string;
+}) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: params.headline,
+    description: params.description,
+    url: `${siteUrl}${params.path}`,
+    mainEntityOfPage: `${siteUrl}${params.path}`,
+    image: `${siteUrl}${params.imagePath || "/media/v1/og-default.jpg"}`,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified,
+    author: {
+      "@type": "Person",
+      name: params.authorName || "Jayant Olhyan",
+      url: `${siteUrl}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Jayant Charter",
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/brand/icon-512.png`,
+      },
+    },
+  };
+}
+
+export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    name: "Private Aviation & Air Charter Glossary",
+    description:
+      "Authoritative definitions of private jet charter, AOC licensing, FBO terminals, cabotage, permits, and flight operations terms.",
+    url: `${siteUrl}/glossary`,
+    hasDefinedTerm: terms.map((term) => ({
+      "@type": "DefinedTerm",
+      name: term.term,
+      description: term.shortDefinition,
+      url: `${siteUrl}/glossary#${term.slug}`,
+      inDefinedTermSet: `${siteUrl}/glossary`,
+    })),
   };
 }
 
@@ -263,21 +448,32 @@ export function buildAircraftJsonLd(
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: aircraft.displayTitle,
-    category: aircraft.category,
+    "@type": "Service",
+    name: `${aircraft.displayTitle} Charter Inquiries`,
+    serviceType: aircraft.category,
     description: aircraft.summary,
     image: `${siteUrl}${poster.path}`,
     url: `${siteUrl}/aircraft/${aircraft.slug}`,
-    brand: {
-      "@type": "Brand",
-      name: aircraft.manufacturer,
+    provider: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Jayant Charter",
+      url: siteUrl,
     },
-    model: aircraft.model,
-    additionalProperty: aircraft.specifications.map((spec) => ({
-      "@type": "PropertyValue",
-      name: spec.label,
-      value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
-    })),
+    about: {
+      "@type": "Vehicle",
+      name: aircraft.displayTitle,
+      manufacturer: {
+        "@type": "Organization",
+        name: aircraft.manufacturer,
+      },
+      model: aircraft.model,
+      vehicleConfiguration: aircraft.variant,
+      additionalProperty: aircraft.specifications.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
+      })),
+    },
   };
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMediaAsset, getPublishedServices } from "@/content/repository";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { ServicesDirectoryClient } from "@/features/services/ServicesDirectoryClient";
@@ -9,9 +10,9 @@ import { ServicesDirectoryClient } from "@/features/services/ServicesDirectoryCl
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Worldwide Air Charter Services",
+  title: "Worldwide Air Charter Services Hub",
   description:
-    "Explore all 18 global aviation charter disciplines arranged by Jayant Charter: private jets, group airliners, helicopters, air ambulance, cargo, diplomatic, empty legs, and custom missions.",
+    "Explore 18 global aviation charter services arranged by Jayant Charter: private jets, group airliners, helicopters, medevac, cargo, and bespoke missions.",
   canonicalPath: "/services",
   ogImage,
 });
@@ -32,10 +33,7 @@ export default function ServicesHubPage() {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
-      />
+      <JsonLd data={collectionLd} />
 
       <section
         data-nav-theme="dark"

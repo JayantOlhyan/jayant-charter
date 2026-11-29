@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate:content && next build && npm run verify:bundle",
+    "build": "npm run validate:content && npm run generate:llms && next build && npm run verify:bundle",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate:content": "node scripts/validate-content.mjs",
+    "generate:llms": "node scripts/generate-llms.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
     "verify:bundle": "node scripts/verify-bundle.mjs",
     "optimize:assets": "node scripts/optimize-assets.mjs"
   },

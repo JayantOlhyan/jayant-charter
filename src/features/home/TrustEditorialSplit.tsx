@@ -139,42 +139,44 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="pb-7 pl-0 sm:pl-10">
-                    <p className="m-0 max-w-[50ch] text-[15px] leading-relaxed text-[var(--jc-ink)] sm:text-[16px]">
-                      {row.summary}
-                    </p>
-                    <p className="mt-3 mb-0 max-w-[50ch] text-[14px] leading-relaxed text-[var(--jc-muted)] sm:text-[15px]">
-                      {row.detail}
-                    </p>
+                <div
+                  data-trust-panel="true"
+                  hidden={!isOpen}
+                  className="pb-7 pl-0 sm:pl-10"
+                >
+                  <p className="m-0 max-w-[50ch] text-[15px] leading-relaxed text-[var(--jc-ink)] sm:text-[16px]">
+                    {row.summary}
+                  </p>
+                  <p className="mt-3 mb-0 max-w-[50ch] text-[14px] leading-relaxed text-[var(--jc-muted)] sm:text-[15px]">
+                    {row.detail}
+                  </p>
 
-                    {/* Jesko mobile/tablet parity: show the synced editorial image inline inside the expanded item */}
-                    <div className="mt-5 overflow-hidden bg-[var(--jc-stone)] lg:hidden">
-                      <div
+                  {/* Jesko mobile/tablet parity: show the synced editorial image inline inside the expanded item */}
+                  <div className="mt-5 overflow-hidden bg-[var(--jc-stone)] lg:hidden">
+                    <div
+                      className={cn(
+                        "flex aspect-[4/3] w-full items-center justify-center overflow-hidden",
+                        isRender ? "bg-[var(--jc-stone)] p-6" : "bg-[var(--jc-teal-deep)]"
+                      )}
+                    >
+                      <img
+                        src={activeMedia.path}
+                        alt={activeMedia.alt}
+                        width={activeMedia.width}
+                        height={activeMedia.height}
+                        loading="lazy"
                         className={cn(
-                          "flex aspect-[4/3] w-full items-center justify-center overflow-hidden",
-                          isRender ? "bg-[var(--jc-stone)] p-6" : "bg-[var(--jc-teal-deep)]"
+                          isRender
+                            ? "jc-aircraft-shadow-light max-h-full w-full object-contain"
+                            : "h-full w-full object-cover"
                         )}
-                      >
-                        <img
-                          src={activeMedia.path}
-                          alt={activeMedia.alt}
-                          width={activeMedia.width}
-                          height={activeMedia.height}
-                          loading="lazy"
-                          className={cn(
-                            isRender
-                              ? "jc-aircraft-shadow-light max-h-full w-full object-contain"
-                              : "h-full w-full object-cover"
-                          )}
-                        />
-                      </div>
-                      <p className="m-0 border-t border-[var(--jc-line-light)] bg-[var(--jc-ivory)] py-3 text-[12px] text-[var(--jc-muted)]">
-                        {row.mediaNote}
-                      </p>
+                      />
                     </div>
+                    <p className="m-0 border-t border-[var(--jc-line-light)] bg-[var(--jc-ivory)] py-3 text-[12px] text-[var(--jc-muted)]">
+                      {row.mediaNote}
+                    </p>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

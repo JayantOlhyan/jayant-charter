@@ -28,6 +28,7 @@ const files = [
   "scenes.json",
   "destinations.json",
   "routes.json",
+  "glossary.json",
 ];
 
 // 1. Check JSON validity and forbidden private/unapproved copy across all content files
@@ -63,6 +64,7 @@ if (errors.length === 0) {
   const caseStudies = readJson("case-studies.json");
   const destinations = readJson("destinations.json");
   const routes = readJson("routes.json");
+  const glossary = readJson("glossary.json");
 
   const mediaIds = new Set(media.map((m) => m.id));
   const serviceIds = new Set(services.map((s) => s.id));
@@ -198,6 +200,19 @@ if (errors.length === 0) {
   for (const cs of caseStudies) {
     if (cs.status === "published" && !cs.anonymizationVerified) {
       errors.push(`Published case study ${cs.id} must have anonymizationVerified: true.`);
+    }
+  }
+
+  for (const term of glossary) {
+    for (const sSlug of term.relatedServiceSlugs || []) {
+      if (!serviceSlugs.has(sSlug)) {
+        errors.push(`Glossary ${term.id} references missing relatedServiceSlug: ${sSlug}`);
+      }
+    }
+    for (const dSlug of term.relatedDestinationSlugs || []) {
+      if (!destinationSlugs.has(dSlug)) {
+        errors.push(`Glossary ${term.id} references missing relatedDestinationSlug: ${dSlug}`);
+      }
     }
   }
 }

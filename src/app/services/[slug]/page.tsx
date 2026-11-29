@@ -9,6 +9,7 @@ import {
   getMediaAsset,
   getPublishedServices,
   getServiceBySlug,
+  getSiteSettings,
 } from "@/content/repository";
 import type {
   AircraftRecord,
@@ -17,8 +18,10 @@ import type {
   ServiceRecord,
 } from "@/content/schemas";
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { buildInquireHref } from "@/lib/inquire-links";
 
@@ -51,6 +54,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
+  const settings = getSiteSettings();
   const heroMedia = getMediaAsset(service.heroMediaId);
   const relatedAircraft = service.relatedAircraftIds
     .map((id) => getAircraftById(id))
@@ -77,10 +81,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
-      />
+      <JsonLd data={serviceLd} />
 
       {/* Hero */}
       <section
@@ -241,7 +242,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <p className="mt-3 max-w-[56ch] text-[15px] text-[var(--jc-muted)]">
                 Categories below illustrate how licensed operators match airframes to this mission; exact tail assignment depends on route, payload, and date availability.
               </p>
-              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="mt-8 space-y-4 md:hidden">
                 {service.typicalAircraftClasses.map((cls) => (
                   <div
                     key={cls.name}
@@ -258,6 +259,33 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="jc-editorial-card mt-8 hidden overflow-x-auto md:block">
+                <table className="w-full border-collapse text-left text-[15px]">
+                  <thead>
+                    <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-ivory)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                      <th className="px-5 py-3.5">Aircraft class</th>
+                      <th className="px-5 py-3.5">Typical mission fit</th>
+                      <th className="px-5 py-3.5">Indicative endurance</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--jc-line-light)]">
+                    {service.typicalAircraftClasses.map((cls) => (
+                      <tr key={cls.name}>
+                        <td className="px-5 py-4 font-serif text-[18px] text-[var(--jc-ink)]">
+                          {cls.name}
+                        </td>
+                        <td className="px-5 py-4 text-[14px] leading-relaxed text-[var(--jc-muted)]">
+                          {cls.role}
+                        </td>
+                        <td className="px-5 py-4 font-semibold text-[var(--jc-teal)] tabular-nums whitespace-nowrap">
+                          {cls.typicalRange}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
 
@@ -467,6 +495,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             items={faqs}
             heading={`${service.title} questions.`}
             intro="Key operational details before requesting a callback."
+          />
+
+          <EditorialByline
+            settings={settings}
+            reviewedAt={service.reviewedAt}
+            sourceNote={`Feasibility standards and aircraft class pairings verified for ${service.title.toLowerCase()}.`}
           />
 
           <div className="mt-20 flex flex-col justify-between gap-6 border-t border-[var(--jc-line-light)] pt-12 md:flex-row md:items-center">

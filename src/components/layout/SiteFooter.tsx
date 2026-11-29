@@ -201,6 +201,14 @@ export function SiteFooter({
                 </li>
                 <li>
                   <Link
+                    href="/glossary"
+                    className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
+                  >
+                    Aviation glossary
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/about"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >

@@ -12,6 +12,7 @@ import campaignsRaw from "@content/campaigns.json";
 import scenesRaw from "@content/scenes.json";
 import destinationsRaw from "@content/destinations.json";
 import routesRaw from "@content/routes.json";
+import glossaryRaw from "@content/glossary.json";
 
 import {
   AircraftSchema,
@@ -23,6 +24,7 @@ import {
   FaqItemSchema,
   GlobalDestinationSchema,
   GlobalRouteSchema,
+  GlossaryTermSchema,
   MediaAssetSchema,
   SceneSchema,
   ServiceSchema,
@@ -36,6 +38,7 @@ import {
   type FaqItem,
   type GlobalDestination,
   type GlobalRoute,
+  type GlossaryTerm,
   type MediaAsset,
   type SceneRecord,
   type ServiceRecord,
@@ -60,6 +63,7 @@ const globalDestinationsList: GlobalDestination[] = z
   .array(GlobalDestinationSchema)
   .parse(destinationsRaw);
 const globalRoutesList: GlobalRoute[] = z.array(GlobalRouteSchema).parse(routesRaw);
+const glossaryList: GlossaryTerm[] = z.array(GlossaryTermSchema).parse(glossaryRaw);
 
 const mediaById = new Map<string, MediaAsset>(mediaList.map((m) => [m.id, m]));
 const faqById = new Map<string, FaqItem>(faqsList.map((f) => [f.id, f]));
@@ -161,6 +165,10 @@ export function getGlobalDestinationBySlug(slug: string): GlobalDestination | un
 
 export function getPublishedGlobalRoutes(): GlobalRoute[] {
   return globalRoutesList.filter((r) => r.status === "published");
+}
+
+export function getPublishedGlossaryTerms(): GlossaryTerm[] {
+  return glossaryList.filter((g) => g.status === "published");
 }
 
 export function getGlobalRouteBySlug(slug: string): GlobalRoute | undefined {

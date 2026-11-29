@@ -1285,9 +1285,9 @@ export function AircraftStudioViewer({
           )}
 
           <p className="m-0 text-[13px] text-[var(--jc-gold)]">{aircraft.category}</p>
-          <h3 className="mt-2 font-serif text-[32px] leading-[1.12] text-[var(--jc-ivory)]">
+          <h2 className="mt-2 font-serif text-[32px] leading-[1.12] text-[var(--jc-ivory)]">
             {aircraft.displayTitle}
-          </h3>
+          </h2>
           <p className="mt-1.5 text-[14px] text-[var(--jc-ivory-muted)]">
             {aircraft.variant}
           </p>

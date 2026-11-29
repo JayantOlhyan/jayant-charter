@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl } from "@/lib/seo";
 
 export interface BreadcrumbItem {
@@ -32,10 +33,7 @@ export function Breadcrumbs({ items, surface = "dark" }: BreadcrumbsProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
-      />
+      <JsonLd data={ld} />
       <nav aria-label="Breadcrumb" className="mb-6">
         <ol className={`m-0 flex flex-wrap items-center gap-2 list-none p-0 text-[13px] ${mutedClass}`}>
           {items.map((item, idx) => {

@@ -242,8 +242,8 @@
     ],
     "featuredOrder": 1,
     "seo": {
-      "title": "Hawker 4000 Aircraft Example",
-      "description": "Explore our illustrative 3D Hawker 4000 exterior model in flight, parked, and boarding configurations, then request a callback for your itinerary.",
+      "title": "Hawker 4000 Super Midsize 3D Study",
+      "description": "Explore our illustrative 3D Hawker 4000 exterior model in flight, parked, and boarding configurations, then request a callback for your charter itinerary.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"
@@ -447,8 +447,8 @@
     ],
     "featuredOrder": 2,
     "seo": {
-      "title": "Dassault Falcon 2000 Classic Aircraft Example",
-      "description": "Inspect our illustrative 3D Dassault Falcon 2000 Classic exterior model in flight and parked configurations, then request a callback for your trip.",
+      "title": "Dassault Falcon 2000 Classic Study",
+      "description": "Inspect our illustrative 3D Dassault Falcon 2000 Classic exterior model in flight and parked configurations, then request a callback for your charter.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"

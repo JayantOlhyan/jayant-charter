@@ -7,10 +7,14 @@ import {
   getMediaAsset,
   getPublishedGlobalDestinations,
   getServiceBySlug,
+  getSiteSettings,
 } from "@/content/repository";
 import type { GlobalRoute, ServiceRecord } from "@/content/schemas";
 import { buildDestinationJsonLd, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { buildInquireHref } from "@/lib/inquire-links";
 
@@ -51,6 +55,7 @@ export default async function DestinationDetailPage({
   const dest = getGlobalDestinationBySlug(slug);
   if (!dest) notFound();
 
+  const settings = getSiteSettings();
   const heroMedia = getMediaAsset(dest.heroMediaId);
   const isTransparentRender = heroMedia.type === "render";
 
@@ -74,10 +79,7 @@ export default async function DestinationDetailPage({
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationLd) }}
-      />
+      <JsonLd data={destinationLd} />
 
       {/* Hero */}
       <section
@@ -176,6 +178,34 @@ export default async function DestinationDetailPage({
                 <li key={note}>{note}</li>
               ))}
             </ul>
+
+            {dest.localInsights && (
+              <div className="mt-10 border-t border-[var(--jc-line-light)] pt-8">
+                <h3 className="font-serif text-[24px] text-[var(--jc-ink)]">
+                  District access and transfer patterns in {dest.city}
+                </h3>
+                <p className="mt-3 m-0 text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+                  {dest.localInsights}
+                </p>
+                {dest.localNeighbourhoods && dest.localNeighbourhoods.length > 0 && (
+                  <div className="mt-5">
+                    <p className="m-0 text-[13px] font-semibold text-[var(--jc-ink)]">
+                      Key neighbourhoods and districts served
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {dest.localNeighbourhoods.map((area) => (
+                        <span
+                          key={area}
+                          className="rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 py-1.5 text-[13px] text-[var(--jc-ink)]"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <aside className="jc-editorial-card h-fit p-7 sm:p-9">
@@ -188,6 +218,18 @@ export default async function DestinationDetailPage({
             <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
               All flights operating into or departing from {dest.city} are quoted and operated by carriers holding verified commercial AOC and slot permissions for your dates.
             </p>
+            {dest.regulatorySourceUrl && (
+              <p className="mt-3 mb-0 text-[13.5px]">
+                <a
+                  href={dest.regulatorySourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[var(--jc-teal)] underline underline-offset-4"
+                >
+                  Official civil aviation authority reference
+                </a>
+              </p>
+            )}
             <div className="mt-6 space-y-3 border-t border-[var(--jc-line-light)] pt-6">
               <InquiryTriggerButton
                 label={`Fly from or to ${dest.city}`}
@@ -383,6 +425,29 @@ export default async function DestinationDetailPage({
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Hub FAQs & Editorial Attribution */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory border-t border-[var(--jc-line-light)] py-20 md:py-24"
+      >
+        <div className="jc-container">
+          {dest.faqs && dest.faqs.length > 0 && (
+            <FaqBlock
+              items={dest.faqs}
+              heading={`${dest.city} aviation questions.`}
+              intro={`Practical terminal, slot, and permit answers for flights in ${dest.city}.`}
+            />
+          )}
+
+          <EditorialByline
+            settings={settings}
+            reviewedAt={dest.reviewedAt}
+            sourceNote={`Airport ICAO/IATA tables and local permit notes verified for ${dest.city}, ${dest.country}.`}
+          />
         </div>
       </section>
     </div>

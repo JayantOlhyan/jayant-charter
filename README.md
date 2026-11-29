@@ -50,6 +50,11 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
   - **Complete Brand Asset Suite (`public/brand/`, `BrandLogo`)**: Installed all primary (`primary-transparent`, `primary-dark`, `primary-white`, `primary-black`), horizontal (`website-horizontal`, `website-horizontal-dark`), `JC` monogram (`monogram-transparent`, `monogram-dark`, `monogram-white`), and icon assets (`favicon.ico`, `icon-16`–`icon-1080`, `apple-icon.png`, `approved-original.png`), plus regenerated OpenGraph social preview (`public/media/v1/og-default.jpg`) and dynamic PWA `manifest.ts`
   - **Midnight-Navy Opening Animation & Cabin-Window Monogram (`JeskoOpeningHero`, `ReplayIntroButton`)**: Integrated the `#101C2C` primary logo reveal synced with the `0 → FL410` altimeter climb (`jc_intro_seen`, reduced-motion safe, replayable via `Replay intro` in `SiteFooter`), opening into the sunlit oval cabin window featuring the official `JC` monogram
   - **Sitewide Surface-Aware Logo Integration**: Added theme-reactive horizontal crossfade logos in `SiteHeader` (`[data-nav-theme]` dark/light), mobile nav drawer, and `CallbackDrawerProvider`; `JC` monograms in `JeskoCloudPhilosophy`, `/inquire`, and `404`; and stacked primary lockups in `SiteFooter` and `/about`
+- [x] **Milestone I — Full SEO, GEO & AI-Search Optimization Checklist**
+  - **Technical SEO, AI Crawlers & Automated `llms.txt` / `llms-full.txt`**: Updated `src/app/robots.ts` (`force-dynamic`, explicitly allowing `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-Web`, `anthropic-ai`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `CCBot` when `SITE_INDEXABLE="true"`), added `scripts/generate-llms.mjs` into `npm run build` (`100%` coverage of all 65 sitemap URLs), eliminated `useSearchParams()` Suspense SSR bailouts on `/services` and `/inquire`, and added `@layer base` `<noscript>` rules so all FAQ and Trust accordion content is readable with JavaScript disabled
+  - **On-Page, Schema.org JSON-LD, E-E-A-T & AEO/GEO Calibration**: Centralized JSON-LD via `<JsonLd />` (`src/components/seo/JsonLd.tsx`), expanded `src/lib/seo.ts` (`Organization` + `LocalBusiness`, `WebSite SearchAction`, `FAQPage`, `HowTo`, `Article`, `DefinedTermSet`, `Service` + `Vehicle`, `Person`, `BreadcrumbList`), added `EditorialByline` attribution across guides, calibrated 100% of titles (`50–60` chars), meta descriptions (`140–160` chars), and FAQ/citable definitions (`40–60` words), added semantic comparison `<table>`s, and removed template overlap (`18%` max 5-gram similarity across hubs and corridors, `0` orphan pages, `minWordCount: 309`)
+  - **Private Aviation Glossary (`/glossary`), Local Hub Signals & Env-Gated GA4**: Authored 18 plain-language glossary definitions (`content/glossary.json`), enriched all 18 destination hubs (`localNeighbourhoods`, `localInsights`, official civil aviation links, hub FAQs) and 16 corridors (`sectorBrief`, `seasonalAndRoutingNotes`, `planningChecklist`, route FAQs), added `/inquire` desk contact/map scaffold, and wired PII-free `GoogleAnalytics` + GSC/Bing verification env hooks
+  - **Automated Verification & Checklist Ledger**: Added `npm run audit:seo` (`scripts/audit-seo.mjs` passing all 65 sitemap pages, AI bots, no-JS SSR, schemas, and uniqueness thresholds) plus [docs/SEO-GEO-AEO-CHECKLIST-STATUS.md](./docs/SEO-GEO-AEO-CHECKLIST-STATUS.md) tracking all 10 categories and post-launch operational SOPs
 
 ---
 
@@ -88,9 +93,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run typecheck         # TypeScript strict check (tsc --noEmit)
 npm run lint              # ESLint check
-npm test                  # Vitest backend, idempotency, handoff & content privacy tests
+npm test                  # Vitest backend, idempotency, handoff & SEO/content tests
 npm run validate:content  # Validate content/*.json schemas, cross-refs & zero-leak rules
-npm run build             # Full pipeline: validate:content -> next build -> verify:bundle
+npm run generate:llms     # Regenerate public/llms.txt and public/llms-full.txt from content/
+npm run audit:seo         # Full-site SEO, GEO, AEO, schema, AI-bot & overlap audit against running server
+npm run build             # Full pipeline: validate:content -> generate:llms -> next build -> verify:bundle
 npm run optimize:assets   # Regenerate optimized desktop/mobile GLBs & WebP renders from source kits
 ```
 
@@ -100,7 +107,7 @@ npm run optimize:assets   # Regenerate optimized desktop/mobile GLBs & WebP rend
 
 - **Site Settings & Feature Flags:** Edit `content/site-settings.json` to configure the public brand name, legal entity notice, verified contact channels, staffed response hours, and independent rollback flags (`enableLive3D`, `enableIntake`, `enableSmoothScroll`, `showPreviewBanner`).
 - **Publishing Approved Case Studies or New Aircraft:** Add validated JSON records under `content/` (see [docs/OPERATIONS.md](./docs/OPERATIONS.md)). Empty collections stay hidden from navigation, homepage, and `sitemap.xml` until approved `status: "published"` records exist.
-- **Asset Licensing, Reference Audit & Performance Profile:** See [docs/REFERENCE-AUDIT.md](./docs/REFERENCE-AUDIT.md), [docs/VISUAL-BOARD.md](./docs/VISUAL-BOARD.md), [docs/ASSET-LICENSES.md](./docs/ASSET-LICENSES.md), [docs/PERFORMANCE-PROFILE.md](./docs/PERFORMANCE-PROFILE.md), and [docs/ACCEPTANCE-MATRIX.md](./docs/ACCEPTANCE-MATRIX.md).
+- **Asset Licensing, Reference Audit, SEO/GEO/AEO Checklist & Performance Profile:** See [docs/REFERENCE-AUDIT.md](./docs/REFERENCE-AUDIT.md), [docs/VISUAL-BOARD.md](./docs/VISUAL-BOARD.md), [docs/ASSET-LICENSES.md](./docs/ASSET-LICENSES.md), [docs/PERFORMANCE-PROFILE.md](./docs/PERFORMANCE-PROFILE.md), [docs/ACCEPTANCE-MATRIX.md](./docs/ACCEPTANCE-MATRIX.md), and [docs/SEO-GEO-AEO-CHECKLIST-STATUS.md](./docs/SEO-GEO-AEO-CHECKLIST-STATUS.md).
 
 ---
 

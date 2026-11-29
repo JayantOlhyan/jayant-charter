@@ -7,9 +7,9 @@ import { buildPageMetadata } from "@/lib/seo";
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Terms and Role Disclosure",
+  title: "Terms of Use & Broker Role Policy",
   description:
-    "Terms governing use of the Jayant Charter website, illustrative aircraft presentations, and intermediary charter inquiry disclosures.",
+    "Terms governing use of the Jayant Charter website, illustrative 3D aircraft models, and transparent intermediary charter inquiry disclosures worldwide.",
   canonicalPath: "/terms",
   ogImage,
 });
@@ -50,16 +50,25 @@ export default function TermsPage() {
               3. Illustrative aircraft models and specifications
             </h2>
             <p className="mt-3">
-              3D aircraft models, renders, editorial photographs, and example trip scenarios displayed on this site are illustrative references only. They do not imply ownership of aircraft, guaranteed availability of any specific tail, pre-approved helicopter landing sites, or certified operating performance for a particular itinerary.
+              3D aircraft models, renders, editorial photographs, indicative corridor distances, flight times, and example trip scenarios displayed on this site are illustrative references only. They do not imply ownership of aircraft, guaranteed availability of any specific tail, pre-approved helicopter landing sites, or certified operating performance for a particular itinerary. Actual runway margins, payload limits, and cabin seating layouts are verified per tail by the operating carrier.
             </p>
           </section>
 
           <section>
             <h2 className="font-serif text-[26px] text-[var(--jc-ink)]">
-              4. Third-party asset attributions
+              4. Regulatory compliance and third-party attributions
             </h2>
             <p className="mt-3">
-              Interactive exterior viewing uses Google model-viewer (Apache-2.0) alongside generic CC0 surface maps from ambientCG and the CC0 Studio Small 09 lighting environment from Poly Haven. Original aircraft manufacturer trademarks belong to their respective owners; display models are illustrative references and do not indicate manufacturer affiliation or authorization.
+              Flights coordinated through {settings.brandName} are operated exclusively by carriers holding active Air Operator Certificates under applicable civil aviation authorities (such as DGCA NSOP in India, FAA Part 135, UK CAA, EASA, GCAA, or GACA). Interactive exterior viewing uses Google model-viewer (Apache-2.0) alongside generic CC0 surface maps from ambientCG and the CC0 Studio Small 09 lighting environment from Poly Haven. Original aircraft manufacturer trademarks belong to their respective owners; display models are illustrative references and do not indicate manufacturer affiliation or authorization.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-[26px] text-[var(--jc-ink)]">
+              5. Legal entity disclosures and updates
+            </h2>
+            <p className="mt-3">
+              {settings.legalEntity}. {settings.jurisdictionNotice} Before any charter confirmation or payment occurs, all contracting terms, cancellation schedules, and governing jurisdiction clauses are supplied in writing by the named booking party and operating carrier.
             </p>
           </section>
         </div>

@@ -25,9 +25,9 @@ export function ConfigurationCompareSlider({
     <div className="border-y border-[var(--jc-line-light)] bg-[var(--jc-ivory)]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-end justify-between gap-4 px-[var(--gutter)] py-6">
         <div>
-          <h3 className="m-0 font-serif text-[28px] leading-tight text-[var(--jc-ink)] sm:text-[32px]">
+          <h2 className="m-0 font-serif text-[28px] leading-tight text-[var(--jc-ink)] sm:text-[32px]">
             Hawker 4000 ramp comparison
-          </h3>
+          </h2>
           <p className="mt-1.5 m-0 text-[15px] text-[var(--jc-muted)]">
             Drag or use arrow keys to compare closed ramp stance against the deployed forward airstair.
           </p>

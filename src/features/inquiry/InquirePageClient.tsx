@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ProgressiveInquiryForm } from "./ProgressiveInquiryForm";
 import type { AircraftRecord, SiteSettings } from "@/content/schemas";
 
@@ -22,43 +22,79 @@ function sanitizeQueryText(raw: string | null, maxLen: number): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+interface ParsedQueryPrefill {
+  key: string;
+  defaultService: "private-jet" | "group-charter" | "helicopter" | "decide";
+  validAircraftId: string | null;
+  defaultTopic: string | null;
+  defaultFrom: string | null;
+  defaultTo: string | null;
+  defaultVenue: string | null;
+  defaultPassengers: number | null;
+}
+
+const DEFAULT_PREFILL: ParsedQueryPrefill = {
+  key: "ssr-default",
+  defaultService: "decide",
+  validAircraftId: null,
+  defaultTopic: null,
+  defaultFrom: null,
+  defaultTo: null,
+  defaultVenue: null,
+  defaultPassengers: null,
+};
+
 export function InquirePageClient({
   settings,
   aircraftList,
 }: InquirePageClientProps) {
-  const searchParams = useSearchParams();
-  const rawService = searchParams.get("service") || "decide";
-  const defaultService = (
-    VALID_SERVICES.has(rawService) ? rawService : "decide"
-  ) as "private-jet" | "group-charter" | "helicopter" | "decide";
+  const [prefill, setPrefill] = useState<ParsedQueryPrefill>(DEFAULT_PREFILL);
 
-  const rawAircraft = searchParams.get("aircraft");
-  const validAircraftId = aircraftList.some((a) => a.id === rawAircraft)
-    ? rawAircraft
-    : null;
+  useEffect(() => {
+    const search = window.location.search;
+    if (!search) return;
+    const params = new URLSearchParams(search);
+    const rawService = params.get("service") || "decide";
+    const defaultService = (
+      VALID_SERVICES.has(rawService) ? rawService : "decide"
+    ) as "private-jet" | "group-charter" | "helicopter" | "decide";
 
-  const defaultTopic = sanitizeQueryText(searchParams.get("topic"), 90);
-  const defaultFrom = sanitizeQueryText(searchParams.get("from"), 100);
-  const defaultTo = sanitizeQueryText(searchParams.get("to"), 100);
-  const defaultVenue = sanitizeQueryText(searchParams.get("venue"), 120);
-  const rawPax = searchParams.get("passengers");
-  const parsedPax = rawPax ? Number(rawPax) : NaN;
-  const defaultPassengers =
-    Number.isInteger(parsedPax) && parsedPax >= 1 && parsedPax <= 500
-      ? parsedPax
+    const rawAircraft = params.get("aircraft");
+    const validAircraftId = aircraftList.some((a) => a.id === rawAircraft)
+      ? rawAircraft
       : null;
+
+    const rawPax = params.get("passengers");
+    const parsedPax = rawPax ? Number(rawPax) : NaN;
+    const defaultPassengers =
+      Number.isInteger(parsedPax) && parsedPax >= 1 && parsedPax <= 500
+        ? parsedPax
+        : null;
+
+    setPrefill({
+      key: `client-${search}`,
+      defaultService,
+      validAircraftId,
+      defaultTopic: sanitizeQueryText(params.get("topic"), 90),
+      defaultFrom: sanitizeQueryText(params.get("from"), 100),
+      defaultTo: sanitizeQueryText(params.get("to"), 100),
+      defaultVenue: sanitizeQueryText(params.get("venue"), 120),
+      defaultPassengers,
+    });
+  }, [aircraftList]);
 
   return (
     <ProgressiveInquiryForm
+      key={prefill.key}
       settings={settings}
       aircraftOptions={aircraftList}
-      defaultService={defaultService}
-      defaultAircraftId={validAircraftId}
-      defaultTopic={defaultTopic}
-      defaultFrom={defaultFrom}
-      defaultTo={defaultTo}
-      defaultVenue={defaultVenue}
-      defaultPassengers={defaultPassengers}
+      defaultService={prefill.defaultService}
+      defaultAircraftId={prefill.validAircraftId}
+      defaultTopic={prefill.defaultTopic}
+      defaultFrom={prefill.defaultFrom}
+      defaultTo={prefill.defaultTo}
+      defaultVenue={prefill.defaultVenue}
+      defaultPassengers={prefill.defaultPassengers}
       entryPage="/inquire"
     />
   );

@@ -5,8 +5,11 @@ import {
   getCaseStudyBySlug,
   getMediaAsset,
   getPublishedCaseStudies,
+  getSiteSettings,
 } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildArticleJsonLd, buildPageMetadata } from "@/lib/seo";
 
 interface CaseStudyDetailProps {
   params: Promise<{ slug: string }>;
@@ -23,16 +26,14 @@ export async function generateMetadata({
   const study = getCaseStudyBySlug(slug);
   if (!study) return {};
   const og = getMediaAsset(study.seo.ogImageId);
-  return {
+  return buildPageMetadata({
     title: study.seo.title,
     description: study.seo.description,
-    alternates: { canonical: `/case-studies/${study.slug}` },
-    openGraph: {
-      title: study.seo.title,
-      description: study.seo.description,
-      images: [{ url: og.path, width: og.width, height: og.height, alt: og.alt }],
-    },
-  };
+    canonicalPath: `/case-studies/${study.slug}`,
+    ogImage: og,
+    noIndex: study.seo.noIndex,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyDetailPage({ params }: CaseStudyDetailProps) {
@@ -40,8 +41,19 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyDetailPro
   const study = getCaseStudyBySlug(slug);
   if (!study) notFound();
 
+  const settings = getSiteSettings();
+  const articleLd = buildArticleJsonLd({
+    headline: study.title,
+    description: study.summary,
+    path: `/case-studies/${study.slug}`,
+    datePublished: "2026-11-29",
+    dateModified: "2026-11-29",
+    authorName: settings.founder?.name,
+  });
+
   return (
     <div className="surface-ivory py-16 md:py-24">
+      <JsonLd data={articleLd} />
       <div className="jc-container max-w-[860px]">
         <Breadcrumbs
           surface="light"

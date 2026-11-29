@@ -7,10 +7,14 @@ import {
   getMediaAsset,
   getPublishedGlobalRoutes,
   getServiceBySlug,
+  getSiteSettings,
 } from "@/content/repository";
 import type { ServiceRecord } from "@/content/schemas";
 import { buildPageMetadata, buildRouteJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { buildInquireHref } from "@/lib/inquire-links";
 
@@ -43,6 +47,7 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
   const route = getGlobalRouteBySlug(slug);
   if (!route) notFound();
 
+  const settings = getSiteSettings();
   const heroMedia = getMediaAsset(route.heroMediaId);
   const isTransparentRender = heroMedia.type === "render";
 
@@ -51,9 +56,22 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
   const recommendedServices = route.recommendedServiceSlugs
     .map((s) => getServiceBySlug(s))
     .filter((item): item is ServiceRecord => Boolean(item));
-  const otherRoutes = getPublishedGlobalRoutes()
-    .filter((r) => r.slug !== route.slug)
-    .slice(0, 4);
+  const allRoutes = getPublishedGlobalRoutes();
+  const currentIdx = allRoutes.findIndex((r) => r.slug === route.slug);
+  const rotatedRoutes =
+    currentIdx >= 0
+      ? [...allRoutes.slice(currentIdx + 1), ...allRoutes.slice(0, currentIdx)]
+      : allRoutes.filter((r) => r.slug !== route.slug);
+  const relatedPeers = rotatedRoutes.filter(
+    (r) =>
+      r.regionBand === route.regionBand ||
+      r.originDestinationSlug === route.originDestinationSlug ||
+      r.destinationDestinationSlug === route.destinationDestinationSlug
+  );
+  const otherRoutes = [
+    ...relatedPeers,
+    ...rotatedRoutes.filter((r) => !relatedPeers.some((p) => p.slug === r.slug)),
+  ].slice(0, 2);
 
   const routeLd = buildRouteJsonLd(route);
   const inquiryPrefill = {
@@ -66,10 +84,7 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(routeLd) }}
-      />
+      <JsonLd data={routeLd} />
 
       {/* Hero */}
       <section
@@ -155,19 +170,54 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <h2 className="jc-display-section text-[var(--jc-ink)]">
-              Corridor feasibility and operational overview
+              {route.originCity} to {route.destinationCity} corridor overview
             </h2>
             <p className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]">
               {route.citableOverview}
             </p>
+            {route.sectorBrief && route.sectorBrief.length > 0 && (
+              <div className="mt-6 space-y-4 text-[16px] leading-relaxed text-[var(--jc-muted)]">
+                {route.sectorBrief.map((para) => (
+                  <p key={para} className="m-0 max-w-[62ch]">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            )}
             <h3 className="mt-10 font-serif text-[24px] text-[var(--jc-ink)]">
-              Permits, winds, and customs planning
+              Permits, winds, and customs for {route.originCode} to {route.destinationCode}
             </h3>
             <ul className="mt-4 space-y-3 text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
               {route.operationalConsiderations.map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ul>
+
+            {route.seasonalAndRoutingNotes && route.seasonalAndRoutingNotes.length > 0 && (
+              <div className="mt-10 border-t border-[var(--jc-line-light)] pt-8">
+                <h3 className="font-serif text-[24px] text-[var(--jc-ink)]">
+                  Seasonal winds, slots, and routing notes
+                </h3>
+                <ul className="mt-4 space-y-3 text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+                  {route.seasonalAndRoutingNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {route.planningChecklist && route.planningChecklist.length > 0 && (
+              <div className="mt-10 border-t border-[var(--jc-line-light)] pt-8">
+                <h3 className="font-serif text-[24px] text-[var(--jc-ink)]">
+                  Helpful details to share for {route.originCity} to {route.destinationCity}
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-[15.5px] leading-relaxed text-[var(--jc-ink)]">
+                  {route.planningChecklist.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
 
           <aside className="jc-editorial-card h-fit p-7 sm:p-9">
@@ -227,19 +277,19 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
       >
         <div className="jc-container">
           <h2 className="jc-display-section text-[var(--jc-ink)]">
-            Aircraft categories matched to this sector
+            Aircraft categories for {route.originCity} to {route.destinationCity}
           </h2>
           <p className="mt-3 max-w-[60ch] text-[15px] text-[var(--jc-muted)]">
-            Distances and flight times are indicative planning figures only. Actual tail selection, non-stop performance under passenger load, and pricing are confirmed per itinerary by the operating carrier.
+            {route.indicativeDistanceNm} ({route.indicativeFlightTime}) figures are indicative only. Tail selection, range under actual passenger load, and pricing are confirmed per itinerary by the operating carrier.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 space-y-4 md:hidden">
             {route.recommendedAircraftClasses.map((cls) => (
               <article
                 key={cls.category}
-                className="jc-editorial-card border border-[var(--jc-line-light)] p-7"
+                className="jc-editorial-card border border-[var(--jc-line-light)] p-6"
               >
-                <h3 className="font-serif text-[24px] text-[var(--jc-ink)]">
+                <h3 className="font-serif text-[22px] text-[var(--jc-ink)]">
                   {cls.category}
                 </h3>
                 <p className="mt-2 text-[14px] font-semibold text-[var(--jc-teal)] tabular-nums">
@@ -250,6 +300,33 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
                 </p>
               </article>
             ))}
+          </div>
+
+          <div className="jc-editorial-card mt-10 hidden overflow-x-auto md:block">
+            <table className="w-full border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-ivory)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                  <th className="px-5 py-4">Aircraft category</th>
+                  <th className="px-5 py-4">Typical endurance</th>
+                  <th className="px-5 py-4">Corridor &amp; cabin suitability</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--jc-line-light)]">
+                {route.recommendedAircraftClasses.map((cls) => (
+                  <tr key={cls.category}>
+                    <td className="px-5 py-4 font-serif text-[19px] text-[var(--jc-ink)]">
+                      {cls.category}
+                    </td>
+                    <td className="px-5 py-4 font-semibold text-[var(--jc-teal)] tabular-nums whitespace-nowrap">
+                      {cls.typicalEndurance}
+                    </td>
+                    <td className="px-5 py-4 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
+                      {cls.cabinFit}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -296,7 +373,7 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
 
             <div className="mt-8 border-t border-[var(--jc-line-light)] pt-6">
               <p className="m-0 text-[13px] font-semibold text-[var(--jc-ink)]">
-                Applicable charter services
+                Charter options for {route.originCity} to {route.destinationCity}
               </p>
               <div className="mt-3 flex flex-wrap gap-5 text-[14.5px]">
                 {recommendedServices.map((svc) => (
@@ -314,7 +391,7 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
 
           <div>
             <h2 className="font-serif text-[28px] text-[var(--jc-ink)]">
-              More global corridors
+              Connected {route.regionBand} corridors
             </h2>
             <div className="mt-6 space-y-3">
               {otherRoutes.map((other) => (
@@ -338,6 +415,29 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Corridor FAQs & Editorial Attribution */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-t border-[var(--jc-line-light)] py-20 md:py-24"
+      >
+        <div className="jc-container">
+          {route.faqs && route.faqs.length > 0 && (
+            <FaqBlock
+              items={route.faqs}
+              heading={`${route.originCity} to ${route.destinationCity} questions.`}
+              intro={`Range margins, FBO options, and permit timing for ${route.originCode} to ${route.destinationCode} flights.`}
+            />
+          )}
+
+          <EditorialByline
+            settings={settings}
+            reviewedAt={route.reviewedAt}
+            sourceNote={`Indicative sector distance, flight time, and permit guidance verified for ${route.originCity} to ${route.destinationCity}.`}
+          />
         </div>
       </section>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import type { ServiceRecord } from "@/content/schemas";
@@ -27,6 +27,11 @@ export function ServicesDirectoryClient({
     "all" | "passenger" | "mission-critical" | "events-lifestyle"
   >("all");
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

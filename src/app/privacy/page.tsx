@@ -7,9 +7,9 @@ import { buildPageMetadata } from "@/lib/seo";
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Privacy Notice",
+  title: "Privacy Notice & Data Handling Policy",
   description:
-    "How Jayant Charter collects, stores, and protects contact and itinerary information submitted through charter inquiries.",
+    "Read how Jayant Charter collects, stores, and protects contact and itinerary details submitted through charter callback requests with staged onward consent.",
   canonicalPath: "/privacy",
   ogImage,
 });
@@ -62,16 +62,16 @@ export default function PrivacyPage() {
               4. Storage, analytics, and retention
             </h2>
             <p className="mt-3">
-              Personal inquiry drafts are not stored in your browser&apos;s local storage. Non-essential advertising trackers are disabled by default. Phone numbers and itinerary notes are excluded from diagnostic analytics and application logs. {settings.jurisdictionNotice}
+              Personal inquiry drafts are not stored in your browser&apos;s local storage. Non-essential advertising trackers are disabled by default. Phone numbers, email addresses, and itinerary notes are excluded from diagnostic analytics and application logs so operational telemetry remains strictly free of personally identifiable information. {settings.jurisdictionNotice}
             </p>
           </section>
 
           <section>
             <h2 className="font-serif text-[26px] text-[var(--jc-ink)]">
-              5. Questions or deletion requests
+              5. Questions, corrections, or deletion requests
             </h2>
             <p className="mt-3">
-              To request correction or deletion of an inquiry record once live contact channels are published, contact Jayant directly using the verified details on this site or reference your inquiry ID during follow-up.
+              Every inquiry submission receives a unique reference identifier confirming receipt. To request correction, export, or deletion of an inquiry record, contact {settings.founder?.name || "Jayant"} directly using the verified details published on this website or reference your inquiry ID during follow-up. Records are retained only as long as reasonably required to coordinate your charter inquiry or comply with applicable record-keeping obligations.
             </p>
           </section>
         </div>
