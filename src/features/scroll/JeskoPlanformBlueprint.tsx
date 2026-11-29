@@ -259,6 +259,7 @@ export function JeskoPlanformBlueprint({
                   alt={blueprintMedia.alt}
                   width={blueprintMedia.width}
                   height={blueprintMedia.height}
+                  decoding="async"
                   className="h-[92%] w-full object-contain opacity-45"
                 />
               )}
@@ -304,6 +305,7 @@ export function JeskoPlanformBlueprint({
                 width={blueprintMedia.width}
                 height={blueprintMedia.height}
                 loading="lazy"
+                decoding="async"
                 className="h-[92%] w-full object-contain"
               />
             </div>
@@ -522,6 +524,7 @@ export function JeskoPlanformBlueprint({
               width={heroPoster.width}
               height={heroPoster.height}
               loading="lazy"
+              decoding="async"
               className="jc-aircraft-shadow-light max-h-[340px] w-full object-contain sm:max-h-[400px]"
             />
           ) : (
@@ -531,6 +534,7 @@ export function JeskoPlanformBlueprint({
               width={blueprintMedia.width}
               height={blueprintMedia.height}
               loading="lazy"
+              decoding="async"
               className="max-h-[440px] w-full max-w-[360px] object-contain sm:max-h-[540px] sm:max-w-[440px]"
             />
           )}

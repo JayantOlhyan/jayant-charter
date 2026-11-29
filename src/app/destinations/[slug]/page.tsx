@@ -69,7 +69,7 @@ export default async function DestinationDetailPage({
     .filter((d) => d.slug !== dest.slug && d.region === dest.region)
     .slice(0, 4);
 
-  const destinationLd = buildDestinationJsonLd(dest);
+  const destinationLd = buildDestinationJsonLd(dest, heroMedia);
   const inquiryPrefill = {
     service: "private-jet" as const,
     from: dest.city,
@@ -167,7 +167,10 @@ export default async function DestinationDetailPage({
             <h2 className="jc-display-section text-[var(--jc-ink)]">
               Private aviation operations in {dest.city}
             </h2>
-            <p className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]">
+            <p
+              data-speakable="true"
+              className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]"
+            >
               {dest.citableOverview}
             </p>
             <h3 className="mt-10 font-serif text-[24px] text-[var(--jc-ink)]">

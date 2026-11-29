@@ -5,6 +5,14 @@ const root = process.cwd();
 const contentDir = path.join(root, "content");
 const publicDir = path.join(root, "public");
 
+const rawSiteOrigin =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.CONTEXT === "production" ? process.env.URL : "") ||
+  "";
+const siteOrigin = rawSiteOrigin.replace(/\/+$/, "");
+const withOrigin = (routePath) =>
+  siteOrigin ? `${siteOrigin}${routePath}` : routePath;
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(contentDir, file), "utf8"));
 }
@@ -36,41 +44,45 @@ const llmsLines = [
   "- Aircraft displayed on the site (Hawker 4000, Dassault Falcon 2000 Classic) are illustrative exterior studies, never an owned fleet claim.",
   "",
   "## Core Hubs, Tools & Documentation",
-  "- [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe",
-  `- [All ${services.length} Charter Services](/services): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services`,
-  `- [${destinations.length} Global Aviation Hubs](/destinations): Major private jet airports, FBO guidance, and regional charter hubs worldwide`,
-  `- [${routes.length} Flagship Charter Corridors](/routes): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides`,
-  "- [Interactive 3D Aircraft Showroom](/aircraft): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies and comparison table",
+  `- [Home](${withOrigin("/")}): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe`,
+  `- [All ${services.length} Charter Services](${withOrigin("/services")}): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services`,
+  `- [${destinations.length} Global Aviation Hubs](${withOrigin("/destinations")}): Major private jet airports, FBO guidance, and regional charter hubs worldwide`,
+  `- [${routes.length} Flagship Charter Corridors](${withOrigin("/routes")}): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides`,
+  `- [Interactive 3D Aircraft Showroom](${withOrigin("/aircraft")}): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies and comparison table`,
   ...aircraft.map(
     (ac) =>
-      `- [${ac.displayTitle} 3D Exterior Study](/aircraft/${ac.slug}): ${ac.summary}`
+      `- [${ac.displayTitle} 3D Exterior Study](${withOrigin(`/aircraft/${ac.slug}`)}): ${ac.summary}`
   ),
-  "- [How It Works](/how-it-works): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow",
-  `- [Private Aviation & Charter Glossary](/glossary): ${glossary.length} plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)`,
-  `- [About ${site.founder?.name || "Jayant"} & Desk](/about): Founder-led inquiry accountability, client profiles, and carrier transparency`,
-  "- [Inquiry Center](/inquire): Direct callback and itinerary intake (only name, reachable phone, and consent required)",
-  "- [Privacy Notice](/privacy): Staged permission before onward sharing and minimal data collection rules",
-  "- [Terms and Role Disclosure](/terms): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions",
+  `- [How It Works](${withOrigin("/how-it-works")}): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow`,
+  `- [Private Aviation & Charter Glossary](${withOrigin("/glossary")}): ${glossary.length} plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)`,
+  `- [About ${site.founder?.name || "Jayant"} & Desk](${withOrigin("/about")}): Founder-led inquiry accountability, client profiles, and carrier transparency`,
+  `- [Inquiry Center](${withOrigin("/inquire")}): Direct callback and itinerary intake (only name, reachable phone, and consent required)`,
+  `- [Privacy Notice](${withOrigin("/privacy")}): Staged permission before onward sharing and minimal data collection rules`,
+  `- [Terms and Role Disclosure](${withOrigin("/terms")}): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions`,
+  "",
+  "## Direct Salesperson & Brochure Handoff",
+  `- This digital brochure showcases charter disciplines, airport hubs, corridors, and 3D exterior studies so prospective flyers can understand how missions are arranged before speaking directly with ${site.founder?.name || "Jayant Olhyan"} via ${withOrigin("/inquire")}.`,
+  "- Submitting an inquiry never obligates a booking and does not reserve a tail until a licensed operating air carrier confirms feasibility and written pricing.",
   "",
   `## Worldwide Charter Services (${services.length} Disciplines)`,
   ...services.map(
-    (s) => `- [${s.title}](/services/${s.slug}): ${s.shortSummary}`
+    (s) => `- [${s.title}](${withOrigin(`/services/${s.slug}`)}): ${s.shortSummary}`
   ),
   "",
   `## Global Aviation Hubs (${destinations.length} Cities & Regions)`,
   ...destinations.map(
     (d) =>
-      `- [${d.city}, ${d.country}](/destinations/${d.slug}): ${d.airports.map((a) => `${a.name} (${a.icao})`).join(", ")}`
+      `- [${d.city}, ${d.country}](${withOrigin(`/destinations/${d.slug}`)}): ${d.airports.map((a) => `${a.name} (${a.icao})`).join(", ")}`
   ),
   "",
   `## Flagship Charter Corridors (${routes.length} Routes)`,
   ...routes.map(
     (r) =>
-      `- [${r.originCity} to ${r.destinationCity}](/routes/${r.slug}): ${r.indicativeDistanceNm}, ${r.indicativeFlightTime} (${r.originCode} to ${r.destinationCode})`
+      `- [${r.originCity} to ${r.destinationCity}](${withOrigin(`/routes/${r.slug}`)}): ${r.indicativeDistanceNm}, ${r.indicativeFlightTime} (${r.originCode} to ${r.destinationCode})`
   ),
   "",
   "## Full Context",
-  "- [Full Site Reference Dump](/llms-full.txt): Complete structured Markdown reference covering every service, airport hub, charter corridor, aircraft study, glossary term, and FAQ.",
+  `- [Full Site Reference Dump](${withOrigin("/llms-full.txt")}): Complete structured Markdown reference covering every service, airport hub, charter corridor, aircraft study, glossary term, and FAQ.`,
 ];
 
 fs.writeFileSync(

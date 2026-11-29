@@ -4,7 +4,8 @@ import { getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { InquirePageClient } from "@/features/inquiry/InquirePageClient";
-import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -19,9 +20,20 @@ export const metadata: Metadata = buildPageMetadata({
 export default function InquirePage() {
   const settings = getSiteSettings();
   const aircraftList = getPublishedAircraft();
+  const contactPageLd = buildWebPageJsonLd({
+    type: "ContactPage",
+    name: "Inquiry Center & Callback Request",
+    description:
+      "Start a worldwide private jet, group charter, helicopter, air ambulance, or cargo inquiry with Jayant Charter. Only name, phone, and consent are required.",
+    path: "/inquire",
+    dateModified: "2026-11-29",
+    imagePath: ogImage.path,
+    speakableSelectors: ["h1", "[data-speakable='true']"],
+  });
 
   return (
     <div>
+      <JsonLd data={contactPageLd} />
       <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-14 md:py-20">
         <div className="jc-container">
           <Breadcrumbs
@@ -31,7 +43,7 @@ export default function InquirePage() {
           <h1 className="jc-display-hero max-w-[18ch] text-[var(--jc-ivory)]">
             Tell us about your trip.
           </h1>
-          <p className="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[var(--jc-ivory-soft)]">
+          <p data-speakable="true" className="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[var(--jc-ivory-soft)]">
             Share your name, reachable phone number, and permission to contact. Add route, travel dates, passenger count, or helicopter venue details if you have them ready.
           </p>
         </div>

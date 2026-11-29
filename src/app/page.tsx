@@ -10,7 +10,8 @@ import {
   getSiteSettings,
 } from "@/content/repository";
 import type { MediaAsset } from "@/content/schemas";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { HomeExperience } from "@/features/home/HomeExperience";
 
 const settings = getSiteSettings();
@@ -68,16 +69,29 @@ export default function HomePage() {
     mediaById[id] = getMediaAsset(id);
   }
 
+  const webPageLd = buildWebPageJsonLd({
+    type: "WebPage",
+    name: settings.defaultSeo.title,
+    description: settings.defaultSeo.description,
+    path: "/",
+    dateModified: "2026-11-29",
+    imagePath: og.path,
+    speakableSelectors: ["h1", "[data-speakable='true']"],
+  });
+
   return (
-    <HomeExperience
-      settings={settings}
-      services={services}
-      aircraftList={aircraftList}
-      arrivalScene={arrivalScene}
-      faqs={faqs}
-      caseStudies={caseStudies}
-      testimonials={testimonials}
-      mediaById={mediaById}
-    />
+    <>
+      <JsonLd data={webPageLd} />
+      <HomeExperience
+        settings={settings}
+        services={services}
+        aircraftList={aircraftList}
+        arrivalScene={arrivalScene}
+        faqs={faqs}
+        caseStudies={caseStudies}
+        testimonials={testimonials}
+        mediaById={mediaById}
+      />
+    </>
   );
 }

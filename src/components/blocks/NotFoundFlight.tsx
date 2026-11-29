@@ -90,6 +90,7 @@ export function NotFoundFlight({
             alt="Top-down architectural silhouette of a Hawker 4000 business jet"
             width={blueprintWidth}
             height={blueprintHeight}
+            decoding="async"
             className="h-full w-full object-contain"
           />
         </div>

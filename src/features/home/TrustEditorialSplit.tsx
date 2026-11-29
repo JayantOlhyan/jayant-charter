@@ -165,6 +165,7 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                         width={activeMedia.width}
                         height={activeMedia.height}
                         loading="lazy"
+                        decoding="async"
                         className={cn(
                           isRender
                             ? "jc-aircraft-shadow-light max-h-full w-full object-contain"
@@ -200,6 +201,7 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                 width={activeMedia.width}
                 height={activeMedia.height}
                 loading="lazy"
+                decoding="async"
                 className={cn(
                   "will-change-transform",
                   isRender

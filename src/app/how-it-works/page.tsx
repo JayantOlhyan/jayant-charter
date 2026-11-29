@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildHowToJsonLd, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildProcessPageJsonLd } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -49,11 +49,12 @@ export default function HowItWorksPage() {
   const settings = getSiteSettings();
   const faqs = getFaqsByScope("how-it-works");
 
-  const howToLd = buildHowToJsonLd({
+  const processPageLd = buildProcessPageJsonLd({
     name: "How to Arrange a Private Jet, Group Charter, or Helicopter Inquiry",
     description:
       "Five-stage private aviation inquiry, permissioned handoff, feasibility check, and licensed carrier confirmation process at Jayant Charter.",
     path: "/how-it-works",
+    dateModified: "2026-11-29",
     steps: STAGES.map((stage) => ({
       name: stage.title,
       text: stage.body,
@@ -62,7 +63,7 @@ export default function HowItWorksPage() {
 
   return (
     <div>
-      <JsonLd data={howToLd} />
+      <JsonLd data={processPageLd} />
       <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-16 md:py-24">
         <div className="jc-container">
           <Breadcrumbs
@@ -72,7 +73,7 @@ export default function HowItWorksPage() {
           <h1 className="jc-display-hero max-w-[18ch] text-[var(--jc-ivory)]">
             How every charter inquiry is handled.
           </h1>
-          <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
+          <p data-speakable="true" className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
             Submitting an inquiry on this website begins a real human feasibility check. It does not reserve an aircraft or imply instant automated confirmation.
           </p>
         </div>

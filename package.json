@@ -12,6 +12,9 @@
     "validate:content": "node scripts/validate-content.mjs",
     "generate:llms": "node scripts/generate-llms.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
+    "seo:drift:baseline": "node scripts/seo-drift.mjs baseline",
+    "seo:drift:compare": "node scripts/seo-drift.mjs compare",
+    "indexnow:submit": "node scripts/submit-indexnow.mjs",
     "verify:bundle": "node scripts/verify-bundle.mjs",
     "optimize:assets": "node scripts/optimize-assets.mjs"
   },

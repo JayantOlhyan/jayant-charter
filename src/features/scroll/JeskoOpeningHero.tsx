@@ -508,7 +508,7 @@ export function JeskoOpeningHero({
               alt=""
               width={skyDaylight.width}
               height={skyDaylight.height}
-              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-center"
             />
 
@@ -518,6 +518,7 @@ export function JeskoOpeningHero({
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
+                decoding="async"
                 className="h-full w-[calc(25%+2px)] shrink-0 object-cover"
               />
               <img
@@ -525,6 +526,7 @@ export function JeskoOpeningHero({
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
+                decoding="async"
                 className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
               />
               <img
@@ -532,6 +534,7 @@ export function JeskoOpeningHero({
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
+                decoding="async"
                 className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 object-cover"
               />
               <img
@@ -539,6 +542,7 @@ export function JeskoOpeningHero({
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
+                decoding="async"
                 className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
               />
             </div>
@@ -580,7 +584,7 @@ export function JeskoOpeningHero({
                 alt=""
                 width={windowShadePhoto.width}
                 height={windowShadePhoto.height}
-                fetchPriority="high"
+                decoding="async"
                 className="relative z-10 h-full w-full object-cover object-bottom will-change-transform"
               />
             </div>

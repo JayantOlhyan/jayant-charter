@@ -73,7 +73,7 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
     ...rotatedRoutes.filter((r) => !relatedPeers.some((p) => p.slug === r.slug)),
   ].slice(0, 2);
 
-  const routeLd = buildRouteJsonLd(route);
+  const routeLd = buildRouteJsonLd(route, heroMedia);
   const inquiryPrefill = {
     service: route.inquiryServiceKey,
     from: `${route.originCity} (${route.originCode})`,
@@ -172,7 +172,10 @@ export default async function RouteDetailPage({ params }: RouteDetailProps) {
             <h2 className="jc-display-section text-[var(--jc-ink)]">
               {route.originCity} to {route.destinationCity} corridor overview
             </h2>
-            <p className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]">
+            <p
+              data-speakable="true"
+              className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]"
+            >
               {route.citableOverview}
             </p>
             {route.sectorBrief && route.sectorBrief.length > 0 && (

@@ -8,10 +8,19 @@ import type {
 } from "@/content/schemas";
 
 export function getSiteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
-    /\/+$/,
-    ""
-  );
+  const candidate =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.CONTEXT === "production" ? process.env.URL : undefined) ||
+    process.env.DEPLOY_PRIME_URL ||
+    process.env.URL ||
+    "http://localhost:3000";
+  return candidate.replace(/\/+$/, "");
+}
+
+export function isSiteIndexable(): boolean {
+  const isProdContext =
+    !process.env.CONTEXT || process.env.CONTEXT === "production";
+  return process.env.SITE_INDEXABLE === "true" && isProdContext;
 }
 
 /**
@@ -245,25 +254,95 @@ export function buildFaqJsonLd(
   };
 }
 
-export function buildHowToJsonLd(params: {
+export interface WebPageJsonLdInput {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "ProfilePage" | Array<"AboutPage" | "ProfilePage">;
   name: string;
   description: string;
   path: string;
+  dateModified?: string;
+  imagePath?: string;
+  speakableSelectors?: string[];
+  mainEntity?: Record<string, unknown>;
+}
+
+export function buildWebPageJsonLd(params: WebPageJsonLdInput) {
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${params.path === "/" ? "" : params.path}` || siteUrl;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": params.type ?? "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: params.name,
+    description: params.description,
+    inLanguage: "en",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    dateModified: params.dateModified || "2026-11-29",
+    ...(params.imagePath
+      ? {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: `${siteUrl}${params.imagePath}`,
+          },
+        }
+      : {}),
+    ...(params.speakableSelectors && params.speakableSelectors.length > 0
+      ? {
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: params.speakableSelectors,
+          },
+        }
+      : {}),
+    ...(params.mainEntity ? { mainEntity: params.mainEntity } : {}),
+  };
+}
+
+export function buildProcessPageJsonLd(params: {
+  name: string;
+  description: string;
+  path: string;
+  dateModified?: string;
   steps: Array<{ name: string; text: string }>;
 }) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}${params.path}`;
   return {
     "@context": "https://schema.org",
-    "@type": "HowTo",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
     name: params.name,
     description: params.description,
-    url: `${siteUrl}${params.path}`,
-    step: params.steps.map((step, idx) => ({
-      "@type": "HowToStep",
-      position: idx + 1,
-      name: step.name,
-      text: step.text,
-    })),
+    url: pageUrl,
+    inLanguage: "en",
+    dateModified: params.dateModified || "2026-11-29",
+    isPartOf: {
+      "@id": `${siteUrl}/#website`,
+    },
+    about: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "[data-speakable='true']"],
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      name: params.name,
+      numberOfItems: params.steps.length,
+      itemListElement: params.steps.map((step, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: step.name,
+        description: step.text,
+      })),
+    },
   };
 }
 
@@ -313,6 +392,8 @@ export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
     description:
       "Authoritative definitions of private jet charter, AOC licensing, FBO terminals, cabotage, permits, and flight operations terms.",
     url: `${siteUrl}/glossary`,
+    inLanguage: "en",
+    dateModified: "2026-11-29",
     hasDefinedTerm: terms.map((term) => ({
       "@type": "DefinedTerm",
       name: term.term,
@@ -323,7 +404,7 @@ export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
   };
 }
 
-export function buildServiceJsonLd(service: ServiceRecord) {
+export function buildServiceJsonLd(service: ServiceRecord, heroImage?: MediaAsset) {
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
@@ -333,6 +414,19 @@ export function buildServiceJsonLd(service: ServiceRecord) {
     description: service.citableDefinition || service.summary,
     url: `${siteUrl}/services/${service.slug}`,
     category: service.categoryLabel,
+    inLanguage: "en",
+    dateModified: service.reviewedAt || "2026-11-29",
+    ...(heroImage
+      ? {
+          image: {
+            "@type": "ImageObject",
+            url: `${siteUrl}${heroImage.path}`,
+            width: heroImage.width,
+            height: heroImage.height,
+            caption: heroImage.caption || heroImage.alt,
+          },
+        }
+      : {}),
     areaServed: {
       "@type": "Place",
       name: "Worldwide",
@@ -354,9 +448,13 @@ export interface DestinationJsonLdInput {
   summary: string;
   lat: number;
   lng: number;
+  reviewedAt?: string;
 }
 
-export function buildDestinationJsonLd(destination: DestinationJsonLdInput) {
+export function buildDestinationJsonLd(
+  destination: DestinationJsonLdInput,
+  heroImage?: MediaAsset
+) {
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
@@ -365,6 +463,19 @@ export function buildDestinationJsonLd(destination: DestinationJsonLdInput) {
     serviceType: "Private Aviation Charter Inquiry Desk",
     description: destination.summary,
     url: `${siteUrl}/destinations/${destination.slug}`,
+    inLanguage: "en",
+    dateModified: destination.reviewedAt || "2026-11-29",
+    ...(heroImage
+      ? {
+          image: {
+            "@type": "ImageObject",
+            url: `${siteUrl}${heroImage.path}`,
+            width: heroImage.width,
+            height: heroImage.height,
+            caption: heroImage.caption || heroImage.alt,
+          },
+        }
+      : {}),
     areaServed: {
       "@type": "Place",
       name: `${destination.city}, ${destination.country}`,
@@ -392,9 +503,13 @@ export interface RouteJsonLdInput {
   originCity: string;
   destinationCity: string;
   summary: string;
+  reviewedAt?: string;
 }
 
-export function buildRouteJsonLd(route: RouteJsonLdInput) {
+export function buildRouteJsonLd(
+  route: RouteJsonLdInput,
+  heroImage?: MediaAsset
+) {
   const siteUrl = getSiteUrl();
   return {
     "@context": "https://schema.org",
@@ -403,6 +518,19 @@ export function buildRouteJsonLd(route: RouteJsonLdInput) {
     serviceType: "Private Jet and Air Charter Corridor",
     description: route.summary,
     url: `${siteUrl}/routes/${route.slug}`,
+    inLanguage: "en",
+    dateModified: route.reviewedAt || "2026-11-29",
+    ...(heroImage
+      ? {
+          image: {
+            "@type": "ImageObject",
+            url: `${siteUrl}${heroImage.path}`,
+            width: heroImage.width,
+            height: heroImage.height,
+            caption: heroImage.caption || heroImage.alt,
+          },
+        }
+      : {}),
     areaServed: [
       { "@type": "Place", name: route.originCity },
       { "@type": "Place", name: route.destinationCity },
@@ -452,7 +580,15 @@ export function buildAircraftJsonLd(
     name: `${aircraft.displayTitle} Charter Inquiries`,
     serviceType: aircraft.category,
     description: aircraft.summary,
-    image: `${siteUrl}${poster.path}`,
+    inLanguage: "en",
+    dateModified: "2026-11-29",
+    image: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${poster.path}`,
+      width: poster.width,
+      height: poster.height,
+      caption: poster.caption || poster.alt,
+    },
     url: `${siteUrl}/aircraft/${aircraft.slug}`,
     provider: {
       "@type": "Organization",

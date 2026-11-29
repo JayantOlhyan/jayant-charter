@@ -15,6 +15,7 @@ import {
   getServiceBySlug,
   getSiteSettings,
 } from "@/content/repository";
+import { getSiteUrl, isSiteIndexable } from "@/lib/seo";
 
 describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, AC20, AC23, AC24)", () => {
   it("AC03: preserves Hawker 4000 realistic 3-config assets and Falcon 2000 Classic identity", () => {
@@ -143,5 +144,47 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     for (const svc of services) expect(llms).toContain(`/services/${svc.slug}`);
     for (const dest of destinations) expect(llms).toContain(`/destinations/${dest.slug}`);
     for (const rt of routes) expect(llms).toContain(`/routes/${rt.slug}`);
+  });
+
+  it("Netlify resilience: includes netlify.toml, __forms.html skeleton, and Netlify URL resolution", () => {
+    const netlifyToml = fs.readFileSync(
+      path.join(process.cwd(), "netlify.toml"),
+      "utf8"
+    );
+    expect(netlifyToml).toContain('"$schema" = "https://open-api.netlify.com/netlify.schema.json"');
+    expect(netlifyToml).toContain('publish = ".next"');
+
+    const formsHtml = fs.readFileSync(
+      path.join(process.cwd(), "public", "__forms.html"),
+      "utf8"
+    );
+    expect(formsHtml).toContain('name="charter-inquiry"');
+    expect(formsHtml).toContain('data-netlify="true"');
+
+    const prevNextPublic = process.env.NEXT_PUBLIC_SITE_URL;
+    const prevUrl = process.env.URL;
+    const prevContext = process.env.CONTEXT;
+    const prevIndexable = process.env.SITE_INDEXABLE;
+
+    try {
+      delete process.env.NEXT_PUBLIC_SITE_URL;
+      process.env.CONTEXT = "production";
+      process.env.URL = "https://jayantcharter.netlify.app";
+      process.env.SITE_INDEXABLE = "true";
+      expect(getSiteUrl()).toBe("https://jayantcharter.netlify.app");
+      expect(isSiteIndexable()).toBe(true);
+
+      process.env.CONTEXT = "deploy-preview";
+      expect(isSiteIndexable()).toBe(false);
+    } finally {
+      if (prevNextPublic !== undefined) process.env.NEXT_PUBLIC_SITE_URL = prevNextPublic;
+      else delete process.env.NEXT_PUBLIC_SITE_URL;
+      if (prevUrl !== undefined) process.env.URL = prevUrl;
+      else delete process.env.URL;
+      if (prevContext !== undefined) process.env.CONTEXT = prevContext;
+      else delete process.env.CONTEXT;
+      if (prevIndexable !== undefined) process.env.SITE_INDEXABLE = prevIndexable;
+      else delete process.env.SITE_INDEXABLE;
+    }
   });
 });

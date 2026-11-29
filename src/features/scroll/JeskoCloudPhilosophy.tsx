@@ -126,6 +126,7 @@ export function JeskoCloudPhilosophy({
           width={skyDaylight.width}
           height={skyDaylight.height}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-top"
         />
       </div>
@@ -140,6 +141,7 @@ export function JeskoCloudPhilosophy({
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
+            decoding="async"
             className="h-full w-[calc(25%+2px)] shrink-0 object-cover"
           />
           <img
@@ -148,6 +150,7 @@ export function JeskoCloudPhilosophy({
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
+            decoding="async"
             className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
           />
           <img
@@ -156,6 +159,7 @@ export function JeskoCloudPhilosophy({
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
+            decoding="async"
             className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 object-cover"
           />
           <img
@@ -164,6 +168,7 @@ export function JeskoCloudPhilosophy({
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
+            decoding="async"
             className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
           />
         </div>

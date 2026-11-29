@@ -91,6 +91,7 @@ export interface BrandLogoProps {
   variant: BrandLogoVariant;
   tone?: BrandLogoTone;
   priority?: boolean;
+  highPriority?: boolean;
   decorative?: boolean;
   alt?: string;
   className?: string;
@@ -104,6 +105,7 @@ export function BrandLogo({
   variant,
   tone = "on-dark",
   priority = false,
+  highPriority = false,
   decorative = false,
   alt = "Jayant Charter",
   className,
@@ -119,7 +121,7 @@ export function BrandLogo({
       height={asset.height}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      fetchPriority={priority ? "high" : undefined}
+      fetchPriority={highPriority ? "high" : undefined}
       draggable={false}
       className={cn("select-none object-contain", className)}
     />

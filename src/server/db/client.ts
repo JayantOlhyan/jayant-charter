@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import Database from "better-sqlite3";
 import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
@@ -80,9 +81,23 @@ function ensureTables(sqlite: Database.Database) {
   `);
 }
 
+function resolveInquiryDbPath(): string {
+  if (process.env.INQUIRY_DB_PATH) {
+    return process.env.INQUIRY_DB_PATH;
+  }
+  const isServerlessRuntime = Boolean(
+    process.env.NETLIFY ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.LAMBDA_TASK_ROOT
+  );
+  if (isServerlessRuntime) {
+    return path.join(os.tmpdir(), "jayant-charter.db");
+  }
+  return path.join(process.cwd(), "data", "jayant-charter.db");
+}
+
 export function getInquiryDb(): { db: InquiryDb; sqlite: Database.Database } {
-  const targetPath =
-    process.env.INQUIRY_DB_PATH || path.join(process.cwd(), "data", "jayant-charter.db");
+  const targetPath = resolveInquiryDbPath();
 
   if (cachedDb && cachedSqlite && cachedDbPath === targetPath) {
     return { db: cachedDb, sqlite: cachedSqlite };

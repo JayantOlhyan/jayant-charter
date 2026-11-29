@@ -71,7 +71,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     .filter((item): item is GlobalRoute => Boolean(item));
 
   const isTransparentRender = heroMedia.type === "render";
-  const serviceLd = buildServiceJsonLd(service);
+  const serviceLd = buildServiceJsonLd(service, heroMedia);
 
   const inquiryPrefill = {
     service: service.inquiryServiceKey,
@@ -169,7 +169,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <h2 className="jc-display-section text-[var(--jc-ink)]">
               How {service.title.toLowerCase()} are arranged worldwide
             </h2>
-            <p className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]">
+            <p
+              data-speakable="true"
+              className="mt-6 rounded-[4px] border-l-2 border-[var(--jc-teal)] bg-[var(--jc-stone)] px-5 py-4 text-[16px] leading-relaxed text-[var(--jc-ink)]"
+            >
               {service.citableDefinition}
             </p>
             <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-[var(--jc-muted)]">
@@ -373,6 +376,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                         width={poster.width}
                         height={poster.height}
                         loading="lazy"
+                        decoding="async"
                         className="jc-aircraft-shadow-light max-h-[240px] w-full object-contain"
                       />
                     </div>

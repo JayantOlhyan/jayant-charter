@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import {
+  getMediaAsset,
   getPublishedAircraft,
   getPublishedCampaigns,
   getPublishedCaseStudies,
@@ -7,113 +8,106 @@ import {
   getPublishedGlobalRoutes,
   getPublishedInsights,
   getPublishedServices,
+  getSiteSettings,
 } from "@/content/repository";
 import { getSiteUrl } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
   const siteUpdatedAt = new Date("2026-11-29T00:00:00Z");
+  const settings = getSiteSettings();
+  const defaultOg = getMediaAsset(settings.defaultSeo.ogImageId);
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "weekly",
-      priority: 1,
+      images: [`${baseUrl}${defaultOg.path}`],
     },
     {
       url: `${baseUrl}/services`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "weekly",
-      priority: 0.95,
     },
     {
       url: `${baseUrl}/destinations`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "weekly",
-      priority: 0.9,
     },
     {
       url: `${baseUrl}/routes`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "weekly",
-      priority: 0.9,
     },
     {
       url: `${baseUrl}/aircraft`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.9,
+      images: [`${baseUrl}/media/v1/hawker-4000-hero.webp`, `${baseUrl}/media/v1/falcon-2000-hero.webp`],
     },
     {
       url: `${baseUrl}/inquire`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/how-it-works`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     {
       url: `${baseUrl}/glossary`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     {
       url: `${baseUrl}/about`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.75,
     },
     {
       url: `${baseUrl}/privacy`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "yearly",
-      priority: 0.4,
     },
     {
       url: `${baseUrl}/terms`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "yearly",
-      priority: 0.4,
     },
   ];
 
-  const serviceEntries: MetadataRoute.Sitemap = getPublishedServices().map((s) => ({
-    url: `${baseUrl}/services/${s.slug}`,
-    lastModified: new Date(`${s.reviewedAt}T00:00:00Z`),
-    changeFrequency: "monthly",
-    priority: 0.9,
-  }));
+  const serviceEntries: MetadataRoute.Sitemap = getPublishedServices().map((s) => {
+    const hero = getMediaAsset(s.heroMediaId);
+    return {
+      url: `${baseUrl}/services/${s.slug}`,
+      lastModified: new Date(`${s.reviewedAt}T00:00:00Z`),
+      images: [`${baseUrl}${hero.path}`],
+    };
+  });
 
   const destinationEntries: MetadataRoute.Sitemap =
-    getPublishedGlobalDestinations().map((d) => ({
-      url: `${baseUrl}/destinations/${d.slug}`,
-      lastModified: new Date(`${d.reviewedAt}T00:00:00Z`),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    }));
+    getPublishedGlobalDestinations().map((d) => {
+      const hero = getMediaAsset(d.heroMediaId);
+      return {
+        url: `${baseUrl}/destinations/${d.slug}`,
+        lastModified: new Date(`${d.reviewedAt}T00:00:00Z`),
+        images: [`${baseUrl}${hero.path}`],
+      };
+    });
 
   const routeEntries: MetadataRoute.Sitemap = getPublishedGlobalRoutes().map(
-    (r) => ({
-      url: `${baseUrl}/routes/${r.slug}`,
-      lastModified: new Date(`${r.reviewedAt}T00:00:00Z`),
-      changeFrequency: "monthly",
-      priority: 0.85,
-    })
+    (r) => {
+      const hero = getMediaAsset(r.heroMediaId);
+      return {
+        url: `${baseUrl}/routes/${r.slug}`,
+        lastModified: new Date(`${r.reviewedAt}T00:00:00Z`),
+        images: [`${baseUrl}${hero.path}`],
+      };
+    }
   );
 
   const aircraftEntries: MetadataRoute.Sitemap = getPublishedAircraft().map(
-    (a) => ({
-      url: `${baseUrl}/aircraft/${a.slug}`,
-      lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    })
+    (a) => {
+      const poster = getMediaAsset(a.posterId);
+      return {
+        url: `${baseUrl}/aircraft/${a.slug}`,
+        lastModified: siteUpdatedAt,
+        images: [`${baseUrl}${poster.path}`],
+      };
+    }
   );
 
   const caseStudies = getPublishedCaseStudies();
@@ -123,14 +117,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
           {
             url: `${baseUrl}/case-studies`,
             lastModified: siteUpdatedAt,
-            changeFrequency: "monthly",
-            priority: 0.7,
           },
           ...caseStudies.map((c) => ({
             url: `${baseUrl}/case-studies/${c.slug}`,
             lastModified: siteUpdatedAt,
-            changeFrequency: "monthly" as const,
-            priority: 0.7,
           })),
         ]
       : [];
@@ -142,14 +132,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
           {
             url: `${baseUrl}/insights`,
             lastModified: siteUpdatedAt,
-            changeFrequency: "monthly",
-            priority: 0.7,
           },
           ...insights.map((i) => ({
             url: `${baseUrl}/insights/${i.slug}`,
             lastModified: new Date(`${i.reviewedAt}T00:00:00Z`),
-            changeFrequency: "monthly" as const,
-            priority: 0.7,
           })),
         ]
       : [];
@@ -159,8 +145,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((c) => ({
       url: `${baseUrl}/charter/${c.slug}`,
       lastModified: siteUpdatedAt,
-      changeFrequency: "monthly",
-      priority: 0.7,
     }));
 
   return [

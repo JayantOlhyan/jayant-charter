@@ -401,7 +401,20 @@ export function SiteHeader({
           )}
         </nav>
 
-        <div className="lg:hidden" />
+        <div className="flex items-center justify-start lg:hidden">
+          <button
+            type="button"
+            onClick={() => openDrawer()}
+            className={cn(
+              "inline-flex min-h-10 items-center rounded-full border px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer",
+              lightTheme
+                ? "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/60 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
+            )}
+          >
+            Inquire
+          </button>
+        </div>
 
         {/* Center: Official Jayant Charter horizontal brand logo with flicker-free dark/light crossfade */}
         <Link

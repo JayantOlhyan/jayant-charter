@@ -85,7 +85,8 @@
 - [x] **`Article` schema on editorial & case study templates** — Implemented via `buildArticleJsonLd` in `/insights/[slug]` and `/case-studies/[slug]` (hidden until published per AC17).
 - [x] **`FAQPage` schema mirroring visible Q&A 1:1** — Emitted automatically by [src/components/blocks/FaqBlock.tsx](../src/components/blocks/FaqBlock.tsx) on `/`, `/how-it-works`, `/glossary`, all 18 `/services/[slug]`, all 18 `/destinations/[slug]`, and all 16 `/routes/[slug]`.
 - [x] **`Service` + `Vehicle` schema for Charter Services, Hubs, Routes & Aircraft** — Updated `buildAircraftJsonLd` to `Service` + `about: Vehicle` (eliminating Rich Results missing-`offers` errors without inventing prices).
-- [x] **`HowTo` schema on `/how-it-works`** — Emitted directly from `STAGES` via `buildHowToJsonLd` in [src/app/how-it-works/page.tsx](../src/app/how-it-works/page.tsx).
+- [x] **`WebPage` + `ItemList` process schema on `/how-it-works` (`AboutPage`+`ProfilePage` on `/about`, `ContactPage` on `/inquire`, `SpeakableSpecification`)** — Replaced deprecated `HowTo` schema with `buildProcessPageJsonLd` and active 2026 page/speakable entities in [src/lib/seo.ts](../src/lib/seo.ts).
+- [x] **Netlify Runtime v5 future-proofing & IndexNow** — Added [netlify.toml](../netlify.toml) (`NODE_VERSION=22`, `NETLIFY_NEXT_SKEW_PROTECTION=true`, preview `noindex`), [public/__forms.html](../public/__forms.html) salesperson lead capture, `/tmp` serverless DB fallback, HSTS preload, `<image:loc>` sitemap entries, `/indexnow-key.txt` + `npm run indexnow:submit`, and `npm run seo:drift:compare` regression monitoring (see [docs/SEO-NETLIFY-ARCHITECTURE.md](./SEO-NETLIFY-ARCHITECTURE.md)).
 - [x] **`DefinedTermSet` + `DefinedTerm` schema on `/glossary`** — Emitted via `buildGlossaryJsonLd` in [src/app/glossary/page.tsx](../src/app/glossary/page.tsx).
 
 ### 3B. Implementation & Validation
@@ -157,7 +158,7 @@
 
 ## 7. Local SEO (Delhi NCR & India Hubs)
 
-- [x] **On-site `LocalBusiness` schema with `PostalAddress`, `GeoCoordinates` (`28.5562, 77.1000`), `openingHoursSpecification`, and `areaServed`** — [src/lib/seo.ts](../src/lib/seo.ts).
+- [x] **On-site `LocalBusiness` schema with `PostalAddress`, 5-decimal `GeoCoordinates` (`28.55616, 77.10028`), `openingHoursSpecification`, and `areaServed`** — [src/lib/seo.ts](../src/lib/seo.ts).
 - [x] **City/area names mentioned naturally in body copy** — `Delhi NCR`, `Mumbai`, `Rajasthan`, `Goa` on homepage, `/about`, `/inquire`, and dedicated `/destinations/*` pages.
 - [x] **Interactive Google Map embed slot ready on `/inquire`** — Renders automatically when `localBusiness.mapEmbedUrl` is populated in `content/site-settings.json`.
 - [x] **18 unique location/hub pages (<20% overlap)** — `maxDestinationOverlapPct: 18%`.

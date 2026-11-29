@@ -1,18 +1,17 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@/lib/seo";
+import { getSiteUrl, isSiteIndexable } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Deliberate per-bot crawler policy (Checklist 1A & 5A):
- * - Preview/staging (SITE_INDEXABLE !== "true"): disallow "/" globally to prevent pre-launch indexing.
- * - Production (SITE_INDEXABLE === "true"): explicitly ALLOW major search engines and AI citation crawlers
- *   (Googlebot, Bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-Web, anthropic-ai,
- *   PerplexityBot, Google-Extended, Applebot, Applebot-Extended, CCBot) while blocking /api/ endpoints.
+ * Deliberate per-bot crawler policy:
+ * - Preview/staging (SITE_INDEXABLE !== "true" or non-production Netlify CONTEXT): disallow "/" globally.
+ * - Production: explicitly ALLOW major search engines and AI citation crawlers
+ *   while blocking /api/ and /__forms.html endpoints.
  */
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getSiteUrl();
-  const isPreview = process.env.SITE_INDEXABLE !== "true";
+  const isPreview = !isSiteIndexable();
 
   if (isPreview) {
     return {
@@ -29,12 +28,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/__forms.html"],
       },
       {
         userAgent: [
           "Googlebot",
           "Bingbot",
+          "DuckDuckBot",
           "GPTBot",
           "OAI-SearchBot",
           "ChatGPT-User",
@@ -43,12 +43,13 @@ export default function robots(): MetadataRoute.Robots {
           "anthropic-ai",
           "PerplexityBot",
           "Google-Extended",
+          "Google-CloudVertexBot",
           "Applebot",
           "Applebot-Extended",
           "CCBot",
         ],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/__forms.html"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

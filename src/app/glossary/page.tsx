@@ -121,7 +121,10 @@ export default function GlossaryPage() {
                           <h3 className="font-serif text-[24px] leading-snug text-[var(--jc-ink)]">
                             {term.term}
                           </h3>
-                          <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--jc-ink)]">
+                          <p
+                            data-speakable="true"
+                            className="mt-3 text-[15.5px] leading-relaxed text-[var(--jc-ink)]"
+                          >
                             {term.shortDefinition}
                           </p>
                           <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">

@@ -55,6 +55,10 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
   - **On-Page, Schema.org JSON-LD, E-E-A-T & AEO/GEO Calibration**: Centralized JSON-LD via `<JsonLd />` (`src/components/seo/JsonLd.tsx`), expanded `src/lib/seo.ts` (`Organization` + `LocalBusiness`, `WebSite SearchAction`, `FAQPage`, `HowTo`, `Article`, `DefinedTermSet`, `Service` + `Vehicle`, `Person`, `BreadcrumbList`), added `EditorialByline` attribution across guides, calibrated 100% of titles (`50–60` chars), meta descriptions (`140–160` chars), and FAQ/citable definitions (`40–60` words), added semantic comparison `<table>`s, and removed template overlap (`18%` max 5-gram similarity across hubs and corridors, `0` orphan pages, `minWordCount: 309`)
   - **Private Aviation Glossary (`/glossary`), Local Hub Signals & Env-Gated GA4**: Authored 18 plain-language glossary definitions (`content/glossary.json`), enriched all 18 destination hubs (`localNeighbourhoods`, `localInsights`, official civil aviation links, hub FAQs) and 16 corridors (`sectorBrief`, `seasonalAndRoutingNotes`, `planningChecklist`, route FAQs), added `/inquire` desk contact/map scaffold, and wired PII-free `GoogleAnalytics` + GSC/Bing verification env hooks
   - **Automated Verification & Checklist Ledger**: Added `npm run audit:seo` (`scripts/audit-seo.mjs` passing all 65 sitemap pages, AI bots, no-JS SSR, schemas, and uniqueness thresholds) plus [docs/SEO-GEO-AEO-CHECKLIST-STATUS.md](./docs/SEO-GEO-AEO-CHECKLIST-STATUS.md) tracking all 10 categories and post-launch operational SOPs
+- [x] **Milestone J — Future-Proof Netlify Brochure Architecture, 2026 Schema.org Upgrade, IndexNow & SEO Drift Monitoring**
+  - **Netlify Runtime v5 Resilience & Salesperson Lead Capture (`netlify.toml`, `public/__forms.html`)**: Added schema-validated `netlify.toml` (`NODE_VERSION = "22"`, `NETLIFY_NEXT_SKEW_PROTECTION = "true"`, deploy-preview `SITE_INDEXABLE = "false"`, 1-year immutable asset caching, UTF-8 headers on `llms*.txt`, `noindex` on `/__forms.html`), serverless `/tmp` SQLite fallback in `src/server/db/client.ts` (preventing `EROFS`), and automatic Netlify Forms mirroring + `503` failover in `ProgressiveInquiryForm.tsx` alongside mobile header 1-tap `Inquire` drawer access
+  - **2026 Schema.org Entities, Image Sitemap & Bing/Copilot IndexNow**: Replaced deprecated `HowTo` with `WebPage` + `ItemList` on `/how-it-works`, added `AboutPage`+`ProfilePage` (`/about`), `ContactPage` (`/inquire`), `SpeakableSpecification` (`data-speakable`), 5-decimal `GeoCoordinates`, structured `ImageObject` metadata, modern `<image:loc>` XML sitemap (`src/app/sitemap.ts`), `/indexnow-key.txt` + `npm run indexnow:submit` (`scripts/submit-indexnow.mjs`), and production-origin links in `llms.txt`
+  - **Core Web Vitals Image Polish & Automated Drift Gate**: Fixed hero LCP `fetchPriority="high"` contention (`JeskoOpeningHero`, `BrandLogo`), added `decoding="async"` + explicit dimensions across renders, upgraded `scripts/audit-seo.mjs` (HSTS/security headers, semantic landmarks, deprecated-schema guard, `<image:loc>` check), and added `npm run seo:drift:baseline` / `seo:drift:compare` (`scripts/seo-drift.mjs`, [docs/seo-drift-baseline.json](./docs/seo-drift-baseline.json)) documented in [docs/SEO-NETLIFY-ARCHITECTURE.md](./docs/SEO-NETLIFY-ARCHITECTURE.md)
 
 ---
 
@@ -96,7 +100,10 @@ npm run lint              # ESLint check
 npm test                  # Vitest backend, idempotency, handoff & SEO/content tests
 npm run validate:content  # Validate content/*.json schemas, cross-refs & zero-leak rules
 npm run generate:llms     # Regenerate public/llms.txt and public/llms-full.txt from content/
-npm run audit:seo         # Full-site SEO, GEO, AEO, schema, AI-bot & overlap audit against running server
+npm run audit:seo         # Full-site SEO, GEO, AEO, schema, AI-bot, header & overlap audit against running server
+npm run seo:drift:baseline # Capture SEO snapshot across all sitemap URLs into docs/seo-drift-baseline.json
+npm run seo:drift:compare # Detect CRITICAL/WARNING SEO regressions against docs/seo-drift-baseline.json
+npm run indexnow:submit   # Push all canonical URLs to Bing/Copilot/Yandex IndexNow API (requires INDEXNOW_KEY)
 npm run build             # Full pipeline: validate:content -> generate:llms -> next build -> verify:bundle
 npm run optimize:assets   # Regenerate optimized desktop/mobile GLBs & WebP renders from source kits
 ```
@@ -107,7 +114,7 @@ npm run optimize:assets   # Regenerate optimized desktop/mobile GLBs & WebP rend
 
 - **Site Settings & Feature Flags:** Edit `content/site-settings.json` to configure the public brand name, legal entity notice, verified contact channels, staffed response hours, and independent rollback flags (`enableLive3D`, `enableIntake`, `enableSmoothScroll`, `showPreviewBanner`).
 - **Publishing Approved Case Studies or New Aircraft:** Add validated JSON records under `content/` (see [docs/OPERATIONS.md](./docs/OPERATIONS.md)). Empty collections stay hidden from navigation, homepage, and `sitemap.xml` until approved `status: "published"` records exist.
-- **Asset Licensing, Reference Audit, SEO/GEO/AEO Checklist & Performance Profile:** See [docs/REFERENCE-AUDIT.md](./docs/REFERENCE-AUDIT.md), [docs/VISUAL-BOARD.md](./docs/VISUAL-BOARD.md), [docs/ASSET-LICENSES.md](./docs/ASSET-LICENSES.md), [docs/PERFORMANCE-PROFILE.md](./docs/PERFORMANCE-PROFILE.md), [docs/ACCEPTANCE-MATRIX.md](./docs/ACCEPTANCE-MATRIX.md), and [docs/SEO-GEO-AEO-CHECKLIST-STATUS.md](./docs/SEO-GEO-AEO-CHECKLIST-STATUS.md).
+- **Asset Licensing, Reference Audit, Netlify SEO/GEO/AEO Architecture & Performance Profile:** See [docs/SEO-NETLIFY-ARCHITECTURE.md](./docs/SEO-NETLIFY-ARCHITECTURE.md), [docs/REFERENCE-AUDIT.md](./docs/REFERENCE-AUDIT.md), [docs/VISUAL-BOARD.md](./docs/VISUAL-BOARD.md), [docs/ASSET-LICENSES.md](./docs/ASSET-LICENSES.md), [docs/PERFORMANCE-PROFILE.md](./docs/PERFORMANCE-PROFILE.md), [docs/ACCEPTANCE-MATRIX.md](./docs/ACCEPTANCE-MATRIX.md), and [docs/SEO-GEO-AEO-CHECKLIST-STATUS.md](./docs/SEO-GEO-AEO-CHECKLIST-STATUS.md).
 
 ---
 

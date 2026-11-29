@@ -140,6 +140,7 @@ export default function AircraftIndexPage() {
                   width={plate.media.width}
                   height={plate.media.height}
                   loading="lazy"
+                  decoding="async"
                   className="max-h-full w-full object-contain"
                 />
               </div>
@@ -180,6 +181,8 @@ export default function AircraftIndexPage() {
                       alt={poster.alt}
                       width={poster.width}
                       height={poster.height}
+                      loading="lazy"
+                      decoding="async"
                       className="jc-aircraft-shadow-light max-h-[260px] w-full object-contain"
                     />
                   </Link>

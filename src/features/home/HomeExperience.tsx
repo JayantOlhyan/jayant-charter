@@ -191,7 +191,10 @@ export function HomeExperience({
                 Three ways to fly, one conversation.
               </h2>
             </div>
-            <p className="m-0 max-w-[46ch] text-[16px] leading-relaxed text-[var(--jc-muted)] lg:justify-self-end">
+            <p
+              data-speakable="true"
+              className="m-0 max-w-[46ch] text-[16px] leading-relaxed text-[var(--jc-muted)] lg:justify-self-end"
+            >
               Explore dedicated guides for each service or open our interactive 3D aircraft hub to compare the Hawker 4000 and Dassault Falcon 2000 Classic.
             </p>
           </div>
@@ -210,6 +213,7 @@ export function HomeExperience({
                     width={falconHero.width}
                     height={falconHero.height}
                     loading="lazy"
+                    decoding="async"
                     className="jc-aircraft-shadow-light w-full object-contain"
                   />
                   <p className="mt-5 mb-0 text-[13px] text-[var(--jc-muted)]">
@@ -296,6 +300,7 @@ export function HomeExperience({
                     width={groupImg.width}
                     height={groupImg.height}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <figcaption className="bg-[var(--jc-stone)] px-5 py-3 text-[13px] text-[var(--jc-muted)]">
@@ -318,6 +323,7 @@ export function HomeExperience({
                     width={heliImg.width}
                     height={heliImg.height}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <figcaption className="bg-[var(--jc-stone)] px-5 py-3 text-[13px] text-[var(--jc-muted)]">

@@ -4,7 +4,7 @@ import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildPageMetadata, getActiveSameAsUrls, getSiteUrl } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageJsonLd, getActiveSameAsUrls, getSiteUrl } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -40,8 +40,7 @@ export default function AboutPage() {
   const siteUrl = getSiteUrl();
   const sameAs = getActiveSameAsUrls(settings);
 
-  const personLd = {
-    "@context": "https://schema.org",
+  const personNode = {
     "@type": "Person",
     "@id": `${siteUrl}/#founder`,
     name: settings.founder?.name || "Jayant Olhyan",
@@ -57,9 +56,21 @@ export default function AboutPage() {
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 
+  const profilePageLd = buildWebPageJsonLd({
+    type: ["AboutPage", "ProfilePage"],
+    name: "About Jayant Olhyan & Charter Desk",
+    description:
+      "Learn how Jayant Charter operates as a founder-led global private aviation inquiry desk in Delhi NCR for jets, group airliners, helicopters, and cargo.",
+    path: "/about",
+    dateModified: "2026-11-29",
+    imagePath: ogImage.path,
+    speakableSelectors: ["h1", "[data-speakable='true']"],
+    mainEntity: personNode,
+  });
+
   return (
     <div>
-      <JsonLd data={personLd} />
+      <JsonLd data={profilePageLd} />
       <section data-nav-theme="dark" data-surface="dark" className="surface-dark py-16 md:py-24">
         <div className="jc-container">
           <Breadcrumbs
@@ -81,7 +92,7 @@ export default function AboutPage() {
             <h2 className="jc-display-section text-[var(--jc-ink)]">
               Why the desk starts with {settings.founder?.name || "Jayant"}
             </h2>
-            <p className="m-0 max-w-[60ch]">
+            <p data-speakable="true" className="m-0 max-w-[60ch]">
               {settings.founder?.bioSummary ||
                 "Jayant receives every inquiry directly from New Delhi (Delhi NCR) and verifies feasibility before written options are issued."}
             </p>

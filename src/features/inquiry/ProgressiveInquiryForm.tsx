@@ -54,6 +54,60 @@ function createSubmissionKey(): string {
   return `jc-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
+async function submitToNetlifyForms(
+  payload: CreateInquiryInput,
+  inquiryId: string
+): Promise<boolean> {
+  try {
+    const routeSummary = payload.trip.legs
+      .map((leg) =>
+        [leg.from, leg.to, leg.localDate, leg.localTimeWindow]
+          .filter(Boolean)
+          .join(" -> ")
+      )
+      .filter(Boolean)
+      .join(" | ");
+
+    const body = new URLSearchParams();
+    body.set("form-name", "charter-inquiry");
+    body.set("bot-field", "");
+    body.set(
+      "subject",
+      `New Jayant Charter inquiry ${inquiryId} (${payload.trip.service})`
+    );
+    body.set("inquiryId", inquiryId);
+    body.set("name", payload.contact.name);
+    body.set("phone", payload.contact.phone);
+    body.set("email", payload.contact.email || "");
+    body.set("service", payload.trip.service);
+    body.set("tripType", payload.trip.type);
+    body.set("routeSummary", routeSummary);
+    body.set(
+      "passengers",
+      payload.trip.passengers != null ? String(payload.trip.passengers) : ""
+    );
+    body.set("venue", payload.trip.venue || "");
+    body.set("enginePreference", payload.trip.enginePreference || "");
+    body.set("aircraftPreference", payload.trip.aircraftPreferenceId || "");
+    body.set("notes", payload.trip.notes || "");
+    body.set("landingPath", payload.source.landingPath || "");
+    body.set("referralToken", payload.source.referralToken || "");
+    body.set("utmSource", payload.source.utmSource || "");
+    body.set("utmMedium", payload.source.utmMedium || "");
+    body.set("utmCampaign", payload.source.utmCampaign || "");
+    body.set("consentNoticeVersion", payload.consents.noticeVersion);
+
+    const res = await fetch("/__forms.html", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body.toString(),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 const SERVICE_CHOICES: Array<{
   value: "private-jet" | "group-charter" | "helicopter" | "decide";
   label: string;
@@ -306,6 +360,7 @@ export function ProgressiveInquiryForm({
 
       if (response.status === 201 || response.status === 200) {
         const inquiryId = data.inquiryId || "RECORDED";
+        void submitToNetlifyForms(payload, inquiryId).catch(() => {});
         setSubmitState({ kind: "success", inquiryId });
         trackSafeEvent({
           name: "inquiry_submitted",
@@ -352,6 +407,21 @@ export function ProgressiveInquiryForm({
           retryAfterSeconds: data.retryAfterSeconds,
         });
         return;
+      }
+
+      if (response.status === 503) {
+        const fallbackId = `JC-NF-${Date.now().toString(36).toUpperCase()}`;
+        const capturedByNetlify = await submitToNetlifyForms(payload, fallbackId);
+        if (capturedByNetlify) {
+          setSubmitState({ kind: "success", inquiryId: fallbackId });
+          trackSafeEvent({
+            name: "inquiry_submitted",
+            service: values.trip.service,
+            hasReferral: Boolean(values.source.referralToken),
+          });
+          requestAnimationFrame(() => statusHeadingRef.current?.focus());
+          return;
+        }
       }
 
       setSubmitState({

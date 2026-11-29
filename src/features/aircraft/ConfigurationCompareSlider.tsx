@@ -70,6 +70,7 @@ export function ConfigurationCompareSlider({
             width={closedMedia.width}
             height={closedMedia.height}
             loading="lazy"
+            decoding="async"
             className="jc-aircraft-shadow-light pointer-events-none absolute inset-x-4 inset-y-10 h-[calc(100%-5rem)] w-[calc(100%-2rem)] object-contain object-center sm:inset-x-10 sm:inset-y-6 sm:h-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] sm:object-top"
           />
 
@@ -85,6 +86,7 @@ export function ConfigurationCompareSlider({
               width={openMedia.width}
               height={openMedia.height}
               loading="lazy"
+              decoding="async"
               className="jc-aircraft-shadow-light absolute inset-x-4 inset-y-10 h-[calc(100%-5rem)] w-[calc(100%-2rem)] object-contain object-center sm:inset-x-10 sm:inset-y-6 sm:h-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] sm:object-top"
             />
           </div>

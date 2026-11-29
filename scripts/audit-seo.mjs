@@ -1,5 +1,3 @@
-import fs from "node:fs";
-
 const BASE_URL = (process.env.AUDIT_URL || "http://localhost:3110").replace(
   /\/+$/,
   ""
@@ -7,12 +5,22 @@ const BASE_URL = (process.env.AUDIT_URL || "http://localhost:3110").replace(
 
 const AI_BOTS = [
   "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
   "ClaudeBot",
   "anthropic-ai",
   "PerplexityBot",
   "Google-Extended",
   "Applebot-Extended",
   "CCBot",
+];
+
+const DEPRECATED_SCHEMA_TYPES = [
+  "HowTo",
+  "SpecialAnnouncement",
+  "VehicleListing",
+  "ClaimReview",
+  "PracticeProblem",
 ];
 
 function decodeEntities(str) {
@@ -85,6 +93,7 @@ async function main() {
   const report = {
     totalPages: 0,
     aiBotsOk: true,
+    securityHeadersOk: true,
     llmsCoveragePct: 0,
     minWordCount: Infinity,
     maxClickDepth: 0,
@@ -93,7 +102,32 @@ async function main() {
     maxRouteOverlapPct: 0,
   };
 
-  // 1. Check robots.txt
+  // 1. Check security & noindex headers on /, /__forms.html, /api/visitor-time
+  const homeRes = await fetch(`${BASE_URL}/`, { redirect: "manual" });
+  const requiredHeaders = [
+    "strict-transport-security",
+    "x-content-type-options",
+    "x-frame-options",
+    "referrer-policy",
+    "content-security-policy",
+  ];
+  for (const hdr of requiredHeaders) {
+    if (!homeRes.headers.get(hdr)) {
+      report.securityHeadersOk = false;
+      failures.push(`/: missing security header "${hdr}"`);
+    }
+  }
+
+  const formsRes = await fetch(`${BASE_URL}/__forms.html`, { redirect: "manual" });
+  if (formsRes.status !== 200) {
+    failures.push(`/__forms.html returned ${formsRes.status} (expected 200)`);
+  }
+  const formsRobotsHdr = (formsRes.headers.get("x-robots-tag") || "").toLowerCase();
+  if (!formsRobotsHdr.includes("noindex")) {
+    failures.push(`/__forms.html missing X-Robots-Tag: noindex header`);
+  }
+
+  // 2. Check robots.txt
   const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
   const robotsText = await robotsRes.text();
   if (robotsRes.status !== 200) {
@@ -105,7 +139,7 @@ async function main() {
     }
   }
 
-  // 2. Check AI crawler User-Agents receive 200 on /
+  // 3. Check AI crawler User-Agents receive 200 on /
   for (const bot of AI_BOTS) {
     const res = await fetch(`${BASE_URL}/`, {
       headers: { "User-Agent": bot },
@@ -116,24 +150,33 @@ async function main() {
     }
   }
 
-  // 3. Check soft-404 returns 404
+  // 4. Check soft-404 returns 404
   const notFoundRes = await fetch(`${BASE_URL}/nonexistent-seo-verification-slug`);
   if (notFoundRes.status !== 404) {
     failures.push(`Soft-404 check failed: /nonexistent-seo-verification-slug returned ${notFoundRes.status}`);
   }
 
-  // 4. Fetch sitemap.xml
+  // 5. Fetch sitemap.xml & verify modern XML + image sitemap hygiene
   const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
   const sitemapXml = await sitemapRes.text();
   if (sitemapRes.status !== 200) {
     failures.push(`sitemap.xml returned ${sitemapRes.status}`);
   }
+  if (/<priority>|<changefreq>/i.test(sitemapXml)) {
+    failures.push(`sitemap.xml contains deprecated <priority> or <changefreq> tags`);
+  }
+  if (!/<image:loc>/i.test(sitemapXml)) {
+    failures.push(`sitemap.xml is missing <image:loc> image sitemap entries`);
+  }
+
   const locMatches = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) =>
     m[1].trim()
   );
+  let sitemapOrigin = "";
   const paths = locMatches.map((u) => {
     try {
       const parsed = new URL(u);
+      if (!sitemapOrigin) sitemapOrigin = parsed.origin;
       return parsed.pathname || "/";
     } catch {
       return u;
@@ -141,20 +184,24 @@ async function main() {
   });
   report.totalPages = paths.length;
 
-  // 5. Check llms.txt & llms-full.txt coverage
+  // 6. Check llms.txt & llms-full.txt coverage (accepts relative or origin-qualified links)
   const llmsRes = await fetch(`${BASE_URL}/llms.txt`);
   const llmsText = await llmsRes.text();
   const llmsFullRes = await fetch(`${BASE_URL}/llms-full.txt`);
   if (llmsRes.status !== 200) failures.push(`llms.txt returned ${llmsRes.status}`);
   if (llmsFullRes.status !== 200) failures.push(`llms-full.txt returned ${llmsFullRes.status}`);
 
-  const covered = paths.filter((p) => llmsText.includes(`(${p})`)).length;
+  const covered = paths.filter((p) => {
+    if (llmsText.includes(`(${p})`)) return true;
+    if (sitemapOrigin && llmsText.includes(`(${sitemapOrigin}${p})`)) return true;
+    return false;
+  }).length;
   report.llmsCoveragePct = Math.round((covered / Math.max(1, paths.length)) * 100);
   if (report.llmsCoveragePct < 90) {
     failures.push(`llms.txt covers only ${report.llmsCoveragePct}% of sitemap pages (<90%)`);
   }
 
-  // 6. Crawl every sitemap page & collect internal link graph + on-page checks
+  // 7. Crawl every sitemap page & collect internal link graph + on-page checks
   const seenTitles = new Map();
   const seenDescriptions = new Map();
   const inboundCount = new Map(paths.map((p) => [p, 0]));
@@ -173,6 +220,16 @@ async function main() {
     // Microdata check
     if (/\bitemscope\b|\bitemtype\b/i.test(html)) {
       failures.push(`${p}: contains legacy microdata (itemscope/itemtype)`);
+    }
+
+    // Agentic Browsing / semantic landmark + clickable div check
+    for (const landmark of ["<header", "<nav", "<main", "<footer"]) {
+      if (!html.toLowerCase().includes(landmark)) {
+        failures.push(`${p}: missing semantic landmark ${landmark}>`);
+      }
+    }
+    if (/<div[^>]+onClick=/i.test(html)) {
+      failures.push(`${p}: contains clickable <div> element; use <button> or <a>`);
     }
 
     // Title
@@ -211,7 +268,6 @@ async function main() {
     } else {
       const canHref = canonicalMatch[1];
       if (!canHref.endsWith(p === "/" ? "/" : p) && !(p === "/" && !canHref.endsWith("/"))) {
-        // verify pathname matches p
         try {
           const canPath = new URL(canHref).pathname;
           if (canPath !== p) {
@@ -251,11 +307,14 @@ async function main() {
       prevLevel = lvl;
     }
 
-    // Images missing alt attribute
+    // Images: alt + intrinsic width/height checks for CLS prevention
     const imgTags = html.match(/<img\b[^>]*>/gi) || [];
     for (const img of imgTags) {
       if (!/\balt=["'][^"']*["']/i.test(img)) {
         failures.push(`${p}: <img> missing alt attribute (${img.slice(0, 80)})`);
+      }
+      if (!/\bwidth=["']?\d+/i.test(img) || !/\bheight=["']?\d+/i.test(img)) {
+        failures.push(`${p}: <img> missing width/height attribute (${img.slice(0, 80)})`);
       }
     }
 
@@ -275,11 +334,18 @@ async function main() {
             const ts = Array.isArray(obj["@type"]) ? obj["@type"] : [obj["@type"]];
             ts.forEach((t) => ldTypes.add(t));
           }
-          if (obj["@graph"]) collectTypes(obj["@graph"]);
+          for (const val of Object.values(obj)) {
+            if (val && typeof val === "object") collectTypes(val);
+          }
         };
         collectTypes(parsed);
       } catch (err) {
         failures.push(`${p}: invalid JSON-LD (${err.message})`);
+      }
+    }
+    for (const depType of DEPRECATED_SCHEMA_TYPES) {
+      if (ldTypes.has(depType)) {
+        failures.push(`${p}: contains deprecated Schema.org type "${depType}"`);
       }
     }
     if (ldTypes.has("Review") || ldTypes.has("AggregateRating")) {
@@ -288,17 +354,29 @@ async function main() {
     if (p !== "/" && !ldTypes.has("BreadcrumbList")) {
       failures.push(`${p}: missing BreadcrumbList schema`);
     }
-    if (p === "/" && (!ldTypes.has("Organization") || !ldTypes.has("WebSite") || !ldTypes.has("FAQPage"))) {
-      failures.push(`/: missing Organization, WebSite, or FAQPage schema`);
+    if (
+      p === "/" &&
+      (!ldTypes.has("Organization") ||
+        !ldTypes.has("WebSite") ||
+        !ldTypes.has("WebPage") ||
+        !ldTypes.has("FAQPage"))
+    ) {
+      failures.push(`/: missing Organization, WebSite, WebPage, or FAQPage schema`);
     }
-    if (p === "/how-it-works" && !ldTypes.has("HowTo")) {
-      failures.push(`/how-it-works: missing HowTo schema`);
+    if (p === "/how-it-works" && (!ldTypes.has("WebPage") || !ldTypes.has("ItemList"))) {
+      failures.push(`/how-it-works: missing WebPage or ItemList schema`);
+    }
+    if (p === "/about" && (!ldTypes.has("AboutPage") || !ldTypes.has("ProfilePage"))) {
+      failures.push(`/about: missing AboutPage or ProfilePage schema`);
+    }
+    if (p === "/inquire" && !ldTypes.has("ContactPage")) {
+      failures.push(`/inquire: missing ContactPage schema`);
     }
     if (p === "/glossary" && (!ldTypes.has("DefinedTermSet") || !ldTypes.has("FAQPage"))) {
       failures.push(`/glossary: missing DefinedTermSet or FAQPage schema`);
     }
 
-    // Visible main word count (excluding thin-page check on legal/utility if >=300 target)
+    // Visible main word count
     const mainText = extractMainText(html);
     const wc = mainText.split(/\s+/).filter(Boolean).length;
     if (wc < report.minWordCount) report.minWordCount = wc;
@@ -328,7 +406,7 @@ async function main() {
     }
   }
 
-  // 7. Orphan & click-depth BFS from /
+  // 8. Orphan & click-depth BFS from /
   for (const [p, count] of inboundCount.entries()) {
     if (p !== "/" && count === 0) {
       report.orphanPages.push(p);
@@ -356,7 +434,7 @@ async function main() {
     }
   }
 
-  // 8. Pairwise 5-gram phrase overlap check (<20% threshold)
+  // 9. Pairwise 5-gram phrase overlap check (<20% threshold)
   const destEntries = [...destTexts.entries()];
   for (let i = 0; i < destEntries.length; i++) {
     for (let j = i + 1; j < destEntries.length; j++) {

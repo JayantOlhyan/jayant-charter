@@ -276,6 +276,7 @@ export default async function AircraftDetailPage({
                     width={media.width}
                     height={media.height}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain"
                   />
                 </div>
@@ -328,6 +329,7 @@ export default async function AircraftDetailPage({
                         width={relPoster.width}
                         height={relPoster.height}
                         loading="lazy"
+                        decoding="async"
                         className="h-28 w-44 shrink-0 object-contain"
                       />
                       <div>

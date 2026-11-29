@@ -652,6 +652,7 @@ export function AircraftStudioViewer({
                 alt={activePoster.alt}
                 width={activePoster.width}
                 height={activePoster.height}
+                decoding="async"
                 className={cn(
                   "max-h-[460px] w-full max-w-[920px] object-contain",
                   isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
@@ -739,6 +740,9 @@ export function AircraftStudioViewer({
                   slot="poster"
                   src={activePoster.path}
                   alt={activePoster.alt}
+                  width={activePoster.width}
+                  height={activePoster.height}
+                  decoding="async"
                   className={cn(
                     "h-full w-full object-contain",
                     isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
@@ -1078,6 +1082,7 @@ export function AircraftStudioViewer({
                 alt={activePoster.alt}
                 width={activePoster.width}
                 height={activePoster.height}
+                decoding="async"
                 className="jc-aircraft-shadow max-h-[340px] w-full max-w-[760px] object-contain sm:max-h-[420px]"
               />
 
@@ -1163,6 +1168,9 @@ export function AircraftStudioViewer({
                   slot="poster"
                   src={activePoster.path}
                   alt={activePoster.alt}
+                  width={activePoster.width}
+                  height={activePoster.height}
+                  decoding="async"
                   className="jc-aircraft-shadow h-full w-full object-contain"
                 />
                 <div slot="progress-bar" aria-hidden="true" hidden />
