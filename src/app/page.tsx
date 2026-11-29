@@ -37,32 +37,19 @@ export default function HomePage() {
   const testimonials = getPublishedTestimonials();
   const arrivalScene = getSceneById("home-arrival-approach");
 
-  const requiredMediaIds = new Set<string>([
+  const requiredMediaIds = [
     "hero-sky-plate",
     "jesko-sky-daylight",
     "jesko-clouds-marquee",
     "jesko-cabin-window-photo",
     "jesko-window-shade-photo",
-    "hawker-blueprint-planform",
-    "cabin-editorial",
     "hawker-hero",
-    "hawker-low-angle",
-    "hawker-parked",
-    "hawker-boarding",
-    "hawker-engine-detail",
-    "hawker-entry-detail",
-    "hawker-gear-detail",
+    "hawker-blueprint-planform",
     "falcon-hero",
-    "falcon-parked",
-    "falcon-engine-detail",
     "helicopter-editorial",
     "group-charter-editorial",
-  ]);
-  for (const ac of aircraftList) {
-    requiredMediaIds.add(ac.posterId);
-    for (const cfg of ac.configurations) requiredMediaIds.add(cfg.posterId);
-    for (const d of ac.detailMediaIds) requiredMediaIds.add(d);
-  }
+    "cabin-editorial",
+  ];
 
   const mediaById: Record<string, MediaAsset> = {};
   for (const id of requiredMediaIds) {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { MoveHorizontal } from "lucide-react";
 import type { MediaAsset } from "@/content/schemas";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import { cn } from "@/lib/utils";
 
 interface ConfigurationCompareSliderProps {
@@ -64,8 +65,9 @@ export function ConfigurationCompareSlider({
       <div className="relative mx-auto w-full select-none overflow-hidden border-t border-[var(--jc-line-light)] bg-[var(--jc-paper)]">
         <div className="relative mx-auto aspect-[4/3] max-h-[500px] w-full max-w-[1120px] px-4 py-10 sm:aspect-[1025/535] sm:px-10 sm:py-6">
           {/* Base layer: Parked closed configuration */}
-          <img
+          <MediaPicture
             src={closedMedia.path}
+            sizes="(max-width: 767px) 92vw, 1025px"
             alt={closedMedia.alt}
             width={closedMedia.width}
             height={closedMedia.height}
@@ -80,8 +82,9 @@ export function ConfigurationCompareSlider({
             className="pointer-events-none absolute inset-0"
             style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
           >
-            <img
+            <MediaPicture
               src={openMedia.path}
+              sizes="(max-width: 767px) 92vw, 1025px"
               alt=""
               width={openMedia.width}
               height={openMedia.height}

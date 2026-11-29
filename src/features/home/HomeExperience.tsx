@@ -1,9 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type {
   AircraftRecord,
   CaseStudyRecord,
@@ -22,9 +17,8 @@ import { JeskoGlobalGlobe } from "@/features/home/JeskoGlobalGlobe";
 import { FlightAltimeterRail } from "@/components/layout/FlightAltimeterRail";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { ConditionalProofSection } from "@/components/blocks/ConditionalProofSection";
-import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
-
-gsap.registerPlugin(ScrollTrigger);
+import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
+import { MediaPicture } from "@/components/media/MediaPicture";
 
 interface HomeExperienceProps {
   settings: SiteSettings;
@@ -59,9 +53,6 @@ export function HomeExperience({
   testimonials,
   mediaById,
 }: HomeExperienceProps) {
-  const { openDrawer } = useCallbackDrawer();
-  const servicesSectionRef = useRef<HTMLElement>(null);
-
   const skyDaylight = mediaById["jesko-sky-daylight"] || mediaById["hero-sky-plate"];
   const cloudsMarquee = mediaById["jesko-clouds-marquee"] || mediaById["hero-sky-plate"];
   const cabinWindowPhoto = mediaById["jesko-cabin-window-photo"];
@@ -71,6 +62,13 @@ export function HomeExperience({
   const falconHero = mediaById["falcon-hero"];
   const groupImg = mediaById["group-charter-editorial"];
   const heliImg = mediaById["helicopter-editorial"];
+  const trustMediaById: Record<string, MediaAsset> = {
+    "cabin-editorial": mediaById["cabin-editorial"],
+    "falcon-hero": falconHero,
+    "group-charter-editorial": groupImg,
+    "helicopter-editorial": heliImg,
+    "hawker-hero": heroJet,
+  };
 
   const arrivalAircraft =
     aircraftList.find((a) => a.id === arrivalScene.aircraftId) || aircraftList[0];
@@ -84,57 +82,6 @@ export function HomeExperience({
       s.slug !== "group-charter" &&
       s.slug !== "helicopters"
   );
-
-  // Editorial curtain-wipe + gentle de-zoom reveal on service visual frames
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced || !servicesSectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const frames =
-        servicesSectionRef.current?.querySelectorAll<HTMLElement>(
-          "[data-reveal-frame]"
-        ) ?? [];
-      for (const frame of frames) {
-        const img = frame.querySelector("img");
-        gsap.fromTo(
-          frame,
-          { clipPath: "inset(10% 0 0 0)", opacity: 0.2 },
-          {
-            clipPath: "inset(0% 0 0 0)",
-            opacity: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top 86%",
-              once: true,
-            },
-          }
-        );
-        if (img) {
-          gsap.fromTo(
-            img,
-            { scale: 1.08 },
-            {
-              scale: 1,
-              duration: 1.05,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: frame,
-                start: "top 86%",
-                once: true,
-              },
-            }
-          );
-        }
-      }
-    }, servicesSectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div>
@@ -176,7 +123,6 @@ export function HomeExperience({
       ===================================================================== */}
       <section
         id="services"
-        ref={servicesSectionRef}
         data-nav-theme="light"
         data-surface="light"
         className="surface-ivory border-t border-[var(--jc-line-light)] py-16 md:py-28 lg:py-32"
@@ -203,12 +149,10 @@ export function HomeExperience({
             {/* 01 Private Jets */}
             {privateJetsSvc && (
               <article className="grid grid-cols-1 items-center gap-12 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-20">
-                <div
-                  data-reveal-frame="true"
-                  className="overflow-hidden bg-[var(--jc-stone)] px-6 py-10 sm:px-12 sm:py-14"
-                >
-                  <img
+                <div className="overflow-hidden bg-[var(--jc-stone)] px-6 py-10 sm:px-12 sm:py-14">
+                  <MediaPicture
                     src={falconHero.path}
+                    sizes="(max-width: 1023px) 92vw, 620px"
                     alt={falconHero.alt}
                     width={falconHero.width}
                     height={falconHero.height}
@@ -232,13 +176,11 @@ export function HomeExperience({
                     {privateJetsSvc.summary}
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => openDrawer({ service: "private-jet" })}
-                      className="jc-btn-teal"
-                    >
-                      Request a callback
-                    </button>
+                    <InquiryTriggerButton
+                      label="Request a callback"
+                      variant="teal"
+                      prefill={{ service: "private-jet" }}
+                    />
                     <Link
                       href={`/services/${privateJetsSvc.slug}`}
                       className="inline-flex min-h-12 items-center text-[14px] font-semibold text-[var(--jc-ink)] underline underline-offset-8 hover:opacity-75"
@@ -274,13 +216,11 @@ export function HomeExperience({
                     <li>Corporate offsites, executive retreats, and destination wedding parties</li>
                   </ul>
                   <div className="mt-7 flex flex-wrap items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => openDrawer({ service: "group-charter" })}
-                      className="jc-btn-teal"
-                    >
-                      Request a callback
-                    </button>
+                    <InquiryTriggerButton
+                      label="Request a callback"
+                      variant="teal"
+                      prefill={{ service: "group-charter" }}
+                    />
                     <Link
                       href={`/services/${groupSvc.slug}`}
                       className="inline-flex min-h-12 items-center text-[14px] font-semibold text-[var(--jc-ink)] underline underline-offset-8 hover:opacity-75"
@@ -290,12 +230,10 @@ export function HomeExperience({
                   </div>
                 </div>
 
-                <figure
-                  data-reveal-frame="true"
-                  className="order-1 m-0 overflow-hidden bg-[var(--jc-teal-deep)] lg:order-2"
-                >
-                  <img
+                <figure className="order-1 m-0 overflow-hidden bg-[var(--jc-teal-deep)] lg:order-2">
+                  <MediaPicture
                     src={groupImg.path}
+                    sizes="(max-width: 1023px) 92vw, 680px"
                     alt={groupImg.alt}
                     width={groupImg.width}
                     height={groupImg.height}
@@ -313,12 +251,10 @@ export function HomeExperience({
             {/* 03 Helicopters */}
             {heliSvc && (
               <article className="grid grid-cols-1 items-center gap-12 py-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:py-20">
-                <figure
-                  data-reveal-frame="true"
-                  className="m-0 overflow-hidden bg-[var(--jc-teal-deep)]"
-                >
-                  <img
+                <figure className="m-0 overflow-hidden bg-[var(--jc-teal-deep)]">
+                  <MediaPicture
                     src={heliImg.path}
+                    sizes="(max-width: 1023px) 92vw, 680px"
                     alt={heliImg.alt}
                     width={heliImg.width}
                     height={heliImg.height}
@@ -346,13 +282,11 @@ export function HomeExperience({
                     <li>Venue permissions, daytime landing rules, and twin-engine preferences verified first</li>
                   </ul>
                   <div className="mt-7 flex flex-wrap items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => openDrawer({ service: "helicopter" })}
-                      className="jc-btn-teal"
-                    >
-                      Request a callback
-                    </button>
+                    <InquiryTriggerButton
+                      label="Request a callback"
+                      variant="teal"
+                      prefill={{ service: "helicopter" }}
+                    />
                     <Link
                       href={`/services/${heliSvc.slug}`}
                       className="inline-flex min-h-12 items-center text-[14px] font-semibold text-[var(--jc-ink)] underline underline-offset-8 hover:opacity-75"
@@ -443,7 +377,7 @@ export function HomeExperience({
             </div>
           </div>
 
-          <TrustEditorialSplit mediaById={mediaById} />
+          <TrustEditorialSplit mediaById={trustMediaById} />
         </div>
       </section>
 

@@ -2,14 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { getLoadedScrollTrigger } from "@/features/scroll/SmoothScrollProvider";
 
 /**
  * Smooth Jesko-inspired route entrance transition (Barba-style slide-fade parity)
- * with ScrollTrigger refresh and reduced-motion bypass.
+ * using Web Animations API + deferred ScrollTrigger refresh without loading GSAP upfront.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,23 +24,22 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (el && !prefersReduced) {
-      gsap.fromTo(
-        el,
-        { opacity: 0.01 },
-        {
-          opacity: 1,
-          duration: 0.45,
-          ease: "power2.out",
-          clearProps: "opacity",
-          onComplete: () => {
-            ScrollTrigger.refresh();
-          },
-        }
-      );
-    } else {
-      ScrollTrigger.refresh();
+    const refreshScrollTrigger = () => {
+      getLoadedScrollTrigger()
+        ?.then((mod) => mod.ScrollTrigger.refresh())
+        .catch(() => {});
+    };
+
+    if (el && !prefersReduced && typeof el.animate === "function") {
+      const anim = el.animate([{ opacity: 0.01 }, { opacity: 1 }], {
+        duration: 420,
+        easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+      });
+      anim.onfinish = refreshScrollTrigger;
+      return () => anim.cancel();
     }
+
+    refreshScrollTrigger();
   }, [pathname]);
 
   return (

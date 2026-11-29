@@ -13,7 +13,7 @@ const connectSrc = hasGa
   : "connect-src 'self' blob: data:";
 
 const isIndexableAtBuild =
-  process.env.SITE_INDEXABLE === "true" &&
+  process.env.SITE_INDEXABLE !== "false" &&
   (!process.env.CONTEXT || process.env.CONTEXT === "production");
 
 const securityHeaders = [
@@ -50,6 +50,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     unoptimized: false,

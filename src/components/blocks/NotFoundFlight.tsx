@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
 interface NotFoundFlightProps {
@@ -27,16 +26,28 @@ export function NotFoundFlight({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced || !jetRef.current) return;
+    const el = jetRef.current;
+    if (prefersReduced || !el) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        jetRef.current,
-        { yPercent: 42, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 1.15, ease: "power3.out" }
-      );
-    });
-    return () => ctx.revert();
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
+    import("gsap")
+      .then(({ default: gsap }) => {
+        if (cancelled) return;
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            el,
+            { yPercent: 42, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 1.15, ease: "power3.out" }
+          );
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   return (

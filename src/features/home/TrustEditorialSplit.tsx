@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { Plus } from "lucide-react";
 import type { MediaAsset } from "@/content/schemas";
 import { useLocalClock } from "@/lib/use-local-clock";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import { cn } from "@/lib/utils";
 
 interface TrustEditorialSplitProps {
@@ -69,30 +69,47 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
   const localClock = useLocalClock();
   const frameWrapRef = useRef<HTMLDivElement>(null);
   const frameImgRef = useRef<HTMLImageElement>(null);
+  const didMountRef = useRef(false);
 
   const activeRow =
     EXPERIENCE_ROWS.find((row) => row.id === activeId) || EXPERIENCE_ROWS[0];
   const activeMedia = mediaById[activeRow.mediaId] || mediaById["hawker-hero"];
   const isRender = activeMedia.type === "render";
 
-  // Jesko exact counter-parallax slide-up + scale 1.35 -> 1 reveal on row switch
+  // Jesko exact counter-parallax slide-up + scale 1.32 -> 1 reveal on row switch
   useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced || !frameWrapRef.current || !frameImgRef.current) return;
+    const wrap = frameWrapRef.current;
+    const img = frameImgRef.current;
+    if (prefersReduced || !wrap || !img) return;
 
-    gsap.killTweensOf([frameWrapRef.current, frameImgRef.current]);
-    gsap.fromTo(
-      frameWrapRef.current,
-      { clipPath: "inset(100% 0 0 0)" },
-      { clipPath: "inset(0% 0 0 0)", duration: 0.85, ease: "power3.out" }
-    );
-    gsap.fromTo(
-      frameImgRef.current,
-      { scale: 1.32, yPercent: -12 },
-      { scale: 1, yPercent: 0, duration: 0.9, ease: "power3.out" }
-    );
+    let cancelled = false;
+    import("gsap")
+      .then(({ default: gsap }) => {
+        if (cancelled) return;
+        gsap.killTweensOf([wrap, img]);
+        gsap.fromTo(
+          wrap,
+          { clipPath: "inset(100% 0 0 0)" },
+          { clipPath: "inset(0% 0 0 0)", duration: 0.85, ease: "power3.out" }
+        );
+        gsap.fromTo(
+          img,
+          { scale: 1.32, yPercent: -12 },
+          { scale: 1, yPercent: 0, duration: 0.9, ease: "power3.out" }
+        );
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
   }, [activeId]);
 
   return (
@@ -159,8 +176,9 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                         isRender ? "bg-[var(--jc-stone)] p-6" : "bg-[var(--jc-teal-deep)]"
                       )}
                     >
-                      <img
+                      <MediaPicture
                         src={activeMedia.path}
+                        sizes="(max-width: 1023px) 92vw, 680px"
                         alt={activeMedia.alt}
                         width={activeMedia.width}
                         height={activeMedia.height}
@@ -193,10 +211,11 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                 isRender ? "bg-[var(--jc-stone)] p-8 sm:p-12" : "bg-[var(--jc-teal-deep)]"
               )}
             >
-              <img
-                ref={frameImgRef}
+              <MediaPicture
+                imgRef={frameImgRef}
                 key={activeRow.id}
                 src={activeMedia.path}
+                sizes="680px"
                 alt={activeMedia.alt}
                 width={activeMedia.width}
                 height={activeMedia.height}

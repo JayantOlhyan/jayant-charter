@@ -9,13 +9,20 @@ import {
   useState,
 } from "react";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
+import dynamic from "next/dynamic";
 import { Plane, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import type { AircraftRecord, SiteSettings } from "@/content/schemas";
-import { ProgressiveInquiryForm } from "@/features/inquiry/ProgressiveInquiryForm";
 import type { InquiryPrefillOptions, ServicePref } from "@/lib/inquire-links";
 import { cn } from "@/lib/utils";
+
+const ProgressiveInquiryForm = dynamic(
+  () =>
+    import("@/features/inquiry/ProgressiveInquiryForm").then(
+      (m) => m.ProgressiveInquiryForm
+    ),
+  { ssr: false }
+);
 
 export type { InquiryPrefillOptions, ServicePref };
 
@@ -123,20 +130,29 @@ export function CallbackDrawerProvider({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    let cancelled = false;
     if (!prefersReduced && drawerOverlayRef.current && drawerPanelRef.current) {
-      gsap.fromTo(
-        drawerOverlayRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.45, ease: "power3.out" }
-      );
-      gsap.fromTo(
-        drawerPanelRef.current,
-        { yPercent: 100 },
-        { yPercent: 0, duration: 0.72, ease: "power4.out" }
-      );
+      const overlayEl = drawerOverlayRef.current;
+      const panelEl = drawerPanelRef.current;
+      import("gsap")
+        .then(({ default: gsap }) => {
+          if (cancelled) return;
+          gsap.fromTo(
+            overlayEl,
+            { opacity: 0 },
+            { opacity: 1, duration: 0.45, ease: "power3.out" }
+          );
+          gsap.fromTo(
+            panelEl,
+            { yPercent: 100 },
+            { yPercent: 0, duration: 0.72, ease: "power4.out" }
+          );
+        })
+        .catch(() => {});
     }
 
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(rafFocus);
       document.body.style.overflow = prevOverflow;
       document.body.removeAttribute("data-lenis-prevent");
@@ -205,11 +221,20 @@ export function CallbackDrawerProvider({
     ).matches;
     if (!finePointer || prefersReduced) return;
 
+    let cancelled = false;
+    let gsapRef: typeof import("gsap").default | null = null;
+    import("gsap")
+      .then((m) => {
+        if (!cancelled) gsapRef = m.default;
+      })
+      .catch(() => {});
+
     const onMove = (e: MouseEvent) => {
+      if (!gsapRef) return;
       const rect = btn.getBoundingClientRect();
       const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
       const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-      gsap.to(btn, {
+      gsapRef.to(btn, {
         x: dx,
         y: dy,
         duration: 0.9,
@@ -219,7 +244,8 @@ export function CallbackDrawerProvider({
     };
 
     const onLeave = () => {
-      gsap.to(btn, {
+      if (!gsapRef) return;
+      gsapRef.to(btn, {
         x: 0,
         y: 0,
         duration: 1.2,
@@ -231,6 +257,7 @@ export function CallbackDrawerProvider({
     btn.addEventListener("mousemove", onMove);
     btn.addEventListener("mouseleave", onLeave);
     return () => {
+      cancelled = true;
       btn.removeEventListener("mousemove", onMove);
       btn.removeEventListener("mouseleave", onLeave);
     };
@@ -244,53 +271,58 @@ export function CallbackDrawerProvider({
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReduced) return;
-    if (
-      !labelRow1Ref.current ||
-      !labelRow2Ref.current ||
-      !plane1Ref.current ||
-      !plane2Ref.current
-    ) {
+    const row1 = labelRow1Ref.current;
+    const row2 = labelRow2Ref.current;
+    const p1 = plane1Ref.current;
+    const p2 = plane2Ref.current;
+    if (!row1 || !row2 || !p1 || !p2) {
       return;
     }
 
-    const chars1 = labelRow1Ref.current.querySelectorAll("[data-ch]");
-    const chars2 = labelRow2Ref.current.querySelectorAll("[data-ch]");
+    const chars1 = row1.querySelectorAll("[data-ch]");
+    const chars2 = row2.querySelectorAll("[data-ch]");
     hoverAnimatingRef.current = true;
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(chars1, { yPercent: 0, opacity: 1 });
-        gsap.set(chars2, { yPercent: 100, opacity: 0 });
-        gsap.set(plane1Ref.current, { xPercent: 0, yPercent: 0 });
-        gsap.set(plane2Ref.current, { xPercent: -150, yPercent: 75 });
-        hoverAnimatingRef.current = false;
-      },
-    });
+    import("gsap")
+      .then(({ default: gsap }) => {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            gsap.set(chars1, { yPercent: 0, opacity: 1 });
+            gsap.set(chars2, { yPercent: 100, opacity: 0 });
+            gsap.set(p1, { xPercent: 0, yPercent: 0 });
+            gsap.set(p2, { xPercent: -150, yPercent: 75 });
+            hoverAnimatingRef.current = false;
+          },
+        });
 
-    tl.fromTo(
-      chars1,
-      { yPercent: 0, opacity: 1 },
-      { yPercent: -110, opacity: 0, duration: 0.65, ease: "power3.out", stagger: 0.01 },
-      0
-    )
-      .fromTo(
-        chars2,
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.01 },
-        0
-      )
-      .fromTo(
-        plane1Ref.current,
-        { xPercent: 0, yPercent: 0 },
-        { xPercent: 150, yPercent: -75, duration: 0.65, ease: "power3.inOut" },
-        0
-      )
-      .fromTo(
-        plane2Ref.current,
-        { xPercent: -150, yPercent: 75 },
-        { xPercent: 0, yPercent: 0, duration: 0.65, ease: "power3.inOut" },
-        0
-      );
+        tl.fromTo(
+          chars1,
+          { yPercent: 0, opacity: 1 },
+          { yPercent: -110, opacity: 0, duration: 0.65, ease: "power3.out", stagger: 0.01 },
+          0
+        )
+          .fromTo(
+            chars2,
+            { yPercent: 110, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.01 },
+            0
+          )
+          .fromTo(
+            p1,
+            { xPercent: 0, yPercent: 0 },
+            { xPercent: 150, yPercent: -75, duration: 0.65, ease: "power3.inOut" },
+            0
+          )
+          .fromTo(
+            p2,
+            { xPercent: -150, yPercent: 75 },
+            { xPercent: 0, yPercent: 0, duration: 0.65, ease: "power3.inOut" },
+            0
+          );
+      })
+      .catch(() => {
+        hoverAnimatingRef.current = false;
+      });
   };
 
   const pillLabel = "Request a callback";
@@ -345,7 +377,7 @@ export function CallbackDrawerProvider({
                       <span
                         key={`a-${idx}`}
                         data-ch="1"
-                        className="inline-block will-change-transform"
+                        className="inline-block"
                       >
                         {ch === " " ? "\u00A0" : ch}
                       </span>
@@ -361,7 +393,7 @@ export function CallbackDrawerProvider({
                         key={`b-${idx}`}
                         data-ch="2"
                         style={{ transform: "translateY(110%)", opacity: 0 }}
-                        className="inline-block will-change-transform"
+                        className="inline-block"
                       >
                         {ch === " " ? "\u00A0" : ch}
                       </span>
@@ -375,14 +407,14 @@ export function CallbackDrawerProvider({
                 >
                   <span
                     ref={plane1Ref}
-                    className="inline-flex items-center justify-center will-change-transform"
+                    className="inline-flex items-center justify-center"
                   >
                     <Plane className="size-4" />
                   </span>
                   <span
                     ref={plane2Ref}
                     style={{ transform: "translate(-150%, 75%)" }}
-                    className="pointer-events-none absolute inset-0 inline-flex items-center justify-center will-change-transform"
+                    className="pointer-events-none absolute inset-0 inline-flex items-center justify-center"
                   >
                     <Plane className="size-4" />
                   </span>

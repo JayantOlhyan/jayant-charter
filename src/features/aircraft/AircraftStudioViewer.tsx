@@ -24,6 +24,7 @@ import {
   type DeviceCapability,
 } from "./model-viewer-loader";
 import { trackSafeEvent } from "@/lib/analytics";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_LIGHTING_MODES: LightingMode[] = [
@@ -233,17 +234,21 @@ export function AircraftStudioViewer({
     [aircraft.displayTitle, aircraft.id, activeConfig.id, activeConfig.label, capability, clearPendingTimeout, enableLive3D]
   );
 
-  // Auto-upgrade ONLY on capable desktop once intersecting viewport (PRD 17.1)
+  // Auto-upgrade ONLY on capable desktop once intersecting viewport, deferred past initial paint (PRD 17.1)
   useEffect(() => {
     if (
-      enableLive3D &&
-      inView &&
-      !viewerActivated &&
-      status === "poster" &&
-      capability?.shouldAutoLoad
+      !enableLive3D ||
+      !inView ||
+      viewerActivated ||
+      status !== "poster" ||
+      !capability?.shouldAutoLoad
     ) {
-      startModelLoad("auto");
+      return;
     }
+    const timer = window.setTimeout(() => {
+      startModelLoad("auto");
+    }, 1500);
+    return () => window.clearTimeout(timer);
   }, [capability, enableLive3D, inView, startModelLoad, status, viewerActivated]);
 
   // Wire model-viewer DOM events with stale-completion guard & context-loss recovery (AC05, AC06)
@@ -647,12 +652,15 @@ export function AircraftStudioViewer({
         <div className="relative flex flex-1 items-center justify-center px-[var(--gutter)] py-6">
           {(!viewerActivated || status === "error" || status === "timeout") && (
             <div className="relative flex w-full max-w-[1100px] flex-col items-center justify-center py-6">
-              <img
+              <MediaPicture
                 src={activePoster.path}
+                sizes="(max-width: 767px) 92vw, 920px"
                 alt={activePoster.alt}
                 width={activePoster.width}
                 height={activePoster.height}
-                decoding="async"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 className={cn(
                   "max-h-[460px] w-full max-w-[920px] object-contain",
                   isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"

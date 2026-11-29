@@ -2,20 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
 import { useLocalClock } from "@/lib/use-local-clock";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/content/schemas";
+
+const MobileNavSheet = dynamic(
+  () => import("./MobileNavSheet").then((m) => m.MobileNavSheet),
+  { ssr: false }
+);
 
 interface SiteHeaderProps {
   settings: SiteSettings;
@@ -138,8 +137,10 @@ export function SiteHeader({
 
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [hasOpenedMobileMenu, setHasOpenedMobileMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [lightTheme, setLightTheme] = useState(false);
+  const [hasSeenLightTheme, setHasSeenLightTheme] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -169,6 +170,7 @@ export function SiteHeader({
         }
       }
       setLightTheme(nextLight);
+      if (nextLight) setHasSeenLightTheme(true);
     };
 
     evaluateHeaderTheme();
@@ -426,23 +428,25 @@ export function SiteHeader({
           <BrandLogo
             variant="horizontal"
             tone="on-dark"
-            priority
+            priority={!lightTheme}
             decorative
             className={cn(
               "col-start-1 row-start-1 h-[17px] w-auto transition-opacity duration-300 min-[375px]:h-[20px] sm:h-[23px] lg:h-[22px] xl:h-[25px] 2xl:h-[27px]",
               lightTheme ? "opacity-0" : "opacity-100"
             )}
           />
-          <BrandLogo
-            variant="horizontal"
-            tone="on-light"
-            priority
-            decorative
-            className={cn(
-              "col-start-1 row-start-1 h-[17px] w-auto transition-opacity duration-300 min-[375px]:h-[20px] sm:h-[23px] lg:h-[22px] xl:h-[25px] 2xl:h-[27px]",
-              lightTheme ? "opacity-100" : "opacity-0"
-            )}
-          />
+          {(lightTheme || hasSeenLightTheme) && (
+            <BrandLogo
+              variant="horizontal"
+              tone="on-light"
+              priority={lightTheme}
+              decorative
+              className={cn(
+                "col-start-1 row-start-1 h-[17px] w-auto transition-opacity duration-300 min-[375px]:h-[20px] sm:h-[23px] lg:h-[22px] xl:h-[25px] 2xl:h-[27px]",
+                lightTheme ? "opacity-100" : "opacity-0"
+              )}
+            />
+          )}
         </Link>
 
         {/* Right: Visitor local clock + Direct callback trigger + mobile menu */}
@@ -473,107 +477,33 @@ export function SiteHeader({
             Request a callback
           </button>
 
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger
-              aria-label="Open navigation menu"
-              className={cn(
-                "inline-flex size-11 items-center justify-center rounded-full border transition-colors lg:hidden cursor-pointer",
-                lightTheme
-                  ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)]"
-                  : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
-              )}
-            >
-              <Menu aria-hidden="true" className="size-4" />
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              data-surface="dark"
-              className="w-[min(88vw,360px)] border-l border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] text-[var(--jc-ivory)]"
-            >
-              <SheetHeader className="border-b border-[var(--jc-line-dark)] px-6 py-5 text-left">
-                <SheetTitle className="flex items-center">
-                  <BrandLogo
-                    variant="horizontal"
-                    tone="on-dark"
-                    decorative
-                    className="h-[20px] w-auto"
-                  />
-                  <span className="sr-only">{settings.brandName}</span>
-                </SheetTitle>
-              </SheetHeader>
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            onClick={() => {
+              setHasOpenedMobileMenu(true);
+              setMobileOpen(true);
+            }}
+            className={cn(
+              "inline-flex size-11 items-center justify-center rounded-full border transition-colors lg:hidden cursor-pointer",
+              lightTheme
+                ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)]"
+                : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
+            )}
+          >
+            <Menu aria-hidden="true" className="size-4" />
+          </button>
 
-              <nav
-                aria-label="Mobile navigation"
-                className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 sm:py-5"
-              >
-                <Link
-                  href="/services"
-                  className="flex min-h-12 items-center justify-between rounded-[6px] px-3 text-[16px] font-semibold text-[var(--jc-gold)] hover:bg-[var(--jc-teal)]"
-                >
-                  <span>All 18 charter services</span>
-                </Link>
-
-                {CORE_SERVICE_LINKS.slice(0, 3).map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="flex min-h-12 flex-col justify-center rounded-[6px] px-3 py-2 text-[var(--jc-ivory)] transition-colors hover:bg-[var(--jc-teal)]"
-                  >
-                    <span className="text-[15.5px] font-medium">{item.label}</span>
-                    <span className="text-[12.5px] text-[var(--jc-ivory-soft)]">
-                      {item.detail}
-                    </span>
-                  </Link>
-                ))}
-
-                <div className="my-3 h-px bg-[var(--jc-line-dark)]" />
-
-                <Link
-                  href="/destinations"
-                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                >
-                  Global aviation hubs
-                </Link>
-                <Link
-                  href="/routes"
-                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                >
-                  Charter corridors
-                </Link>
-                <Link
-                  href="/aircraft"
-                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                >
-                  Explore aircraft
-                </Link>
-                <Link
-                  href="/how-it-works"
-                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                >
-                  How it works
-                </Link>
-                <Link
-                  href="/about"
-                  className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
-                >
-                  About
-                </Link>
-
-                <div className="mt-auto pt-6">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      openDrawer();
-                    }}
-                    className="jc-btn-gold w-full"
-                  >
-                    Request a callback
-                  </button>
-                </div>
-              </nav>
-            </SheetContent>
-          </Sheet>
+          {hasOpenedMobileMenu && (
+            <MobileNavSheet
+              open={mobileOpen}
+              onOpenChange={setMobileOpen}
+              brandName={settings.brandName}
+              coreLinks={CORE_SERVICE_LINKS.slice(0, 3)}
+              onOpenCallback={() => openDrawer()}
+            />
+          )}
         </div>
       </div>
     </header>

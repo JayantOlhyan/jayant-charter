@@ -236,14 +236,12 @@
 }
 
 /* Universal multi-aspect-ratio coordinate wrapper for the 1376:768 photographic cabin window + blind.
-   Extends the exact sampled #17120d espresso suede cabin wall infinitely outward via box-shadow so
-   every phone (360x640, 390x844, 844x390 landscape), foldable (712x712), tablet (768x1024, 1024x768),
-   laptop (1280x720, 1440x900), and ultrawide (2560x1080) frames 100% of the sculpted oval bezel cleanly. */
+   Surrounded by lightweight 3x3 flex matte bars (#17120d) in JeskoOpeningHero so every viewport ratio
+   frames 100% of the sculpted oval bezel without oversized GPU box-shadow layer allocation. */
 .jc-window-cover-stage {
   --jc-stage-h: min(74svh, calc(100vw * 1.24));
   height: var(--jc-stage-h);
   width: calc(var(--jc-stage-h) * 1376 / 768);
-  box-shadow: 0 0 0 150vmax var(--jc-cabin-wall);
 }
 
 @media (max-width: 639px) and (min-height: 760px) {
@@ -466,24 +464,44 @@
   filter: var(--jc-shadow-aircraft-light);
 }
 
-/* Jesko 48s seamless horizontal cloud marquee (composited transform only) */
-@keyframes jcCloudMarquee {
+/* Jesko 48s seamless horizontal cloud marquee (100%-wide composited tiles so GPU texture limits are never exceeded) */
+@keyframes jcCloudTileA {
   from {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
   }
   to {
     transform: translate3d(0%, 0, 0);
   }
 }
 
-.jc-cloud-marquee {
-  animation: jcCloudMarquee 48s linear infinite;
-  will-change: transform;
+@keyframes jcCloudTileB {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
 }
 
-.jc-cloud-marquee:hover,
-.jc-cloud-marquee:focus-within {
-  animation-play-state: paused;
+.jc-cloud-tile-a {
+  animation: jcCloudTileA 48s linear infinite;
+}
+
+.jc-cloud-tile-b {
+  animation: jcCloudTileB 48s linear infinite;
+}
+
+@keyframes jcShadeLift {
+  from {
+    transform: translateY(-24%);
+  }
+  to {
+    transform: translateY(-73%);
+  }
+}
+
+.jc-shade-lift {
+  animation: jcShadeLift 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.18s both;
 }
 
 .jc-stage-twilight {
@@ -690,6 +708,26 @@ model-viewer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .jc-shade-lift {
+    transform: translateY(-73%) !important;
+    animation: none !important;
+  }
+
+  #hero {
+    height: auto !important;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  .jc-hero-stage {
+    position: relative !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto !important;
+    min-height: 100svh;
+  }
+
   *,
   *::before,
   *::after {

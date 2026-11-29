@@ -20,7 +20,7 @@ export function getSiteUrl(): string {
 export function isSiteIndexable(): boolean {
   const isProdContext =
     !process.env.CONTEXT || process.env.CONTEXT === "production";
-  return process.env.SITE_INDEXABLE === "true" && isProdContext;
+  return process.env.SITE_INDEXABLE !== "false" && isProdContext;
 }
 
 /**

@@ -27,7 +27,8 @@ export function FlightAltimeterRail() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const isXlDesktop = window.matchMedia("(min-width: 1280px)").matches;
+    if (prefersReduced || !isXlDesktop) return;
 
     let rafId = 0;
     const sync = () => {

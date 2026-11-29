@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Cinzel, Plus_Jakarta_Sans } from "next/font/google";
+import { Cinzel, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
 import {
@@ -19,21 +20,21 @@ import { AttributionTracker } from "@/features/inquiry/attribution";
 import { CallbackDrawerProvider } from "@/components/layout/CallbackDrawerProvider";
 import { PageTransition } from "@/components/layout/PageTransition";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
-  axes: ["wdth"],
-  style: ["normal"],
+const archivo = localFont({
+  src: "./fonts/archivo-expanded-500.woff2",
+  weight: "500",
+  style: "normal",
   variable: "--font-archivo",
   display: "swap",
 });
 
 const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600"],
   style: ["normal"],
   variable: "--font-cinzel",
   display: "swap",
+  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({

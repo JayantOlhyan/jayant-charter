@@ -5,6 +5,7 @@ export type BrandLogoTone = "on-light" | "on-dark" | "white" | "black";
 
 interface BrandAssetSpec {
   src: string;
+  avifSrc?: string;
   width: number;
   height: number;
 }
@@ -15,68 +16,80 @@ const BRAND_ASSET_MAP: Record<
 > = {
   horizontal: {
     "on-light": {
-      src: "/brand/website-horizontal.png",
-      width: 1513,
-      height: 160,
+      src: "/brand/website-horizontal.webp",
+      avifSrc: "/brand/website-horizontal.avif",
+      width: 600,
+      height: 63,
     },
     "on-dark": {
-      src: "/brand/website-horizontal-dark.png",
-      width: 1513,
-      height: 160,
+      src: "/brand/website-horizontal-dark.webp",
+      avifSrc: "/brand/website-horizontal-dark.avif",
+      width: 600,
+      height: 63,
     },
     white: {
-      src: "/brand/website-horizontal-dark.png",
-      width: 1513,
-      height: 160,
+      src: "/brand/website-horizontal-dark.webp",
+      avifSrc: "/brand/website-horizontal-dark.avif",
+      width: 600,
+      height: 63,
     },
     black: {
-      src: "/brand/website-horizontal.png",
-      width: 1513,
-      height: 160,
+      src: "/brand/website-horizontal.webp",
+      avifSrc: "/brand/website-horizontal.avif",
+      width: 600,
+      height: 63,
     },
   },
   primary: {
     "on-light": {
-      src: "/brand/primary-transparent.png",
-      width: 1118,
-      height: 512,
+      src: "/brand/primary-transparent.webp",
+      avifSrc: "/brand/primary-transparent.avif",
+      width: 720,
+      height: 330,
     },
     "on-dark": {
-      src: "/brand/primary-dark.png",
-      width: 1118,
-      height: 512,
+      src: "/brand/primary-dark.webp",
+      avifSrc: "/brand/primary-dark.avif",
+      width: 720,
+      height: 330,
     },
     white: {
-      src: "/brand/primary-white.png",
-      width: 1118,
-      height: 512,
+      src: "/brand/primary-white.webp",
+      avifSrc: "/brand/primary-white.avif",
+      width: 720,
+      height: 330,
     },
     black: {
-      src: "/brand/primary-black.png",
-      width: 1118,
-      height: 512,
+      src: "/brand/primary-black.webp",
+      avifSrc: "/brand/primary-black.avif",
+      width: 720,
+      height: 330,
     },
   },
   monogram: {
     "on-light": {
-      src: "/brand/monogram-transparent.png",
-      width: 607,
-      height: 306,
+      src: "/brand/monogram-transparent.webp",
+      avifSrc: "/brand/monogram-transparent.avif",
+      width: 280,
+      height: 141,
     },
     "on-dark": {
-      src: "/brand/monogram-dark.png",
-      width: 607,
-      height: 306,
+      src: "/brand/monogram-dark.webp",
+      avifSrc: "/brand/monogram-dark.avif",
+      width: 280,
+      height: 141,
     },
     white: {
-      src: "/brand/monogram-white.png",
-      width: 607,
-      height: 306,
+      src: "/brand/monogram-white.webp",
+      avifSrc: "/brand/monogram-white.avif",
+      width: 280,
+      height: 141,
     },
     black: {
-      src: "/brand/monogram-transparent.png",
-      width: 607,
-      height: 306,
+      src: "/brand/monogram-transparent.webp",
+      avifSrc: "/brand/monogram-transparent.avif",
+      width: 280,
+      height: 141,
     },
   },
   icon: {
@@ -113,17 +126,20 @@ export function BrandLogo({
   const asset = BRAND_ASSET_MAP[variant][tone];
 
   return (
-    <img
-      src={asset.src}
-      alt={decorative ? "" : alt}
-      aria-hidden={decorative ? true : undefined}
-      width={asset.width}
-      height={asset.height}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      fetchPriority={highPriority ? "high" : undefined}
-      draggable={false}
-      className={cn("select-none object-contain", className)}
-    />
+    <picture className="contents">
+      {asset.avifSrc && <source type="image/avif" srcSet={asset.avifSrc} />}
+      <img
+        src={asset.src}
+        alt={decorative ? "" : alt}
+        aria-hidden={decorative ? true : undefined}
+        width={asset.width}
+        height={asset.height}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={highPriority ? "high" : undefined}
+        draggable={false}
+        className={cn("select-none object-contain", className)}
+      />
+    </picture>
   );
 }

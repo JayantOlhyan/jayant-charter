@@ -10,6 +10,7 @@ import type { MediaAsset } from "@/content/schemas";
 import { AircraftStudioViewer } from "@/features/aircraft/AircraftStudioViewer";
 import { ConfigurationCompareSlider } from "@/features/aircraft/ConfigurationCompareSlider";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -134,8 +135,9 @@ export default function AircraftIndexPage() {
               className="m-0 flex flex-col justify-between bg-[var(--jc-stone)]"
             >
               <div className="flex aspect-[4/3] items-center justify-center bg-[var(--jc-paper)] p-6">
-                <img
+                <MediaPicture
                   src={plate.media.path}
+                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 350px"
                   alt={plate.media.alt}
                   width={plate.media.width}
                   height={plate.media.height}
@@ -176,8 +178,9 @@ export default function AircraftIndexPage() {
                     href={`/aircraft/${ac.slug}`}
                     className="jc-stage-daylight group relative flex min-h-[280px] items-center justify-center p-8 sm:min-h-[340px] sm:p-12"
                   >
-                    <img
+                    <MediaPicture
                       src={poster.path}
+                      sizes="(max-width: 1023px) 92vw, 600px"
                       alt={poster.alt}
                       width={poster.width}
                       height={poster.height}

@@ -8,6 +8,9 @@
   NODE_VERSION = "22"
   NETLIFY_NEXT_SKEW_PROTECTION = "true"
 
+[context.production.environment]
+  SITE_INDEXABLE = "true"
+
 [context.deploy-preview.environment]
   SITE_INDEXABLE = "false"
 

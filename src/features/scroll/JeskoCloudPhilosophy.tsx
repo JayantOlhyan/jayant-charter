@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import type { MediaAsset } from "@/content/schemas";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface JeskoCloudPhilosophyProps {
   skyDaylight: MediaAsset;
@@ -56,53 +53,67 @@ export function JeskoCloudPhilosophy({
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     if (prefersReduced || !isDesktop) return;
 
-    const ctx = gsap.context(() => {
-      // Exact Jesko initHighlightText: word/char opacity scrub 0.18 -> 1 as you read
-      if (highlightRef.current) {
-        const words = highlightRef.current.querySelectorAll("[data-hw]");
-        gsap.fromTo(
-          words,
-          { opacity: 0.18 },
-          {
-            opacity: 1,
-            stagger: 0.04,
-            ease: "none",
-            scrollTrigger: {
-              trigger: highlightRef.current,
-              start: "top 80%",
-              end: "bottom 55%",
-              scrub: true,
-            },
-          }
-        );
-      }
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-      // Subtle blur-to-sharp reveal for the 4 floating pillars (Jesko initScrollElementsReveal parity)
-      if (pillarsWrapRef.current) {
-        const items = pillarsWrapRef.current.querySelectorAll("[data-pillar]");
-        gsap.fromTo(
-          items,
-          { opacity: 0.2, filter: "blur(14px)", y: 24 },
-          {
-            opacity: 1,
-            filter: "blur(0px)",
-            y: 0,
-            stagger: 0.12,
-            duration: 0.9,
-            ease: "power3.out",
-            clearProps: "filter",
-            scrollTrigger: {
-              trigger: pillarsWrapRef.current,
-              start: "top 82%",
-              end: "top 35%",
-              scrub: 0.5,
-            },
-          }
-        );
-      }
-    }, sectionRef);
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+      .then(([gsapMod, stMod]) => {
+        if (cancelled) return;
+        const gsap = gsapMod.default;
+        gsap.registerPlugin(stMod.ScrollTrigger);
 
-    return () => ctx.revert();
+        ctx = gsap.context(() => {
+          // Exact Jesko initHighlightText: word/char opacity scrub 0.18 -> 1 as you read
+          if (highlightRef.current) {
+            const words = highlightRef.current.querySelectorAll("[data-hw]");
+            gsap.fromTo(
+              words,
+              { opacity: 0.18 },
+              {
+                opacity: 1,
+                stagger: 0.04,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: highlightRef.current,
+                  start: "top 80%",
+                  end: "bottom 55%",
+                  scrub: true,
+                },
+              }
+            );
+          }
+
+          // Subtle blur-to-sharp reveal for the 4 floating pillars (Jesko initScrollElementsReveal parity)
+          if (pillarsWrapRef.current) {
+            const items = pillarsWrapRef.current.querySelectorAll("[data-pillar]");
+            gsap.fromTo(
+              items,
+              { opacity: 0.2, filter: "blur(14px)", y: 24 },
+              {
+                opacity: 1,
+                filter: "blur(0px)",
+                y: 0,
+                stagger: 0.12,
+                duration: 0.9,
+                ease: "power3.out",
+                clearProps: "filter",
+                scrollTrigger: {
+                  trigger: pillarsWrapRef.current,
+                  start: "top 82%",
+                  end: "top 35%",
+                  scrub: 0.5,
+                },
+              }
+            );
+          }
+        }, sectionRef);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   const words = LEAD_STATEMENT.split(" ");
@@ -120,8 +131,9 @@ export function JeskoCloudPhilosophy({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-28 mix-blend-soft-light"
       >
-        <img
+        <MediaPicture
           src={skyDaylight.path}
+          sizes="(max-width: 767px) 400px, 1376px"
           alt=""
           width={skyDaylight.width}
           height={skyDaylight.height}
@@ -134,42 +146,26 @@ export function JeskoCloudPhilosophy({
         aria-hidden="true"
         className="jc-cloud-fade-bottom pointer-events-none absolute inset-x-0 top-0 h-[72%] overflow-hidden"
       >
-        <div className="jc-cloud-marquee flex h-full w-[400%] opacity-26 mix-blend-screen">
-          <img
+        <div className="relative h-full w-full opacity-26">
+          <MediaPicture
             src={cloudsMarquee.path}
+            sizes="(max-width: 767px) 400px, 1376px"
             alt=""
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
             decoding="async"
-            className="h-full w-[calc(25%+2px)] shrink-0 object-cover"
+            className="jc-cloud-tile-a absolute inset-0 h-full w-full object-cover"
           />
-          <img
+          <MediaPicture
             src={cloudsMarquee.path}
+            sizes="(max-width: 767px) 400px, 1376px"
             alt=""
             width={cloudsMarquee.width}
             height={cloudsMarquee.height}
             loading="lazy"
             decoding="async"
-            className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
-          />
-          <img
-            src={cloudsMarquee.path}
-            alt=""
-            width={cloudsMarquee.width}
-            height={cloudsMarquee.height}
-            loading="lazy"
-            decoding="async"
-            className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 object-cover"
-          />
-          <img
-            src={cloudsMarquee.path}
-            alt=""
-            width={cloudsMarquee.width}
-            height={cloudsMarquee.height}
-            loading="lazy"
-            decoding="async"
-            className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
+            className="jc-cloud-tile-b absolute inset-0 h-full w-full object-cover"
           />
         </div>
       </div>

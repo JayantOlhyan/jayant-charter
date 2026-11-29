@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import type { MediaAsset } from "@/content/schemas";
 
-gsap.registerPlugin(ScrollTrigger);
+type GsapCore = typeof import("gsap").default;
+type GsapTimeline = ReturnType<GsapCore["timeline"]>;
+type GsapContext = ReturnType<GsapCore["context"]>;
 
 interface JeskoOpeningHeroProps {
   skyDaylight: MediaAsset;
@@ -57,7 +58,7 @@ export function JeskoOpeningHero({
   const bottomRightRef = useRef<HTMLDivElement>(null);
   const centerWordmarkRef = useRef<HTMLDivElement>(null);
 
-  const [usePinnedZoom, setUsePinnedZoom] = useState(false);
+  const [usePinnedZoom, setUsePinnedZoom] = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
   const [showAltimeter, setShowAltimeter] = useState(false);
   const [shadePeeking, setShadePeeking] = useState(false);
@@ -76,14 +77,15 @@ export function JeskoOpeningHero({
     return () => window.removeEventListener("resize", syncViewport);
   }, []);
 
-  // Deterministic Navy Brand Intro + Altimeter Climb (0 -> FL410) -> Photographic Pleated Shade Pull-Up
+  // Altimeter intro sequence triggered strictly on manual Replay (initial lift uses CSS .jc-shade-lift)
   useEffect(() => {
     const shadeEl = shadeRef.current;
     const dimEl = cabinDimRef.current;
 
+    let cancelled = false;
     let rafId: number | null = null;
-    let preTl: gsap.core.Timeline | null = null;
-    let shadeTl: gsap.core.Timeline | null = null;
+    let preTl: GsapTimeline | null = null;
+    let shadeTl: GsapTimeline | null = null;
 
     const cleanupTimelines = () => {
       if (rafId !== null) {
@@ -96,17 +98,23 @@ export function JeskoOpeningHero({
       shadeTl = null;
     };
 
-    const startShadeTimeline = (delaySec: number) => {
+    const startShadeTimeline = (
+      gsap: GsapCore,
+      delaySec: number,
+      startYPercent = -24,
+      withDimLift = false
+    ) => {
       const tl = gsap.timeline({ delay: delaySec });
       if (shadeEl) {
+        shadeEl.style.animation = "none";
         tl.fromTo(
           shadeEl,
-          { yPercent: 0 },
-          { yPercent: -73, duration: 0.92, ease: "power3.inOut" },
+          { yPercent: startYPercent },
+          { yPercent: -73, duration: 0.85, ease: "power3.inOut" },
           0
         );
       }
-      if (dimEl) {
+      if (dimEl && withDimLift) {
         tl.fromTo(
           dimEl,
           { opacity: 0.42 },
@@ -124,13 +132,13 @@ export function JeskoOpeningHero({
             duration: 1.05,
             ease: "power2.inOut",
           },
-          0.25
-        ).to(glassSheenRef.current, { opacity: 0, duration: 0.3 }, 1.0);
+          0.2
+        ).to(glassSheenRef.current, { opacity: 0, duration: 0.3 }, 0.95);
       }
       return tl;
     };
 
-    const runIntroSequence = (isManualReplay = false) => {
+    const runIntroSequence = async (isManualReplay = false) => {
       cleanupTimelines();
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -138,10 +146,16 @@ export function JeskoOpeningHero({
 
       if (prefersReduced && !isManualReplay) {
         setShowAltimeter(false);
-        if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
-        if (dimEl) gsap.set(dimEl, { opacity: 0 });
+        if (shadeEl) {
+          shadeEl.style.animation = "none";
+          shadeEl.style.transform = "translateY(-73%)";
+        }
+        if (dimEl) dimEl.style.opacity = "0";
         return;
       }
+
+      const { default: gsap } = await import("gsap");
+      if (cancelled) return;
 
       setShowAltimeter(true);
       try {
@@ -151,7 +165,10 @@ export function JeskoOpeningHero({
       }
 
       if (prefersReduced && isManualReplay) {
-        if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
+        if (shadeEl) {
+          shadeEl.style.animation = "none";
+          gsap.set(shadeEl, { yPercent: -73 });
+        }
         if (dimEl) gsap.set(dimEl, { opacity: 0 });
         rafId = window.requestAnimationFrame(() => {
           if (introLogoRef.current) {
@@ -175,7 +192,7 @@ export function JeskoOpeningHero({
         return;
       }
 
-      shadeTl = startShadeTimeline(1.32);
+      shadeTl = startShadeTimeline(gsap, 1.32, 0, true);
 
       rafId = window.requestAnimationFrame(() => {
         const altimeterObj = { fl: 0 };
@@ -230,34 +247,13 @@ export function JeskoOpeningHero({
       });
     };
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      if (shadeEl) gsap.set(shadeEl, { yPercent: -73 });
-      if (dimEl) gsap.set(dimEl, { opacity: 0 });
-    } else {
-      let alreadySeen = false;
-      try {
-        alreadySeen = window.sessionStorage.getItem("jc_intro_seen") === "1";
-      } catch {
-        alreadySeen = false;
-      }
-
-      if (alreadySeen) {
-        shadeTl = startShadeTimeline(0.12);
-      } else {
-        runIntroSequence(false);
-      }
-    }
-
     const handleReplay = () => {
-      runIntroSequence(true);
+      void runIntroSequence(true);
     };
     window.addEventListener("jc:replay-intro", handleReplay);
 
     return () => {
+      cancelled = true;
       window.removeEventListener("jc:replay-intro", handleReplay);
       cleanupTimelines();
     };
@@ -273,15 +269,24 @@ export function JeskoOpeningHero({
     const nextPeek = !shadePeeking;
     setShadePeeking(nextPeek);
     const targetY = nextPeek ? -36 : -73;
+    shadeEl.style.animation = "none";
     if (prefersReduced) {
-      gsap.set(shadeEl, { yPercent: targetY });
+      shadeEl.style.transform = `translateY(${targetY}%)`;
       return;
     }
-    gsap.to(shadeEl, {
-      yPercent: targetY,
-      duration: 0.65,
-      ease: "power3.out",
-    });
+    import("gsap")
+      .then(({ default: gsap }) => {
+        gsap.fromTo(
+          shadeEl,
+          { yPercent: nextPeek ? -73 : -36 },
+          {
+            yPercent: targetY,
+            duration: 0.65,
+            ease: "power3.out",
+          }
+        );
+      })
+      .catch(() => {});
   };
 
   // Subtle 3D desktop mouse-parallax depth (fine pointer desktop only)
@@ -290,32 +295,49 @@ export function JeskoOpeningHero({
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (!finePointer) return;
 
-    const winX = windowParallaxRef.current
-      ? gsap.quickTo(windowParallaxRef.current, "x", {
-          duration: 1.1,
-          ease: "power3.out",
+    let cancelled = false;
+    let loaded = false;
+    let winX: ((v: number) => unknown) | null = null;
+    let winY: ((v: number) => unknown) | null = null;
+    let skyX: ((v: number) => unknown) | null = null;
+    let skyY: ((v: number) => unknown) | null = null;
+
+    const ensureParallax = () => {
+      if (loaded) return;
+      loaded = true;
+      import("gsap")
+        .then(({ default: gsap }) => {
+          if (cancelled) return;
+          winX = windowParallaxRef.current
+            ? gsap.quickTo(windowParallaxRef.current, "x", {
+                duration: 1.1,
+                ease: "power3.out",
+              })
+            : null;
+          winY = windowParallaxRef.current
+            ? gsap.quickTo(windowParallaxRef.current, "y", {
+                duration: 1.1,
+                ease: "power3.out",
+              })
+            : null;
+          skyX = skyParallaxRef.current
+            ? gsap.quickTo(skyParallaxRef.current, "x", {
+                duration: 1.2,
+                ease: "power3.out",
+              })
+            : null;
+          skyY = skyParallaxRef.current
+            ? gsap.quickTo(skyParallaxRef.current, "y", {
+                duration: 1.2,
+                ease: "power3.out",
+              })
+            : null;
         })
-      : null;
-    const winY = windowParallaxRef.current
-      ? gsap.quickTo(windowParallaxRef.current, "y", {
-          duration: 1.1,
-          ease: "power3.out",
-        })
-      : null;
-    const skyX = skyParallaxRef.current
-      ? gsap.quickTo(skyParallaxRef.current, "x", {
-          duration: 1.2,
-          ease: "power3.out",
-        })
-      : null;
-    const skyY = skyParallaxRef.current
-      ? gsap.quickTo(skyParallaxRef.current, "y", {
-          duration: 1.2,
-          ease: "power3.out",
-        })
-      : null;
+        .catch(() => {});
+    };
 
     const onMove = (e: MouseEvent) => {
+      ensureParallax();
       if (window.scrollY > window.innerHeight * 0.45) {
         winX?.(0);
         winY?.(0);
@@ -332,87 +354,134 @@ export function JeskoOpeningHero({
     };
 
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("mousemove", onMove);
+    };
   }, [usePinnedZoom, isDesktop]);
 
-  // Jesko Scroll-Through-the-Cabin-Window Scrub Choreography (Mobile, Tablet & Desktop!)
+  // Jesko Scroll-Through-the-Cabin-Window Scrub Choreography (deferred until first interaction or 1200ms idle)
   useEffect(() => {
     if (!usePinnedZoom) return;
     const track = trackRef.current;
     if (!track) return;
 
-    const targetScale = isDesktop ? 6.8 : 5.4;
+    const targetScale = isDesktop ? 5.2 : 4.4;
+    let cancelled = false;
+    let started = false;
+    let ctx: GsapContext | null = null;
+    let idleTimer: number | null = null;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: track,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.55,
-        },
-      });
+    const detachListeners = () => {
+      window.removeEventListener("scroll", initScrollChoreography);
+      window.removeEventListener("wheel", initScrollChoreography);
+      window.removeEventListener("touchstart", initScrollChoreography);
+      window.removeEventListener("pointerdown", initScrollChoreography);
+      if (idleTimer !== null) {
+        window.clearTimeout(idleTimer);
+        idleTimer = null;
+      }
+    };
 
-      if (windowZoomRef.current) {
-        tl.fromTo(
-          windowZoomRef.current,
-          { scale: 1, opacity: 1 },
-          { scale: targetScale, ease: "power2.in", duration: 0.9 },
-          0
-        ).to(
-          windowZoomRef.current,
-          { opacity: 0, duration: 0.25, ease: "power1.out" },
-          0.62
-        );
-      }
+    function initScrollChoreography() {
+      const trackEl = trackRef.current;
+      if (started || cancelled || !trackEl) return;
+      started = true;
+      detachListeners();
 
-      if (skyLayerRef.current) {
-        tl.fromTo(
-          skyLayerRef.current,
-          { scale: 1.12 },
-          { scale: 1.0, ease: "none", duration: 1 },
-          0
-        );
-      }
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+        .then(([gsapMod, stMod]) => {
+          if (cancelled) return;
+          const gsap = gsapMod.default;
+          gsap.registerPlugin(stMod.ScrollTrigger);
 
-      if (leftCopyRef.current) {
-        tl.to(
-          leftCopyRef.current,
-          { xPercent: -26, opacity: 0, duration: 0.4, ease: "power2.in" },
-          0.02
-        );
-      }
-      if (rightCopyRef.current) {
-        tl.to(
-          rightCopyRef.current,
-          { xPercent: 26, opacity: 0, duration: 0.4, ease: "power2.in" },
-          0.02
-        );
-      }
-      if (bottomLeftRef.current) {
-        tl.to(
-          bottomLeftRef.current,
-          { yPercent: 28, opacity: 0, duration: 0.36, ease: "power2.in" },
-          0.04
-        );
-      }
-      if (bottomRightRef.current) {
-        tl.to(
-          bottomRightRef.current,
-          { yPercent: 28, opacity: 0, duration: 0.36, ease: "power2.in" },
-          0.04
-        );
-      }
-      if (centerWordmarkRef.current) {
-        tl.to(
-          centerWordmarkRef.current,
-          { y: -180, opacity: 0, scale: 0.85, duration: 0.48, ease: "power2.in" },
-          0.06
-        );
-      }
-    }, track);
+          ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: trackEl,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.55,
+              },
+            });
 
-    return () => ctx.revert();
+            if (windowZoomRef.current) {
+              tl.fromTo(
+                windowZoomRef.current,
+                { scale: 1, opacity: 1 },
+                { scale: targetScale, ease: "power2.in", duration: 0.9 },
+                0
+              ).to(
+                windowZoomRef.current,
+                { opacity: 0, duration: 0.25, ease: "power1.out" },
+                0.62
+              );
+            }
+
+            if (skyLayerRef.current) {
+              tl.fromTo(
+                skyLayerRef.current,
+                { scale: 1.12 },
+                { scale: 1.0, ease: "none", duration: 1 },
+                0
+              );
+            }
+
+            if (leftCopyRef.current) {
+              tl.to(
+                leftCopyRef.current,
+                { xPercent: -26, opacity: 0, duration: 0.4, ease: "power2.in" },
+                0.02
+              );
+            }
+            if (rightCopyRef.current) {
+              tl.to(
+                rightCopyRef.current,
+                { xPercent: 26, opacity: 0, duration: 0.4, ease: "power2.in" },
+                0.02
+              );
+            }
+            if (bottomLeftRef.current) {
+              tl.to(
+                bottomLeftRef.current,
+                { yPercent: 28, opacity: 0, duration: 0.36, ease: "power2.in" },
+                0.04
+              );
+            }
+            if (bottomRightRef.current) {
+              tl.to(
+                bottomRightRef.current,
+                { yPercent: 28, opacity: 0, duration: 0.36, ease: "power2.in" },
+                0.04
+              );
+            }
+            if (centerWordmarkRef.current) {
+              tl.to(
+                centerWordmarkRef.current,
+                { y: -180, opacity: 0, scale: 0.85, duration: 0.48, ease: "power2.in" },
+                0.06
+              );
+            }
+          }, trackEl);
+        })
+        .catch(() => {});
+    }
+
+    if (window.scrollY > 0) {
+      initScrollChoreography();
+    } else {
+      window.addEventListener("scroll", initScrollChoreography, { passive: true, once: true });
+      window.addEventListener("wheel", initScrollChoreography, { passive: true, once: true });
+      window.addEventListener("touchstart", initScrollChoreography, { passive: true, once: true });
+      window.addEventListener("pointerdown", initScrollChoreography, { passive: true, once: true });
+      idleTimer = window.setTimeout(initScrollChoreography, 1200);
+    }
+
+    return () => {
+      cancelled = true;
+      detachListeners();
+      ctx?.revert();
+    };
   }, [usePinnedZoom, isDesktop]);
 
   return (
@@ -489,22 +558,20 @@ export function JeskoOpeningHero({
       <div
         className={
           usePinnedZoom
-            ? "sticky top-0 h-[100svh] w-full overflow-hidden"
-            : "relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden"
+            ? "jc-hero-stage sticky top-0 h-[100svh] w-full overflow-hidden"
+            : "jc-hero-stage relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden"
         }
       >
-        {/* LAYER 0: Luminous daylight high-altitude sky + infinite mirror-tiled 48s cloud drift */}
+        {/* LAYER 0: Luminous daylight high-altitude sky + infinite 2-tile 48s cloud drift */}
         <div
           ref={skyLayerRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 origin-center will-change-transform"
         >
-          <div
-            ref={skyParallaxRef}
-            className="absolute -inset-6 will-change-transform"
-          >
-            <img
+          <div ref={skyParallaxRef} className="absolute -inset-6">
+            <MediaPicture
               src={skyDaylight.path}
+              sizes="(max-width: 767px) 400px, 1376px"
               alt=""
               width={skyDaylight.width}
               height={skyDaylight.height}
@@ -512,38 +579,24 @@ export function JeskoOpeningHero({
               className="h-full w-full object-cover object-center"
             />
 
-            <div className="jc-cloud-marquee absolute inset-0 flex w-[400%] opacity-60 mix-blend-screen">
-              <img
+            <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-45">
+              <MediaPicture
                 src={cloudsMarquee.path}
+                sizes="(max-width: 767px) 400px, 1376px"
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
                 decoding="async"
-                className="h-full w-[calc(25%+2px)] shrink-0 object-cover"
+                className="jc-cloud-tile-a absolute inset-0 h-full w-full object-cover"
               />
-              <img
+              <MediaPicture
                 src={cloudsMarquee.path}
+                sizes="(max-width: 767px) 400px, 1376px"
                 alt=""
                 width={cloudsMarquee.width}
                 height={cloudsMarquee.height}
                 decoding="async"
-                className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
-              />
-              <img
-                src={cloudsMarquee.path}
-                alt=""
-                width={cloudsMarquee.width}
-                height={cloudsMarquee.height}
-                decoding="async"
-                className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 object-cover"
-              />
-              <img
-                src={cloudsMarquee.path}
-                alt=""
-                width={cloudsMarquee.width}
-                height={cloudsMarquee.height}
-                decoding="async"
-                className="-ml-[2px] h-full w-[calc(25%+2px)] shrink-0 -scale-x-100 object-cover"
+                className="jc-cloud-tile-b absolute inset-0 h-full w-full object-cover"
               />
             </div>
           </div>
@@ -556,54 +609,66 @@ export function JeskoOpeningHero({
           ref={windowZoomRef}
           data-plane="hero-window"
           style={{ transformOrigin: "50% 49.5%" }}
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden will-change-transform"
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden will-change-transform"
         >
           <div
             ref={windowParallaxRef}
-            className="jc-window-cover-stage relative shrink-0 will-change-transform"
+            className="absolute -inset-8 flex flex-col items-center justify-center"
           >
-            {/* Exact oval glass aperture slot (x: 38.6%..61.4%, y: 21.3%..77.7%) holding the pleated blind */}
-            <div
-              style={{
-                left: "38.6%",
-                top: "21.3%",
-                width: "22.8%",
-                height: "56.4%",
-              }}
-              className="absolute overflow-hidden"
-            >
-              <div
-                ref={glassSheenRef}
-                aria-hidden="true"
-                className="jc-glass-sheen pointer-events-none absolute inset-0 z-20 opacity-0 will-change-transform"
-              />
+            <div className="-mb-[2px] min-h-0 w-full flex-1 bg-[var(--jc-cabin-wall)]" />
+            <div className="flex w-full shrink-0 items-stretch justify-center">
+              <div className="-mr-[2px] min-w-0 flex-1 bg-[var(--jc-cabin-wall)]" />
+              <div className="jc-window-cover-stage relative shrink-0">
+                {/* Exact oval glass aperture slot (x: 38.6%..61.4%, y: 21.3%..77.7%) holding the pleated blind */}
+                <div
+                  style={{
+                    left: "38.6%",
+                    top: "21.3%",
+                    width: "22.8%",
+                    height: "56.4%",
+                  }}
+                  className="absolute overflow-hidden"
+                >
+                  <div
+                    ref={glassSheenRef}
+                    aria-hidden="true"
+                    className="jc-glass-sheen pointer-events-none absolute inset-0 z-20 opacity-0"
+                  />
 
-              <img
-                ref={shadeRef}
-                src={windowShadePhoto.path}
-                alt=""
-                width={windowShadePhoto.width}
-                height={windowShadePhoto.height}
-                decoding="async"
-                className="relative z-10 h-full w-full object-cover object-bottom will-change-transform"
-              />
+                  <MediaPicture
+                    imgRef={shadeRef}
+                    src={windowShadePhoto.path}
+                    sizes="(max-width: 767px) 360px, 440px"
+                    alt=""
+                    width={windowShadePhoto.width}
+                    height={windowShadePhoto.height}
+                    decoding="async"
+                    className="jc-shade-lift relative z-10 h-full w-full object-cover object-bottom"
+                  />
+                </div>
+
+                {/* Real photographed espresso suede bulkhead & sculpted 2-step bezel with feathered transparent oval glass */}
+                <MediaPicture
+                  src={cabinWindowPhoto.path}
+                  sizes="(max-width: 767px) 400px, 1376px"
+                  alt=""
+                  width={cabinWindowPhoto.width}
+                  height={cabinWindowPhoto.height}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  className="relative z-20 h-full w-full object-fill select-none"
+                />
+
+                {/* Soft inset perimeter blend sealing the photograph invisibly into the #17120d surround */}
+                <div
+                  aria-hidden="true"
+                  className="jc-cabin-edge-blend pointer-events-none absolute inset-0 z-30"
+                />
+              </div>
+              <div className="-ml-[2px] min-w-0 flex-1 bg-[var(--jc-cabin-wall)]" />
             </div>
-
-            {/* Real photographed espresso suede bulkhead & sculpted 2-step bezel with feathered transparent oval glass */}
-            <img
-              src={cabinWindowPhoto.path}
-              alt=""
-              width={cabinWindowPhoto.width}
-              height={cabinWindowPhoto.height}
-              fetchPriority="high"
-              className="relative z-20 h-full w-full object-fill select-none"
-            />
-
-            {/* Soft inset perimeter blend sealing the photograph invisibly into the #17120d surround on tall phones & ultrawides */}
-            <div
-              aria-hidden="true"
-              className="jc-cabin-edge-blend pointer-events-none absolute inset-0 z-30"
-            />
+            <div className="-mt-[2px] min-h-0 w-full flex-1 bg-[var(--jc-cabin-wall)]" />
           </div>
         </div>
 

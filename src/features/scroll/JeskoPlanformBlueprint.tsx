@@ -2,17 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { AircraftRecord, MediaAsset, SceneRecord } from "@/content/schemas";
 import type { ModelViewerElement } from "@/types/model-viewer";
 import {
   detectViewerCapability,
   ensureModelViewerLoaded,
 } from "@/features/aircraft/model-viewer-loader";
+import { MediaPicture } from "@/components/media/MediaPicture";
 import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface JeskoPlanformBlueprintProps {
   scene: SceneRecord;
@@ -61,6 +58,7 @@ export function JeskoPlanformBlueprint({
   const beat2SpecsRef = useRef<HTMLDivElement>(null);
 
   const [usePinned, setUsePinned] = useState(false);
+  const [canAutoLoad3D, setCanAutoLoad3D] = useState(false);
   const [stageInView, setStageInView] = useState(false);
   const [shouldMount3D, setShouldMount3D] = useState(false);
   const [live3DReady, setLive3DReady] = useState(false);
@@ -78,24 +76,29 @@ export function JeskoPlanformBlueprint({
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     const allowPin = isDesktop && !cap.prefersReducedMotion;
     setUsePinned(allowPin);
-
-    if (
-      allowPin &&
-      enableLive3D &&
-      cap.shouldAutoLoad &&
-      scene.qualityPolicy.desktopAutoUpgrade
-    ) {
-      let cancelled = false;
-      ensureModelViewerLoaded()
-        .then(() => {
-          if (!cancelled) setShouldMount3D(true);
-        })
-        .catch(() => {});
-      return () => {
-        cancelled = true;
-      };
-    }
+    setCanAutoLoad3D(
+      Boolean(
+        allowPin &&
+          enableLive3D &&
+          cap.shouldAutoLoad &&
+          scene.qualityPolicy.desktopAutoUpgrade
+      )
+    );
   }, [enableLive3D, scene.qualityPolicy.desktopAutoUpgrade]);
+
+  // Lazy-load model-viewer.min.js ONLY once the user scrolls near #flight
+  useEffect(() => {
+    if (!stageInView || !canAutoLoad3D || shouldMount3D) return;
+    let cancelled = false;
+    ensureModelViewerLoaded()
+      .then(() => {
+        if (!cancelled) setShouldMount3D(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [stageInView, canAutoLoad3D, shouldMount3D]);
 
   // Pre-warm live 3D overhead planform cleanly well before entering view (single model-viewer on /)
   useEffect(() => {
@@ -168,63 +171,78 @@ export function JeskoPlanformBlueprint({
     const track = trackRef.current;
     if (!track) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: track,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.6,
-        onUpdate: (self) => {
-          const p = clamp01(self.progress);
-          latestProgressRef.current = p;
+    let cancelled = false;
+    let ctx: { revert: () => void } | null = null;
 
-          // 1. Overhead aircraft scales from monumental nose entry (1.15) -> poised inspection (0.86)
-          if (jetContainerRef.current) {
-            const entryY = lerp(18, 0, smoothstep(0, 0.25, p));
-            const settleScale = lerp(1.12, 0.86, smoothstep(0.22, 0.65, p));
-            jetContainerRef.current.style.transform = `translate3d(0, ${entryY.toFixed(2)}vh, 0) scale(${settleScale.toFixed(3)})`;
-          }
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+      .then(([gsapMod, stMod]) => {
+        if (cancelled) return;
+        const gsap = gsapMod.default;
+        const ScrollTrigger = stMod.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
 
-          // Subtle live 3D camera poise shift (slight nose-up sweep -> strict vertical orthographic planform matched to blueprint)
-          const mv = mvRef.current;
-          if (mv && mv.loaded) {
-            const phi = lerp(20, 8, smoothstep(0, 0.55, p));
-            const radius = lerp(78, 86, smoothstep(0.15, 0.65, p));
-            mv.cameraOrbit = `90deg ${phi.toFixed(2)}deg ${radius.toFixed(1)}%`;
-          }
+        ctx = gsap.context(() => {
+          ScrollTrigger.create({
+            trigger: track,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.6,
+            onUpdate: (self) => {
+              const p = clamp01(self.progress);
+              latestProgressRef.current = p;
 
-          // 2. Beat 1 ("Fly on" / "Your Terms") crossfades cleanly into Beat 2 (Specs + Blueprint)
-          const b1Out = 1 - smoothstep(0.24, 0.42, p);
-          if (beat1CopyRef.current) {
-            beat1CopyRef.current.style.opacity = b1Out.toFixed(3);
-            beat1CopyRef.current.style.transform = `translate3d(0, ${lerp(0, -32, 1 - b1Out).toFixed(1)}px, 0)`;
-            beat1CopyRef.current.style.pointerEvents = b1Out > 0.25 ? "auto" : "none";
-          }
+              // 1. Overhead aircraft scales from monumental nose entry (1.15) -> poised inspection (0.86)
+              if (jetContainerRef.current) {
+                const entryY = lerp(18, 0, smoothstep(0, 0.25, p));
+                const settleScale = lerp(1.12, 0.86, smoothstep(0.22, 0.65, p));
+                jetContainerRef.current.style.transform = `translate3d(0, ${entryY.toFixed(2)}vh, 0) scale(${settleScale.toFixed(3)})`;
+              }
 
-          const b2In = smoothstep(0.4, 0.56, p);
-          if (beat2SpecsRef.current) {
-            beat2SpecsRef.current.style.opacity = b2In.toFixed(3);
-            beat2SpecsRef.current.style.transform = `translate3d(0, ${lerp(28, 0, b2In).toFixed(1)}px, 0)`;
-            beat2SpecsRef.current.style.pointerEvents = b2In > 0.25 ? "auto" : "none";
-          }
+              // Subtle live 3D camera poise shift (slight nose-up sweep -> strict vertical orthographic planform matched to blueprint)
+              const mv = mvRef.current;
+              if (mv && mv.loaded) {
+                const phi = lerp(20, 8, smoothstep(0, 0.55, p));
+                const radius = lerp(78, 86, smoothstep(0.15, 0.65, p));
+                mv.cameraOrbit = `90deg ${phi.toFixed(2)}deg ${radius.toFixed(1)}%`;
+              }
 
-          // 3. X-Ray Blueprint Wipe (0.66 -> 0.94): morphs live exterior top-to-bottom into CAD blueprint with traveling scan hairline!
-          if (manualViewRef.current === "auto" && exteriorLayerRef.current && blueprintLayerRef.current) {
-            const wipeRatio = smoothstep(0.66, 0.94, p);
-            const wipePct = wipeRatio * 100;
-            exteriorLayerRef.current.style.clipPath = `inset(0 0 ${wipePct.toFixed(1)}% 0)`;
-            blueprintLayerRef.current.style.clipPath = `inset(${(100 - wipePct).toFixed(1)}% 0 0 0)`;
-            if (scanBeamRef.current) {
-              const beamActive = wipeRatio > 0.02 && wipeRatio < 0.98;
-              scanBeamRef.current.style.opacity = beamActive ? "1" : "0";
-              scanBeamRef.current.style.top = `${(100 - wipePct).toFixed(1)}%`;
-            }
-          }
-        },
-      });
-    }, track);
+              // 2. Beat 1 ("Fly on" / "Your Terms") crossfades cleanly into Beat 2 (Specs + Blueprint)
+              const b1Out = 1 - smoothstep(0.24, 0.42, p);
+              if (beat1CopyRef.current) {
+                beat1CopyRef.current.style.opacity = b1Out.toFixed(3);
+                beat1CopyRef.current.style.transform = `translate3d(0, ${lerp(0, -32, 1 - b1Out).toFixed(1)}px, 0)`;
+                beat1CopyRef.current.style.pointerEvents = b1Out > 0.25 ? "auto" : "none";
+              }
 
-    return () => ctx.revert();
+              const b2In = smoothstep(0.4, 0.56, p);
+              if (beat2SpecsRef.current) {
+                beat2SpecsRef.current.style.opacity = b2In.toFixed(3);
+                beat2SpecsRef.current.style.transform = `translate3d(0, ${lerp(28, 0, b2In).toFixed(1)}px, 0)`;
+                beat2SpecsRef.current.style.pointerEvents = b2In > 0.25 ? "auto" : "none";
+              }
+
+              // 3. X-Ray Blueprint Wipe (0.66 -> 0.94): morphs live exterior top-to-bottom into CAD blueprint with traveling scan hairline!
+              if (manualViewRef.current === "auto" && exteriorLayerRef.current && blueprintLayerRef.current) {
+                const wipeRatio = smoothstep(0.66, 0.94, p);
+                const wipePct = wipeRatio * 100;
+                exteriorLayerRef.current.style.clipPath = `inset(0 0 ${wipePct.toFixed(1)}% 0)`;
+                blueprintLayerRef.current.style.clipPath = `inset(${(100 - wipePct).toFixed(1)}% 0 0 0)`;
+                if (scanBeamRef.current) {
+                  const beamActive = wipeRatio > 0.02 && wipeRatio < 0.98;
+                  scanBeamRef.current.style.opacity = beamActive ? "1" : "0";
+                  scanBeamRef.current.style.top = `${(100 - wipePct).toFixed(1)}%`;
+                }
+              }
+            },
+          });
+        }, track);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, [usePinned]);
 
   // =========================================================================
@@ -299,8 +317,9 @@ export function JeskoPlanformBlueprint({
               className="absolute inset-0 flex items-center justify-center transition-[clip-path] duration-150"
               style={{ clipPath: "inset(100% 0 0 0)" }}
             >
-              <img
+              <MediaPicture
                 src={blueprintMedia.path}
+                sizes="560px"
                 alt={blueprintMedia.alt}
                 width={blueprintMedia.width}
                 height={blueprintMedia.height}
@@ -518,8 +537,9 @@ export function JeskoPlanformBlueprint({
         {/* Dramatic Jesko-proportioned vertical nose-up showcase (with exterior toggle) */}
         <div className="jc-planform-mobile-stage mt-6 flex min-h-[320px] items-center justify-center py-3 sm:mt-8 sm:min-h-[460px] sm:py-4">
           {showMobileExterior ? (
-            <img
+            <MediaPicture
               src={heroPoster.path}
+              sizes="(max-width: 767px) 92vw, 600px"
               alt={heroPoster.alt}
               width={heroPoster.width}
               height={heroPoster.height}
@@ -528,8 +548,9 @@ export function JeskoPlanformBlueprint({
               className="jc-aircraft-shadow-light max-h-[340px] w-full object-contain sm:max-h-[400px]"
             />
           ) : (
-            <img
+            <MediaPicture
               src={blueprintMedia.path}
+              sizes="(max-width: 639px) 280px, 440px"
               alt={blueprintMedia.alt}
               width={blueprintMedia.width}
               height={blueprintMedia.height}

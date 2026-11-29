@@ -2,16 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Plane } from "lucide-react";
-import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
-import countriesAtlas from "world-atlas/countries-110m.json";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
 import { cn } from "@/lib/utils";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const CORRIDOR_CITIES = [
   { name: "London", slug: "london", lat: 51.5072, lng: -0.1276 },
@@ -87,18 +81,29 @@ export function JeskoGlobalGlobe() {
     return `${Math.abs(lat).toFixed(2)}° ${ns}  ${Math.abs(lng).toFixed(2)}° ${ew}`;
   };
 
-  // Subtle airplane tick motion on city cycle
+  // Subtle airplane tick motion on city cycle (only once globe section is near viewport)
   useEffect(() => {
+    if (!globeInView) return;
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced || !planeIconRef.current) return;
-    gsap.fromTo(
-      planeIconRef.current,
-      { x: -5, opacity: 0.55 },
-      { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }
-    );
-  }, [activeCityIdx]);
+    const planeEl = planeIconRef.current;
+    if (prefersReduced || !planeEl) return;
+    let cancelled = false;
+    import("gsap")
+      .then(({ default: gsap }) => {
+        if (cancelled) return;
+        gsap.fromTo(
+          planeEl,
+          { x: -5, opacity: 0.55 },
+          { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }
+        );
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCityIdx, globeInView]);
 
   // Smoothly fly the live 3D WebGL Globe to the selected city when user clicks a corridor
   const handleSelectCity = (idx: number) => {
@@ -162,14 +167,18 @@ export function JeskoGlobalGlobe() {
 
     (async () => {
       try {
-        const mod = await import("globe.gl");
+        const [mod, topojsonMod, atlasMod] = await Promise.all([
+          import("globe.gl"),
+          import("topojson-client"),
+          import("world-atlas/countries-110m.json"),
+        ]);
         if (disposed || !container) return;
         const GlobeCtor = mod.default;
 
-        const topology = countriesAtlas as unknown as Topology<{
+        const topology = (atlasMod.default ?? atlasMod) as unknown as Topology<{
           countries: GeometryCollection;
         }>;
-        const geo = feature(topology, topology.objects.countries);
+        const geo = topojsonMod.feature(topology, topology.objects.countries);
 
         container.replaceChildren();
         const size = Math.min(container.clientWidth || 560, 620);
@@ -270,10 +279,42 @@ export function JeskoGlobalGlobe() {
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     if (prefersReduced || !isDesktop) return;
 
+    let cancelled = false;
+    let gsapRef: typeof import("gsap").default | null = null;
+    let ctx: { revert: () => void } | null = null;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+      .then(([gsapMod, stMod]) => {
+        if (cancelled) return;
+        const gsap = gsapMod.default;
+        gsapRef = gsap;
+        gsap.registerPlugin(stMod.ScrollTrigger);
+
+        ctx = gsap.context(() => {
+          if (titleRef.current && sectionRef.current) {
+            gsap.fromTo(
+              titleRef.current,
+              { yPercent: 32 },
+              {
+                yPercent: -6,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: "center bottom",
+                  end: "bottom bottom",
+                  scrub: true,
+                },
+              }
+            );
+          }
+        }, sectionRef);
+      })
+      .catch(() => {});
+
     const onMouseMove = (e: MouseEvent) => {
-      if (!globeMaskRef.current) return;
+      if (!globeMaskRef.current || !gsapRef) return;
       const offset = 35 * (0.5 - e.clientX / window.innerWidth);
-      gsap.to(globeMaskRef.current, {
+      gsapRef.to(globeMaskRef.current, {
         "--mask-x": `${(50 + offset).toFixed(1)}%`,
         duration: 2.0,
         ease: "power3.out",
@@ -282,28 +323,10 @@ export function JeskoGlobalGlobe() {
     };
     window.addEventListener("mousemove", onMouseMove, { passive: true });
 
-    const ctx = gsap.context(() => {
-      if (titleRef.current && sectionRef.current) {
-        gsap.fromTo(
-          titleRef.current,
-          { yPercent: 32 },
-          {
-            yPercent: -6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "center bottom",
-              end: "bottom bottom",
-              scrub: true,
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
     return () => {
+      cancelled = true;
       window.removeEventListener("mousemove", onMouseMove);
-      ctx.revert();
+      ctx?.revert();
     };
   }, []);
 

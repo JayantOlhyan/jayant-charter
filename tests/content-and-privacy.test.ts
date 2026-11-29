@@ -174,6 +174,10 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
       expect(getSiteUrl()).toBe("https://jayantcharter.netlify.app");
       expect(isSiteIndexable()).toBe(true);
 
+      process.env.SITE_INDEXABLE = "false";
+      expect(isSiteIndexable()).toBe(false);
+
+      process.env.SITE_INDEXABLE = "true";
       process.env.CONTEXT = "deploy-preview";
       expect(isSiteIndexable()).toBe(false);
     } finally {
