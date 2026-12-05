@@ -24,6 +24,7 @@ const eslintConfig = [
       "public/vendor/**",
       "scripts/**",
       "tests/e2e/**",
+      ".agents/**",
     ],
   },
 ];
