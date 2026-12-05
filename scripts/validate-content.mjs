@@ -29,6 +29,7 @@ const files = [
   "destinations.json",
   "routes.json",
   "glossary.json",
+  "charter-catalog.json",
 ];
 
 // 1. Check JSON validity and forbidden private/unapproved copy across all content files
@@ -65,6 +66,7 @@ if (errors.length === 0) {
   const destinations = readJson("destinations.json");
   const routes = readJson("routes.json");
   const glossary = readJson("glossary.json");
+  const charterCatalog = readJson("charter-catalog.json");
 
   const mediaIds = new Set(media.map((m) => m.id));
   const serviceIds = new Set(services.map((s) => s.id));
@@ -213,6 +215,24 @@ if (errors.length === 0) {
       if (!destinationSlugs.has(dSlug)) {
         errors.push(`Glossary ${term.id} references missing relatedDestinationSlug: ${dSlug}`);
       }
+    }
+  }
+
+  for (const cat of charterCatalog.fleetCategories || []) {
+    if (!mediaIds.has(cat.mediaId)) {
+      errors.push(`Charter catalog fleetCategory ${cat.id} references missing mediaId: ${cat.mediaId}`);
+    }
+    if (!serviceSlugs.has(cat.serviceSlug)) {
+      errors.push(`Charter catalog fleetCategory ${cat.id} references missing serviceSlug: ${cat.serviceSlug}`);
+    }
+  }
+
+  for (const tab of charterCatalog.whoWeFly || []) {
+    if (!mediaIds.has(tab.mediaId)) {
+      errors.push(`Charter catalog whoWeFly ${tab.id} references missing mediaId: ${tab.mediaId}`);
+    }
+    if (!serviceSlugs.has(tab.serviceSlug)) {
+      errors.push(`Charter catalog whoWeFly ${tab.id} references missing serviceSlug: ${tab.serviceSlug}`);
     }
   }
 }

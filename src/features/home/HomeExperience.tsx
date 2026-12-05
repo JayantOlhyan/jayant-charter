@@ -2,6 +2,7 @@ import Link from "next/link";
 import type {
   AircraftRecord,
   CaseStudyRecord,
+  CharterCatalog,
   FaqItem,
   MediaAsset,
   SceneRecord,
@@ -14,6 +15,7 @@ import { JeskoCloudPhilosophy } from "@/features/scroll/JeskoCloudPhilosophy";
 import { JeskoPlanformBlueprint } from "@/features/scroll/JeskoPlanformBlueprint";
 import { TrustEditorialSplit } from "@/features/home/TrustEditorialSplit";
 import { JeskoGlobalGlobe } from "@/features/home/JeskoGlobalGlobe";
+import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
 import { FlightAltimeterRail } from "@/components/layout/FlightAltimeterRail";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { ConditionalProofSection } from "@/components/blocks/ConditionalProofSection";
@@ -25,6 +27,7 @@ interface HomeExperienceProps {
   services: ServiceRecord[];
   aircraftList: AircraftRecord[];
   arrivalScene: SceneRecord;
+  catalog: CharterCatalog;
   faqs: FaqItem[];
   caseStudies: CaseStudyRecord[];
   testimonials: TestimonialRecord[];
@@ -48,6 +51,7 @@ export function HomeExperience({
   services,
   aircraftList,
   arrivalScene,
+  catalog,
   faqs,
   caseStudies,
   testimonials,
@@ -349,6 +353,56 @@ export function HomeExperience({
       </section>
 
       {/* =====================================================================
+          ACT 4B: SIX AIRCRAFT CATEGORIES & NETWORK BENCHMARKS (Warm Stone)
+      ===================================================================== */}
+      <section
+        id="fleet-categories"
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-t border-[var(--jc-line-light)] py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <div className="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+            <div>
+              <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+                What we fly · DGCA compliant &amp; zero-accident record
+              </p>
+              <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+                Six ways up, one call.
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:justify-self-end">
+              <Link href="/fleet" className="jc-btn-teal">
+                Fleet &amp; safety standards
+              </Link>
+              <Link href="/pricing" className="jc-btn-outline-dark">
+                View charter pricing
+              </Link>
+            </div>
+          </div>
+
+          <dl className="mb-12 grid grid-cols-2 gap-6 border-y border-[var(--jc-line-light)] py-7 lg:grid-cols-4">
+            {catalog.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-[13px] text-[var(--jc-muted)]">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1.5 m-0 font-serif text-[32px] leading-none text-[var(--jc-ink)] tabular-nums sm:text-[38px]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <FleetCategoryExplorer
+            categories={catalog.fleetCategories}
+            mediaById={mediaById}
+            compact
+          />
+        </div>
+      </section>
+
+      {/* =====================================================================
           ACT 5: A CALMER WAY TO FLY — Jesko Flush Synced Accordion + Clock Strip
       ===================================================================== */}
       <section
@@ -381,6 +435,148 @@ export function HomeExperience({
         </div>
       </section>
 
+      {/* =====================================================================
+          ACT 5B: TRAVEL OPTIONS, TRANSPARENT PRICING & JAYANT PRIVÉ MEMBERSHIP
+      ===================================================================== */}
+      <section
+        id="options-pricing"
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-t border-[var(--jc-line-light)] py-16 md:py-24"
+      >
+        <div className="jc-container space-y-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+            <div>
+              <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+                Travel options
+              </p>
+              <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+                On your terms, always.
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[var(--jc-muted)]">
+                From a single wedding transfer or multi-city campaign to an annual program with guaranteed availability, structure flying around how you actually travel.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/options" className="jc-btn-teal">
+                  Explore travel options
+                </Link>
+                <Link href="/membership" className="jc-btn-outline-dark">
+                  Jayant Privé membership
+                </Link>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[var(--jc-line-light)] border-y border-[var(--jc-line-light)]">
+              {catalog.travelOptions.map((opt) => (
+                <div
+                  key={opt.number}
+                  className="grid grid-cols-[44px_minmax(0,1fr)] gap-4 py-4 sm:py-5"
+                >
+                  <span className="text-[13px] font-semibold text-[var(--jc-gold-muted)] tabular-nums">
+                    {opt.number}
+                  </span>
+                  <div>
+                    <h3 className="m-0 font-serif text-[20px] text-[var(--jc-ink)]">
+                      {opt.title}
+                    </h3>
+                    <p className="mt-1 m-0 text-[14.5px] text-[var(--jc-muted)]">
+                      {opt.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-[var(--jc-line-light)] pt-12">
+            <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+                  Transparent pricing &amp; annual membership
+                </p>
+                <h2 className="jc-display-title mt-1.5 m-0 text-[var(--jc-ink)]">
+                  No surprises at 30,000 ft.
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-4 text-[14px]">
+                <Link
+                  href="/pricing"
+                  className="font-semibold text-[var(--jc-ink)] underline underline-offset-4 hover:opacity-75"
+                >
+                  Full pricing &amp; GST breakdown
+                </Link>
+                <Link
+                  href="/cancellation"
+                  className="font-medium text-[var(--jc-muted)] underline underline-offset-4 hover:text-[var(--jc-ink)]"
+                >
+                  Cancellation policy
+                </Link>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {catalog.pricing.cards.slice(0, 2).map((card) => (
+                <article
+                  key={card.id}
+                  className="jc-editorial-card flex flex-col justify-between border border-[var(--jc-line-light)] p-7"
+                >
+                  <div>
+                    <h3 className="font-serif text-[23px] text-[var(--jc-ink)]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 m-0 text-[13px] text-[var(--jc-muted)]">
+                      Starting at
+                    </p>
+                    <p className="mt-1 m-0 font-serif text-[34px] leading-none text-[var(--jc-ink)] tabular-nums">
+                      {card.displayPrice}{" "}
+                      <span className="font-sans text-[14px] font-normal text-[var(--jc-muted)]">
+                        {card.unit}
+                      </span>
+                    </p>
+                    <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
+                      {card.summary}
+                    </p>
+                  </div>
+                  <div className="mt-5 pt-4 border-t border-[var(--jc-line-light)]">
+                    <InquiryTriggerButton
+                      label="Request a quote"
+                      variant="teal"
+                      className="!min-h-10 !px-4 !text-[13.5px]"
+                      prefill={{ service: card.serviceKey, topic: card.title }}
+                    />
+                  </div>
+                </article>
+              ))}
+
+              <article className="flex flex-col justify-between rounded-[18px] border border-[var(--jc-teal)] bg-[var(--jc-teal)] p-7 text-[var(--jc-ivory)]">
+                <div>
+                  <p className="m-0 text-[12.5px] font-medium text-[var(--jc-gold)]">
+                    Jayant Privé · By invitation
+                  </p>
+                  <h3 className="mt-1.5 font-serif text-[23px] text-[var(--jc-ivory)]">
+                    Annual Flying Membership
+                  </h3>
+                  <p className="mt-3 m-0 font-serif text-[32px] leading-none text-[var(--jc-gold)] tabular-nums">
+                    From ₹2.25 Cr{" "}
+                    <span className="font-sans text-[14px] font-normal text-[var(--jc-ivory-soft)]">
+                      / year
+                    </span>
+                  </p>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--jc-ivory-soft)]">
+                    50, 100, or 200 passenger hours per year. Empty ferry positioning, landing, parking, and home transfers included.
+                  </p>
+                </div>
+                <div className="mt-5 pt-4 border-t border-[var(--jc-line-dark)]">
+                  <Link href="/membership" className="jc-btn-gold !min-h-10 !px-5 !text-[13.5px]">
+                    Compare JC 50 / 100 / 200
+                  </Link>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Conditional Approved Proof (hidden while empty per AC17) */}
       <ConditionalProofSection
         caseStudies={caseStudies}
@@ -396,6 +592,25 @@ export function HomeExperience({
       >
         <div className="jc-container">
           <FaqBlock items={faqs} />
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--jc-line-light)] pt-6">
+            <p className="m-0 text-[14.5px] text-[var(--jc-muted)]">
+              Have questions about pricing, same-day departures, helipad permissions, pets, or insurance?
+            </p>
+            <div className="flex flex-wrap gap-4 text-[14px]">
+              <Link
+                href="/faq"
+                className="font-semibold text-[var(--jc-ink)] underline underline-offset-4 hover:opacity-75"
+              >
+                Read all charter FAQs
+              </Link>
+              <Link
+                href="/contact"
+                className="font-medium text-[var(--jc-muted)] underline underline-offset-4 hover:text-[var(--jc-ink)]"
+              >
+                Contact the charter desk
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

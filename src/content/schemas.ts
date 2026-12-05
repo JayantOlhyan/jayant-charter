@@ -431,6 +431,217 @@ export const LightingModeSchema = z.object({
   surface: z.enum(["dark", "light"]),
 });
 
+export const CharterCatalogSchema = z.object({
+  stats: z
+    .array(
+      z.object({
+        value: z.string().min(1).max(30),
+        label: z.string().min(4).max(100),
+        note: z.string().min(3).max(100),
+      })
+    )
+    .min(4),
+  safetyBadges: z.array(z.string().min(3).max(60)).min(3),
+  fleetCategories: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        name: z.string().min(3).max(60),
+        tag: z.string().min(2).max(40),
+        category: z.enum(["Helicopters", "Jets", "Airliners"]),
+        seats: z.string().min(3).max(40),
+        range: z.string().min(3).max(40),
+        blurb: z.string().min(10).max(240),
+        mediaId: z.string().min(1),
+        inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter", "decide"]),
+        serviceSlug: z.string().regex(/^[a-z0-9-]+$/),
+      })
+    )
+    .min(6),
+  safetyStandards: z
+    .array(
+      z.object({
+        number: z.string().min(1).max(6),
+        title: z.string().min(3).max(80),
+        detail: z.string().min(10).max(260),
+      })
+    )
+    .min(4),
+  travelOptions: z
+    .array(
+      z.object({
+        number: z.string().min(1).max(6),
+        title: z.string().min(3).max(80),
+        detail: z.string().min(10).max(200),
+      })
+    )
+    .min(5),
+  whoWeFly: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        number: z.string().min(1).max(6),
+        label: z.string().min(3).max(60),
+        mediaId: z.string().min(1),
+        serviceSlug: z.string().regex(/^[a-z0-9-]+$/),
+        inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter", "decide"]),
+        text: z.string().min(20).max(500),
+      })
+    )
+    .min(4),
+  pricing: z.object({
+    cards: z
+      .array(
+        z.object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          title: z.string().min(3).max(60),
+          startingPrice: z.string().min(2).max(40),
+          displayPrice: z.string().min(2).max(40),
+          unit: z.string().min(2).max(40),
+          summary: z.string().min(10).max(200),
+          serviceKey: z.enum(["private-jet", "group-charter", "helicopter", "decide"]),
+        })
+      )
+      .min(2),
+    inclusionsAndFootnotes: z.array(z.string().min(10).max(240)).min(3),
+  }),
+  cancellationPolicy: z.object({
+    updatedLabel: z.string().min(4).max(60),
+    refundSummary: z.string().min(20).max(400),
+    refundEligibility: z.array(z.string().min(10).max(220)).min(2),
+    charterTiers: z
+      .array(
+        z.object({
+          window: z.string().min(5).max(100),
+          refund: z.string().min(3).max(60),
+          detail: z.string().min(5).max(180),
+        })
+      )
+      .min(3),
+    exceptions: z.string().min(20).max(450),
+  }),
+  membership: z.object({
+    programName: z.string().min(3).max(60),
+    headline: z.string().min(5).max(100),
+    hoursHeadline: z.string().min(5).max(80),
+    problemItems: z
+      .array(
+        z.object({
+          title: z.string().min(3).max(80),
+          detail: z.string().min(10).max(220),
+        })
+      )
+      .min(4),
+    journeySteps: z
+      .array(
+        z.object({
+          number: z.string().min(1).max(6),
+          title: z.string().min(3).max(80),
+          detail: z.string().min(5).max(160),
+          badge: z.string().min(3).max(40),
+        })
+      )
+      .min(4),
+    exampleMath: z.object({
+      totalHours: z.string().min(2).max(40),
+      totalLabel: z.string().min(5).max(160),
+      passengerHours: z.string().min(2).max(40),
+      passengerLabel: z.string().min(5).max(160),
+      countedLabel: z.string().min(5).max(80),
+    }),
+    tiers: z
+      .array(
+        z.object({
+          id: z.string().min(2).max(30),
+          hours: z.number().int().positive(),
+          price: z.string().min(2).max(30),
+          priceNumericInr: z.number().int().positive(),
+          blurb: z.string().min(10).max(160),
+          domesticHours: z.number().int().positive(),
+          internationalHours: z.number().int().nonnegative(),
+          airAmbulance: z.boolean(),
+          bestValue: z.boolean(),
+          highlights: z.array(z.string().min(4).max(120)).min(3),
+        })
+      )
+      .min(3),
+    comparisonRows: z
+      .array(
+        z.object({
+          feature: z.string().min(3).max(100),
+          jc50: z.string().min(2).max(40),
+          jc100: z.string().min(2).max(40),
+          jc200: z.string().min(2).max(40),
+        })
+      )
+      .min(8),
+    homeTransferSteps: z
+      .array(
+        z.object({
+          title: z.string().min(2).max(60),
+          detail: z.string().min(4).max(120),
+        })
+      )
+      .min(4),
+    helipadPickupSteps: z
+      .array(
+        z.object({
+          number: z.string().min(1).max(6),
+          title: z.string().min(2).max(60),
+          detail: z.string().min(4).max(120),
+        })
+      )
+      .min(5),
+    helipadFootnote: z.string().min(10).max(200),
+    lifestylePillars: z
+      .array(
+        z.object({
+          title: z.string().min(3).max(80),
+          detail: z.string().min(10).max(200),
+        })
+      )
+      .min(3),
+    privileges: z
+      .array(
+        z.object({
+          title: z.string().min(3).max(80),
+          detail: z.string().min(8).max(160),
+        })
+      )
+      .min(8),
+    internationalHubs: z.array(z.string().min(2).max(40)).min(4),
+    internationalFootnote: z.string().min(20).max(360),
+    pricingFootnote: z.string().min(10).max(220),
+  }),
+  quoteProcessSteps: z
+    .array(
+      z.object({
+        number: z.string().min(1).max(6),
+        title: z.string().min(3).max(80),
+        detail: z.string().min(10).max(200),
+      })
+    )
+    .min(3),
+  aircraftTypeOptions: z.array(z.string().min(2).max(40)).min(6),
+  valueAddedServices: z.array(z.string().min(3).max(80)).min(6),
+  contactDepartments: z
+    .array(
+      z.object({
+        title: z.string().min(3).max(80),
+        detail: z.string().min(10).max(200),
+      })
+    )
+    .min(4),
+  supportHours: z
+    .array(
+      z.object({
+        label: z.string().min(3).max(80),
+        value: z.string().min(5).max(140),
+      })
+    )
+    .min(3),
+});
+
 export const SceneSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   aircraftId: z.string().min(1),
@@ -471,3 +682,4 @@ export type CampaignPage = z.infer<typeof CampaignPageSchema>;
 export type ClaimEvidence = z.infer<typeof ClaimEvidenceSchema>;
 export type SceneRecord = z.infer<typeof SceneSchema>;
 export type LightingMode = z.infer<typeof LightingModeSchema>;
+export type CharterCatalog = z.infer<typeof CharterCatalogSchema>;

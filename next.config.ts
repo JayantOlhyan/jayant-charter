@@ -58,6 +58,25 @@ const nextConfig: NextConfig = {
     unoptimized: false,
   },
   serverExternalPackages: ["better-sqlite3"],
+  async redirects() {
+    return [
+      {
+        source: "/request-quote",
+        destination: "/inquire",
+        permanent: true,
+      },
+      {
+        source: "/privacy-policy",
+        destination: "/privacy",
+        permanent: true,
+      },
+      {
+        source: "/terms-and-conditions",
+        destination: "/terms",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

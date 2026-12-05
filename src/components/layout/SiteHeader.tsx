@@ -324,7 +324,7 @@ export function SiteHeader({
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-4 border-t border-[var(--jc-line-dark)] px-3 pt-3 text-[13px]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--jc-line-dark)] px-3 pt-3 text-[13px]">
                   <Link
                     href="/services"
                     onClick={() => setServicesOpen(false)}
@@ -332,13 +332,20 @@ export function SiteHeader({
                   >
                     View all 18 charter services
                   </Link>
-                  <div className="flex items-center gap-4 text-[var(--jc-ivory-soft)]">
+                  <div className="flex flex-wrap items-center gap-4 text-[var(--jc-ivory-soft)]">
+                    <Link
+                      href="/aircraft"
+                      onClick={() => setServicesOpen(false)}
+                      className="hover:text-[var(--jc-ivory)]"
+                    >
+                      3D Aircraft
+                    </Link>
                     <Link
                       href="/destinations"
                       onClick={() => setServicesOpen(false)}
                       className="hover:text-[var(--jc-ivory)]"
                     >
-                      18 global hubs
+                      18 hubs
                     </Link>
                     <Link
                       href="/routes"
@@ -347,6 +354,13 @@ export function SiteHeader({
                     >
                       16 corridors
                     </Link>
+                    <Link
+                      href="/contact"
+                      onClick={() => setServicesOpen(false)}
+                      className="hover:text-[var(--jc-ivory)]"
+                    >
+                      Contact
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -354,35 +368,41 @@ export function SiteHeader({
           </div>
 
           <RollLink
-            href="/destinations"
-            label="Hubs"
-            active={pathname.startsWith("/destinations")}
+            href="/fleet"
+            label="Fleet"
+            active={pathname.startsWith("/fleet") || pathname.startsWith("/aircraft")}
             lightTheme={lightTheme}
           />
           <RollLink
-            href="/routes"
-            label="Routes"
-            active={pathname.startsWith("/routes")}
+            href="/options"
+            label="Options"
+            active={pathname.startsWith("/options")}
             lightTheme={lightTheme}
           />
           <RollLink
-            href="/aircraft"
-            label="Aircraft"
-            active={pathname.startsWith("/aircraft")}
+            href="/pricing"
+            label="Pricing"
+            active={pathname.startsWith("/pricing")}
             lightTheme={lightTheme}
           />
           <RollLink
-            href="/how-it-works"
-            label="How it works"
-            active={pathname === "/how-it-works"}
+            href="/membership"
+            label="Membership"
+            active={pathname.startsWith("/membership")}
             lightTheme={lightTheme}
-            className="hidden xl:inline-flex"
+          />
+          <RollLink
+            href="/faq"
+            label="FAQ"
+            active={pathname.startsWith("/faq")}
+            lightTheme={lightTheme}
           />
           <RollLink
             href="/about"
             label="About"
             active={pathname === "/about"}
             lightTheme={lightTheme}
+            className="hidden xl:inline-flex"
           />
 
           {showCaseStudies && (

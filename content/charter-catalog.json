@@ -1,0 +1,588 @@
+{
+  "stats": [
+    {
+      "value": "500+",
+      "label": "Indian cities covered plus global hubs",
+      "note": "Pan-India & worldwide reach"
+    },
+    {
+      "value": "30+",
+      "label": "aircraft options via network",
+      "note": "Helicopters, jets & airliners"
+    },
+    {
+      "value": "24/7",
+      "label": "charter desk availability",
+      "note": "Every day of the year"
+    },
+    {
+      "value": "1,000+",
+      "label": "safe flight hours and counting",
+      "note": "Zero-accident safety record"
+    }
+  ],
+  "safetyBadges": [
+    "DGCA compliant",
+    "NSOP licensed carriers",
+    "Zero-accident record"
+  ],
+  "fleetCategories": [
+    {
+      "id": "helicopters",
+      "name": "Helicopters",
+      "tag": "Twin engine",
+      "category": "Helicopters",
+      "seats": "4 to 6 seats",
+      "range": "Up to 600 km",
+      "blurb": "Short hops, city-to-city moves, political rallies, temple circuits, aerial flower showers, and fast site visits.",
+      "mediaId": "helicopter-editorial",
+      "inquiryServiceKey": "helicopter",
+      "serviceSlug": "helicopters"
+    },
+    {
+      "id": "light-jets",
+      "name": "Light Jets",
+      "tag": "Luxury travel",
+      "category": "Jets",
+      "seats": "6 to 8 seats",
+      "range": "Up to 2,500 km",
+      "blurb": "Nimble and efficient for regional business trips and weekend escapes.",
+      "mediaId": "hawker-low-angle",
+      "inquiryServiceKey": "private-jet",
+      "serviceSlug": "private-jets"
+    },
+    {
+      "id": "midsize-jets",
+      "name": "Midsize Jets",
+      "tag": "Luxury travel",
+      "category": "Jets",
+      "seats": "8 to 9 seats",
+      "range": "Up to 4,000 km",
+      "blurb": "Stand-up cabins and non-stop reach between major metros.",
+      "mediaId": "falcon-hero",
+      "inquiryServiceKey": "private-jet",
+      "serviceSlug": "private-jets"
+    },
+    {
+      "id": "super-midsize-jets",
+      "name": "Super Midsize Jets",
+      "tag": "Luxury travel",
+      "category": "Jets",
+      "seats": "9 to 10 seats",
+      "range": "Up to 6,000 km",
+      "blurb": "Wide cabins, full galley, and the range for international sectors.",
+      "mediaId": "hawker-hero",
+      "inquiryServiceKey": "private-jet",
+      "serviceSlug": "private-jets"
+    },
+    {
+      "id": "large-jets",
+      "name": "Large Jets",
+      "tag": "Luxury travel",
+      "category": "Jets",
+      "seats": "12 to 16 seats",
+      "range": "Up to 11,000 km",
+      "blurb": "Intercontinental comfort for delegations, executive boards, and families.",
+      "mediaId": "cabin-editorial",
+      "inquiryServiceKey": "private-jet",
+      "serviceSlug": "ultra-long-range"
+    },
+    {
+      "id": "chartered-airliners",
+      "name": "Chartered Airliners",
+      "tag": "Regional",
+      "category": "Airliners",
+      "seats": "50 to 180 seats",
+      "range": "Pan-India & global",
+      "blurb": "Ideal for destination weddings, tours, corporate offsites, and large delegations.",
+      "mediaId": "group-charter-editorial",
+      "inquiryServiceKey": "group-charter",
+      "serviceSlug": "group-charter"
+    }
+  ],
+  "safetyStandards": [
+    {
+      "number": "01",
+      "title": "Pilot expertise",
+      "detail": "Highly trained pilots with thousands of flight hours ensure precision, safety, and confidence on every mission."
+    },
+    {
+      "number": "02",
+      "title": "Component tracking",
+      "detail": "Every aircraft part is digitally tracked for performance, wear, and replacement, ensuring reliability at all times."
+    },
+    {
+      "number": "03",
+      "title": "Maintenance & inspections",
+      "detail": "Regular inspections and certified maintenance protocols by DGCA-approved MROs keep every aircraft in peak flying condition."
+    },
+    {
+      "number": "04",
+      "title": "Passenger insurance",
+      "detail": "Every passenger is fully insured under policies compliant with Indian civil aviation regulations, covering in-flight and ground operations during boarding and disembarkation."
+    }
+  ],
+  "travelOptions": [
+    {
+      "number": "01",
+      "title": "Daily & Short-Term Leases",
+      "detail": "For weddings, VIP movements, temple circuits, and film shoots."
+    },
+    {
+      "number": "02",
+      "title": "Seasonal / Monthly Contracts",
+      "detail": "For election campaigns, recurring corporate projects, and scheduled multi-city tours."
+    },
+    {
+      "number": "03",
+      "title": "Annual Programs",
+      "detail": "With guaranteed availability, dedicated desk coordination, and customized service-level agreements (SLAs)."
+    },
+    {
+      "number": "04",
+      "title": "Scale Up On Demand",
+      "detail": "Additional helicopters, jets, or airliners sourced quickly across the operator network when schedules expand."
+    },
+    {
+      "number": "05",
+      "title": "Discreet Operations",
+      "detail": "With tailored itineraries, confidential passenger handling, and secure private terminal coordination."
+    }
+  ],
+  "whoWeFly": [
+    {
+      "id": "political-flying",
+      "number": "01",
+      "label": "Political flying",
+      "mediaId": "helicopter-editorial",
+      "serviceSlug": "diplomatic-government",
+      "inquiryServiceKey": "helicopter",
+      "text": "For ministers and government leaders, especially Chief Ministers and above, DGCA mandates the use of double-engine helicopters for safety. These aircraft are always in short supply, and every election season tenders go unanswered for lack of availability. Jayant Charter coordinates access to these exact twin-engine helicopter assets through DGCA-compliant NSOP operators."
+    },
+    {
+      "id": "corporate-travel",
+      "number": "02",
+      "label": "Corporate travel",
+      "mediaId": "cabin-editorial",
+      "serviceSlug": "executive-roadshows",
+      "inquiryServiceKey": "private-jet",
+      "text": "Business leaders increasingly rely on private charters for speed, privacy, and reliability, completing board meetings in three cities before dinner without commercial airline bottlenecks."
+    },
+    {
+      "id": "special-occasions",
+      "number": "03",
+      "label": "Special occasions",
+      "mediaId": "group-charter-editorial",
+      "serviceSlug": "wedding-event-charter",
+      "inquiryServiceKey": "group-charter",
+      "text": "Weddings, celebrations, temple circuits, and VIP events often require chartered helicopters or aircraft for grand entries, aerial flower showers, guest transport, and time-sensitive travel."
+    },
+    {
+      "id": "emergencies",
+      "number": "04",
+      "label": "Emergencies",
+      "mediaId": "hawker-boarding",
+      "serviceSlug": "air-ambulance",
+      "inquiryServiceKey": "decide",
+      "text": "Medical evacuations, air ambulance ICU transfers, disaster relief, and critical rescue operations require rapid, reliable air transport coordinated around the clock."
+    }
+  ],
+  "pricing": {
+    "cards": [
+      {
+        "id": "helicopter-charters",
+        "title": "Helicopter Charters",
+        "startingPrice": "INR 1.7 Lac",
+        "displayPrice": "₹1.7 Lac",
+        "unit": "/ hour",
+        "summary": "Twin-engine helicopters with DGCA-certified crew.",
+        "serviceKey": "helicopter"
+      },
+      {
+        "id": "jet-charters",
+        "title": "Jet Charters",
+        "startingPrice": "INR 1.7 Lac",
+        "displayPrice": "₹1.7 Lac",
+        "unit": "/ hour",
+        "summary": "Light to large-cabin jets, sourced across the network.",
+        "serviceKey": "private-jet"
+      },
+      {
+        "id": "chartered-airliners",
+        "title": "Chartered Airliners",
+        "startingPrice": "Bespoke quote",
+        "displayPrice": "Custom quote",
+        "unit": "50 to 180 seats",
+        "summary": "Regional and narrowbody airliners for weddings, events, and delegations.",
+        "serviceKey": "group-charter"
+      }
+    ],
+    "inclusionsAndFootnotes": [
+      "Pricing includes base-to-departure ferry charges and airport handling fees.",
+      "18% GST applicable as per Government of India.",
+      "Final cost depends on route, duration, aircraft selection, and passenger requirements.",
+      "Every quote is bespoke, built from aircraft type, flight hours, fuel, crew availability, and any value-added services you select."
+    ]
+  },
+  "cancellationPolicy": {
+    "updatedLabel": "Updated January 2026",
+    "refundSummary": "All payments made towards charter bookings are considered final. Refunds are processed within 7 to 14 working days to the original payment method where applicable, with bank charges, transaction fees, and applicable GST deducted.",
+    "refundEligibility": [
+      "If the booking is cancelled due to technical issues, operational restrictions, or force majeure events.",
+      "If the requested charter service cannot be delivered due to regulatory restrictions or aircraft unavailability."
+    ],
+    "charterTiers": [
+      {
+        "window": "More than 72 hours prior to departure",
+        "refund": "80% refund",
+        "detail": "20% retained as service fee."
+      },
+      {
+        "window": "Between 48 and 72 hours prior to departure",
+        "refund": "50% refund",
+        "detail": "50% retained for crew and slot commitments."
+      },
+      {
+        "window": "Less than 48 hours prior to departure or no-show",
+        "refund": "No refund",
+        "detail": "No-shows or failure to arrive for the booked service are treated as used service."
+      }
+    ],
+    "exceptions": "In case of natural calamities, political unrest, DGCA restrictions, or force majeure events, Jayant Charter and the operating carrier reserve the right to issue a partial refund, credit note, or reschedule the booking as appropriate. Flights cancelled due to weather or regulatory reasons are refunded in full or rebooked at no additional cost."
+  },
+  "membership": {
+    "programName": "Jayant Prive",
+    "headline": "Private flying membership.",
+    "hoursHeadline": "50 / 100 / 200 hours per year",
+    "problemItems": [
+      {
+        "title": "Ferry & repositioning hours",
+        "detail": "Traditional charter quotes often charge for empty flights to position the aircraft for your trip."
+      },
+      {
+        "title": "Landing charges",
+        "detail": "Airport landing fees vary across hubs and are typically passed on separately."
+      },
+      {
+        "title": "Parking charges",
+        "detail": "Overnight or apron parking fees can be significant, especially at major metro airports."
+      },
+      {
+        "title": "Airport transfers",
+        "detail": "Ground transportation costs to and from private terminals add friction to every leg."
+      }
+    ],
+    "journeySteps": [
+      {
+        "number": "01",
+        "title": "Empty positioning",
+        "detail": "To get the aircraft ready for your journey",
+        "badge": "No deduction"
+      },
+      {
+        "number": "02",
+        "title": "Member pick-up",
+        "detail": "You board the aircraft",
+        "badge": "Boarding"
+      },
+      {
+        "number": "03",
+        "title": "Passenger journey",
+        "detail": "The time you fly with us",
+        "badge": "Hours count"
+      },
+      {
+        "number": "04",
+        "title": "Empty repositioning",
+        "detail": "After drop-off, the aircraft repositions for the next journey",
+        "badge": "No deduction"
+      }
+    ],
+    "exampleMath": {
+      "totalHours": "4 hours",
+      "totalLabel": "Total aircraft operation (Positioning + journey + repositioning)",
+      "passengerHours": "2 hours",
+      "passengerLabel": "Passenger on board (Your actual journey)",
+      "countedLabel": "Only 2 hours count"
+    },
+    "tiers": [
+      {
+        "id": "JC 50",
+        "hours": 50,
+        "price": "₹2.25 Cr",
+        "priceNumericInr": 22500000,
+        "blurb": "For the executive who flies a few times a month.",
+        "domesticHours": 50,
+        "internationalHours": 0,
+        "airAmbulance": false,
+        "bestValue": false,
+        "highlights": [
+          "Ferry, landing & parking included",
+          "Complimentary home to airport transfers",
+          "Private helipad helicopter pick-up",
+          "Domestic flying"
+        ]
+      },
+      {
+        "id": "JC 100",
+        "hours": 100,
+        "price": "₹4.50 Cr",
+        "priceNumericInr": 45000000,
+        "blurb": "For families and leadership teams on the move.",
+        "domesticHours": 92,
+        "internationalHours": 8,
+        "airAmbulance": true,
+        "bestValue": false,
+        "highlights": [
+          "Ferry, landing & parking included",
+          "Complimentary home to airport transfers",
+          "Up to 8 international hours (92 domestic)",
+          "Complimentary air ambulance"
+        ]
+      },
+      {
+        "id": "JC 200",
+        "hours": 200,
+        "price": "₹8.50 Cr",
+        "priceNumericInr": 85000000,
+        "blurb": "For those whose calendar lives in the sky.",
+        "domesticHours": 182,
+        "internationalHours": 18,
+        "airAmbulance": true,
+        "bestValue": true,
+        "highlights": [
+          "Ferry, landing & parking included",
+          "Complimentary home to airport transfers",
+          "Up to 18 international hours (182 domestic)",
+          "Complimentary air ambulance"
+        ]
+      }
+    ],
+    "comparisonRows": [
+      {
+        "feature": "Passenger flying hours per year",
+        "jc50": "50 hours",
+        "jc100": "100 hours",
+        "jc200": "200 hours"
+      },
+      {
+        "feature": "Annual membership",
+        "jc50": "₹2.25 Cr",
+        "jc100": "₹4.50 Cr",
+        "jc200": "₹8.50 Cr"
+      },
+      {
+        "feature": "Ferry / repositioning hours",
+        "jc50": "Included",
+        "jc100": "Included",
+        "jc200": "Included"
+      },
+      {
+        "feature": "Landing charges",
+        "jc50": "Included",
+        "jc100": "Included",
+        "jc200": "Included"
+      },
+      {
+        "feature": "Parking charges",
+        "jc50": "Included",
+        "jc100": "Included",
+        "jc200": "Included"
+      },
+      {
+        "feature": "Home to airport transfers",
+        "jc50": "Included",
+        "jc100": "Included",
+        "jc200": "Included"
+      },
+      {
+        "feature": "Helicopter pick-up (private helipad)",
+        "jc50": "Included",
+        "jc100": "Included",
+        "jc200": "Included"
+      },
+      {
+        "feature": "International flying hours",
+        "jc50": "Domestic only",
+        "jc100": "Up to 8 hours",
+        "jc200": "Up to 18 hours"
+      },
+      {
+        "feature": "Complimentary air ambulance",
+        "jc50": "Not included",
+        "jc100": "Included",
+        "jc200": "Included"
+      }
+    ],
+    "homeTransferSteps": [
+      {
+        "title": "Home",
+        "detail": "We pick you up."
+      },
+      {
+        "title": "Private transfer",
+        "detail": "Comfort. Privacy. On time."
+      },
+      {
+        "title": "Airport",
+        "detail": "Smooth. Fast. Effortless."
+      },
+      {
+        "title": "Private aircraft",
+        "detail": "Your journey begins."
+      }
+    ],
+    "helipadPickupSteps": [
+      {
+        "number": "01",
+        "title": "Home helipad",
+        "detail": "We arrive at your helipad."
+      },
+      {
+        "number": "02",
+        "title": "Helicopter transfer",
+        "detail": "A short, seamless helicopter flight."
+      },
+      {
+        "number": "03",
+        "title": "Airport",
+        "detail": "Direct to the departure terminal."
+      },
+      {
+        "number": "04",
+        "title": "Private jet",
+        "detail": "Your onward journey in complete privacy."
+      },
+      {
+        "number": "05",
+        "title": "Destination",
+        "detail": "Arrive refreshed. On your terms."
+      }
+    ],
+    "helipadFootnote": "Subject to aircraft availability, weather, permissions, and operational feasibility.",
+    "lifestylePillars": [
+      {
+        "title": "Free pick-up & drop",
+        "detail": "To and from the airport, from your home: a premium vehicle for every journey."
+      },
+      {
+        "title": "Helicopter pick-up",
+        "detail": "For members with a home helipad, we bring the helicopter directly to you."
+      },
+      {
+        "title": "Free air ambulance",
+        "detail": "Complimentary for JC 100 and JC 200 members, because your safety is our priority."
+      }
+    ],
+    "privileges": [
+      {
+        "title": "Flexible booking",
+        "detail": "Book on your terms. Fly on your schedule."
+      },
+      {
+        "title": "Dedicated concierge",
+        "detail": "A personal concierge for all your travel and lifestyle needs."
+      },
+      {
+        "title": "Preferred access",
+        "detail": "Priority slots and preferred access every time."
+      },
+      {
+        "title": "Safety assured",
+        "detail": "Highest DGCA and international safety standards, always."
+      },
+      {
+        "title": "Transparent pricing",
+        "detail": "No hidden costs. No surprises. Only clarity."
+      },
+      {
+        "title": "Member community",
+        "detail": "A community of like-minded members."
+      },
+      {
+        "title": "24/7 member support",
+        "detail": "Always here for you, anytime, anywhere in the world."
+      },
+      {
+        "title": "Premium experiences",
+        "detail": "From ground to sky, every detail crafted for you."
+      }
+    ],
+    "internationalHubs": [
+      "London",
+      "Dubai",
+      "Singapore",
+      "Sydney"
+    ],
+    "internationalFootnote": "International hours are part of, not additional to, the respective 100 or 200-hour annual entitlement. International operations are subject to aircraft capability and availability, permits, slots, immigration and customs requirements, and applicable international taxes or third-party charges.",
+    "pricingFootnote": "Prices exclusive of applicable GST. Membership is offered by invitation and subject to Jayant Charter membership terms."
+  },
+  "quoteProcessSteps": [
+    {
+      "number": "01",
+      "title": "Share your trip",
+      "detail": "Route, dates, passengers, and any preferences: it takes about two minutes."
+    },
+    {
+      "number": "02",
+      "title": "We source the aircraft",
+      "detail": "The charter desk matches your trip to the right aircraft and licensed operator."
+    },
+    {
+      "number": "03",
+      "title": "Receive your quote",
+      "detail": "A clear, all-inclusive written quote delivered promptly after feasibility checks."
+    }
+  ],
+  "aircraftTypeOptions": [
+    "Turboprop",
+    "Light Jet",
+    "Midsize Jet",
+    "Super Midsize Jet",
+    "Heavy / Large Jet",
+    "Helicopter",
+    "Chartered Airliner",
+    "Other"
+  ],
+  "valueAddedServices": [
+    "Airport Pickup",
+    "Hotel Drop-off",
+    "Ground Transfers at Destination",
+    "In-flight Catering / Custom Meals",
+    "Wi-Fi & Entertainment",
+    "Concierge Services",
+    "Flower Showers / Special Requests"
+  ],
+  "contactDepartments": [
+    {
+      "title": "General inquiries",
+      "detail": "Route guidance, availability questions, and partnership introductions."
+    },
+    {
+      "title": "Private charter services",
+      "detail": "On-demand helicopters, business jets, airliners, and multi-leg quotes."
+    },
+    {
+      "title": "Jayant Prive membership",
+      "detail": "Invitation requests for 50, 100, and 200-hour annual flying plans."
+    },
+    {
+      "title": "Emergencies, legal & safety compliance",
+      "detail": "Urgent medevac coordination, operational safety reports, and policy queries."
+    }
+  ],
+  "supportHours": [
+    {
+      "label": "Charter desk",
+      "value": "24/7, every day of the year."
+    },
+    {
+      "label": "Desk & email support",
+      "value": "Mon to Sat, 9:00 AM to 7:00 PM Indian Standard Time."
+    },
+    {
+      "label": "Active booking emergency helpline",
+      "value": "24/7 helpline shared directly in your booking confirmation."
+    }
+  ]
+}

@@ -13,11 +13,13 @@ import scenesRaw from "@content/scenes.json";
 import destinationsRaw from "@content/destinations.json";
 import routesRaw from "@content/routes.json";
 import glossaryRaw from "@content/glossary.json";
+import charterCatalogRaw from "@content/charter-catalog.json";
 
 import {
   AircraftSchema,
   CampaignPageSchema,
   CaseStudySchema,
+  CharterCatalogSchema,
   ClaimEvidenceSchema,
   EditorialEntrySchema,
   ExampleScenarioSchema,
@@ -33,6 +35,7 @@ import {
   type AircraftRecord,
   type CampaignPage,
   type CaseStudyRecord,
+  type CharterCatalog,
   type EditorialEntry,
   type ExampleScenario,
   type FaqItem,
@@ -64,6 +67,7 @@ const globalDestinationsList: GlobalDestination[] = z
   .parse(destinationsRaw);
 const globalRoutesList: GlobalRoute[] = z.array(GlobalRouteSchema).parse(routesRaw);
 const glossaryList: GlossaryTerm[] = z.array(GlossaryTermSchema).parse(glossaryRaw);
+const charterCatalog: CharterCatalog = CharterCatalogSchema.parse(charterCatalogRaw);
 
 const mediaById = new Map<string, MediaAsset>(mediaList.map((m) => [m.id, m]));
 const faqById = new Map<string, FaqItem>(faqsList.map((f) => [f.id, f]));
@@ -119,6 +123,14 @@ export function getPublishedScenarios(): ExampleScenario[] {
 
 export function getFaqsByScope(scope: FaqItem["scopes"][number]): FaqItem[] {
   return faqsList.filter((f) => f.scopes.includes(scope));
+}
+
+export function getAllFaqs(): FaqItem[] {
+  return faqsList;
+}
+
+export function getCharterCatalog(): CharterCatalog {
+  return charterCatalog;
 }
 
 export function getFaqsByIds(ids: string[]): FaqItem[] {

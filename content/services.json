@@ -244,8 +244,12 @@
     ],
     "useCases": [
       {
-        "title": "Wedding arrivals and ceremonial entries",
-        "detail": "Private arrivals for the couple or family guests, coordinated around venue permissions, timing, and ground safety."
+        "title": "Wedding arrivals, flower showers & ceremonial entries",
+        "detail": "Private arrivals for the couple or family guests, plus aerial flower showers and celebratory drops coordinated around venue permissions, timing, and ground safety."
+      },
+      {
+        "title": "Political campaigns, temple circuits & film shoots",
+        "detail": "DGCA-compliant twin-engine helicopters for multi-constituency election rallies, Char Dham and pilgrimage circuits, and stabilized aerial filming."
       },
       {
         "title": "Airport-to-venue transfers",

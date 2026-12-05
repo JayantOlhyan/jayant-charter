@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getMediaAsset, getSiteSettings } from "@/content/repository";
+import { getCharterCatalog, getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -33,10 +33,34 @@ const AUDIENCE_NOTES = [
     title: "Private travellers and families",
     body: "Straightforward aircraft explanations and clarity on who checks feasibility, who quotes, and which licensed carrier operates the flight.",
   },
+  {
+    title: "Political & government delegations",
+    body: "DGCA-mandated twin-engine helicopter missions, election tour planning, and confidential multi-constituency routing.",
+  },
+  {
+    title: "Emergency & medical evacuation",
+    body: "24/7 coordination with accredited aeromedical ICU carriers, disaster relief teams, and rapid rescue operations.",
+  },
+];
+
+const CHARTER_PARTNERSHIPS = [
+  {
+    title: "Operator & charter partnerships",
+    detail: "Coordinating twin-engine helicopters, business jets, and regional airliners across India and global corridors with NSOP and Part 135 carriers.",
+  },
+  {
+    title: "Asset utilization & fleet collaboration",
+    detail: "Working alongside aircraft owners, asset financiers, and MRO partners on seasonal contracts, annual programs, and high-utilization charter schedules.",
+  },
+  {
+    title: "Strategic aviation infrastructure",
+    detail: "Collaborating with private FBO terminals, helipad operators, and ground transport teams to deliver seamless door-to-sky arrivals.",
+  },
 ];
 
 export default function AboutPage() {
   const settings = getSiteSettings();
+  const catalog = getCharterCatalog();
   const siteUrl = getSiteUrl();
   const sameAs = getActiveSameAsUrls(settings);
 
@@ -83,10 +107,23 @@ export default function AboutPage() {
           <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
             {settings.brandName} gives travellers, executive assistants, advisors, and event planners one calm point of contact to start a private jet, group charter, or helicopter request.
           </p>
+
+          <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-[var(--jc-line-dark)] pt-8 lg:grid-cols-4">
+            {catalog.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-[13px] text-[var(--jc-ivory-muted)]">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1.5 m-0 font-serif text-[32px] leading-none text-[var(--jc-ivory)] tabular-nums sm:text-[38px]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-28">
+      <section data-nav-theme="light" data-surface="light" className="surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-28">
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div className="space-y-6 text-[17px] leading-relaxed text-[var(--jc-muted)]">
             <h2 className="jc-display-section text-[var(--jc-ink)]">
@@ -157,12 +194,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="surface-stone py-20 md:py-28">
+      <section data-nav-theme="light" data-surface="light" className="surface-stone py-20 md:py-28">
         <div className="jc-container">
           <h2 className="jc-display-section text-[var(--jc-ink)]">
             Who we work with
           </h2>
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {AUDIENCE_NOTES.map((item) => (
               <article
                 key={item.title}
@@ -178,21 +215,48 @@ export default function AboutPage() {
             ))}
           </div>
 
+          <div className="mt-16 border-t border-[var(--jc-line-light)] pt-14">
+            <h2 className="jc-display-title text-[var(--jc-ink)]">
+              Charter partnerships &amp; asset collaboration
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+              We partner with DGCA-licensed operators, asset financiers, and aviation infrastructure leaders focused on dependable charter operations across India and international corridors.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {CHARTER_PARTNERSHIPS.map((partner) => (
+                <article
+                  key={partner.title}
+                  className="jc-editorial-card border border-[var(--jc-line-light)] p-7"
+                >
+                  <h3 className="font-serif text-[22px] text-[var(--jc-ink)]">
+                    {partner.title}
+                  </h3>
+                  <p className="mt-2.5 m-0 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
+                    {partner.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--jc-line-light)] pt-12">
             <div>
               <h2 className="font-serif text-[30px] text-[var(--jc-ink)]">
                 Have an upcoming itinerary to discuss?
               </h2>
               <p className="mt-2 m-0 text-[16px] text-[var(--jc-muted)]">
-                Start with a short callback request or read the step-by-step booking process.
+                Start with a short callback request or explore flexible charter options.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/inquire" className="jc-btn-teal">
                 Request a callback
               </Link>
-              <Link href="/how-it-works" className="jc-btn-outline-dark">
-                How it works
+              <Link href="/options" className="jc-btn-outline-dark">
+                Travel options
+              </Link>
+              <Link href="/contact" className="jc-btn-outline-dark">
+                Contact the team
               </Link>
             </div>
           </div>

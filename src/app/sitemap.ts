@@ -31,6 +31,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: siteUpdatedAt,
     },
     {
+      url: `${baseUrl}/fleet`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/options`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/pricing`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/membership`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: siteUpdatedAt,
+    },
+    {
       url: `${baseUrl}/destinations`,
       lastModified: siteUpdatedAt,
     },
@@ -45,6 +65,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/inquire`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/contact`,
       lastModified: siteUpdatedAt,
     },
     {
@@ -65,6 +89,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/terms`,
+      lastModified: siteUpdatedAt,
+    },
+    {
+      url: `${baseUrl}/cancellation`,
       lastModified: siteUpdatedAt,
     },
   ];

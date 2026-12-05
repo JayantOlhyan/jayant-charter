@@ -136,6 +136,27 @@ const ENGINE_CHOICES: Array<{
   { value: "twin-engine", label: "Twin-engine" },
 ];
 
+const AIRCRAFT_CATEGORY_OPTIONS = [
+  "Turboprop",
+  "Light Jet",
+  "Midsize Jet",
+  "Super Midsize Jet",
+  "Heavy / Large Jet",
+  "Helicopter",
+  "Chartered Airliner",
+  "Other",
+] as const;
+
+const VALUE_ADDED_SERVICE_OPTIONS = [
+  "Airport Pickup",
+  "Hotel Drop-off",
+  "Ground Transfers at Destination",
+  "In-flight Catering / Custom Meals",
+  "Wi-Fi & Entertainment",
+  "Concierge Services",
+  "Flower Showers / Special Requests",
+] as const;
+
 export function ProgressiveInquiryForm({
   settings,
   aircraftOptions,
@@ -151,6 +172,8 @@ export function ProgressiveInquiryForm({
 }: ProgressiveInquiryFormProps) {
   const formId = useId();
   const [missionTopic, setMissionTopic] = useState<string | null>(defaultTopic ?? null);
+  const [selectedAircraftCategory, setSelectedAircraftCategory] = useState<string>("");
+  const [selectedValueAdded, setSelectedValueAdded] = useState<string[]>([]);
   const [detailsOpen, setDetailsOpen] = useState<boolean>(
     Boolean(
       defaultAircraftId ||
@@ -324,8 +347,14 @@ export function ProgressiveInquiryForm({
         ? values.trip.legs
         : values.trip.legs.slice(0, 1);
 
-    // Attach mission focus cleanly into notes without requiring backend schema changes
-    const topicPrefix = missionTopic ? `[Service focus: ${missionTopic}]` : "";
+    // Attach mission focus, aircraft category, and value-added preferences cleanly into notes without requiring backend schema changes
+    const prefixParts: string[] = [];
+    if (missionTopic) prefixParts.push(`[Service focus: ${missionTopic}]`);
+    if (selectedAircraftCategory) prefixParts.push(`[Aircraft type: ${selectedAircraftCategory}]`);
+    if (selectedValueAdded.length > 0) {
+      prefixParts.push(`[Add-ons: ${selectedValueAdded.join(", ")}]`);
+    }
+    const topicPrefix = prefixParts.join(" ");
     const trimmedNotes = values.trip.notes?.trim() ?? "";
     const combinedNotes =
       topicPrefix && !trimmedNotes.includes(topicPrefix)
@@ -451,6 +480,8 @@ export function ProgressiveInquiryForm({
       detectedTz = settings.timezone;
     }
     setMissionTopic(defaultTopic ?? null);
+    setSelectedAircraftCategory("");
+    setSelectedValueAdded([]);
     reset({
       submissionKey: nextKey,
       honeypot: "",
@@ -1085,6 +1116,76 @@ export function ProgressiveInquiryForm({
                 )}
               </div>
             )}
+
+            {/* Optional Aircraft Category & Value-Added Services */}
+            <div className="space-y-4 rounded-[14px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)]/60 p-4 sm:p-5">
+              <fieldset className="border-0 p-0">
+                <legend className="text-[13px] font-semibold text-[var(--jc-ink)]">
+                  Aircraft category preference{" "}
+                  <span className="font-normal text-[var(--jc-muted)]">(optional)</span>
+                </legend>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {AIRCRAFT_CATEGORY_OPTIONS.map((cat) => {
+                    const active = selectedAircraftCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setSelectedAircraftCategory((prev) => (prev === cat ? "" : cat))
+                        }
+                        className={cn(
+                          "min-h-9 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                          active
+                            ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
+                            : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                        )}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="border-0 border-t border-[var(--jc-line-light)] p-0 pt-4">
+                <legend className="text-[13px] font-semibold text-[var(--jc-ink)]">
+                  Value-added services{" "}
+                  <span className="font-normal text-[var(--jc-muted)]">(optional)</span>
+                </legend>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {VALUE_ADDED_SERVICE_OPTIONS.map((svc) => {
+                    const active = selectedValueAdded.includes(svc);
+                    return (
+                      <button
+                        key={svc}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setSelectedValueAdded((prev) =>
+                            prev.includes(svc)
+                              ? prev.filter((item) => item !== svc)
+                              : [...prev, svc]
+                          )
+                        }
+                        className={cn(
+                          "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                          active
+                            ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
+                            : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                        )}
+                      >
+                        {active && (
+                          <Check aria-hidden="true" className="size-3 text-[var(--jc-gold)]" />
+                        )}
+                        <span>{svc}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
 
             {/* Notes */}
             <div>

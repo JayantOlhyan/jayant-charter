@@ -32,6 +32,7 @@ const glossary = readJson("glossary.json").filter(
   (g) => g.status === "published"
 );
 const faqs = readJson("faqs.json");
+const charterCatalog = readJson("charter-catalog.json");
 
 // 1. Curated public/llms.txt covering 100% of published public pages
 const llmsLines = [
@@ -45,6 +46,11 @@ const llmsLines = [
   "",
   "## Core Hubs, Tools & Documentation",
   `- [Home](${withOrigin("/")}): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe`,
+  `- [Fleet & Safety Standards](${withOrigin("/fleet")}): Six aircraft categories (helicopters, light to large jets, chartered airliners) and DGCA MRO safety protocols`,
+  `- [Flexible Travel Options](${withOrigin("/options")}): Daily leases, seasonal contracts, annual programs, on-demand scale-up, and discreet operations`,
+  `- [Transparent Charter Pricing](${withOrigin("/pricing")}): Helicopter and jet hourly rates starting from INR 1.7 Lac/hr, 18% GST notes, and cancellation schedule`,
+  `- [Jayant Prive Flying Membership](${withOrigin("/membership")}): 50, 100, and 200-hour annual plans from INR 2.25 Cr with ferry, landing, parking, and transfers included`,
+  `- [Charter FAQs](${withOrigin("/faq")}): All ${faqs.length} private jet, helicopter, airliner, pricing, helipad, pet, and safety questions answered`,
   `- [All ${services.length} Charter Services](${withOrigin("/services")}): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services`,
   `- [${destinations.length} Global Aviation Hubs](${withOrigin("/destinations")}): Major private jet airports, FBO guidance, and regional charter hubs worldwide`,
   `- [${routes.length} Flagship Charter Corridors](${withOrigin("/routes")}): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides`,
@@ -57,8 +63,10 @@ const llmsLines = [
   `- [Private Aviation & Charter Glossary](${withOrigin("/glossary")}): ${glossary.length} plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)`,
   `- [About ${site.founder?.name || "Jayant"} & Desk](${withOrigin("/about")}): Founder-led inquiry accountability, client profiles, and carrier transparency`,
   `- [Inquiry Center](${withOrigin("/inquire")}): Direct callback and itinerary intake (only name, reachable phone, and consent required)`,
+  `- [Contact Desk](${withOrigin("/contact")}): Charter departments, 24/7 support hours, and safety compliance desk`,
   `- [Privacy Notice](${withOrigin("/privacy")}): Staged permission before onward sharing and minimal data collection rules`,
   `- [Terms and Role Disclosure](${withOrigin("/terms")}): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions`,
+  `- [Refund & Cancellation Policy](${withOrigin("/cancellation")}): Charter cancellation notice windows (80% / 50% / no refund), 7-14 working day refunds, and weather rules`,
   "",
   "## Direct Salesperson & Brochure Handoff",
   `- This digital brochure showcases charter disciplines, airport hubs, corridors, and 3D exterior studies so prospective flyers can understand how missions are arranged before speaking directly with ${site.founder?.name || "Jayant Olhyan"} via ${withOrigin("/inquire")}.`,
@@ -192,10 +200,41 @@ for (const term of glossary) {
   fullLines.push("");
 }
 
-fullLines.push("---", "", "## 6. Core Frequently Asked Questions", "");
+fullLines.push("---", "", "## 6. Core & Extended Charter Frequently Asked Questions", "");
 for (const f of faqs) {
   fullLines.push(`- **${f.question}**: ${f.answer}`);
 }
+
+fullLines.push("", "---", "", "## 7. Fleet Categories, Pricing, Travel Options & Jayant Prive Membership", "");
+fullLines.push("### Six Aircraft Categories (/fleet)");
+for (const cat of charterCatalog.fleetCategories) {
+  fullLines.push(`- **${cat.name}** (${cat.tag}, ${cat.seats}, ${cat.range}): ${cat.blurb}`);
+}
+fullLines.push("", "### Safety Standards");
+for (const std of charterCatalog.safetyStandards) {
+  fullLines.push(`- ${std.number} ${std.title}: ${std.detail}`);
+}
+fullLines.push("", "### Five Travel Options (/options)");
+for (const opt of charterCatalog.travelOptions) {
+  fullLines.push(`- ${opt.number} ${opt.title}: ${opt.detail}`);
+}
+fullLines.push("", "### Transparent Pricing (/pricing)");
+for (const card of charterCatalog.pricing.cards) {
+  fullLines.push(`- ${card.title}: ${card.startingPrice} ${card.unit} - ${card.summary}`);
+}
+for (const fn of charterCatalog.pricing.inclusionsAndFootnotes) {
+  fullLines.push(`- ${fn}`);
+}
+fullLines.push("", "### Jayant Prive Annual Membership (/membership)");
+for (const tier of charterCatalog.membership.tiers) {
+  fullLines.push(`- **${tier.id}** (${tier.hours} hrs/year, ${tier.price}): ${tier.blurb} [${tier.highlights.join("; ")}]`);
+}
+fullLines.push("", "### Charter Cancellation Policy (/cancellation)");
+fullLines.push(charterCatalog.cancellationPolicy.refundSummary);
+for (const t of charterCatalog.cancellationPolicy.charterTiers) {
+  fullLines.push(`- ${t.window}: ${t.refund} (${t.detail})`);
+}
+fullLines.push(charterCatalog.cancellationPolicy.exceptions);
 
 fs.writeFileSync(
   path.join(publicDir, "llms-full.txt"),

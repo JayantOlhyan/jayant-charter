@@ -108,55 +108,55 @@ export function SiteFooter({
 
             <div>
               <h2 className="font-sans text-[14px] font-semibold text-[var(--jc-ivory)]">
-                Specialist
+                Charter &amp; Programs
               </h2>
               <ul className="mt-4 space-y-2 text-[14px]">
                 <li>
                   <Link
-                    href="/services/air-ambulance"
+                    href="/fleet"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Air ambulance
+                    Fleet &amp; safety
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/services/cargo-charter"
+                    href="/options"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Air cargo &amp; AOG
+                    Travel options
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/services/diplomatic-government"
+                    href="/pricing"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Diplomatic
+                    Pricing
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/services/wedding-event-charter"
+                    href="/membership"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Weddings
+                    Jayant Privé
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/services/pet-friendly-charter"
+                    href="/faq"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Pet-friendly
+                    Charter FAQs
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/services/bespoke-anything-missions"
+                    href="/contact"
                     className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
                   >
-                    Custom missions
+                    Contact desk
                   </Link>
                 </li>
               </ul>
@@ -303,13 +303,16 @@ export function SiteFooter({
           <p className="m-0">
             2026 {settings.brandName}. Working public identity; flights operated worldwide by licensed carriers.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <ReplayIntroButton />
             <Link href="/privacy" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">
               Privacy
             </Link>
             <Link href="/terms" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">
               Terms
+            </Link>
+            <Link href="/cancellation" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">
+              Cancellation
             </Link>
           </div>
         </div>

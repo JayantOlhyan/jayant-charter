@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  getCharterCatalog,
   getFaqsByScope,
   getMediaAsset,
   getPublishedAircraft,
@@ -36,6 +37,7 @@ export default function HomePage() {
   const caseStudies = getPublishedCaseStudies();
   const testimonials = getPublishedTestimonials();
   const arrivalScene = getSceneById("home-arrival-approach");
+  const catalog = getCharterCatalog();
 
   const requiredMediaIds = [
     "hero-sky-plate",
@@ -44,6 +46,7 @@ export default function HomePage() {
     "jesko-cabin-window-photo",
     "jesko-window-shade-photo",
     "hawker-hero",
+    "hawker-low-angle",
     "hawker-blueprint-planform",
     "falcon-hero",
     "helicopter-editorial",
@@ -74,6 +77,7 @@ export default function HomePage() {
         services={services}
         aircraftList={aircraftList}
         arrivalScene={arrivalScene}
+        catalog={catalog}
         faqs={faqs}
         caseStudies={caseStudies}
         testimonials={testimonials}

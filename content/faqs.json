@@ -3,72 +3,132 @@
     "id": "custom-route",
     "question": "Can you arrange a custom or multi-stop route anywhere in the world?",
     "answer": "Yes. Share any origin, destination, or multi-stop itinerary across North America, Europe, the Middle East, South Asia, Asia-Pacific, or beyond. Before quoting, licensed operators verify runway length, airport slots, overflight permits, and aircraft range under your actual passenger and baggage load so every leg works on your dates.",
-    "scopes": ["home", "private-jets", "group-charter", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "bespoke-anything-missions"]
+    "scopes": ["home", "faq", "faq-services", "private-jets", "group-charter", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "bespoke-anything-missions"]
   },
   {
     "id": "minimum-info",
     "question": "What information do I need before requesting a callback?",
     "answer": "You only need your name, a reachable phone number with country code, and permission for Jayant to contact you. If you already know your departure and arrival cities, preferred travel window, passenger count, cargo weight, or helicopter venue, include them so feasibility checks can begin right away.",
-    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works", "air-ambulance", "emergency-evacuation", "acmi-wet-lease", "bespoke-anything-missions"]
+    "scopes": ["home", "faq", "faq-pricing", "private-jets", "group-charter", "helicopters", "how-it-works", "air-ambulance", "emergency-evacuation", "acmi-wet-lease", "bespoke-anything-missions"]
   },
   {
     "id": "choose-aircraft",
     "question": "Can I request a specific aircraft model?",
     "answer": "Yes, you can attach an aircraft preference directly to your inquiry. The Hawker 4000 and Falcon 2000 Classic shown on this website are illustrative exterior studies, never an owned fleet claim. Actual aircraft availability and tail suitability across any jet, airliner, freighter, or helicopter class are confirmed in writing.",
-    "scopes": ["home", "private-jets", "how-it-works", "executive-roadshows", "ultra-long-range", "music-entertainment-tours"]
+    "scopes": ["home", "faq", "faq-safety", "private-jets", "how-it-works", "executive-roadshows", "ultra-long-range", "music-entertainment-tours"]
   },
   {
     "id": "who-contacts",
     "question": "Who follows up after I submit an inquiry?",
     "answer": "Jayant receives your inquiry directly and makes the first contact to clarify your route, timing, and priorities. Your details are never forwarded automatically when you submit the form; they are shared with the aviation sourcing team or an operating party only after you confirm permission for your trip.",
-    "scopes": ["home", "how-it-works", "diplomatic-government", "bespoke-anything-missions"]
+    "scopes": ["home", "faq", "faq-services", "how-it-works", "diplomatic-government", "bespoke-anything-missions"]
   },
   {
     "id": "availability-confirmed",
     "question": "Does submitting this form reserve an aircraft?",
     "answer": "No. Submitting the inquiry form records your callback request so operational feasibility and real tail availability can be verified first. Specific aircraft selection, charter pricing, cancellation terms, and the licensed operating air carrier are always confirmed separately in your written quotation and formal charter contract before booking.",
-    "scopes": ["home", "private-jets", "group-charter", "helicopters", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "air-ambulance", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "yacht-resort-transfers", "bespoke-anything-missions"]
+    "scopes": ["home", "faq", "faq-pricing", "private-jets", "group-charter", "helicopters", "how-it-works", "executive-roadshows", "empty-legs", "ultra-long-range", "air-ambulance", "cargo-charter", "diplomatic-government", "emergency-evacuation", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter", "music-entertainment-tours", "pet-friendly-charter", "yacht-resort-transfers", "bespoke-anything-missions"]
   },
   {
     "id": "group-capacity",
     "question": "Can you check options for 22 or more passengers on one aircraft?",
     "answer": "Yes. Enter your full guest count in the inquiry form, from 22 passengers on a regional aircraft up to 400+ travellers on commercial widebody airliners. The aviation team verifies appropriate group aircraft availability, luggage hold volume, check-in desks, and airport parking slots for your exact event dates.",
-    "scopes": ["group-charter", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter"]
+    "scopes": ["faq", "faq-missions", "group-charter", "oil-gas-mining", "acmi-wet-lease", "wedding-event-charter", "sports-team-charter"]
   },
   {
     "id": "helicopter-landing",
     "question": "Are hotel, yacht, or wedding venue helipads automatically approved?",
     "answer": "No. Every off-airport estate, hotel lawn, mountain pad, or superyacht deck landing requires advance verification by the licensed helicopter operator. Before confirming, crews check landing zone dimensions, approach obstacles, landowner consent, local civil aviation and ground permissions, daytime visual rules, and current weather limits for that date.",
-    "scopes": ["helicopters", "wedding-event-charter", "yacht-resort-transfers"]
+    "scopes": ["faq", "faq-safety", "helicopters", "wedding-event-charter", "yacht-resort-transfers"]
   },
   {
     "id": "helicopter-engine",
     "question": "Can I ask for a single-engine or twin-engine helicopter?",
     "answer": "Yes. You can select No preference, Single-engine, or Twin-engine directly inside the inquiry form. Your choice is recorded as a planning preference and reviewed against regional operator fleet availability, urban or overwater twin-engine safety mandates, altitude performance margins, and passenger baggage weight for your flight.",
-    "scopes": ["helicopters", "yacht-resort-transfers"]
+    "scopes": ["faq", "faq-safety", "helicopters", "yacht-resort-transfers"]
   },
   {
     "id": "medevac-coordination",
     "question": "What happens during an urgent air ambulance or medical evacuation inquiry?",
     "answer": "Share only the origin and destination hospital cities and your direct phone number without uploading sensitive medical files online. Jayant connects promptly with accredited aeromedical operators whose flight medical directors assess fit-to-fly readiness, sea-level cabin pressure needs, onboard ICU equipment, and bed-to-bed ground ambulances at both ends.",
-    "scopes": ["air-ambulance"]
+    "scopes": ["faq", "faq-missions", "air-ambulance"]
   },
   {
     "id": "cargo-requirements",
     "question": "What details speed up an air cargo or AOG freight charter quote?",
     "answer": "Include the origin and destination cities, total gross cargo weight, and the exact length, width, and height of the largest crate. Mention whether dangerous goods, temperature control, or urgent AOG aircraft spares apply along with your target uplift deadline so cargo door and floor-loading limits can be checked immediately.",
-    "scopes": ["cargo-charter"]
+    "scopes": ["faq", "faq-missions", "cargo-charter"]
   },
   {
     "id": "empty-leg-rules",
     "question": "How do empty leg flights differ from a regular private jet charter?",
     "answer": "Empty legs are one-way repositioning flights tied to another client's confirmed charter itinerary, meaning departure times or routing can shift if that primary booking changes. Before you commit, we verify live operator positioning logs and explain clearly whether a sector is firm or contingent on another trip.",
-    "scopes": ["empty-legs"]
+    "scopes": ["faq", "faq-pricing", "empty-legs"]
   },
   {
     "id": "pet-travel-rules",
     "question": "Can large dogs fly in the cabin on international private jet charters?",
     "answer": "Yes, on operator-approved pet-friendly aircraft, dogs and cats ride inside the passenger cabin beside you rather than in cargo holds. Before quoting, we verify both the aircraft owner's cabin pet approval and country-specific animal border entry airfields such as UK DEFRA-approved FBOs, microchips, and required veterinary health certificates.",
-    "scopes": ["pet-friendly-charter"]
+    "scopes": ["faq", "faq-missions", "pet-friendly-charter"]
+  },
+  {
+    "id": "charter-services-offered",
+    "question": "What charter services do you offer?",
+    "answer": "We arrange Private Helicopter Charters for business travel, political campaigns, temple circuits, weddings, and aerial filming; Private Jet Charters from light to large-cabin jets for domestic and international routes; Chartered Airliners for 50 to 180 guests; plus Cargo and Special Missions including urgent medical evacuation.",
+    "scopes": ["faq", "faq-services", "options"]
+  },
+  {
+    "id": "charter-typical-clients",
+    "question": "Who typically uses your charter services?",
+    "answer": "Our clients include political parties and government leaders requiring DGCA-mandated twin-engine helicopters, corporate boards and executive teams, destination wedding planners, sports delegations, VIP travellers, and families seeking exclusive, time-efficient point-to-point travel across India and worldwide.",
+    "scopes": ["faq", "faq-services", "options"]
+  },
+  {
+    "id": "charter-pricing-calculation",
+    "question": "How are charter prices calculated?",
+    "answer": "Helicopter and jet charters start from INR 1.7 Lac per hour, with every quote built transparently around aircraft type, flight hours, fuel, crew availability, airport handling, base-to-departure ferry positioning, and any requested value-added services. Government of India 18% GST applies as specified on your written quote.",
+    "scopes": ["faq", "faq-pricing", "pricing"]
+  },
+  {
+    "id": "charter-same-day-booking",
+    "question": "Can I book a charter for same-day travel?",
+    "answer": "Yes, subject to aircraft positioning, crew duty limits, and landing slot availability. Our charter desk operates 24/7 every day of the year so urgent last-minute business trips, emergency movements, and same-day departures can be assessed promptly.",
+    "scopes": ["faq", "faq-services", "pricing"]
+  },
+  {
+    "id": "charter-landing-locations",
+    "question": "Can charters operate from any location?",
+    "answer": "Flights operate to and from DGCA-approved airports and licensed landing sites, or equivalent civil aviation approved airfields internationally. When a mission requires a private helipad, resort pad, or smaller regional airstrip, we coordinate with licensed operators to verify dimensions and arrange necessary permissions in advance.",
+    "scopes": ["faq", "faq-safety", "fleet"]
+  },
+  {
+    "id": "charter-onboard-services",
+    "question": "What about onboard services and special requests?",
+    "answer": "Customisable in-flight catering, Wi-Fi and entertainment, ground transfers at arrival and departure, concierge coordination, aircraft branding, and tailored seating layouts are available on request. Ceremonial requests such as aerial flower showers or religious pilgrimage offerings can also be accommodated with advance notice.",
+    "scopes": ["faq", "faq-services", "options"]
+  },
+  {
+    "id": "charter-pets-allowed",
+    "question": "Are pets allowed on private charters?",
+    "answer": "Yes, pets can travel in the cabin on private charters subject to advance operator approval, aircraft owner consent, and applicable aviation safety and border-entry guidelines. Mention pet count, breed, and approximate weight when submitting your charter inquiry.",
+    "scopes": ["faq", "faq-safety"]
+  },
+  {
+    "id": "charter-insurance-included",
+    "question": "Is passenger and crew insurance included?",
+    "answer": "Yes. Every passenger and crew member is covered under comprehensive aviation insurance policies compliant with DGCA and Indian civil aviation requirements, covering both in-flight operations and ground handling during boarding and disembarkation.",
+    "scopes": ["faq", "faq-safety", "fleet"]
+  },
+  {
+    "id": "charter-safety-measures",
+    "question": "What safety measures do you follow for charters?",
+    "answer": "Every aircraft coordinated through Jayant Charter is operated by NSOP-licensed or equivalent certified carriers complying with strict DGCA safety protocols, including digital component tracking, scheduled maintenance at DGCA-approved MRO facilities, experienced dual-crew or captain oversight, and full pre-flight weather and runway checks.",
+    "scopes": ["faq", "faq-safety", "fleet"]
+  },
+  {
+    "id": "charter-how-to-request",
+    "question": "How do I request a charter quote?",
+    "answer": "Submit your route, dates, passenger count, and any preferences through our Inquiry Center callback form on this website. Our 24/7 charter desk reviews operational feasibility, sources suitable DGCA-compliant options, and returns a clear, all-inclusive written quote.",
+    "scopes": ["faq", "faq-pricing", "pricing", "cancellation"]
   }
 ]

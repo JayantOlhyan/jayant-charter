@@ -8,6 +8,11 @@
 
 ## Core Hubs, Tools & Documentation
 - [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe
+- [Fleet & Safety Standards](/fleet): Six aircraft categories (helicopters, light to large jets, chartered airliners) and DGCA MRO safety protocols
+- [Flexible Travel Options](/options): Daily leases, seasonal contracts, annual programs, on-demand scale-up, and discreet operations
+- [Transparent Charter Pricing](/pricing): Helicopter and jet hourly rates starting from INR 1.7 Lac/hr, 18% GST notes, and cancellation schedule
+- [Jayant Prive Flying Membership](/membership): 50, 100, and 200-hour annual plans from INR 2.25 Cr with ferry, landing, parking, and transfers included
+- [Charter FAQs](/faq): All 22 private jet, helicopter, airliner, pricing, helipad, pet, and safety questions answered
 - [All 18 Charter Services](/services): Worldwide passenger, urgent mission-critical, events, lifestyle, and bespoke aviation services
 - [18 Global Aviation Hubs](/destinations): Major private jet airports, FBO guidance, and regional charter hubs worldwide
 - [16 Flagship Charter Corridors](/routes): Transatlantic, European, Middle Eastern, South Asian, and Asia-Pacific charter sector guides
@@ -18,8 +23,10 @@
 - [Private Aviation & Charter Glossary](/glossary): 18 plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)
 - [About Jayant Olhyan & Desk](/about): Founder-led inquiry accountability, client profiles, and carrier transparency
 - [Inquiry Center](/inquire): Direct callback and itinerary intake (only name, reachable phone, and consent required)
+- [Contact Desk](/contact): Charter departments, 24/7 support hours, and safety compliance desk
 - [Privacy Notice](/privacy): Staged permission before onward sharing and minimal data collection rules
 - [Terms and Role Disclosure](/terms): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions
+- [Refund & Cancellation Policy](/cancellation): Charter cancellation notice windows (80% / 50% / no refund), 7-14 working day refunds, and weather rules
 
 ## Direct Salesperson & Brochure Handoff
 - This digital brochure showcases charter disciplines, airport hubs, corridors, and 3D exterior studies so prospective flyers can understand how missions are arranged before speaking directly with Jayant Olhyan via /inquire.

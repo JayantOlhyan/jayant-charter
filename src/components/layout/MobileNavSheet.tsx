@@ -70,6 +70,36 @@ export function MobileNavSheet({
           <div className="my-3 h-px bg-[var(--jc-line-dark)]" />
 
           <Link
+            href="/fleet"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Fleet &amp; safety
+          </Link>
+          <Link
+            href="/options"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Travel options
+          </Link>
+          <Link
+            href="/pricing"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Pricing
+          </Link>
+          <Link
+            href="/membership"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Jayant Privé membership
+          </Link>
+          <Link
+            href="/faq"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Charter FAQs
+          </Link>
+          <Link
             href="/destinations"
             className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
           >
@@ -85,7 +115,7 @@ export function MobileNavSheet({
             href="/aircraft"
             className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
           >
-            Explore aircraft
+            Explore aircraft 3D
           </Link>
           <Link
             href="/how-it-works"
@@ -98,6 +128,12 @@ export function MobileNavSheet({
             className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
           >
             About
+          </Link>
+          <Link
+            href="/contact"
+            className="flex min-h-12 items-center rounded-[6px] px-3 text-[16px] text-[var(--jc-ivory)] hover:bg-[var(--jc-teal)]"
+          >
+            Contact
           </Link>
 
           <div className="mt-auto pt-6">

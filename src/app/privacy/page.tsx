@@ -18,12 +18,29 @@ export default function PrivacyPage() {
   const settings = getSiteSettings();
 
   return (
-    <div className="surface-ivory py-16 md:py-24">
+    <div data-nav-theme="light" data-surface="light" className="surface-ivory py-16 md:py-24">
       <div className="jc-container max-w-[820px]">
         <Breadcrumbs
           surface="light"
           items={[{ label: "Home", href: "/" }, { label: "Privacy notice" }]}
         />
+        <div className="mb-8 flex flex-wrap gap-2.5">
+          <span className="rounded-full border border-[var(--jc-teal)] bg-[var(--jc-teal)] px-4 py-1.5 text-[13px] font-medium text-[var(--jc-ivory)]">
+            Privacy notice
+          </span>
+          <Link
+            href="/terms"
+            className="rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-4 py-1.5 text-[13px] font-medium text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+          >
+            Terms &amp; disclosure
+          </Link>
+          <Link
+            href="/cancellation"
+            className="rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-4 py-1.5 text-[13px] font-medium text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+          >
+            Refund &amp; cancellation
+          </Link>
+        </div>
         <h1 className="jc-display-hero text-[var(--jc-ink)]">Privacy notice</h1>
         <p className="mt-4 text-[14px] text-[var(--jc-muted)] tabular-nums">
           Notice version: {settings.contactNoticeVersion}
@@ -71,14 +88,34 @@ export default function PrivacyPage() {
               5. Questions, corrections, or deletion requests
             </h2>
             <p className="mt-3">
-              Every inquiry submission receives a unique reference identifier confirming receipt. To request correction, export, or deletion of an inquiry record, contact {settings.founder?.name || "Jayant"} directly using the verified details published on this website or reference your inquiry ID during follow-up. Records are retained only as long as reasonably required to coordinate your charter inquiry or comply with applicable record-keeping obligations.
+              Every inquiry submission receives a unique reference identifier confirming receipt. As per applicable Indian privacy frameworks including the Information Technology Act, 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, you have the right to access, update, or correct your personal information, withdraw consent for non-essential processing, or request deletion subject to statutory obligations.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="font-serif text-[26px] text-[var(--jc-ink)]">
+              6. Grievance redressal &amp; desk contact
+            </h2>
+            <p className="mt-3">
+              For any queries, corrections, or complaints regarding your personal data, contact {settings.founder?.name || "Jayant Olhyan"} at {settings.brandName} ({settings.localBusiness?.locality || "New Delhi"}, {settings.localBusiness?.region || "Delhi NCR"}) via our{" "}
+              <Link href="/contact" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
+                Contact page
+              </Link>{" "}
+              or{" "}
+              <Link href="/inquire" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
+                Inquiry Center
+              </Link>{" "}
+              referencing your inquiry ID. Records are retained only as long as reasonably required to coordinate your charter inquiry or comply with regulatory obligations.
             </p>
           </section>
         </div>
 
-        <div className="mt-12 border-t border-[var(--jc-line-light)] pt-8">
+        <div className="mt-12 flex flex-wrap gap-3 border-t border-[var(--jc-line-light)] pt-8">
           <Link href="/inquire" className="jc-btn-teal">
             Return to inquiry form
+          </Link>
+          <Link href="/cancellation" className="jc-btn-outline-dark">
+            Refund &amp; cancellation policy
           </Link>
         </div>
       </div>

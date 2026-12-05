@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/repository";
+import { getCharterCatalog, getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { InquirePageClient } from "@/features/inquiry/InquirePageClient";
@@ -19,6 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function InquirePage() {
   const settings = getSiteSettings();
+  const catalog = getCharterCatalog();
   const aircraftList = getPublishedAircraft();
   const contactPageLd = buildWebPageJsonLd({
     type: "ContactPage",
@@ -69,6 +70,22 @@ export default function InquirePage() {
                 <li>Jayant reaches out directly to clarify your schedule and requirements.</li>
                 <li>With your explicit permission, trip details go to the aviation sourcing team for feasibility checks and written quotes.</li>
               </ol>
+
+              <div className="mt-6 border-t border-[var(--jc-line-light)] pt-5">
+                <h3 className="m-0 font-serif text-[19px] text-[var(--jc-ink)]">
+                  How a charter quote works
+                </h3>
+                <ol className="mt-3 list-none space-y-2.5 p-0 text-[14px] text-[var(--jc-muted)]">
+                  {catalog.quoteProcessSteps.map((step) => (
+                    <li key={step.number}>
+                      <strong className="font-semibold text-[var(--jc-ink)]">
+                        {step.number}. {step.title}:
+                      </strong>{" "}
+                      {step.detail}
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
 
             <div className="jc-editorial-card p-7 sm:p-8">
@@ -161,7 +178,19 @@ export default function InquirePage() {
                 <Link href="/how-it-works" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
                   five-stage booking process
                 </Link>{" "}
-                for full details on staged consent.
+                for full details on staged consent. Review{" "}
+                <Link href="/pricing" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
+                  charter pricing
+                </Link>
+                ,{" "}
+                <Link href="/cancellation" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
+                  cancellation terms
+                </Link>
+                , or{" "}
+                <Link href="/contact" className="font-medium text-[var(--jc-teal)] underline underline-offset-4">
+                  contact departments
+                </Link>
+                .
               </p>
               <p className="mt-3 mb-0 text-[14px] leading-relaxed text-[var(--jc-muted)]">
                 Submitting an inquiry never obligates a booking and does not hold or reserve any specific tail until runway, permit, and carrier availability are confirmed in writing. Flights worldwide are operated exclusively by licensed commercial air carriers identified clearly before confirmation.

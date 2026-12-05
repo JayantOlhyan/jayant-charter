@@ -1,0 +1,216 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+import {
+  getCharterCatalog,
+  getFaqsByScope,
+  getMediaAsset,
+} from "@/content/repository";
+import type { MediaAsset } from "@/content/schemas";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
+import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+
+const ogImage = getMediaAsset("hawker-hero-og");
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Charter Fleet Categories & DGCA Safety",
+  description:
+    "Compare twin-engine helicopters, light to large-cabin jets, and chartered airliners across 500+ Indian cities with DGCA MRO safety and insurance.",
+  canonicalPath: "/fleet",
+  ogImage,
+});
+
+export default function FleetPage() {
+  const catalog = getCharterCatalog();
+  const fleetFaqs = getFaqsByScope("fleet");
+
+  const mediaById: Record<string, MediaAsset> = {};
+  for (const item of catalog.fleetCategories) {
+    mediaById[item.mediaId] = getMediaAsset(item.mediaId);
+  }
+
+  const collectionLd = buildCollectionJsonLd({
+    name: "Charter Aircraft Categories & Safety Standards",
+    description:
+      "Twin-engine helicopters, light jets, midsize jets, super midsize jets, large jets, and chartered airliners arranged through DGCA-compliant NSOP carriers.",
+    path: "/fleet",
+    items: catalog.fleetCategories.map((cat) => ({
+      name: cat.name,
+      path: `/services/${cat.serviceSlug}`,
+    })),
+  });
+
+  return (
+    <div>
+      <JsonLd data={collectionLd} />
+
+      {/* Dark Hero */}
+      <section
+        data-nav-theme="dark"
+        data-surface="dark"
+        className="surface-dark py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <Breadcrumbs
+            surface="dark"
+            items={[{ label: "Home", href: "/" }, { label: "Fleet & safety" }]}
+          />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+            <div>
+              <p className="m-0 text-[13px] font-medium text-[var(--jc-gold)]">
+                Fleet categories &amp; safety
+              </p>
+              <h1 className="jc-display-hero mt-2 m-0 text-[var(--jc-ivory)]">
+                Six ways up, one standard.
+              </h1>
+              <p className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
+                Every journey balances speed, cabin comfort, and absolute operational discipline. Through NSOP-licensed carriers across 500+ Indian cities and international hubs, every flight meets strict Directorate General of Civil Aviation (DGCA) and international MRO benchmarks.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {catalog.safetyBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-4 py-1.5 text-[13px] font-medium text-[var(--jc-ivory)]"
+                  >
+                    <ShieldCheck aria-hidden="true" className="size-3.5 text-[var(--jc-gold)]" />
+                    <span>{badge}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <InquiryTriggerButton
+                label="Request a quote"
+                prefill={{ service: "decide", topic: "Fleet Category Inquiry" }}
+                variant="gold"
+              />
+              <Link href="/aircraft" className="jc-btn-outline-light">
+                3D aircraft showroom
+              </Link>
+            </div>
+          </div>
+
+          <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-[var(--jc-line-dark)] pt-8 lg:grid-cols-4">
+            {catalog.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="text-[13px] text-[var(--jc-ivory-muted)]">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1.5 m-0 font-serif text-[34px] leading-none text-[var(--jc-ivory)] tabular-nums sm:text-[42px]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Six Aircraft Categories */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory border-b border-[var(--jc-line-light)] py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <div className="mb-10 max-w-[60ch]">
+            <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+              What we fly
+            </p>
+            <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+              Six aircraft classes, one charter desk.
+            </h2>
+            <p className="mt-3 m-0 text-[16px] leading-relaxed text-[var(--jc-muted)]">
+              From short-hop twin-engine helicopters for rallies, temple circuits, and aerial flower showers to intercontinental large-cabin jets and 50 to 180-seat chartered airliners.
+            </p>
+          </div>
+
+          <FleetCategoryExplorer
+            categories={catalog.fleetCategories}
+            mediaById={mediaById}
+          />
+        </div>
+      </section>
+
+      {/* Safety Standards */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-b border-[var(--jc-line-light)] py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <div className="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
+            <div>
+              <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+                Safety standards
+              </p>
+              <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+                Nothing leaves the ground unchecked.
+              </h2>
+            </div>
+            <p className="m-0 max-w-[48ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)] lg:justify-self-end">
+              Every aircraft category is vetted for active Air Operator Certificate (AOC / NSOP) compliance, runway performance margins, and comprehensive passenger insurance before your quote is confirmed.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {catalog.safetyStandards.map((std) => (
+              <article
+                key={std.number}
+                className="jc-editorial-card border border-[var(--jc-line-light)] p-7 sm:p-8"
+              >
+                <span className="text-[13px] font-semibold text-[var(--jc-gold-muted)] tabular-nums">
+                  {std.number}
+                </span>
+                <h3 className="mt-2 font-serif text-[25px] text-[var(--jc-ink)]">
+                  {std.title}
+                </h3>
+                <p className="mt-3 m-0 text-[15px] leading-relaxed text-[var(--jc-muted)]">
+                  {std.detail}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--jc-line-light)] pt-8">
+            <div>
+              <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
+                Inspect illustrative exterior geometry in 3D
+              </h3>
+              <p className="mt-1.5 m-0 text-[15px] text-[var(--jc-muted)]">
+                Explore our interactive 3D showroom featuring the Hawker 4000 and Dassault Falcon 2000 Classic, or review transparent hourly pricing.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/aircraft" className="jc-btn-teal">
+                Open 3D showroom
+              </Link>
+              <Link href="/pricing" className="jc-btn-outline-dark">
+                See charter pricing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Fleet & Safety FAQs */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <FaqBlock
+            items={fleetFaqs}
+            heading="Fleet, helipads & safety questions."
+            intro="Clear answers on DGCA-approved landing sites, MRO inspections, and passenger coverage."
+          />
+        </div>
+      </section>
+    </div>
+  );
+}
