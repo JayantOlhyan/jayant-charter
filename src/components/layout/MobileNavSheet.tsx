@@ -15,6 +15,7 @@ interface MobileNavSheetProps {
   brandName: string;
   coreLinks: ReadonlyArray<{ href: string; label: string; detail: string }>;
   onOpenCallback: () => void;
+  onOpenSearch: () => void;
 }
 
 export function MobileNavSheet({
@@ -23,6 +24,7 @@ export function MobileNavSheet({
   brandName,
   coreLinks,
   onOpenCallback,
+  onOpenSearch,
 }: MobileNavSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -47,6 +49,18 @@ export function MobileNavSheet({
           aria-label="Mobile navigation"
           className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 sm:py-5"
         >
+          <button
+            type="button"
+            onClick={() => {
+              onOpenChange(false);
+              onOpenSearch();
+            }}
+            className="mb-2 flex min-h-11 items-center justify-between rounded-[6px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-3 text-[15px] font-medium text-[var(--jc-ivory)] cursor-pointer"
+          >
+            <span>Search &amp; Charter Advisor</span>
+            <span className="text-[12px] text-[var(--jc-gold)]">Sandboxed</span>
+          </button>
+
           <Link
             href="/services"
             className="flex min-h-12 items-center justify-between rounded-[6px] px-3 text-[16px] font-semibold text-[var(--jc-gold)] hover:bg-[var(--jc-teal)]"

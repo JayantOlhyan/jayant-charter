@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, Search } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
 import { useLocalClock } from "@/lib/use-local-clock";
@@ -13,6 +13,14 @@ import type { SiteSettings } from "@/content/schemas";
 
 const MobileNavSheet = dynamic(
   () => import("./MobileNavSheet").then((m) => m.MobileNavSheet),
+  { ssr: false }
+);
+
+const CharterSearchAdvisorModal = dynamic(
+  () =>
+    import("@/features/search/CharterSearchAdvisorModal").then(
+      (m) => m.CharterSearchAdvisorModal
+    ),
   { ssr: false }
 );
 
@@ -138,6 +146,9 @@ export function SiteHeader({
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hasOpenedMobileMenu, setHasOpenedMobileMenu] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
+  const [searchInitialMode, setSearchInitialMode] = useState<"search" | "advisor">("search");
   const [scrolled, setScrolled] = useState(false);
   const [lightTheme, setLightTheme] = useState(false);
   const [hasSeenLightTheme, setHasSeenLightTheme] = useState(false);
@@ -189,7 +200,36 @@ export function SiteHeader({
   useEffect(() => {
     setServicesOpen(false);
     setMobileOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        e.preventDefault();
+        setHasOpenedSearch(true);
+        setSearchInitialMode("search");
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onGlobalKeyDown);
+    return () => window.removeEventListener("keydown", onGlobalKeyDown);
+  }, []);
+
+  const openSearchModal = (mode: "search" | "advisor" = "search") => {
+    setHasOpenedSearch(true);
+    setSearchInitialMode(mode);
+    setSearchOpen(true);
+  };
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -469,12 +509,12 @@ export function SiteHeader({
           )}
         </Link>
 
-        {/* Right: Visitor local clock + Direct callback trigger + mobile menu */}
-        <div className="flex items-center justify-end gap-5 xl:gap-6">
+        {/* Right: Visitor local clock + Search & Advisor + Direct callback trigger + mobile menu */}
+        <div className="flex items-center justify-end gap-2.5 lg:gap-4 xl:gap-5">
           {localClock.ready && localClock.headerText && (
             <span
               className={cn(
-                "hidden text-[13px] tabular-nums whitespace-nowrap transition-colors duration-300 lg:inline-block",
+                "hidden text-[13px] tabular-nums whitespace-nowrap transition-colors duration-300 xl:inline-block",
                 lightTheme
                   ? "text-[var(--jc-muted)]"
                   : "text-[var(--jc-ivory-soft)]"
@@ -483,6 +523,32 @@ export function SiteHeader({
               {localClock.headerText}
             </span>
           )}
+
+          <button
+            type="button"
+            onClick={() => openSearchModal("search")}
+            aria-label="Search site or ask Charter Advisor"
+            aria-expanded={searchOpen}
+            className={cn(
+              "inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer lg:size-auto lg:min-h-10 lg:gap-2 lg:px-3.5 lg:text-[13.5px] lg:font-medium lg:whitespace-nowrap",
+              lightTheme
+                ? "border-[var(--jc-line-strong)] bg-[var(--jc-paper)]/85 text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/65 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
+            )}
+          >
+            <Search aria-hidden="true" className="size-4 shrink-0" />
+            <span className="hidden lg:inline">Search</span>
+            <kbd
+              className={cn(
+                "hidden rounded px-1.5 py-0.5 font-sans text-[11px] xl:inline-block",
+                lightTheme
+                  ? "bg-[var(--jc-stone)] text-[var(--jc-muted)]"
+                  : "bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory-soft)]"
+              )}
+            >
+              ⌘K
+            </kbd>
+          </button>
 
           <button
             type="button"
@@ -522,6 +588,15 @@ export function SiteHeader({
               brandName={settings.brandName}
               coreLinks={CORE_SERVICE_LINKS.slice(0, 3)}
               onOpenCallback={() => openDrawer()}
+              onOpenSearch={() => openSearchModal("search")}
+            />
+          )}
+
+          {hasOpenedSearch && (
+            <CharterSearchAdvisorModal
+              open={searchOpen}
+              onOpenChange={setSearchOpen}
+              initialMode={searchInitialMode}
             />
           )}
         </div>
