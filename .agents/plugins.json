@@ -1,0 +1,14 @@
+{
+  "exclude": [
+    "android-cli-plugin",
+    "chemistry",
+    "firebase",
+    "genomics",
+    "google-antigravity-sdk",
+    "google-developer-knowledge",
+    "google_maps_platform",
+    "science-overview",
+    "scientific-literature",
+    "structural-biology"
+  ]
+}
