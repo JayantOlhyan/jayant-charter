@@ -72,6 +72,9 @@ async function captureCurrentSnapshot() {
   const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) =>
     m[1].trim()
   );
+  if (locs.length === 0) {
+    throw new Error("sitemap.xml returned 0 <loc> URLs; cannot capture SEO baseline or compare.");
+  }
 
   const routes = {};
   for (const loc of locs) {
@@ -169,7 +172,7 @@ async function captureCurrentSnapshot() {
   }
 
   return {
-    capturedAt: "2026-11-29",
+    capturedAt: new Date().toISOString().slice(0, 10),
     totalRoutes: Object.keys(routes).length,
     routes,
   };

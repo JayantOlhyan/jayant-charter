@@ -2,11 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import type { GlobalDestination } from "@/content/schemas";
-import { Input } from "@/components/ui/input";
+import { DirectoryFilterBar } from "@/components/blocks/DirectoryFilterBar";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
-import { cn } from "@/lib/utils";
 
 interface DestinationsDirectoryClientProps {
   destinations: GlobalDestination[];
@@ -21,6 +19,8 @@ const REGIONS = [
   "Asia-Pacific",
   "Oceania",
 ] as const;
+
+const REGION_OPTIONS = REGIONS.map((region) => ({ id: region, label: region }));
 
 export function DestinationsDirectoryClient({
   destinations,
@@ -52,48 +52,16 @@ export function DestinationsDirectoryClient({
 
   return (
     <div>
-      <div className="flex flex-col gap-5 border-b border-[var(--jc-line-light)] pb-8 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="group"
-          aria-label="Filter global hubs by region"
-          className="flex flex-wrap gap-2"
-        >
-          {REGIONS.map((region) => {
-            const active = activeRegion === region;
-            return (
-              <button
-                key={region}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setActiveRegion(region)}
-                className={cn(
-                  "min-h-11 rounded-full border px-4 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                  active
-                    ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                    : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                )}
-              >
-                {region}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:max-w-[340px]">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--jc-muted)]"
-          />
-          <Input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search city, country, or ICAO code"
-            placeholder="Search city or ICAO (e.g. KTEB, EGLF, OMDW)"
-            className="jc-field pl-10"
-          />
-        </div>
-      </div>
+      <DirectoryFilterBar
+        options={REGION_OPTIONS}
+        activeId={activeRegion}
+        onSelect={setActiveRegion}
+        groupLabel="Filter global hubs by region"
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search city, country, or ICAO code"
+        searchPlaceholder="Search city or ICAO (e.g. KTEB, EGLF, OMDW)"
+      />
 
       {filtered.length === 0 ? (
         <div className="py-16 text-center">

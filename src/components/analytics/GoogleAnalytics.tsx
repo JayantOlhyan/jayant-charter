@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import type { SafeAnalyticsEvent } from "@/lib/analytics";
@@ -23,18 +23,30 @@ interface GoogleAnalyticsProps {
  */
 export function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
   const pathname = usePathname();
+  const initialTrackedRef = useRef(false);
   const validId =
     measurementId && /^G-[A-Z0-9]+$/i.test(measurementId.trim())
       ? measurementId.trim()
       : null;
 
-  // Track SPA route navigation page_view events
+  // Track initial + SPA route navigation page_view events cleanly without double-counting
   useEffect(() => {
-    if (!validId || typeof window === "undefined" || !window.gtag) return;
-    window.gtag("event", "page_view", {
-      page_path: pathname,
-      page_location: window.location.href,
-    });
+    if (!validId || typeof window === "undefined") return;
+    const sendView = () => {
+      window.gtag?.("event", "page_view", {
+        page_path: pathname,
+        page_location: window.location.href,
+      });
+    };
+    if (window.gtag) {
+      sendView();
+      return;
+    }
+    if (!initialTrackedRef.current) {
+      initialTrackedRef.current = true;
+      const timer = window.setTimeout(sendView, 400);
+      return () => window.clearTimeout(timer);
+    }
   }, [pathname, validId]);
 
   // Forward PII-free SafeAnalyticsEvent dispatches to GA4
@@ -91,8 +103,20 @@ export function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps) {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+          });
+          try {
+            if (window.localStorage.getItem('jc_analytics_consent') === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+            }
+          } catch {}
           gtag('js', new Date());
-          gtag('config', '${validId}', { anonymize_ip: true, send_page_view: true });
+          gtag('config', '${validId}', { anonymize_ip: true, send_page_view: false });
         `}
       </Script>
     </>

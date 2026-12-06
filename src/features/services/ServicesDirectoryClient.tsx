@@ -2,11 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import type { ServiceRecord } from "@/content/schemas";
-import { Input } from "@/components/ui/input";
+import { DirectoryFilterBar } from "@/components/blocks/DirectoryFilterBar";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
-import { cn } from "@/lib/utils";
 
 interface ServicesDirectoryClientProps {
   services: ServiceRecord[];
@@ -15,8 +13,8 @@ interface ServicesDirectoryClientProps {
 const CATEGORIES = [
   { id: "all", label: "All 18 services" },
   { id: "passenger", label: "Passenger & Executive" },
-  { id: "mission-critical", label: "Urgent & Mission-Critical" },
-  { id: "events-lifestyle", label: "Events, Lifestyle & Bespoke" },
+  { id: "mission-critical", label: "Urgent & Specialist" },
+  { id: "events-lifestyle", label: "Events, Lifestyle & Custom" },
 ] as const;
 
 export function ServicesDirectoryClient({
@@ -53,48 +51,16 @@ export function ServicesDirectoryClient({
   return (
     <div>
       {/* Filter Controls */}
-      <div className="flex flex-col gap-5 border-b border-[var(--jc-line-light)] pb-8 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="group"
-          aria-label="Filter charter services by category"
-          className="flex flex-wrap gap-2"
-        >
-          {CATEGORIES.map((cat) => {
-            const active = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setActiveCategory(cat.id)}
-                className={cn(
-                  "min-h-11 rounded-full border px-4 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                  active
-                    ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                    : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                )}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:max-w-[340px]">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--jc-muted)]"
-          />
-          <Input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search charter services"
-            placeholder="Filter by mission (cargo, medevac, pet...)"
-            className="jc-field pl-10"
-          />
-        </div>
-      </div>
+      <DirectoryFilterBar
+        options={CATEGORIES}
+        activeId={activeCategory}
+        onSelect={setActiveCategory}
+        groupLabel="Filter charter services by category"
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search charter services"
+        searchPlaceholder="Filter by mission (cargo, medevac, pet...)"
+      />
 
       {/* Results Grid */}
       {filtered.length === 0 ? (

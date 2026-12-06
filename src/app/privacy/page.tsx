@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMediaAsset, getSiteSettings } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -16,9 +17,19 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PrivacyPage() {
   const settings = getSiteSettings();
+  const pageLd = buildWebPageJsonLd({
+    type: "WebPage",
+    name: "Privacy Notice & Data Handling Policy",
+    description:
+      "Read how Jayant Charter collects, stores, and protects contact and itinerary details submitted through charter callback requests with staged onward consent.",
+    path: "/privacy",
+    dateModified: "2026-12-06",
+    imagePath: ogImage.path,
+  });
 
   return (
     <div data-nav-theme="light" data-surface="light" className="surface-ivory py-16 md:py-24">
+      <JsonLd data={pageLd} />
       <div className="jc-container max-w-[820px]">
         <Breadcrumbs
           surface="light"

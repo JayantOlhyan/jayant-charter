@@ -26,6 +26,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
         <title>Service Temporarily Unavailable | Jayant Charter</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>{`:root{--err-ivory:#fff8ed;--err-stone:#f3ece0;--err-paper:#fffcf7;--err-ink:#181413;--err-muted:#635b57;--err-teal:#312726;--err-line-light:rgba(49,39,38,.16);--err-line-mid:rgba(49,39,38,.18);--err-line-strong:rgba(49,39,38,.34)}`}</style>
       </head>
       <body
         style={{
@@ -34,8 +35,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#fff8ed",
-          color: "#181413",
+          backgroundColor: "var(--err-ivory)",
+          color: "var(--err-ink)",
           fontFamily:
             'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           padding: "24px",
@@ -47,8 +48,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             width: "100%",
             maxWidth: "620px",
             borderRadius: "16px",
-            border: "1px solid rgba(49, 39, 38, 0.16)",
-            backgroundColor: "#f3ece0",
+            border: "1px solid var(--err-line-light)",
+            backgroundColor: "var(--err-stone)",
             padding: "36px 28px",
             boxSizing: "border-box",
           }}
@@ -58,10 +59,10 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               margin: 0,
               fontSize: "13px",
               fontWeight: 600,
-              color: "#635b57",
+              color: "var(--err-muted)",
             }}
           >
-            Jayant Charter — Status 500
+            Jayant Charter: Status 500
           </p>
           <h1
             style={{
@@ -69,7 +70,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               fontSize: "clamp(1.6rem, 4vw, 2.4rem)",
               lineHeight: 1.12,
               fontWeight: 600,
-              color: "#181413",
+              color: "var(--err-ink)",
             }}
           >
             Service temporarily unavailable.
@@ -79,7 +80,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               margin: "16px 0 0",
               fontSize: "15px",
               lineHeight: 1.6,
-              color: "#635b57",
+              color: "var(--err-muted)",
             }}
           >
             An unexpected interruption prevented this page from rendering. Try
@@ -93,11 +94,11 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 display: "inline-block",
                 padding: "6px 10px",
                 borderRadius: "4px",
-                border: "1px solid rgba(49, 39, 38, 0.18)",
-                backgroundColor: "#fffcf7",
+                border: "1px solid var(--err-line-mid)",
+                backgroundColor: "var(--err-paper)",
                 fontSize: "13px",
                 fontVariantNumeric: "tabular-nums",
-                color: "#635b57",
+                color: "var(--err-muted)",
               }}
             >
               Reference: {error.digest}
@@ -119,9 +120,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 minHeight: "48px",
                 padding: "0 24px",
                 borderRadius: "999px",
-                border: "1px solid #312726",
-                backgroundColor: "#312726",
-                color: "#fff8ed",
+                border: "1px solid var(--err-teal)",
+                backgroundColor: "var(--err-teal)",
+                color: "var(--err-ivory)",
                 fontSize: "15px",
                 fontWeight: 600,
                 cursor: "pointer",
@@ -139,9 +140,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 minHeight: "48px",
                 padding: "0 24px",
                 borderRadius: "999px",
-                border: "1px solid rgba(49, 39, 38, 0.34)",
-                backgroundColor: "#fffcf7",
-                color: "#181413",
+                border: "1px solid var(--err-line-strong)",
+                backgroundColor: "var(--err-paper)",
+                color: "var(--err-ink)",
                 fontSize: "15px",
                 fontWeight: 500,
                 textDecoration: "none",
@@ -157,9 +158,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 minHeight: "48px",
                 padding: "0 24px",
                 borderRadius: "999px",
-                border: "1px solid rgba(49, 39, 38, 0.34)",
-                backgroundColor: "#fffcf7",
-                color: "#181413",
+                border: "1px solid var(--err-line-strong)",
+                backgroundColor: "var(--err-paper)",
+                color: "var(--err-ink)",
                 fontSize: "15px",
                 fontWeight: 500,
                 textDecoration: "none",

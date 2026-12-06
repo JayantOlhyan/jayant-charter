@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getSiteSettings } from "@/content/repository";
 import { getInquiryDb } from "@/server/db/client";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const settings = getSiteSettings();
   try {
@@ -13,7 +15,7 @@ export async function GET() {
         intakeEnabled: settings.featureFlags.enableIntake,
         live3DEnabled: settings.featureFlags.enableLive3D,
       },
-      { status: 200 }
+      { status: 200, headers: { "Cache-Control": "no-store" } }
     );
   } catch {
     return NextResponse.json(
@@ -21,7 +23,7 @@ export async function GET() {
         status: "degraded",
         intakeEnabled: false,
       },
-      { status: 503 }
+      { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

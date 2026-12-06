@@ -47,71 +47,81 @@ export function JeskoCloudPhilosophy({
   const pillarsWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (prefersReduced || !isDesktop) return;
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
 
     let cancelled = false;
     let ctx: { revert: () => void } | null = null;
 
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
-      .then(([gsapMod, stMod]) => {
-        if (cancelled) return;
-        const gsap = gsapMod.default;
-        gsap.registerPlugin(stMod.ScrollTrigger);
+    const init = () => {
+      ctx?.revert();
+      ctx = null;
+      if (motionMq.matches || !desktopMq.matches) return;
 
-        ctx = gsap.context(() => {
-          // Exact Jesko initHighlightText: word/char opacity scrub 0.18 -> 1 as you read
-          if (highlightRef.current) {
-            const words = highlightRef.current.querySelectorAll("[data-hw]");
-            gsap.fromTo(
-              words,
-              { opacity: 0.18 },
-              {
-                opacity: 1,
-                stagger: 0.04,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: highlightRef.current,
-                  start: "top 80%",
-                  end: "bottom 55%",
-                  scrub: true,
-                },
-              }
-            );
-          }
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+        .then(([gsapMod, stMod]) => {
+          if (cancelled || motionMq.matches || !desktopMq.matches) return;
+          const gsap = gsapMod.default;
+          gsap.registerPlugin(stMod.ScrollTrigger);
 
-          // Subtle blur-to-sharp reveal for the 4 floating pillars (Jesko initScrollElementsReveal parity)
-          if (pillarsWrapRef.current) {
-            const items = pillarsWrapRef.current.querySelectorAll("[data-pillar]");
-            gsap.fromTo(
-              items,
-              { opacity: 0.2, filter: "blur(14px)", y: 24 },
-              {
-                opacity: 1,
-                filter: "blur(0px)",
-                y: 0,
-                stagger: 0.12,
-                duration: 0.9,
-                ease: "power3.out",
-                clearProps: "filter",
-                scrollTrigger: {
-                  trigger: pillarsWrapRef.current,
-                  start: "top 82%",
-                  end: "top 35%",
-                  scrub: 0.5,
-                },
-              }
-            );
-          }
-        }, sectionRef);
-      })
-      .catch(() => {});
+          ctx = gsap.context(() => {
+            if (highlightRef.current) {
+              const words = highlightRef.current.querySelectorAll("[data-hw]");
+              gsap.fromTo(
+                words,
+                { opacity: 0.18 },
+                {
+                  opacity: 1,
+                  stagger: 0.04,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: highlightRef.current,
+                    start: "top 80%",
+                    end: "bottom 55%",
+                    scrub: true,
+                  },
+                }
+              );
+            }
+
+            if (pillarsWrapRef.current) {
+              const items = pillarsWrapRef.current.querySelectorAll("[data-pillar]");
+              gsap.fromTo(
+                items,
+                { opacity: 0.2, filter: "blur(14px)", y: 24 },
+                {
+                  opacity: 1,
+                  filter: "blur(0px)",
+                  y: 0,
+                  stagger: 0.12,
+                  duration: 0.9,
+                  ease: "power3.out",
+                  clearProps: "filter",
+                  scrollTrigger: {
+                    trigger: pillarsWrapRef.current,
+                    start: "top 82%",
+                    end: "top 35%",
+                    scrub: 0.5,
+                  },
+                }
+              );
+            }
+          }, sectionRef);
+          stMod.ScrollTrigger.refresh();
+        })
+        .catch(() => {});
+    };
+
+    init();
+    motionMq.addEventListener("change", init);
+    desktopMq.addEventListener("change", init);
+    window.addEventListener("resize", init, { passive: true });
 
     return () => {
       cancelled = true;
+      motionMq.removeEventListener("change", init);
+      desktopMq.removeEventListener("change", init);
+      window.removeEventListener("resize", init);
       ctx?.revert();
     };
   }, []);
@@ -122,10 +132,20 @@ export function JeskoCloudPhilosophy({
     <section
       id="about"
       ref={sectionRef}
-      data-nav-theme="dark"
       data-surface="dark"
       className="jc-sky-about relative overflow-hidden pb-28 pt-20 text-[var(--jc-ivory)] sm:pb-36 sm:pt-28 md:pb-48 md:pt-40"
     >
+      {/* Header & altimeter theme sentinels: upper blue sky = dark header text inverted to ivory; bottom cream fade = dark ink header */}
+      <div
+        aria-hidden="true"
+        data-nav-theme="dark"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[78%]"
+      />
+      <div
+        aria-hidden="true"
+        data-nav-theme="light"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%]"
+      />
       {/* Ambient soft drifting sky texture layered gently across the azure sky */}
       <div
         aria-hidden="true"

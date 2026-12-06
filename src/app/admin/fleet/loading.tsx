@@ -25,7 +25,7 @@ export default function Loading() {
           aria-hidden="true"
           className="mt-6 h-[2px] w-32 overflow-hidden rounded-full bg-[var(--jc-line-light)]"
         >
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-[var(--jc-teal)] motion-reduce:w-full motion-reduce:animate-none" />
+          <div className="h-full w-1/2 rounded-full bg-[var(--jc-teal)]" />
         </div>
         <p className="mt-4 m-0 text-[13.5px] font-medium text-[var(--jc-muted)]">
           Loading Fleet CMS…

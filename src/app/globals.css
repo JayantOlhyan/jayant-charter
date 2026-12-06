@@ -110,7 +110,7 @@
 
   [data-surface="dark"] :focus-visible,
   .surface-dark :focus-visible {
-    outline-color: var(--jc-ivory);
+    outline-color: var(--jc-gold);
   }
 
   .tabular-nums {
@@ -228,14 +228,6 @@
   background: var(--jc-light-stone-grad);
 }
 
-.jc-window-vignette {
-  background: var(--jc-window-vignette);
-}
-
-.jc-mobile-hero-scrim {
-  background: var(--jc-mobile-hero-scrim);
-}
-
 /* Universal multi-aspect-ratio coordinate wrapper for the 1376:768 photographic cabin window + blind.
    Surrounded by lightweight 3x3 flex matte bars (#17120d) in JeskoOpeningHero so every viewport ratio
    frames 100% of the sculpted oval bezel without oversized GPU box-shadow layer allocation. */
@@ -281,11 +273,7 @@
   }
 }
 
-/* Fluid cabin-window brand crest scaled against BOTH width and height so it never touches the oval rim */
-.jc-window-brand-fluid {
-  font-size: clamp(9.5px, min(3.15vw, 2.35svh), 23px);
-}
-
+/* Fluid cabin-window monogram sizing */
 .jc-window-monogram {
   filter: var(--jc-window-monogram-shadow);
 }
@@ -404,15 +392,6 @@
   box-shadow: var(--jc-cabin-edge-blend);
 }
 
-.jc-hscroll-strip {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.jc-hscroll-strip::-webkit-scrollbar {
-  display: none;
-}
-
 .jc-glass-sheen {
   background: var(--jc-glass-sheen);
 }
@@ -427,26 +406,14 @@
 }
 
 .font-serif {
-  font-variation-settings: "wdth" 115;
   letter-spacing: -0.025em;
 }
 
-/* Sculpted high-craft serif brand crest (Cinzel) for Jayant Charter identity */
+/* Serif brand crest fallback for Jayant Charter identity */
 .jc-brand-mark {
-  font-family: var(--font-cinzel), Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 600;
   letter-spacing: 0.03em;
-}
-
-/* High-contrast outlined cabin-window crest over bright sunlit clouds */
-.jc-window-brand {
-  font-family: var(--font-cinzel), Georgia, serif;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--jc-ink);
-  -webkit-text-stroke: 3.5px var(--jc-ivory);
-  paint-order: stroke fill;
-  text-shadow: var(--jc-window-brand-shadow);
 }
 
 .jc-hero-outline {
@@ -517,10 +484,6 @@
   background: var(--jc-stage-dusk);
 }
 
-.jc-hero-cinema-scrim {
-  background: var(--jc-hero-cinema-scrim);
-}
-
 .jc-pill-shadow {
   box-shadow: var(--jc-pill-shadow);
 }
@@ -552,7 +515,8 @@
 }
 
 .jc-field:focus-visible {
-  outline: none;
+  outline: 3px solid var(--jc-teal);
+  outline-offset: 2px;
   border-color: var(--jc-teal);
   box-shadow: var(--jc-field-focus-ring);
 }
@@ -743,17 +707,10 @@ model-viewer {
    Every-Aspect-Ratio & Foldable Adaptation (280px cover -> 2560px ultrawide)
    ========================================================================== */
 
-@media (pointer: coarse) {
-  .jc-touch-target {
-    min-block-size: 44px;
-    min-inline-size: 44px;
-  }
-}
-
 .jc-safe-bottom-bar {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-  padding-left: max(1rem, env(safe-area-inset-left, 0px));
-  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
 }
 
 .jc-tablist-scroll {
@@ -827,7 +784,7 @@ model-viewer {
   z-index: 1;
   background-color: var(--jc-ivory);
   border-bottom: 1px solid var(--jc-line-light);
-  padding: 0.9rem 1.25rem;
+  padding: var(--space-4) var(--space-5);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--jc-ink);
@@ -835,7 +792,7 @@ model-viewer {
 
 .jc-responsive-table tbody th,
 .jc-responsive-table tbody td {
-  padding: 0.95rem 1.25rem;
+  padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--jc-line-light);
   vertical-align: top;
   overflow-wrap: break-word;
@@ -867,7 +824,7 @@ model-viewer {
   }
 
   .jc-responsive-table tbody tr {
-    padding: 0.9rem 1rem;
+    padding: var(--space-4);
     border-bottom: 1px solid var(--jc-line-light);
   }
 
@@ -876,7 +833,7 @@ model-viewer {
   }
 
   .jc-responsive-table tbody th {
-    padding: 0 0 0.5rem 0;
+    padding: 0 0 var(--space-2) 0;
     border-bottom: 1px solid var(--jc-line-light);
     font-size: 0.9375rem;
   }
@@ -912,7 +869,7 @@ model-viewer {
 
   section {
     break-inside: avoid-page;
-    padding-block: 16px !important;
+    padding-block: var(--space-4) !important;
   }
 
   .surface-dark,

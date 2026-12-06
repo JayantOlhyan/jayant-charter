@@ -107,7 +107,7 @@ async function main() {
     maxFleetOverlapPct: 0,
   };
 
-  // 1. Check security & noindex headers on /, /__forms.html, /api/visitor-time
+  // 1. Check security & noindex headers on /, /__forms.html, /api/health
   const homeRes = await fetch(`${BASE_URL}/`, { redirect: "manual" });
   const requiredHeaders = [
     "strict-transport-security",
@@ -132,6 +132,19 @@ async function main() {
     failures.push(`/__forms.html missing X-Robots-Tag: noindex header`);
   }
 
+  const healthRes = await fetch(`${BASE_URL}/api/health`, { redirect: "manual" });
+  if (healthRes.status !== 200) {
+    failures.push(`/api/health returned ${healthRes.status} (expected 200)`);
+  }
+  const healthCacheHdr = (healthRes.headers.get("cache-control") || "").toLowerCase();
+  if (!healthCacheHdr.includes("no-store")) {
+    failures.push(`/api/health missing Cache-Control: no-store header (got "${healthCacheHdr}")`);
+  }
+  const healthRobotsHdr = (healthRes.headers.get("x-robots-tag") || "").toLowerCase();
+  if (!healthRobotsHdr.includes("noindex")) {
+    failures.push(`/api/health missing X-Robots-Tag: noindex header`);
+  }
+
   // 2. Check robots.txt
   const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
   const robotsText = await robotsRes.text();
@@ -146,8 +159,8 @@ async function main() {
   if (!robotsText.includes("Disallow: /\n") && !robotsText.includes("Content-Signal:")) {
     failures.push(`robots.txt in indexable mode is missing Content-Signal directives`);
   }
-  if (!robotsText.includes("Disallow: /admin/")) {
-    failures.push(`robots.txt is missing "Disallow: /admin/" rule`);
+  if (!robotsText.includes("Disallow: /admin") || !robotsText.includes("Disallow: /admin/")) {
+    failures.push(`robots.txt is missing "Disallow: /admin" / "Disallow: /admin/" rules`);
   }
 
   // 2B. Verify /admin/fleet sends noindex header
@@ -202,6 +215,9 @@ async function main() {
     }
   });
   report.totalPages = paths.length;
+  if (paths.length === 0) {
+    failures.push(`sitemap.xml returned 0 <loc> entries`);
+  }
 
   // 6. Check llms.txt & llms-full.txt coverage (accepts relative or origin-qualified links)
   const llmsRes = await fetch(`${BASE_URL}/llms.txt`);

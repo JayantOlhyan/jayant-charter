@@ -60,13 +60,10 @@ export function getAdminConfigStatus(): AdminConfigStatus {
 export function verifyAdminPassword(candidate: string): boolean {
   const cfg = getEffectiveAdminSecret();
   if (!cfg.password || !candidate) return false;
-  const a = Buffer.from(candidate, "utf8");
-  const b = Buffer.from(cfg.password, "utf8");
-  if (a.length !== b.length) {
-    // Compare against dummy buffer of same length to keep constant time shape
-    crypto.timingSafeEqual(a, a);
-    return false;
-  }
+  // Fixed-length 32-byte HMAC digests eliminate password-length timing leakage
+  const key = "jc-admin-password-compare";
+  const a = crypto.createHmac("sha256", key).update(candidate, "utf8").digest();
+  const b = crypto.createHmac("sha256", key).update(cfg.password, "utf8").digest();
   return crypto.timingSafeEqual(a, b);
 }
 
@@ -141,12 +138,72 @@ export async function getAdminSession(): Promise<{
   };
 }
 
-export function buildSessionCookieOptions(maxAgeSeconds = SESSION_TTL_SECONDS) {
+export function verifyAdminOrigin(req: Request): boolean {
+  const fetchSite = req.headers.get("sec-fetch-site")?.trim().toLowerCase();
+  if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
+    return false;
+  }
+
+  const origin = req.headers.get("origin")?.trim();
+  if (!origin) {
+    // Non-browser API/test clients without Origin header rely on SameSite cookies;
+    // reject if a foreign Referer is explicitly present.
+    const referer = req.headers.get("referer")?.trim();
+    if (!referer) return true;
+    try {
+      const refUrl = new URL(referer);
+      const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+      return Boolean(host && refUrl.host === host);
+    } catch {
+      return false;
+    }
+  }
+
+  try {
+    const originHost = new URL(origin).host;
+    const host =
+      req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+      req.headers.get("host")?.trim();
+    if (host && originHost === host) return true;
+
+    const configuredSiteUrl =
+      process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "";
+    if (configuredSiteUrl) {
+      return new URL(configuredSiteUrl).host === originHost;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export function buildSessionCookieOptions(
+  maxAgeSeconds = SESSION_TTL_SECONDS,
+  req?: Request
+) {
+  let isHttps = process.env.NODE_ENV === "production";
+  if (req) {
+    const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+    const host = (
+      req.headers.get("x-forwarded-host") ||
+      req.headers.get("host") ||
+      ""
+    ).toLowerCase();
+    const isLocalHost =
+      host.startsWith("localhost") ||
+      host.startsWith("127.0.0.1") ||
+      host.startsWith("[::1]");
+    if (proto) {
+      isHttps = proto === "https";
+    } else if (isLocalHost) {
+      isHttps = false;
+    }
+  }
   return {
     name: ADMIN_COOKIE_NAME,
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
     maxAge: maxAgeSeconds,
   };

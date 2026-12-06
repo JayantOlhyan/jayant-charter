@@ -61,15 +61,30 @@ export function JeskoGlobalGlobe() {
       pov: { lat?: number; lng?: number; altitude?: number },
       transitionMs?: number
     ) => unknown;
+    pauseAnimation?: () => void;
+    resumeAnimation?: () => void;
+    controls?: () => { autoRotate?: boolean };
   } | null>(null);
+  const wheelTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [prefersReduced, setPrefersReduced] = useState(false);
 
   const [activeCityIdx, setActiveCityIdx] = useState(0);
   const activeCityRef = useRef(CORRIDOR_CITIES[0]);
   const [manualPaused, setManualPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
+  const [globeMounted, setGlobeMounted] = useState(false);
   const [globeInView, setGlobeInView] = useState(false);
+  const globeInViewRef = useRef(false);
   const [globeReady, setGlobeReady] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPrefersReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const isWheelPaused = manualPaused || hoverPaused || focusPaused;
   const activeCity = CORRIDOR_CITIES[activeCityIdx];
@@ -140,14 +155,17 @@ export function JeskoGlobalGlobe() {
     return () => window.clearInterval(timer);
   }, [isWheelPaused]);
 
-  // Lazy-mount WebGL Globe ONLY when approaching the closing chapter so single-active-WebGL policy holds
+  // Lazy-mount WebGL Globe near viewport & pause animation whenever scrolled away
   useEffect(() => {
     const el = globeMaskRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setGlobeInView(true);
+        const visible = Boolean(entries[0]?.isIntersecting);
+        globeInViewRef.current = visible;
+        setGlobeInView(visible);
+        if (visible) {
+          setGlobeMounted(true);
         }
       },
       { rootMargin: "420px 0px", threshold: 0.01 }
@@ -156,13 +174,24 @@ export function JeskoGlobalGlobe() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const globe = globeInstanceRef.current;
+    if (!globe) return;
+    const controls = globe.controls?.();
+    if (controls) {
+      controls.autoRotate = !prefersReduced && globeInView;
+    }
+    if (globeInView && !prefersReduced) {
+      globe.resumeAnimation?.();
+    } else {
+      globe.pauseAnimation?.();
+    }
+  }, [globeInView, prefersReduced]);
+
   // Initialize live 3D Globe.gl with self-hosted Natural Earth polygons & curved flight arcs
   useEffect(() => {
-    if (!globeInView || !globeHostRef.current) return;
+    if (!globeMounted || !globeHostRef.current) return;
     const container = globeHostRef.current;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
     let disposed = false;
     let resizeHandler: (() => void) | null = null;
@@ -178,6 +207,16 @@ export function JeskoGlobalGlobe() {
         if (disposed || !container) return;
         const GlobeCtor = mod.default;
 
+        const styles = getComputedStyle(document.documentElement);
+        const cssVar = (name: string, fallback: string) =>
+          styles.getPropertyValue(name).trim() || fallback;
+
+        const landCapColor = cssVar("--jc-muted", "#635b57");
+        const sideColor = cssVar("--jc-teal-deep", "#141010");
+        const strokeColor = cssVar("--jc-teal", "#312726");
+        const goldColor = cssVar("--jc-gold", "#e8c184");
+        const ivoryMutedColor = cssVar("--jc-ivory-muted", "#a89c95");
+
         const topology = (atlasMod.default ?? atlasMod) as unknown as Topology<{
           countries: GeometryCollection;
         }>;
@@ -192,36 +231,34 @@ export function JeskoGlobalGlobe() {
           .showGlobe(true)
           .showAtmosphere(false)
           .polygonsData(geo.features)
-          .polygonCapColor(() => "#5b524e")
-          .polygonSideColor(() => "#1d1716")
-          .polygonStrokeColor(() => "#26201f")
+          .polygonCapColor(() => landCapColor)
+          .polygonSideColor(() => sideColor)
+          .polygonStrokeColor(() => strokeColor)
           .polygonAltitude(0.008)
           .arcsData(FLIGHT_ARCS)
-          .arcColor(() => ["#8d817b", "#e8c184"])
+          .arcColor(() => [ivoryMutedColor, goldColor])
           .arcStroke(0.55)
           .arcDashLength(0.58)
           .arcDashGap(0.24)
           .arcDashAnimateTime(prefersReduced ? 0 : 7500)
           .arcsTransitionDuration(0)
           .pointsData(CORRIDOR_CITIES)
-          .pointColor(() => "#e8c184")
+          .pointColor(() => goldColor)
           .pointAltitude(0.015)
           .pointRadius(0.55)
           .pointsTransitionDuration(0);
 
-        // Matte obsidian ocean globe material matching Jesko step_28
         const mat = globe.globeMaterial() as {
           color?: { set: (hex: string) => void };
           shininess?: number;
           needsUpdate?: boolean;
         };
         if (mat) {
-          mat.color?.set("#0b0909");
+          mat.color?.set(sideColor);
           mat.shininess = 0;
           mat.needsUpdate = true;
         }
 
-        // Center initial camera on any selected city (or default global view) & retain handle for city fly-to
         const initialCity = activeCityRef.current;
         globe.pointOfView(
           { lat: initialCity.lat, lng: initialCity.lng, altitude: 2.1 },
@@ -239,7 +276,7 @@ export function JeskoGlobalGlobe() {
         };
         controls.enableZoom = false;
         controls.enablePan = false;
-        controls.autoRotate = !prefersReduced;
+        controls.autoRotate = !prefersReduced && globeInViewRef.current;
         controls.autoRotateSpeed = 1.6;
         controls.minPolarAngle = Math.PI * 0.36;
         controls.maxPolarAngle = Math.PI * 0.64;
@@ -272,15 +309,13 @@ export function JeskoGlobalGlobe() {
       if (resizeHandler) window.removeEventListener("resize", resizeHandler);
       if (rendererCleanup) rendererCleanup();
     };
-  }, [globeInView]);
+  }, [globeMounted, prefersReduced]);
 
-  // Jesko initGlobeMaskFollow + rising "Global" background typography parallax
+  // Jesko initGlobeMaskFollow scoped to section + rising "Global" background typography parallax
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (prefersReduced || !isDesktop) return;
+    const sectionEl = sectionRef.current;
+    if (prefersReduced || !isDesktop || !sectionEl) return;
 
     let cancelled = false;
     let gsapRef: typeof import("gsap").default | null = null;
@@ -324,14 +359,14 @@ export function JeskoGlobalGlobe() {
         overwrite: "auto",
       });
     };
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    sectionEl.addEventListener("mousemove", onMouseMove, { passive: true });
 
     return () => {
       cancelled = true;
-      window.removeEventListener("mousemove", onMouseMove);
+      sectionEl.removeEventListener("mousemove", onMouseMove);
       ctx?.revert();
     };
-  }, []);
+  }, [prefersReduced]);
 
   // Build visible 7-city window centered on activeCityIdx so the wheel loops seamlessly
   const visibleWheel = [-3, -2, -1, 0, 1, 2, 3].map((offset) => {
@@ -406,19 +441,44 @@ export function JeskoGlobalGlobe() {
             className="jc-city-mask mx-auto flex flex-col items-center gap-1 py-4 lg:mx-0 lg:items-start lg:gap-1.5 lg:py-6"
             role="tablist"
             aria-label="Active charter focus corridors"
+            onKeyDown={(e) => {
+              let nextIdx: number | null = null;
+              if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                nextIdx = (activeCityIdx + 1) % CORRIDOR_CITIES.length;
+              } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                nextIdx =
+                  (activeCityIdx - 1 + CORRIDOR_CITIES.length) %
+                  CORRIDOR_CITIES.length;
+              } else if (e.key === "Home") {
+                nextIdx = 0;
+              } else if (e.key === "End") {
+                nextIdx = CORRIDOR_CITIES.length - 1;
+              }
+              if (nextIdx !== null) {
+                e.preventDefault();
+                handleSelectCity(nextIdx);
+                window.requestAnimationFrame(() => {
+                  wheelTabRefs.current[3]?.focus();
+                });
+              }
+            }}
           >
-            {visibleWheel.map((item) => {
+            {visibleWheel.map((item, wheelIdx) => {
               const isCenter = item.offset === 0;
               const abs = Math.abs(item.offset);
               return (
                 <button
-                  key={`${item.name}-${item.offset}`}
+                  key={item.name}
+                  ref={(el) => {
+                    wheelTabRefs.current[wheelIdx] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isCenter}
+                  tabIndex={isCenter ? 0 : -1}
                   onClick={() => handleSelectCity(item.idx)}
                   className={cn(
-                    "jc-wordmark w-fit text-center leading-[1.14] transition-[opacity,color] duration-300 cursor-pointer lg:text-left",
+                    "jc-wordmark min-h-11 w-fit text-center leading-[1.14] transition-[opacity,color] duration-300 cursor-pointer lg:text-left",
                     isCenter
                       ? "text-[32px] text-[var(--jc-ivory)] opacity-100 sm:text-[42px]"
                       : abs === 1

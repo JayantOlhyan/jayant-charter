@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit } from "@/server/rate-limit";
+import { checkRateLimit, getClientIp } from "@/server/rate-limit";
 import {
   AdvisorRequestSchema,
   runSandboxedAdvisor,
 } from "@/server/charter-advisor";
 
-function getClientIp(request: Request): string {
-  const fwd = request.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return request.headers.get("x-real-ip")?.trim() || "local";
-}
+const MAX_ADVISOR_BODY_BYTES = 8 * 1024;
 
 export async function POST(request: Request) {
   const ip = getClientIp(request);
@@ -28,7 +24,29 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await request.json().catch(() => null);
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (contentLength > MAX_ADVISOR_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "PAYLOAD_TOO_LARGE", message: "Request payload is too large." },
+      { status: 413, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  const rawText = await request.text().catch(() => "");
+  if (Buffer.byteLength(rawText, "utf8") > MAX_ADVISOR_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "PAYLOAD_TOO_LARGE", message: "Request payload is too large." },
+      { status: 413, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  let body: unknown = null;
+  try {
+    body = JSON.parse(rawText);
+  } catch {
+    body = null;
+  }
+
   const parsed = AdvisorRequestSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -42,9 +60,19 @@ export async function POST(request: Request) {
     );
   }
 
-  const response = await runSandboxedAdvisor(parsed.data);
-  return NextResponse.json(response, {
-    status: 200,
-    headers: { "Cache-Control": "no-store" },
-  });
+  try {
+    const response = await runSandboxedAdvisor(parsed.data);
+    return NextResponse.json(response, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch {
+    return NextResponse.json(
+      {
+        error: "ADVISOR_UNAVAILABLE",
+        message: "Charter guidance is temporarily unavailable. Please try again shortly.",
+      },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
 }

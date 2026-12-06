@@ -16,10 +16,14 @@ export function ensureModelViewerLoaded(): Promise<void> {
       'script[data-jc-model-viewer="true"]'
     );
     if (existing) {
-      existing.addEventListener("load", () => resolve(), { once: true });
-      existing.addEventListener("error", () => reject(new Error("RUNTIME_LOAD_FAILED")), {
-        once: true,
-      });
+      const onExistingLoad = () => resolve();
+      const onExistingError = () => {
+        existing.remove();
+        loadPromise = null;
+        reject(new Error("RUNTIME_LOAD_FAILED"));
+      };
+      existing.addEventListener("load", onExistingLoad, { once: true });
+      existing.addEventListener("error", onExistingError, { once: true });
       return;
     }
 
@@ -40,9 +44,14 @@ export function ensureModelViewerLoaded(): Promise<void> {
       customElements
         .whenDefined("model-viewer")
         .then(() => resolve())
-        .catch(() => reject(new Error("CUSTOM_ELEMENT_FAILED")));
+        .catch(() => {
+          script.remove();
+          loadPromise = null;
+          reject(new Error("CUSTOM_ELEMENT_FAILED"));
+        });
     };
     script.onerror = () => {
+      script.remove();
       loadPromise = null;
       reject(new Error("RUNTIME_LOAD_FAILED"));
     };
@@ -74,10 +83,11 @@ export function detectViewerCapability(): DeviceCapability {
   let supportsWebGL = false;
   try {
     const canvas = document.createElement("canvas");
-    supportsWebGL = Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext("webgl2") || canvas.getContext("webgl"))
-    );
+    const gl = window.WebGLRenderingContext
+      ? canvas.getContext("webgl2") || canvas.getContext("webgl")
+      : null;
+    supportsWebGL = Boolean(gl);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
     supportsWebGL = false;
   }

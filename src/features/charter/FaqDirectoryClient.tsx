@@ -1,16 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
 import type { FaqItem } from "@/content/schemas";
-import { Input } from "@/components/ui/input";
+import { DirectoryFilterBar } from "@/components/blocks/DirectoryFilterBar";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
 
 interface FaqDirectoryClientProps {
   faqs: FaqItem[];
@@ -56,53 +54,29 @@ export function FaqDirectoryClient({ faqs }: FaqDirectoryClientProps) {
     });
   }, [activeCategory, faqs, query]);
 
+  const filterOptions = useMemo(
+    () =>
+      FAQ_CATEGORIES.map((cat) => ({
+        id: cat.id,
+        label: cat.label,
+        count: counts[cat.id] ?? 0,
+      })),
+    [counts]
+  );
+
   return (
     <div>
-      <div className="flex flex-col gap-5 border-b border-[var(--jc-line-light)] pb-8 lg:flex-row lg:items-start lg:justify-between">
-        <div
-          role="group"
-          aria-label="Filter charter questions by topic"
-          className="flex flex-wrap gap-2"
-        >
-          {FAQ_CATEGORIES.map((cat) => {
-            const active = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setActiveCategory(cat.id)}
-                className={cn(
-                  "min-h-11 rounded-full border px-4 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                  active
-                    ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                    : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                )}
-              >
-                {cat.label}{" "}
-                <span className="ml-1 text-[12px] opacity-75 tabular-nums">
-                  ({counts[cat.id] ?? 0})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full shrink-0 lg:max-w-[340px]">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--jc-muted)]"
-          />
-          <Input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search charter FAQs"
-            placeholder="Search pricing, helipads, GST, FDTL..."
-            className="jc-field pl-10"
-          />
-        </div>
-      </div>
+      <DirectoryFilterBar
+        options={filterOptions}
+        activeId={activeCategory}
+        onSelect={setActiveCategory}
+        groupLabel="Filter charter questions by topic"
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search charter FAQs"
+        searchPlaceholder="Search pricing, helipads, GST, FDTL..."
+        align="start"
+      />
 
       {filtered.length === 0 ? (
         <div className="py-14 text-center">
@@ -110,7 +84,7 @@ export function FaqDirectoryClient({ faqs }: FaqDirectoryClientProps) {
             No questions matched &ldquo;{query}&rdquo;.
           </p>
           <p className="mt-2 text-[15px] text-[var(--jc-muted)]">
-            Clear your search filter or reach our 24/7 charter desk directly.
+            Clear your search filter or reach our charter desk directly.
           </p>
           <button
             type="button"

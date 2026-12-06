@@ -89,7 +89,7 @@ export default function OptionsPage() {
         position: idx + 1,
         name: opt.title,
         description: opt.detail,
-        url: `${siteUrl}/options`,
+        url: `${siteUrl}/options#option-${opt.number}`,
       })),
     },
   });
@@ -121,7 +121,7 @@ export default function OptionsPage() {
                 data-speakable="true"
                 className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]"
               >
-                From a single wedding transfer or multi-constituency campaign tour to a year-round flying program with guaranteed availability, structure the arrangement around how you actually fly. Every model is backed by DGCA-compliant operators and our 24/7 charter desk.
+                From a single wedding transfer or multi-constituency campaign tour to a year-round flying program with priority sourcing, structure the arrangement around how you actually fly. Every model is backed by DGCA-compliant and AOC-licensed operators.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -163,6 +163,7 @@ export default function OptionsPage() {
             {catalog.travelOptions.map((opt) => (
               <div
                 key={opt.number}
+                id={`option-${opt.number}`}
                 className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-[90px_minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center sm:gap-6 sm:py-7"
               >
                 <span className="text-[14px] font-semibold text-[var(--jc-gold-muted)] tabular-nums">
@@ -234,7 +235,7 @@ export default function OptionsPage() {
                 Who we fly
               </p>
               <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
-                Not just luxury: mission-critical.
+                Built for critical timelines.
               </h2>
             </div>
             <p className="m-0 max-w-[48ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)] lg:justify-self-end">

@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkRateLimit } from "@/server/rate-limit";
+import { checkRateLimit, getClientIp } from "@/server/rate-limit";
 import {
   searchCharterIndexHybrid,
   type SearchFilterGroup,
 } from "@/server/search-index";
+
+const MAX_SEARCH_BODY_BYTES = 8 * 1024;
 
 const FilterGroupEnum = z.enum([
   "all",
@@ -21,12 +23,6 @@ const SearchRequestSchema = z.object({
   category: FilterGroupEnum.optional().default("all"),
   limit: z.number().int().min(1).max(20).optional().default(8),
 });
-
-function getClientIp(request: Request): string {
-  const fwd = request.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim();
-  return request.headers.get("x-real-ip")?.trim() || "local";
-}
 
 export async function GET(request: Request) {
   const ip = getClientIp(request);
@@ -59,11 +55,18 @@ export async function GET(request: Request) {
     );
   }
 
-  const payload = await searchCharterIndexHybrid(parsed.data);
-  return NextResponse.json(payload, {
-    status: 200,
-    headers: { "Cache-Control": "no-store" },
-  });
+  try {
+    const payload = await searchCharterIndexHybrid(parsed.data);
+    return NextResponse.json(payload, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "SEARCH_UNAVAILABLE" },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -79,7 +82,29 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await request.json().catch(() => null);
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (contentLength > MAX_SEARCH_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "PAYLOAD_TOO_LARGE" },
+      { status: 413, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  const rawText = await request.text().catch(() => "");
+  if (Buffer.byteLength(rawText, "utf8") > MAX_SEARCH_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "PAYLOAD_TOO_LARGE" },
+      { status: 413, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
+  let body: unknown = null;
+  try {
+    body = JSON.parse(rawText);
+  } catch {
+    body = null;
+  }
+
   const parsed = SearchRequestSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -88,9 +113,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const payload = await searchCharterIndexHybrid(parsed.data);
-  return NextResponse.json(payload, {
-    status: 200,
-    headers: { "Cache-Control": "no-store" },
-  });
+  try {
+    const payload = await searchCharterIndexHybrid(parsed.data);
+    return NextResponse.json(payload, {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch {
+    return NextResponse.json(
+      { error: "SEARCH_UNAVAILABLE" },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
 }

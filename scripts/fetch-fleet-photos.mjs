@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -9,9 +10,10 @@ const execFileAsync = promisify(execFile);
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "public", "media", "v1", "fleet");
 const SCRATCH_DIR =
-  "/Users/jayantolhyan/.gemini/antigravity/brain/b3886acc-4f97-41d7-b415-132623c87f6f/scratch/fleet-raw";
+  process.env.FLEET_RAW_DIR || path.join(os.tmpdir(), "jayant-fleet-raw");
 const REPORT_PATH =
-  "/Users/jayantolhyan/.gemini/antigravity/brain/b3886acc-4f97-41d7-b415-132623c87f6f/scratch/fleet-photos-report.json";
+  process.env.FLEET_PHOTOS_REPORT ||
+  path.join(os.tmpdir(), "jayant-fleet-photos-report.json");
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.mkdirSync(SCRATCH_DIR, { recursive: true });

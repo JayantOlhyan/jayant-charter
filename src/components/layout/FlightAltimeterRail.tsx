@@ -24,15 +24,16 @@ export function FlightAltimeterRail() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isXlDesktop = window.matchMedia("(min-width: 1280px)").matches;
-    if (prefersReduced || !isXlDesktop) return;
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const xlMq = window.matchMedia("(min-width: 1280px)");
 
     let rafId = 0;
     const sync = () => {
       rafId = 0;
+      if (motionMq.matches || !xlMq.matches) {
+        setVisible(false);
+        return;
+      }
       const scrollY = window.scrollY;
       const maxScroll = Math.max(
         1,
@@ -69,17 +70,21 @@ export function FlightAltimeterRail() {
       setActiveLabel(current);
     };
 
-    const onScroll = () => {
+    const onScrollOrResize = () => {
       if (!rafId) rafId = window.requestAnimationFrame(sync);
     };
 
     sync();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    motionMq.addEventListener("change", onScrollOrResize);
+    xlMq.addEventListener("change", onScrollOrResize);
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      motionMq.removeEventListener("change", onScrollOrResize);
+      xlMq.removeEventListener("change", onScrollOrResize);
     };
   }, []);
 

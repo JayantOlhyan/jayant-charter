@@ -36,6 +36,7 @@ import { cn } from "@/lib/utils";
 
 interface FleetCmsClientProps {
   initialAuthenticated: boolean;
+  initialActor?: string | null;
   initialConfig: AdminConfigStatus;
   initialBackend: CmsStorageBackend;
   initialItems: FleetCmsItemSummary[];
@@ -54,14 +55,17 @@ function toOverridePayload(ac: FleetAircraftRecord): FleetAircraftCmsOverride {
 
 export function FleetCmsClient({
   initialAuthenticated,
+  initialActor,
   initialConfig,
   initialBackend,
   initialItems,
 }: FleetCmsClientProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
+  const [actor, setActor] = useState<string>(initialActor ?? "admin");
   const [config, setConfig] = useState(initialConfig);
   const [backend, setBackend] = useState<CmsStorageBackend>(initialBackend);
   const [items, setItems] = useState<FleetCmsItemSummary[]>(initialItems);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string>(
     initialItems[0]?.aircraft.slug ?? "dassault-falcon-2000lx"
   );
@@ -80,6 +84,11 @@ export function FleetCmsClient({
   const [draft, setDraft] = useState<FleetAircraftCmsOverride | null>(() =>
     currentSummary ? toOverridePayload(currentSummary.aircraft) : null
   );
+  const [confirmNotesText, setConfirmNotesText] = useState<string>(() =>
+    currentSummary
+      ? currentSummary.aircraft.operatorDisclosure.confirmBeforeQuoting.join("\n")
+      : ""
+  );
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -87,11 +96,38 @@ export function FleetCmsClient({
     text: string;
   } | null>(null);
 
+  const applyDraftFromAircraft = (ac: FleetAircraftRecord) => {
+    setDraft(toOverridePayload(ac));
+    setConfirmNotesText(ac.operatorDisclosure.confirmBeforeQuoting.join("\n"));
+  };
+
   const selectAircraft = (slug: string) => {
     setSelectedSlug(slug);
     setFeedback(null);
     const found = items.find((i) => i.aircraft.slug === slug);
-    if (found) setDraft(toOverridePayload(found.aircraft));
+    if (found) applyDraftFromAircraft(found.aircraft);
+  };
+
+  const loadFleet = async () => {
+    setLoadError(null);
+    try {
+      const listRes = await fetch("/api/admin/fleet", { cache: "no-store" });
+      if (!listRes.ok) {
+        setLoadError("Unable to load fleet records from the CMS API.");
+        return;
+      }
+      const listData = await listRes.json();
+      setBackend(listData.backend);
+      setItems(listData.items ?? []);
+      if (listData.items?.[0]) {
+        setSelectedSlug(listData.items[0].aircraft.slug);
+        applyDraftFromAircraft(listData.items[0].aircraft);
+      } else {
+        setLoadError("No fleet records were returned.");
+      }
+    } catch {
+      setLoadError("Network error while loading fleet records.");
+    }
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -110,20 +146,11 @@ export function FleetCmsClient({
         return;
       }
       setConfig(data.config || config);
+      if (data.actor) setActor(data.actor);
       setAuthenticated(true);
       setPassword("");
 
-      // Load all fleet items
-      const listRes = await fetch("/api/admin/fleet", { cache: "no-store" });
-      if (listRes.ok) {
-        const listData = await listRes.json();
-        setBackend(listData.backend);
-        setItems(listData.items);
-        if (listData.items?.[0]) {
-          setSelectedSlug(listData.items[0].aircraft.slug);
-          setDraft(toOverridePayload(listData.items[0].aircraft));
-        }
-      }
+      await loadFleet();
     } catch {
       setAuthError("Network error while signing in.");
     } finally {
@@ -132,21 +159,42 @@ export function FleetCmsClient({
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" });
-    setAuthenticated(false);
-    setItems([]);
-    setDraft(null);
+    try {
+      await fetch("/api/admin/auth", { method: "DELETE" });
+    } catch {
+      // Clear local CMS state even if sign-out request fails
+    } finally {
+      setAuthenticated(false);
+      setItems([]);
+      setDraft(null);
+      setConfirmNotesText("");
+      setLoadError(null);
+    }
   };
 
   const handleSave = async () => {
     if (!currentSummary || !draft) return;
     setSaving(true);
     setFeedback(null);
+    const parsedNotes = confirmNotesText
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const payload: FleetAircraftCmsOverride = {
+      ...draft,
+      operatorDisclosure: {
+        ...draft.operatorDisclosure,
+        confirmBeforeQuoting:
+          parsedNotes.length > 0
+            ? parsedNotes
+            : ["Confirm exact configuration with operating carrier."],
+      },
+    };
     try {
       const res = await fetch(`/api/admin/fleet/${currentSummary.aircraft.slug}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draft),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -160,12 +208,12 @@ export function FleetCmsClient({
                 aircraft: data.aircraft,
                 hasOverride: true,
                 updatedAt: data.savedAt,
-                updatedBy: "jayant-admin",
+                updatedBy: data.updatedBy ?? actor,
               }
             : item
         )
       );
-      setDraft(toOverridePayload(data.aircraft));
+      applyDraftFromAircraft(data.aircraft);
       setFeedback({
         kind: "success",
         text: `Saved and published ${currentSummary.aircraft.displayTitle}. Live page revalidated.`,
@@ -202,7 +250,7 @@ export function FleetCmsClient({
             : item
         )
       );
-      setDraft(toOverridePayload(data.aircraft));
+      applyDraftFromAircraft(data.aircraft);
       setFeedback({
         kind: "success",
         text: `Restored ${currentSummary.aircraft.displayTitle} to baseline catalogue defaults.`,
@@ -215,18 +263,25 @@ export function FleetCmsClient({
   };
 
   const handleExportJson = async () => {
-    const res = await fetch("/api/admin/fleet", { method: "POST" });
-    if (!res.ok) return;
-    const data = await res.json();
-    const blob = new Blob([JSON.stringify(data.aircraft, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `fleet-aircraft-export-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    try {
+      const res = await fetch("/api/admin/fleet", { method: "POST" });
+      if (!res.ok) {
+        setFeedback({ kind: "error", text: "Export failed. Please retry." });
+        return;
+      }
+      const data = await res.json();
+      const blob = new Blob([JSON.stringify(data.aircraft, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fleet-aircraft-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setFeedback({ kind: "error", text: "Network error while exporting fleet JSON." });
+    }
   };
 
   const handleFileUpload = async (
@@ -345,7 +400,23 @@ export function FleetCmsClient({
     );
   }
 
-  if (!currentSummary || !draft) return null;
+  if (!currentSummary || !draft) {
+    return (
+      <div className="mx-auto max-w-lg rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-6">
+        <p role="alert" className="m-0 text-[14.5px] font-medium text-[var(--jc-danger)]">
+          {loadError || "Unable to load fleet catalogue records."}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button type="button" onClick={loadFleet} className="jc-btn-teal min-h-11">
+            Retry loading fleet
+          </button>
+          <button type="button" onClick={handleLogout} className="jc-btn-dark min-h-11">
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const ac = currentSummary.aircraft;
 
@@ -476,7 +547,7 @@ export function FleetCmsClient({
           <div className="flex flex-col gap-4 border-b border-[var(--jc-line-light)] pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="m-0 text-[12.5px] font-medium text-[var(--jc-muted)]">
-                #{ac.catalogNumber} · {ac.classification}
+                #{ac.catalogNumber} - {ac.classification}
               </p>
               <h2 className="jc-display-title mt-1 m-0 text-[var(--jc-ink)]">
                 {ac.displayTitle}
@@ -701,7 +772,7 @@ export function FleetCmsClient({
                 <div className="mt-3 space-y-2.5">
                   {draft.operatorDisclosure.tails.map((tail, idx) => (
                     <div
-                      key={`${tail.registration}-${idx}`}
+                      key={`tail-${idx}`}
                       className="grid grid-cols-1 gap-2.5 rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] p-3 sm:grid-cols-[120px_90px_minmax(0,1fr)_auto_auto] sm:items-center"
                     >
                       <Input
@@ -773,20 +844,8 @@ export function FleetCmsClient({
                 <Textarea
                   id="confirm-notes"
                   rows={4}
-                  value={draft.operatorDisclosure.confirmBeforeQuoting.join("\n")}
-                  onChange={(e) => {
-                    const lines = e.target.value
-                      .split("\n")
-                      .map((s) => s.trim())
-                      .filter(Boolean);
-                    setDraft({
-                      ...draft,
-                      operatorDisclosure: {
-                        ...draft.operatorDisclosure,
-                        confirmBeforeQuoting: lines.length > 0 ? lines : ["Confirm exact configuration with operating carrier."],
-                      },
-                    });
-                  }}
+                  value={confirmNotesText}
+                  onChange={(e) => setConfirmNotesText(e.target.value)}
                   className="jc-field mt-1.5"
                 />
               </div>
@@ -861,7 +920,7 @@ export function FleetCmsClient({
                     Add photo to gallery
                   </p>
                   <p className="mt-0.5 mb-0 text-[12.5px] text-[var(--jc-muted)]">
-                    Upload JPG, PNG, or WebP (optimized automatically) or paste a self-hosted path.
+                    Upload JPG, PNG, or WebP (optimized automatically) or remove unwanted frames below.
                   </p>
                 </div>
                 <label className="jc-btn-teal !min-h-11 !px-4 !text-[13px] cursor-pointer">
@@ -901,7 +960,7 @@ export function FleetCmsClient({
                           onClick={() => movePhoto(idx, -1)}
                           disabled={idx === 0}
                           aria-label="Move photo up"
-                          className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] disabled:opacity-40 cursor-pointer"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] disabled:opacity-40 cursor-pointer"
                         >
                           <ArrowUp aria-hidden="true" className="size-3.5" />
                         </button>
@@ -910,7 +969,7 @@ export function FleetCmsClient({
                           onClick={() => movePhoto(idx, 1)}
                           disabled={idx === draft.gallery.length - 1}
                           aria-label="Move photo down"
-                          className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] disabled:opacity-40 cursor-pointer"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] disabled:opacity-40 cursor-pointer"
                         >
                           <ArrowDown aria-hidden="true" className="size-3.5" />
                         </button>
@@ -924,7 +983,7 @@ export function FleetCmsClient({
                             })
                           }
                           aria-label="Remove photo"
-                          className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] text-[var(--jc-danger)] disabled:opacity-40 cursor-pointer"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] text-[var(--jc-danger)] disabled:opacity-40 cursor-pointer"
                         >
                           <Trash2 aria-hidden="true" className="size-3.5" />
                         </button>
@@ -1039,7 +1098,7 @@ export function FleetCmsClient({
                     placeholder="/models/v1/..."
                     className="jc-field mt-1.5 min-h-11 font-mono text-[13px]"
                   />
-                  <label className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[12.5px] font-semibold text-[var(--jc-teal)] underline underline-offset-4 cursor-pointer">
+                  <label className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[12.5px] font-semibold text-[var(--jc-teal)] underline underline-offset-4 cursor-pointer">
                     <span>Upload desktop .glb</span>
                     <input
                       type="file"
@@ -1069,7 +1128,7 @@ export function FleetCmsClient({
                     placeholder="/models/v1/..."
                     className="jc-field mt-1.5 min-h-11 font-mono text-[13px]"
                   />
-                  <label className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[12.5px] font-semibold text-[var(--jc-teal)] underline underline-offset-4 cursor-pointer">
+                  <label className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[12.5px] font-semibold text-[var(--jc-teal)] underline underline-offset-4 cursor-pointer">
                     <span>Upload mobile .glb</span>
                     <input
                       type="file"

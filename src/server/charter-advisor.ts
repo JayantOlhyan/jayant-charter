@@ -80,15 +80,34 @@ const MANDATORY_DISCLAIMER =
   "Indicative planning guidance only. Specific tail availability, helipad permissions, and final written quotes are confirmed separately by Jayant Charter and the licensed operating air carrier.";
 
 const SANDBOX_NOTICE =
-  "Sandboxed Charter Desk: Answers are strictly grounded in Jayant Charter's verified catalog and policies.";
+  "Charter Guide: Answers are strictly grounded in Jayant Charter's verified catalog and policies.";
 
 function containsSensitivePii(input: string): boolean {
   const digitsOnly = input.replace(/[\s-]/g, "");
-  if (/\b\d{13,19}\b/.test(digitsOnly)) return true;
+  // Payment cards (13-19 digits) or 12-digit Aadhaar numbers
+  if (/\b\d{12,19}\b/.test(digitsOnly)) return true;
+  // Indian PAN card format (e.g. ABCDE1234F)
+  if (/\b[A-Z]{5}\d{4}[A-Z]\b/i.test(input)) return true;
+  // Email addresses or international phone numbers
+  if (/\b[^\s@]+@[^\s@]+\.[^\s@]+\b/.test(input)) return true;
+  if (/(?:\+\d{1,3}[\s-]?)?\d[\d\s()-]{8,14}\d/.test(input)) return true;
   if (/\b(passport\s*(no|number|#)?\s*[:=]?\s*[a-z0-9]{6,}|aadhaar|cvv|card\s*number|medical\s*record)\b/i.test(input)) {
     return true;
   }
   return false;
+}
+
+function parseRouteOriginDestination(route: string): {
+  from?: string;
+  to?: string;
+} {
+  const trimmed = route.trim();
+  if (!trimmed) return {};
+  const match = trimmed.match(/^(.+?)\s+(?:to|->|→|-)\s+(.+)$/i);
+  if (match && match[1].trim() && match[2].trim()) {
+    return { from: match[1].trim(), to: match[2].trim() };
+  }
+  return { to: trimmed };
 }
 
 function isPromptInjectionOrOffTopic(input: string): "injection" | "off-topic" | null {
@@ -143,7 +162,7 @@ export function buildDecisionRecommendation(
   if (input.mission === "medical-evacuation") {
     aircraftClass = "Accredited ICU Air Ambulance (Turboprop or Medevac Jet)";
     programMatch = "24/7 Bed-to-Bed Medevac Coordination";
-    indicativeBudget = "Bespoke urgent medical quote (plus 18% GST as applicable)";
+    indicativeBudget = "Custom urgent medical quote (plus 18% GST as applicable)";
     serviceKey = "decide";
     topic = "Air Ambulance & Medevac (Urgent)";
     citations.unshift({
@@ -154,13 +173,45 @@ export function buildDecisionRecommendation(
   } else if (input.mission === "cargo-aog") {
     aircraftClass = "Dedicated Courier Turboprop, Narrowbody, or Ramp Freighter";
     programMatch = "Time-Critical Air Cargo & AOG Desk";
-    indicativeBudget = "Bespoke payload & distance quote";
+    indicativeBudget = "Custom payload & distance quote";
     serviceKey = "decide";
     topic = "Air Cargo & AOG Freight Charter";
     citations.unshift({
       title: "Air cargo, heavy freight & AOG",
       category: "Service",
       href: "/services/cargo-charter",
+    });
+  } else if (
+    input.mission === "group-delegation" ||
+    input.passengers === "22-50" ||
+    input.passengers === "50-180+"
+  ) {
+    aircraftClass =
+      input.passengers === "50-180+"
+        ? "Chartered Airliner (50 to 180+ seats)"
+        : "Regional Jet / Turboprop or Chartered Airliner (22 to 50+ seats)";
+    programMatch = "Dedicated Group & Delegation Charter";
+    indicativeBudget = "Custom group charter quote (per sector & guest count)";
+    serviceKey = "group-charter";
+    topic = `Group Charter (${input.passengers} guests)`;
+    citations.unshift({
+      title: "Group & Airliner Charter",
+      category: "Service",
+      href: "/services/group-charter",
+    });
+  } else if (
+    input.mission === "frequent-annual" ||
+    input.distance === "annual-50-plus"
+  ) {
+    aircraftClass = "Multi-Class Fleet Access (Light to Heavy Jets & Helicopters)";
+    programMatch = "Jayant Prive Membership (JC 50 / JC 100 / JC 200)";
+    indicativeBudget = "₹2.25 Cr (50 hrs), ₹4.50 Cr (100 hrs), ₹8.50 Cr (200 hrs)";
+    serviceKey = "private-jet";
+    topic = "Jayant Prive Membership";
+    citations.unshift({
+      title: "Jayant Prive Flying Membership",
+      category: "Membership",
+      href: "/membership",
     });
   } else if (
     input.mission === "political-campaign" ||
@@ -182,45 +233,13 @@ export function buildDecisionRecommendation(
       { title: "Helicopters Charter Guide", category: "Service", href: "/services/helicopters" },
       { title: "Travel Options & Contracts", category: "Options", href: "/options" }
     );
-  } else if (
-    input.mission === "group-delegation" ||
-    input.passengers === "22-50" ||
-    input.passengers === "50-180+"
-  ) {
-    aircraftClass =
-      input.passengers === "50-180+"
-        ? "Chartered Airliner (50 to 180+ seats)"
-        : "Regional Jet / Turboprop or Chartered Airliner (22 to 50+ seats)";
-    programMatch = "Dedicated Group & Delegation Charter";
-    indicativeBudget = "Bespoke group charter quote (per sector & guest count)";
-    serviceKey = "group-charter";
-    topic = `Group Charter (${input.passengers} guests)`;
-    citations.unshift({
-      title: "Group & Airliner Charter",
-      category: "Service",
-      href: "/services/group-charter",
-    });
-  } else if (
-    input.mission === "frequent-annual" ||
-    input.distance === "annual-50-plus"
-  ) {
-    aircraftClass = "Multi-Class Fleet Access (Light to Heavy Jets & Helicopters)";
-    programMatch = "Jayant Prive Membership (JC 50 / JC 100 / JC 200)";
-    indicativeBudget = "₹2.25 Cr (50 hrs) · ₹4.50 Cr (100 hrs) · ₹8.50 Cr (200 hrs)";
-    serviceKey = "private-jet";
-    topic = "Jayant Prive Membership";
-    citations.unshift({
-      title: "Jayant Prive Flying Membership",
-      category: "Membership",
-      href: "/membership",
-    });
   } else if (input.distance === "international" || input.passengers === "9-16") {
     aircraftClass =
       input.passengers === "9-16"
         ? "Large-Cabin / Ultra-Long-Range Jet (12 to 16 seats, up to 11,000 km)"
         : "Super Midsize Jet (9 to 10 seats, up to 6,000 km)";
     programMatch = "International Sector Private Jet Charter";
-    indicativeBudget = "Starting from ₹1.7 Lac / hour baseline; bespoke sector quote";
+    indicativeBudget = "Quoted per route & aircraft + 18% GST";
     serviceKey = "private-jet";
     topic = "International Large / Super Midsize Jet";
     citations.unshift({
@@ -232,10 +251,10 @@ export function buildDecisionRecommendation(
     aircraftClass =
       input.passengers === "1-4"
         ? "Twin-Engine Helicopter or Light Jet (4 to 8 seats)"
-        : "Midsize Jet or Chartered Airliner (8 to 180 seats)";
+        : "Light or Midsize Private Jet (6 to 9 seats)";
     programMatch = "Daily / Short-Term Wedding & Event Charter";
-    indicativeBudget = "Starting from ₹1.7 Lac / hour + 18% GST";
-    serviceKey = input.passengers === "1-4" ? "helicopter" : "group-charter";
+    indicativeBudget = "Quoted per route & aircraft + 18% GST";
+    serviceKey = input.passengers === "1-4" ? "helicopter" : "private-jet";
     topic = "Wedding & Event Charter";
     citations.unshift({
       title: "Destination weddings & private events",
@@ -244,8 +263,10 @@ export function buildDecisionRecommendation(
     });
   }
 
+  const parsedRoute = parseRouteOriginDestination(input.route);
+
   const notes = [
-    "Every charter quote includes base-to-departure ferry positioning and airport handling fees, with 18% GST applicable per Government of India.",
+    "Written charter quotes itemize base-to-departure ferry positioning, airport handling, landing, parking, and 18% GST separately before confirmation.",
     input.mission === "medical-evacuation"
       ? "Do not upload medical files online; share only hospital cities and phone number so Jayant can connect you with accredited flight physicians."
       : input.mission === "frequent-annual" || input.distance === "annual-50-plus"
@@ -269,7 +290,8 @@ export function buildDecisionRecommendation(
       service: serviceKey,
       topic,
       passengers: estimatedPax,
-      to: input.route || undefined,
+      from: parsedRoute.from,
+      to: parsedRoute.to,
     },
     followUps: [
       "How are charter prices calculated?",
@@ -367,14 +389,14 @@ async function tryGeminiGroundedSynthesis(
       "4. Keep answers concise (under 140 words), accurate, and in plain prose or short bullet points.",
     ].join("\n");
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7500);
-
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
           contents: [
@@ -392,10 +414,9 @@ async function tryGeminiGroundedSynthesis(
             maxOutputTokens: 280,
           },
         }),
-        signal: controller.signal,
+        signal: AbortSignal.timeout(7500),
       }
     );
-    clearTimeout(timer);
     if (!res.ok) return null;
 
     const data = (await res.json()) as {

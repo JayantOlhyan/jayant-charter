@@ -71,7 +71,7 @@ export default function MembershipPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
             <div>
               <p className="m-0 text-[13px] font-medium text-[var(--jc-gold)]">
-                Jayant Privé · By invitation
+                Jayant Privé by invitation
               </p>
               <h1 className="jc-display-hero mt-2 m-0 text-[var(--jc-ivory)]">
                 {m.headline}
@@ -220,7 +220,7 @@ export default function MembershipPage() {
               Choose your annual flying requirement
             </p>
             <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
-              Three memberships. One seamless experience.
+              Three memberships. One annual hours account.
             </h2>
           </div>
 

@@ -61,7 +61,6 @@ interface AircraftStudioViewerProps {
   initialAircraftId?: string;
   enableLive3D?: boolean;
   mode?: "hangar" | "detail";
-  onSelectAircraftPreference?: (aircraftId: string) => void;
 }
 
 type ViewerStatus = "poster" | "loading" | "ready" | "error" | "timeout";
@@ -75,7 +74,6 @@ export function AircraftStudioViewer({
   initialAircraftId,
   enableLive3D = true,
   mode = "detail",
-  onSelectAircraftPreference,
 }: AircraftStudioViewerProps) {
   const [selectedAircraftId, setSelectedAircraftId] = useState<string>(
     initialAircraftId || aircraftList[0]?.id || ""
@@ -407,6 +405,8 @@ export function AircraftStudioViewer({
 
   const handleSelectAircraft = (nextId: string) => {
     if (nextId === selectedAircraftId) return;
+    requestSeqRef.current += 1;
+    clearPendingTimeout();
     setSelectedAircraftId(nextId);
     setConfigId("flight");
     activePresetIdRef.current = "hero";
@@ -418,6 +418,8 @@ export function AircraftStudioViewer({
 
   const handleSelectConfig = (nextConfigId: "flight" | "parked" | "boarding") => {
     if (nextConfigId === configId) return;
+    requestSeqRef.current += 1;
+    clearPendingTimeout();
     setConfigId(nextConfigId);
     activePresetIdRef.current = "hero";
     setActivePresetId("hero");
@@ -445,6 +447,7 @@ export function AircraftStudioViewer({
   };
 
   const handleContinueStatic = () => {
+    requestSeqRef.current += 1;
     clearPendingTimeout();
     setViewerActivated(false);
     setStatus("poster");
@@ -460,26 +463,363 @@ export function AircraftStudioViewer({
       ? activeConfig.mobileBytes
       : activeConfig.desktopBytes) / 1_048_576
   ).toFixed(2);
+  const isHangar = mode === "hangar";
   const isLightStage = activeLighting.surface === "light";
+  const surfaceBgClass =
+    activeLighting.id === "daylight"
+      ? "jc-stage-daylight text-[var(--jc-ink)]"
+      : activeLighting.id === "dusk"
+        ? "jc-stage-dusk text-[var(--jc-ivory)]"
+        : "jc-stage-twilight text-[var(--jc-ivory)]";
 
-  // =========================================================================
-  // HOMEPAGE FULL-BLEED DIGITAL JETS SHOWROOM MODE (90% pure aircraft canvas)
-  // =========================================================================
-  if (mode === "hangar") {
+  const renderLightingAndMotionControls = () => (
+    <div className="flex flex-wrap items-center gap-2">
+      <div
+        className="flex items-center gap-1"
+        role="group"
+        aria-label="Studio lighting atmosphere"
+      >
+        {lightingModes.map((lMode) => {
+          const active = lMode.id === activeLighting.id;
+          const Icon =
+            lMode.id === "daylight" ? Sun : lMode.id === "dusk" ? Sunset : Moon;
+          return (
+            <button
+              key={lMode.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setLightingId(lMode.id)}
+              title={lMode.label}
+              className={cn(
+                "inline-flex min-h-11 items-center gap-1.5 border px-3 text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                isHangar ? "rounded-full px-3.5" : "rounded-[3px] px-2.5",
+                active
+                  ? isLightStage
+                    ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
+                    : isHangar
+                      ? "border-[var(--jc-ivory)] bg-[var(--jc-ivory)] text-[var(--jc-teal)]"
+                      : "border-[var(--jc-ivory)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
+                  : isLightStage
+                    ? "border-[var(--jc-line-strong)] text-[var(--jc-muted)] hover:border-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
+                    : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
+              )}
+            >
+              <Icon aria-hidden="true" className="size-3.5" />
+              <span className="hidden sm:inline">{lMode.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {viewerActivated && status === "ready" && !capability?.prefersReducedMotion && (
+        <button
+          type="button"
+          onClick={() => setAutoRotateEnabled((v) => !v)}
+          aria-pressed={autoRotateEnabled}
+          aria-label={
+            autoRotateEnabled
+              ? "Pause turntable rotation"
+              : "Play gentle turntable rotation"
+          }
+          className={cn(
+            "inline-flex min-h-11 items-center gap-1.5 border px-3.5 text-[12.5px] font-medium whitespace-nowrap cursor-pointer",
+            isHangar ? "rounded-full" : "rounded-[3px]",
+            isLightStage
+              ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+              : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
+          )}
+        >
+          {autoRotateEnabled ? (
+            <>
+              <Pause aria-hidden="true" className="size-3.5" />
+              <span>Pause</span>
+            </>
+          ) : (
+            <>
+              <Play aria-hidden="true" className="size-3.5" />
+              <span>Turntable</span>
+            </>
+          )}
+        </button>
+      )}
+
+      {viewerActivated && status === "ready" && capability?.isMobileOrConstrained && (
+        <button
+          type="button"
+          onClick={() => setMobileTouchLocked((v) => !v)}
+          aria-pressed={mobileTouchLocked}
+          className={cn(
+            "inline-flex min-h-11 items-center gap-1.5 border px-3.5 text-[12.5px] font-medium cursor-pointer",
+            isHangar ? "rounded-full" : "rounded-[3px]",
+            mobileTouchLocked
+              ? "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
+              : isLightStage
+                ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)]"
+                : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
+          )}
+        >
+          {mobileTouchLocked ? (
+            <>
+              <Unlock aria-hidden="true" className="size-3.5" />
+              <span>Done rotating</span>
+            </>
+          ) : (
+            <>
+              <Lock aria-hidden="true" className="size-3.5" />
+              <span>Rotate 3D</span>
+            </>
+          )}
+        </button>
+      )}
+
+      {isHangar && (
+        <Link
+          href={`/aircraft/${aircraft.slug}`}
+          className={cn(
+            "ml-1 hidden min-h-11 items-center text-[13px] font-medium underline underline-offset-4 lg:inline-flex",
+            isLightStage
+              ? "text-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
+              : "text-[var(--jc-gold)] hover:text-[var(--jc-gold-hover)]"
+          )}
+        >
+          Full specifications
+        </Link>
+      )}
+    </div>
+  );
+
+  const renderConfigButtons = () => (
+    <div
+      className="flex flex-wrap items-center gap-2"
+      role="group"
+      aria-label="Aircraft configuration"
+    >
+      {aircraft.configurations.map((cfg) => {
+        const selected = cfg.id === activeConfig.id;
+        return (
+          <button
+            key={cfg.id}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => handleSelectConfig(cfg.id)}
+            className={cn(
+              "min-h-11 border px-4 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer",
+              isHangar ? "rounded-full" : "rounded-[3px]",
+              selected
+                ? isLightStage
+                  ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
+                  : "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
+                : isLightStage
+                  ? "border-[var(--jc-line-strong)] bg-transparent text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                  : "border-[var(--jc-line-dark-strong)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
+            )}
+          >
+            {cfg.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  const renderCameraPresetButtons = () => (
+    <div
+      className="flex flex-wrap items-center gap-1.5"
+      role="group"
+      aria-label="Camera angles"
+    >
+      {aircraft.cameraPresets.map((preset) => {
+        const isSelected = activePresetId === preset.id;
+        return (
+          <button
+            key={preset.id}
+            type="button"
+            aria-pressed={isSelected}
+            onClick={() => applyPreset(preset.id)}
+            className={cn(
+              "min-h-11 border px-3 text-[12.5px] whitespace-nowrap transition-colors duration-150 cursor-pointer",
+              isHangar ? "rounded-full" : "rounded-[3px]",
+              isSelected
+                ? isLightStage
+                  ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
+                  : "border-[var(--jc-ivory)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
+                : isLightStage
+                  ? "border-[var(--jc-line-strong)] bg-transparent text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+                  : "border-[var(--jc-line-dark)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-line-dark-strong)] hover:text-[var(--jc-ivory)]"
+            )}
+          >
+            {preset.label}
+          </button>
+        );
+      })}
+
+      <button
+        type="button"
+        onClick={handleResetView}
+        className={cn(
+          "inline-flex min-h-11 items-center gap-1.5 border px-3 text-[12.5px] transition-colors cursor-pointer",
+          isHangar ? "rounded-full" : "rounded-[3px]",
+          isLightStage
+            ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
+            : "border-[var(--jc-line-dark)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
+        )}
+      >
+        <RotateCcw aria-hidden="true" className="size-3.5" />
+        <span>Reset</span>
+      </button>
+    </div>
+  );
+
+  const renderViewportStage = () => (
+    <>
+      {(!viewerActivated || status === "error" || status === "timeout") && (
+        <div
+          className={cn(
+            "relative flex w-full flex-col items-center justify-center",
+            isHangar && "max-w-[1100px] py-6"
+          )}
+        >
+          <MediaPicture
+            src={activePoster.path}
+            sizes={isHangar ? "(max-width: 767px) 92vw, 920px" : "(max-width: 767px) 92vw, 760px"}
+            alt={activePoster.alt}
+            width={activePoster.width}
+            height={activePoster.height}
+            loading={isHangar ? "eager" : "lazy"}
+            decoding={isHangar ? "sync" : "async"}
+            fetchPriority={isHangar ? "high" : undefined}
+            className={cn(
+              "w-full object-contain",
+              isHangar
+                ? "max-h-[460px] max-w-[920px]"
+                : "max-h-[340px] max-w-[760px] sm:max-h-[420px]",
+              isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
+            )}
+          />
+
+          {enableLive3D && status === "poster" && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => startModelLoad("explicit")}
+                className={cn(
+                  "jc-btn-gold !min-h-[44px] !text-[14px]",
+                  isHangar ? "!rounded-full !px-6" : "!px-5"
+                )}
+              >
+                <Box aria-hidden="true" className="size-4" />
+                <span>Explore in 3D ({sizeLabelMb} MB)</span>
+              </button>
+            </div>
+          )}
+
+          {(status === "error" || status === "timeout") && (
+            <div
+              role="alert"
+              className="mt-5 flex max-w-md flex-col items-center gap-3 rounded-[4px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-5 py-4 text-center text-[var(--jc-ivory)]"
+            >
+              <div className="flex items-center gap-2 text-[14px] font-medium text-[var(--jc-gold)]">
+                <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
+                <span>
+                  {status === "timeout"
+                    ? "3D load timed out"
+                    : "3D view unavailable on this session"}
+                </span>
+              </div>
+              <p className="m-0 text-[13px] text-[var(--jc-ivory-soft)]">
+                {statusAnnouncement}
+              </p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => startModelLoad("explicit")}
+                  className="jc-btn-gold !min-h-[44px] !px-4 !text-[13px]"
+                >
+                  Retry 3D view
+                </button>
+                <button
+                  type="button"
+                  onClick={handleContinueStatic}
+                  className="jc-btn-outline-light !min-h-[44px] !px-4 !text-[13px]"
+                >
+                  Keep studio render
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {viewerActivated && status !== "error" && status !== "timeout" && (
+        <div
+          className={cn(
+            "relative w-full",
+            isHangar
+              ? "h-[360px] max-w-[1320px] sm:h-[480px] lg:h-[min(62svh,580px)]"
+              : "h-[320px] sm:h-[420px] lg:h-[460px]"
+          )}
+        >
+          <model-viewer
+            ref={mvRef}
+            src={modelSrc}
+            poster={activePoster.path}
+            alt={`Interactive 3D exterior model of ${aircraft.displayTitle} in ${activeConfig.label} configuration`}
+            camera-controls={allowCameraControls ? "" : undefined}
+            touch-action="pan-y"
+            disable-pan=""
+            camera-orbit={aircraft.cameraPresets[0]?.orbit || "-36deg 76deg 76%"}
+            camera-target={aircraft.cameraPresets[0]?.target || "auto auto auto"}
+            min-camera-orbit={isHangar ? "auto 25deg 3m" : "auto 35deg 3m"}
+            max-camera-orbit="auto 98deg 140%"
+            field-of-view="30deg"
+            min-field-of-view="18deg"
+            max-field-of-view="42deg"
+            environment-image={aircraft.environmentUrl}
+            exposure={activeLighting.exposure}
+            shadow-intensity={activeLighting.shadowIntensity}
+            shadow-softness={activeLighting.shadowSoftness}
+            interaction-prompt="none"
+            interpolation-decay={capability?.prefersReducedMotion ? "0" : "120"}
+            auto-rotate={autoRotateEnabled && inView ? "" : undefined}
+            loading="eager"
+            reveal="auto"
+          >
+            <img
+              slot="poster"
+              src={activePoster.path}
+              alt={activePoster.alt}
+              width={activePoster.width}
+              height={activePoster.height}
+              decoding="async"
+              className={cn(
+                "h-full w-full object-contain",
+                isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
+              )}
+            />
+            <div slot="progress-bar" aria-hidden="true" hidden />
+          </model-viewer>
+
+          {status === "loading" && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
+              <span className="rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-4 py-1.5 text-[13px] text-[var(--jc-ivory)]">
+                Preparing {activeConfig.label.toLowerCase()} 3D model ({sizeLabelMb} MB)…
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+
+  if (isHangar) {
     return (
       <div
         ref={stageRef}
         data-surface={activeLighting.surface}
         className={cn(
           "relative flex min-h-[82svh] w-full flex-col justify-between transition-colors duration-300",
-          activeLighting.id === "daylight"
-            ? "jc-stage-daylight text-[var(--jc-ink)]"
-            : activeLighting.id === "dusk"
-              ? "jc-stage-dusk text-[var(--jc-ivory)]"
-              : "jc-stage-twilight text-[var(--jc-ivory)]"
+          surfaceBgClass
         )}
       >
-        {/* Top whisper showroom header: Aircraft tabs left | Studio lighting modes right */}
         <div
           className={cn(
             "relative z-10 border-b transition-colors duration-300",
@@ -531,246 +871,14 @@ export function AircraftStudioViewer({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div
-                className="flex items-center gap-1"
-                role="group"
-                aria-label="Studio lighting atmosphere"
-              >
-                {lightingModes.map((lMode) => {
-                  const active = lMode.id === activeLighting.id;
-                  const Icon =
-                    lMode.id === "daylight"
-                      ? Sun
-                      : lMode.id === "dusk"
-                        ? Sunset
-                        : Moon;
-                  return (
-                    <button
-                      key={lMode.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setLightingId(lMode.id)}
-                      title={lMode.label}
-                      className={cn(
-                        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                        active
-                          ? isLightStage
-                            ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                            : "border-[var(--jc-ivory)] bg-[var(--jc-ivory)] text-[var(--jc-teal)]"
-                          : isLightStage
-                            ? "border-[var(--jc-line-strong)] text-[var(--jc-muted)] hover:border-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                            : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                      )}
-                    >
-                      <Icon aria-hidden="true" className="size-3.5" />
-                      <span className="hidden sm:inline">{lMode.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {viewerActivated &&
-                status === "ready" &&
-                !capability?.prefersReducedMotion && (
-                  <button
-                    type="button"
-                    onClick={() => setAutoRotateEnabled((v) => !v)}
-                    aria-pressed={autoRotateEnabled}
-                    aria-label={
-                      autoRotateEnabled
-                        ? "Pause turntable rotation"
-                        : "Play gentle turntable rotation"
-                    }
-                    className={cn(
-                      "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-[12px] font-medium whitespace-nowrap cursor-pointer",
-                      isLightStage
-                        ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                        : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                    )}
-                  >
-                    {autoRotateEnabled ? (
-                      <>
-                        <Pause aria-hidden="true" className="size-3.5" />
-                        <span>Pause</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play aria-hidden="true" className="size-3.5" />
-                        <span>Turntable</span>
-                      </>
-                    )}
-                  </button>
-                )}
-
-              {viewerActivated &&
-                status === "ready" &&
-                capability?.isMobileOrConstrained && (
-                  <button
-                    type="button"
-                    onClick={() => setMobileTouchLocked((v) => !v)}
-                    aria-pressed={mobileTouchLocked}
-                    className={cn(
-                      "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-[12px] font-medium cursor-pointer",
-                      mobileTouchLocked
-                        ? "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
-                        : isLightStage
-                          ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)]"
-                          : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
-                    )}
-                  >
-                    {mobileTouchLocked ? (
-                      <>
-                        <Unlock aria-hidden="true" className="size-3.5" />
-                        <span>Done rotating</span>
-                      </>
-                    ) : (
-                      <>
-                        <Lock aria-hidden="true" className="size-3.5" />
-                        <span>Rotate 3D</span>
-                      </>
-                    )}
-                  </button>
-                )}
-
-              <Link
-                href={`/aircraft/${aircraft.slug}`}
-                className={cn(
-                  "ml-1 hidden min-h-10 items-center text-[13px] font-medium underline underline-offset-4 lg:inline-flex",
-                  isLightStage
-                    ? "text-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                    : "text-[var(--jc-gold)] hover:text-[var(--jc-gold-hover)]"
-                )}
-              >
-                Full specifications
-              </Link>
-            </div>
+            {renderLightingAndMotionControls()}
           </div>
         </div>
 
-        {/* Center: Unobstructed full-bleed aircraft cinema stage */}
         <div className="relative flex flex-1 items-center justify-center px-[var(--gutter)] py-6">
-          {(!viewerActivated || status === "error" || status === "timeout") && (
-            <div className="relative flex w-full max-w-[1100px] flex-col items-center justify-center py-6">
-              <MediaPicture
-                src={activePoster.path}
-                sizes="(max-width: 767px) 92vw, 920px"
-                alt={activePoster.alt}
-                width={activePoster.width}
-                height={activePoster.height}
-                loading="eager"
-                decoding="sync"
-                fetchPriority="high"
-                className={cn(
-                  "max-h-[460px] w-full max-w-[920px] object-contain",
-                  isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
-                )}
-              />
-
-              {enableLive3D && status === "poster" && (
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => startModelLoad("explicit")}
-                    className="jc-btn-gold !rounded-full !px-6 !text-[14px]"
-                  >
-                    <Box aria-hidden="true" className="size-4" />
-                    <span>Explore in 3D ({sizeLabelMb} MB)</span>
-                  </button>
-                </div>
-              )}
-
-              {(status === "error" || status === "timeout") && (
-                <div
-                  role="alert"
-                  className="mt-5 flex max-w-md flex-col items-center gap-3 rounded-[4px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-5 py-4 text-center text-[var(--jc-ivory)]"
-                >
-                  <div className="flex items-center gap-2 text-[14px] font-medium text-[var(--jc-gold)]">
-                    <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
-                    <span>
-                      {status === "timeout"
-                        ? "3D load timed out"
-                        : "3D view unavailable on this session"}
-                    </span>
-                  </div>
-                  <p className="m-0 text-[13px] text-[var(--jc-ivory-soft)]">
-                    {statusAnnouncement}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => startModelLoad("explicit")}
-                      className="jc-btn-gold !min-h-[40px] !px-4 !text-[13px]"
-                    >
-                      Retry 3D view
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleContinueStatic}
-                      className="jc-btn-outline-light !min-h-[40px] !px-4 !text-[13px]"
-                    >
-                      Keep studio render
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {viewerActivated && status !== "error" && status !== "timeout" && (
-            <div className="relative h-[360px] w-full max-w-[1320px] sm:h-[480px] lg:h-[min(62svh,580px)]">
-              <model-viewer
-                ref={mvRef}
-                src={modelSrc}
-                poster={activePoster.path}
-                alt={`Interactive 3D exterior model of ${aircraft.displayTitle} in ${activeConfig.label} configuration`}
-                camera-controls={allowCameraControls ? "" : undefined}
-                touch-action="pan-y"
-                disable-pan=""
-                camera-orbit={aircraft.cameraPresets[0]?.orbit || "-36deg 76deg 76%"}
-                camera-target={aircraft.cameraPresets[0]?.target || "auto auto auto"}
-                min-camera-orbit="auto 25deg 3m"
-                max-camera-orbit="auto 98deg 140%"
-                field-of-view="30deg"
-                min-field-of-view="18deg"
-                max-field-of-view="42deg"
-                environment-image={aircraft.environmentUrl}
-                exposure={activeLighting.exposure}
-                shadow-intensity={activeLighting.shadowIntensity}
-                shadow-softness={activeLighting.shadowSoftness}
-                interaction-prompt="none"
-                interpolation-decay={capability?.prefersReducedMotion ? "0" : "120"}
-                auto-rotate={autoRotateEnabled && inView ? "" : undefined}
-                loading="eager"
-                reveal="auto"
-              >
-                <img
-                  slot="poster"
-                  src={activePoster.path}
-                  alt={activePoster.alt}
-                  width={activePoster.width}
-                  height={activePoster.height}
-                  decoding="async"
-                  className={cn(
-                    "h-full w-full object-contain",
-                    isLightStage ? "jc-aircraft-shadow-light" : "jc-aircraft-shadow"
-                  )}
-                />
-                <div slot="progress-bar" aria-hidden="true" hidden />
-              </model-viewer>
-
-              {status === "loading" && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
-                  <span className="rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-4 py-1.5 text-[13px] text-[var(--jc-ivory)]">
-                    Preparing {activeConfig.label.toLowerCase()} 3D model ({sizeLabelMb} MB)…
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
+          {renderViewportStage()}
         </div>
 
-        {/* Bottom architectural control rail: Configurations | Angles | Inspection notes */}
         <div
           className={cn(
             "relative z-10 border-t transition-colors duration-300",
@@ -781,102 +889,21 @@ export function AircraftStudioViewer({
         >
           <div className="mx-auto w-full max-w-[1520px] px-[var(--gutter)] py-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              {/* Configuration toggles */}
-              <div
-                className="flex flex-wrap items-center gap-1.5"
-                role="group"
-                aria-label="Aircraft configuration"
+              {renderConfigButtons()}
+              {renderCameraPresetButtons()}
+              <Link
+                href={`/inquire?service=private-jet&aircraft=${aircraft.id}`}
+                className={cn(
+                  "text-[13px] font-semibold underline underline-offset-4 whitespace-nowrap",
+                  isLightStage
+                    ? "text-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
+                    : "text-[var(--jc-gold)] hover:text-[var(--jc-gold-hover)]"
+                )}
               >
-                {aircraft.configurations.map((cfg) => {
-                  const selected = cfg.id === activeConfig.id;
-                  return (
-                    <button
-                      key={cfg.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => handleSelectConfig(cfg.id)}
-                      className={cn(
-                        "min-h-10 rounded-full border px-4 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer",
-                        selected
-                          ? isLightStage
-                            ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                            : "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
-                          : isLightStage
-                            ? "border-[var(--jc-line-strong)] bg-transparent text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                            : "border-[var(--jc-line-dark-strong)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                      )}
-                    >
-                      {cfg.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Camera angles + Reset */}
-              <div
-                className="flex flex-wrap items-center gap-1.5"
-                role="group"
-                aria-label="Camera angles"
-              >
-                {aircraft.cameraPresets.map((preset) => {
-                  const isSelected = activePresetId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => applyPreset(preset.id)}
-                      className={cn(
-                        "min-h-9 rounded-full border px-3 text-[12px] whitespace-nowrap transition-colors duration-150 cursor-pointer",
-                        isSelected
-                          ? isLightStage
-                            ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                            : "border-[var(--jc-ivory)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
-                          : isLightStage
-                            ? "border-[var(--jc-line-light)] bg-transparent text-[var(--jc-muted)] hover:border-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                            : "border-[var(--jc-line-dark)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-line-dark-strong)] hover:text-[var(--jc-ivory)]"
-                      )}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
-
-                <button
-                  type="button"
-                  onClick={handleResetView}
-                  className={cn(
-                    "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-[12px] transition-colors cursor-pointer",
-                    isLightStage
-                      ? "border-[var(--jc-line-light)] text-[var(--jc-muted)] hover:border-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                      : "border-[var(--jc-line-dark)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                  )}
-                >
-                  <RotateCcw aria-hidden="true" className="size-3" />
-                  <span>Reset</span>
-                </button>
-              </div>
-
-              {/* Contextual inquiry attachment */}
-              <div className="flex items-center gap-4">
-                {onSelectAircraftPreference ? (
-                  <a
-                    href="#inquire"
-                    onClick={() => onSelectAircraftPreference(aircraft.id)}
-                    className={cn(
-                      "text-[13px] font-semibold underline underline-offset-4 whitespace-nowrap",
-                      isLightStage
-                        ? "text-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                        : "text-[var(--jc-gold)] hover:text-[var(--jc-gold-hover)]"
-                    )}
-                  >
-                    Inquire about {aircraft.model}
-                  </a>
-                ) : null}
-              </div>
+                Inquire about {aircraft.model}
+              </Link>
             </div>
 
-            {/* Quiet second line: Exterior hotspots + live accessibility status + disclaimer */}
             <div
               className={cn(
                 "mt-3 flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-[12px]",
@@ -899,7 +926,7 @@ export function AircraftStudioViewer({
                       aria-pressed={isOpen}
                       onClick={() => handleSelectHotspot(hotspot.id, hotspot.presetId)}
                       className={cn(
-                        "underline underline-offset-4 transition-colors cursor-pointer",
+                        "min-h-11 px-1.5 underline underline-offset-4 transition-colors cursor-pointer",
                         isOpen
                           ? isLightStage
                             ? "font-semibold text-[var(--jc-ink)]"
@@ -940,319 +967,46 @@ export function AircraftStudioViewer({
       data-surface="dark"
       className="grid grid-cols-1 overflow-hidden rounded-[4px] border border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]"
     >
-      {/* Interactive Stage */}
       <div
         data-surface={activeLighting.surface}
         className={cn(
           "relative flex min-h-[380px] flex-col justify-between transition-colors duration-300 sm:min-h-[480px] lg:min-h-[600px]",
-          activeLighting.id === "daylight"
-            ? "jc-stage-daylight text-[var(--jc-ink)]"
-            : activeLighting.id === "dusk"
-              ? "jc-stage-dusk text-[var(--jc-ivory)]"
-              : "jc-stage-twilight text-[var(--jc-ivory)]"
+          surfaceBgClass
         )}
       >
-        {/* Top stage bar: Configurations + Digital Jets Studio Lighting Modes */}
         <div
           className={cn(
             "relative z-10 flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5",
-            activeLighting.surface === "light"
+            isLightStage
               ? "border-[var(--jc-line-light)] bg-[var(--jc-scrim-light)]"
               : "border-[var(--jc-line-dark)]"
           )}
         >
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Aircraft configuration">
-            {aircraft.configurations.map((cfg) => {
-              const selected = cfg.id === activeConfig.id;
-              return (
-                <button
-                  key={cfg.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => handleSelectConfig(cfg.id)}
-                  className={cn(
-                    "min-h-10 rounded-[3px] border px-3.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer",
-                    selected
-                      ? activeLighting.surface === "light"
-                        ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                        : "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
-                      : activeLighting.surface === "light"
-                        ? "border-[var(--jc-line-strong)] bg-transparent text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                        : "border-[var(--jc-line-dark-strong)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                  )}
-                >
-                  {cfg.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Studio Lighting Presentation Switcher (Digital Jets lighting reference) */}
-            <div className="flex items-center gap-1" role="group" aria-label="Studio lighting atmosphere">
-              {lightingModes.map((lMode) => {
-                const active = lMode.id === activeLighting.id;
-                const Icon =
-                  lMode.id === "daylight"
-                    ? Sun
-                    : lMode.id === "dusk"
-                      ? Sunset
-                      : Moon;
-                return (
-                  <button
-                    key={lMode.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setLightingId(lMode.id)}
-                    title={lMode.label}
-                    className={cn(
-                      "inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border px-2.5 text-[12px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                      active
-                        ? activeLighting.surface === "light"
-                          ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                          : "border-[var(--jc-ivory)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
-                        : activeLighting.surface === "light"
-                          ? "border-[var(--jc-line-light)] text-[var(--jc-muted)] hover:border-[var(--jc-teal)] hover:text-[var(--jc-ink)]"
-                          : "border-[var(--jc-line-dark)] text-[var(--jc-ivory-muted)] hover:border-[var(--jc-line-dark-strong)] hover:text-[var(--jc-ivory)]"
-                    )}
-                  >
-                    <Icon aria-hidden="true" className="size-3.5" />
-                    <span className="hidden sm:inline">{lMode.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {viewerActivated && status === "ready" && !capability?.prefersReducedMotion && (
-              <button
-                type="button"
-                onClick={() => setAutoRotateEnabled((v) => !v)}
-                aria-pressed={autoRotateEnabled}
-                aria-label={autoRotateEnabled ? "Pause turntable rotation" : "Play gentle turntable rotation"}
-                className={cn(
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border px-3 text-[13px] cursor-pointer",
-                  activeLighting.surface === "light"
-                    ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                    : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                )}
-              >
-                {autoRotateEnabled ? (
-                  <>
-                    <Pause aria-hidden="true" className="size-3.5" />
-                    <span>Pause</span>
-                  </>
-                ) : (
-                  <>
-                    <Play aria-hidden="true" className="size-3.5" />
-                    <span>Turntable</span>
-                  </>
-                )}
-              </button>
-            )}
-
-            {viewerActivated && status === "ready" && capability?.isMobileOrConstrained && (
-              <button
-                type="button"
-                onClick={() => setMobileTouchLocked((v) => !v)}
-                aria-pressed={mobileTouchLocked}
-                className={cn(
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border px-3 text-[13px] font-medium cursor-pointer",
-                  mobileTouchLocked
-                    ? "border-[var(--jc-gold)] bg-[var(--jc-gold)] text-[var(--jc-teal)]"
-                    : activeLighting.surface === "light"
-                      ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)]"
-                      : "border-[var(--jc-line-dark-strong)] text-[var(--jc-ivory)]"
-                )}
-              >
-                {mobileTouchLocked ? (
-                  <>
-                    <Unlock aria-hidden="true" className="size-3.5" />
-                    <span>Done rotating</span>
-                  </>
-                ) : (
-                  <>
-                    <Lock aria-hidden="true" className="size-3.5" />
-                    <span>Rotate 3D</span>
-                  </>
-                )}
-              </button>
-            )}
-          </div>
+          {renderConfigButtons()}
+          {renderLightingAndMotionControls()}
         </div>
 
-        {/* Viewport canvas / poster region */}
         <div className="relative flex flex-1 items-center justify-center px-4 py-6 sm:px-8">
-          {/* Always-present crisp studio poster when 3D is inactive or errored */}
-          {(!viewerActivated || status === "error" || status === "timeout") && (
-            <div className="relative flex w-full flex-col items-center justify-center">
-              <img
-                src={activePoster.path}
-                alt={activePoster.alt}
-                width={activePoster.width}
-                height={activePoster.height}
-                decoding="async"
-                className="jc-aircraft-shadow max-h-[340px] w-full max-w-[760px] object-contain sm:max-h-[420px]"
-              />
-
-              {enableLive3D && status === "poster" && (
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => startModelLoad("explicit")}
-                    className="jc-btn-gold !min-h-[44px] !px-5 !text-[14px]"
-                  >
-                    <Box aria-hidden="true" className="size-4" />
-                    <span>Explore in 3D ({sizeLabelMb} MB)</span>
-                  </button>
-                </div>
-              )}
-
-              {(status === "error" || status === "timeout") && (
-                <div
-                  role="alert"
-                  className="mt-5 flex max-w-md flex-col items-center gap-3 rounded-[3px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-5 py-4 text-center"
-                >
-                  <div className="flex items-center gap-2 text-[14px] font-medium text-[var(--jc-gold)]">
-                    <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
-                    <span>
-                      {status === "timeout"
-                        ? "3D load timed out"
-                        : "3D view unavailable on this session"}
-                    </span>
-                  </div>
-                  <p className="m-0 text-[13px] text-[var(--jc-ivory-soft)]">
-                    {statusAnnouncement}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => startModelLoad("explicit")}
-                      className="jc-btn-gold !min-h-[40px] !px-4 !text-[13px]"
-                    >
-                      Retry 3D view
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleContinueStatic}
-                      className="jc-btn-outline-light !min-h-[40px] !px-4 !text-[13px]"
-                    >
-                      Keep studio render
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Active live model-viewer instance (single renderer on page) */}
-          {viewerActivated && status !== "error" && status !== "timeout" && (
-            <div className="relative h-[320px] w-full sm:h-[420px] lg:h-[460px]">
-              <model-viewer
-                ref={mvRef}
-                src={modelSrc}
-                poster={activePoster.path}
-                alt={`Interactive 3D exterior model of ${aircraft.displayTitle} in ${activeConfig.label} configuration`}
-                camera-controls={allowCameraControls ? "" : undefined}
-                touch-action="pan-y"
-                disable-pan=""
-                camera-orbit={aircraft.cameraPresets[0]?.orbit || "-36deg 76deg 76%"}
-                camera-target={aircraft.cameraPresets[0]?.target || "auto auto auto"}
-                min-camera-orbit="auto 35deg 3m"
-                max-camera-orbit="auto 98deg 140%"
-                field-of-view="30deg"
-                min-field-of-view="18deg"
-                max-field-of-view="42deg"
-                environment-image={aircraft.environmentUrl}
-                exposure={activeLighting.exposure}
-                shadow-intensity={activeLighting.shadowIntensity}
-                shadow-softness={activeLighting.shadowSoftness}
-                interaction-prompt="none"
-                interpolation-decay={capability?.prefersReducedMotion ? "0" : "120"}
-                auto-rotate={autoRotateEnabled && inView ? "" : undefined}
-                loading="eager"
-                reveal="auto"
-              >
-                <img
-                  slot="poster"
-                  src={activePoster.path}
-                  alt={activePoster.alt}
-                  width={activePoster.width}
-                  height={activePoster.height}
-                  decoding="async"
-                  className="jc-aircraft-shadow h-full w-full object-contain"
-                />
-                <div slot="progress-bar" aria-hidden="true" hidden />
-              </model-viewer>
-
-              {status === "loading" && (
-                <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
-                  <span className="rounded-[3px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-panel-dark-strong)] px-3.5 py-1.5 text-[13px] text-[var(--jc-ivory)]">
-                    Preparing {activeConfig.label.toLowerCase()} 3D model ({sizeLabelMb} MB)…
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
+          {renderViewportStage()}
         </div>
 
-        {/* Bottom preset toolbar + status live region */}
         <div
           className={cn(
             "relative z-10 border-t px-5 py-3.5 transition-colors duration-300",
-            activeLighting.surface === "light"
+            isLightStage
               ? "border-[var(--jc-line-light)] bg-[var(--jc-scrim-light)]"
               : "border-[var(--jc-line-dark)] bg-[var(--jc-scrim-dark)]"
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Camera angles">
-              {aircraft.cameraPresets.map((preset) => {
-                const isSelected = activePresetId === preset.id;
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => applyPreset(preset.id)}
-                    className={cn(
-                      "min-h-10 rounded-[3px] border px-3 text-[13px] whitespace-nowrap transition-colors duration-150 cursor-pointer",
-                      isSelected
-                        ? activeLighting.surface === "light"
-                          ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                          : "border-[var(--jc-ivory)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
-                        : activeLighting.surface === "light"
-                          ? "border-[var(--jc-line-strong)] bg-transparent text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                          : "border-[var(--jc-line-dark)] bg-transparent text-[var(--jc-ivory-soft)] hover:border-[var(--jc-line-dark-strong)] hover:text-[var(--jc-ivory)]"
-                    )}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={handleResetView}
-                className={cn(
-                  "inline-flex min-h-10 items-center gap-1.5 rounded-[3px] border px-3 text-[13px] transition-colors cursor-pointer",
-                  activeLighting.surface === "light"
-                    ? "border-[var(--jc-line-strong)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                    : "border-[var(--jc-line-dark)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-ivory)] hover:text-[var(--jc-ivory)]"
-                )}
-              >
-                <RotateCcw aria-hidden="true" className="size-3.5" />
-                <span>Reset</span>
-              </button>
-            </div>
+            {renderCameraPresetButtons()}
 
             <p
               role="status"
               aria-live="polite"
               className={cn(
                 "m-0 flex items-center gap-1.5 text-[12px]",
-                activeLighting.surface === "light"
-                  ? "text-[var(--jc-muted)]"
-                  : "text-[var(--jc-ivory-muted)]"
+                isLightStage ? "text-[var(--jc-muted)]" : "text-[var(--jc-ivory-muted)]"
               )}
             >
               <Hand aria-hidden="true" className="size-3.5 shrink-0" />
@@ -1321,7 +1075,6 @@ export function AircraftStudioViewer({
             </p>
           </div>
 
-          {/* Accessible HTML hotspot list (PRD 15.4 & AC08) */}
           {visibleHotspots.length > 0 && (
             <div className="mt-6">
               <p className="mb-2.5 flex items-center gap-1.5 text-[13px] font-medium text-[var(--jc-ivory)]">
@@ -1338,7 +1091,7 @@ export function AircraftStudioViewer({
                       aria-pressed={isOpen}
                       onClick={() => handleSelectHotspot(hotspot.id, hotspot.presetId)}
                       className={cn(
-                        "min-h-10 rounded-[3px] border px-3 text-left text-[13px] transition-colors duration-150 cursor-pointer",
+                        "min-h-11 rounded-[3px] border px-3 text-left text-[13px] transition-colors duration-150 cursor-pointer",
                         isOpen
                           ? "border-[var(--jc-gold)] bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory)]"
                           : "border-[var(--jc-line-dark)] text-[var(--jc-ivory-soft)] hover:border-[var(--jc-line-dark-strong)] hover:text-[var(--jc-ivory)]"
@@ -1364,22 +1117,12 @@ export function AircraftStudioViewer({
 
         <div className="mt-8 border-t border-[var(--jc-line-dark)] pt-6">
           <div className="flex flex-wrap gap-3">
-            {onSelectAircraftPreference ? (
-              <a
-                href="#inquire"
-                onClick={() => onSelectAircraftPreference(aircraft.id)}
-                className="jc-btn-gold flex-1"
-              >
-                Request a callback
-              </a>
-            ) : (
-              <Link
-                href={`/inquire?service=private-jet&aircraft=${aircraft.id}`}
-                className="jc-btn-gold flex-1"
-              >
-                Request a callback
-              </Link>
-            )}
+            <Link
+              href={`/inquire?service=private-jet&aircraft=${aircraft.id}`}
+              className="jc-btn-gold flex-1"
+            >
+              Request a callback
+            </Link>
           </div>
 
           <p className="mt-4 mb-0 text-[12px] leading-relaxed text-[var(--jc-ivory-muted)]">

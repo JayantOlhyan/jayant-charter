@@ -60,7 +60,10 @@ export function AircraftMediaGallery({
     const posterAsset: MediaAsset = {
       id: `${aircraft.slug}-3d-poster`,
       type: "render",
-      path: posterPath.startsWith("/media/") ? posterPath : "/media/v1/hawker-4000-hero.webp",
+      path:
+        posterPath.startsWith("/media/") || posterPath.startsWith("/api/fleet-media/")
+          ? posterPath
+          : "/media/v1/hawker-4000-hero.webp",
       width: 1400,
       height: 900,
       alt: `${aircraft.displayTitle} 3D exterior preview`,

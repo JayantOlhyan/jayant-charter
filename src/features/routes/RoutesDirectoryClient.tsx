@@ -2,11 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import type { GlobalRoute } from "@/content/schemas";
-import { Input } from "@/components/ui/input";
+import { DirectoryFilterBar } from "@/components/blocks/DirectoryFilterBar";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
-import { cn } from "@/lib/utils";
 
 interface RoutesDirectoryClientProps {
   routes: GlobalRoute[];
@@ -22,6 +20,8 @@ const REGION_BANDS = [
   "South Asia",
   "Asia-Pacific",
 ] as const;
+
+const REGION_BAND_OPTIONS = REGION_BANDS.map((band) => ({ id: band, label: band }));
 
 export function RoutesDirectoryClient({ routes }: RoutesDirectoryClientProps) {
   const { openDrawer } = useCallbackDrawer();
@@ -47,48 +47,16 @@ export function RoutesDirectoryClient({ routes }: RoutesDirectoryClientProps) {
 
   return (
     <div>
-      <div className="flex flex-col gap-5 border-b border-[var(--jc-line-light)] pb-8 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="group"
-          aria-label="Filter charter corridors by region"
-          className="flex flex-wrap gap-2"
-        >
-          {REGION_BANDS.map((band) => {
-            const active = activeBand === band;
-            return (
-              <button
-                key={band}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setActiveBand(band)}
-                className={cn(
-                  "min-h-11 rounded-full border px-4 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
-                  active
-                    ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
-                    : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
-                )}
-              >
-                {band}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full lg:max-w-[340px]">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[var(--jc-muted)]"
-          />
-          <Input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search routes by city or ICAO code"
-            placeholder="Search city or ICAO (London, Dubai...)"
-            className="jc-field pl-10"
-          />
-        </div>
-      </div>
+      <DirectoryFilterBar
+        options={REGION_BAND_OPTIONS}
+        activeId={activeBand}
+        onSelect={setActiveBand}
+        groupLabel="Filter charter corridors by region"
+        query={query}
+        onQueryChange={setQuery}
+        searchLabel="Search routes by city or ICAO code"
+        searchPlaceholder="Search city or ICAO (London, Dubai...)"
+      />
 
       {filtered.length === 0 ? (
         <div className="py-16 text-center">

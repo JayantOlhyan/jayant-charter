@@ -96,7 +96,7 @@ Because code-only optimization cannot verify third-party accounts or build off-s
 
 1. **Production Custom Domain & Live Contact Channels:** Point your custom domain to Netlify, update `NEXT_PUBLIC_SITE_URL` + `SITE_INDEXABLE="true"`, publish verified phone/email/WhatsApp channels in `content/site-settings.json`, and set `showPreviewBanner: false`.
 2. **Google Search Console (GSC):** Verify ownership using `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, submit `https://<your-domain>/sitemap.xml`, confirm **Search generative AI** inclusion is enabled, and monitor real query impressions / Core Web Vitals field data.
-3. **Bing Webmaster Tools & IndexNow:** Verify ownership with `NEXT_PUBLIC_BING_VERIFICATION`, submit sitemap, and run `INDEXNOW_KEY=96bdff89bbcdd4928c8c1e8dc82c1c0f npm run indexnow:submit` after custom-domain DNS cutover (pushes URLs for Bing Search & Microsoft Copilot).
+3. **Bing Webmaster Tools & IndexNow:** Verify ownership with `NEXT_PUBLIC_BING_VERIFICATION`, submit sitemap, and run `INDEXNOW_KEY=<your-indexnow-key> npm run indexnow:submit` after custom-domain DNS cutover (pushes URLs for Bing Search & Microsoft Copilot).
 4. **Off-Site Entity Profiles (`sameAs` Disambiguation):** Create official brand profiles on **LinkedIn Company + Founder**, **Google Business Profile (New Delhi)**, **YouTube**, and **X**, and add those canonical URLs to `content/site-settings.json` (`channels.*`) so AI models cleanly separate **Jayant Charter (Jayant Olhyan)** from unrelated aviation entities.
 
 ---

@@ -750,18 +750,42 @@ export const FleetSpecRowSchema = z.object({
   sourceUrl: z.string().url(),
 });
 
+const SAFE_LOCAL_ASSET_URL_REGEX = /^\/(media|models|api\/fleet-media)\/[A-Za-z0-9._/-]+$/;
+
+function isEmptyOrSafeLocalAssetUrl(value: string): boolean {
+  return value === "" || SAFE_LOCAL_ASSET_URL_REGEX.test(value);
+}
+
 export const FleetModel3DSlotSchema = z.object({
   enabled: z.boolean().default(false),
-  desktopGlbUrl: z.string().default(""),
-  mobileGlbUrl: z.string().default(""),
-  posterUrl: z.string().default(""),
-  environmentUrl: z.string().default("/models/v1/studio-env.hdr"),
+  desktopGlbUrl: z
+    .string()
+    .refine(isEmptyOrSafeLocalAssetUrl, "3D model URL must be a safe self-hosted path.")
+    .default(""),
+  mobileGlbUrl: z
+    .string()
+    .refine(isEmptyOrSafeLocalAssetUrl, "3D model URL must be a safe self-hosted path.")
+    .default(""),
+  posterUrl: z
+    .string()
+    .refine(isEmptyOrSafeLocalAssetUrl, "Poster URL must be a safe self-hosted path.")
+    .default(""),
+  environmentUrl: z
+    .string()
+    .refine(isEmptyOrSafeLocalAssetUrl, "Environment URL must be a safe self-hosted path.")
+    .default("/models/v1/studio-env.hdr"),
   notes: z.string().default(""),
 });
 
 export const FleetGalleryItemSchema = z.object({
   mediaId: z.string().optional(),
-  url: z.string().min(1),
+  url: z
+    .string()
+    .min(1)
+    .refine(
+      (v) => SAFE_LOCAL_ASSET_URL_REGEX.test(v),
+      "Gallery image URL must be a safe self-hosted path."
+    ),
   alt: z.string().min(8).max(240),
   caption: z.string().min(4).max(260),
   role: z.enum(["exterior", "cabin", "flight", "cockpit", "detail"]),

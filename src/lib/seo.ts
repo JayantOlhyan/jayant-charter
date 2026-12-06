@@ -164,22 +164,26 @@ export function buildOrganizationAndWebsiteJsonLd(
             latitude: lb.latitude,
             longitude: lb.longitude,
           },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-              ],
-              opens: "00:00",
-              closes: "23:59",
-            },
-          ],
+          ...(settings.responseHoursConfigured
+            ? {
+                openingHoursSpecification: [
+                  {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: [
+                      "Monday",
+                      "Tuesday",
+                      "Wednesday",
+                      "Thursday",
+                      "Friday",
+                      "Saturday",
+                      "Sunday",
+                    ],
+                    opens: "00:00",
+                    closes: "23:59",
+                  },
+                ],
+              }
+            : {}),
           areaServed: lb.areaServed.map((place) => ({
             "@type": "Place",
             name: place,
@@ -365,43 +369,6 @@ export function buildProcessPageJsonLd(params: {
   };
 }
 
-export function buildArticleJsonLd(params: {
-  headline: string;
-  description: string;
-  path: string;
-  imagePath?: string;
-  datePublished: string;
-  dateModified: string;
-  authorName?: string;
-}) {
-  const siteUrl = getSiteUrl();
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: params.headline,
-    description: params.description,
-    url: `${siteUrl}${params.path}`,
-    mainEntityOfPage: `${siteUrl}${params.path}`,
-    image: `${siteUrl}${params.imagePath || "/media/v1/og-default.jpg"}`,
-    datePublished: params.datePublished,
-    dateModified: params.dateModified,
-    author: {
-      "@type": "Person",
-      name: params.authorName || "Jayant Olhyan",
-      url: `${siteUrl}/about`,
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/brand/icon-512.png`,
-      },
-    },
-  };
-}
-
 export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
   const siteUrl = getSiteUrl();
   return {
@@ -425,37 +392,53 @@ export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
 
 export function buildServiceJsonLd(service: ServiceRecord, heroImage?: MediaAsset) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/services/${service.slug}`;
+  const imageNode = heroImage
+    ? {
+        "@type": "ImageObject",
+        url: `${siteUrl}${heroImage.path}`,
+        width: heroImage.width,
+        height: heroImage.height,
+        caption: heroImage.caption || heroImage.alt,
+      }
+    : undefined;
+
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    serviceType: service.title,
-    description: service.citableDefinition || service.summary,
-    url: `${siteUrl}/services/${service.slug}`,
-    category: service.categoryLabel,
-    inLanguage: "en",
-    dateModified: service.reviewedAt || "2026-12-06",
-    ...(heroImage
-      ? {
-          image: {
-            "@type": "ImageObject",
-            url: `${siteUrl}${heroImage.path}`,
-            width: heroImage.width,
-            height: heroImage.height,
-            caption: heroImage.caption || heroImage.alt,
-          },
-        }
-      : {}),
-    areaServed: {
-      "@type": "Place",
-      name: "Worldwide",
-    },
-    provider: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      url: siteUrl,
-    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: service.title,
+        description: service.citableDefinition || service.summary,
+        inLanguage: "en",
+        dateModified: service.reviewedAt || "2026-12-06",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        ...(imageNode ? { primaryImageOfPage: imageNode } : {}),
+        mainEntity: { "@id": `${pageUrl}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: service.title,
+        serviceType: service.title,
+        description: service.citableDefinition || service.summary,
+        url: pageUrl,
+        category: service.categoryLabel,
+        ...(imageNode ? { image: imageNode } : {}),
+        areaServed: {
+          "@type": "Place",
+          name: "Worldwide",
+        },
+        provider: {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "Jayant Charter",
+          url: siteUrl,
+        },
+      },
+    ],
   };
 }
 
@@ -475,45 +458,62 @@ export function buildDestinationJsonLd(
   heroImage?: MediaAsset
 ) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/destinations/${destination.slug}`;
+  const serviceName = `Private Aviation and Air Charter in ${destination.city}`;
+  const imageNode = heroImage
+    ? {
+        "@type": "ImageObject",
+        url: `${siteUrl}${heroImage.path}`,
+        width: heroImage.width,
+        height: heroImage.height,
+        caption: heroImage.caption || heroImage.alt,
+      }
+    : undefined;
+
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `Private Aviation and Air Charter in ${destination.city}`,
-    serviceType: "Private Aviation Charter Inquiry Desk",
-    description: destination.summary,
-    url: `${siteUrl}/destinations/${destination.slug}`,
-    inLanguage: "en",
-    dateModified: destination.reviewedAt || "2026-12-06",
-    ...(heroImage
-      ? {
-          image: {
-            "@type": "ImageObject",
-            url: `${siteUrl}${heroImage.path}`,
-            width: heroImage.width,
-            height: heroImage.height,
-            caption: heroImage.caption || heroImage.alt,
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: serviceName,
+        description: destination.summary,
+        inLanguage: "en",
+        dateModified: destination.reviewedAt || "2026-12-06",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        ...(imageNode ? { primaryImageOfPage: imageNode } : {}),
+        mainEntity: { "@id": `${pageUrl}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: serviceName,
+        serviceType: "Private Aviation Charter Inquiry Desk",
+        description: destination.summary,
+        url: pageUrl,
+        ...(imageNode ? { image: imageNode } : {}),
+        areaServed: {
+          "@type": "Place",
+          name: `${destination.city}, ${destination.country}`,
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: destination.lat,
+            longitude: destination.lng,
           },
-        }
-      : {}),
-    areaServed: {
-      "@type": "Place",
-      name: `${destination.city}, ${destination.country}`,
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: destination.lat,
-        longitude: destination.lng,
+          containedInPlace: {
+            "@type": "Place",
+            name: destination.region,
+          },
+        },
+        provider: {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "Jayant Charter",
+          url: siteUrl,
+        },
       },
-      containedInPlace: {
-        "@type": "Place",
-        name: destination.region,
-      },
-    },
-    provider: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      url: siteUrl,
-    },
+    ],
   };
 }
 
@@ -530,36 +530,53 @@ export function buildRouteJsonLd(
   heroImage?: MediaAsset
 ) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/routes/${route.slug}`;
+  const serviceName = `${route.originCity} to ${route.destinationCity} Private Charter`;
+  const imageNode = heroImage
+    ? {
+        "@type": "ImageObject",
+        url: `${siteUrl}${heroImage.path}`,
+        width: heroImage.width,
+        height: heroImage.height,
+        caption: heroImage.caption || heroImage.alt,
+      }
+    : undefined;
+
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${route.originCity} to ${route.destinationCity} Private Charter`,
-    serviceType: "Private Jet and Air Charter Corridor",
-    description: route.summary,
-    url: `${siteUrl}/routes/${route.slug}`,
-    inLanguage: "en",
-    dateModified: route.reviewedAt || "2026-12-06",
-    ...(heroImage
-      ? {
-          image: {
-            "@type": "ImageObject",
-            url: `${siteUrl}${heroImage.path}`,
-            width: heroImage.width,
-            height: heroImage.height,
-            caption: heroImage.caption || heroImage.alt,
-          },
-        }
-      : {}),
-    areaServed: [
-      { "@type": "Place", name: route.originCity },
-      { "@type": "Place", name: route.destinationCity },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: serviceName,
+        description: route.summary,
+        inLanguage: "en",
+        dateModified: route.reviewedAt || "2026-12-06",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        ...(imageNode ? { primaryImageOfPage: imageNode } : {}),
+        mainEntity: { "@id": `${pageUrl}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: serviceName,
+        serviceType: "Private Jet and Air Charter Corridor",
+        description: route.summary,
+        url: pageUrl,
+        ...(imageNode ? { image: imageNode } : {}),
+        areaServed: [
+          { "@type": "Place", name: route.originCity },
+          { "@type": "Place", name: route.destinationCity },
+        ],
+        provider: {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "Jayant Charter",
+          url: siteUrl,
+        },
+      },
     ],
-    provider: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      url: siteUrl,
-    },
   };
 }
 
@@ -593,43 +610,66 @@ export function buildAircraftJsonLd(
   poster: MediaAsset
 ) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/aircraft/${aircraft.slug}`;
+  const serviceName = `${aircraft.displayTitle} Charter Inquiries`;
+  const imageNode = {
+    "@type": "ImageObject",
+    url: `${siteUrl}${poster.path}`,
+    width: poster.width,
+    height: poster.height,
+    caption: poster.caption || poster.alt,
+  };
+
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${aircraft.displayTitle} Charter Inquiries`,
-    serviceType: aircraft.category,
-    description: aircraft.summary,
-    inLanguage: "en",
-    dateModified: "2026-12-06",
-    image: {
-      "@type": "ImageObject",
-      url: `${siteUrl}${poster.path}`,
-      width: poster.width,
-      height: poster.height,
-      caption: poster.caption || poster.alt,
-    },
-    url: `${siteUrl}/aircraft/${aircraft.slug}`,
-    provider: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      url: siteUrl,
-    },
-    about: {
-      "@type": "Vehicle",
-      name: aircraft.displayTitle,
-      manufacturer: {
-        "@type": "Organization",
-        name: aircraft.manufacturer,
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: serviceName,
+        description: aircraft.summary,
+        inLanguage: "en",
+        dateModified: "2026-12-06",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        primaryImageOfPage: imageNode,
+        mainEntity: { "@id": `${pageUrl}#service` },
       },
-      model: aircraft.model,
-      vehicleConfiguration: aircraft.variant,
-      additionalProperty: aircraft.specifications.map((spec) => ({
-        "@type": "PropertyValue",
-        name: spec.label,
-        value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
-      })),
-    },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: serviceName,
+        serviceType: aircraft.category,
+        description: aircraft.summary,
+        image: imageNode,
+        url: pageUrl,
+        provider: {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "Jayant Charter",
+          url: siteUrl,
+        },
+        offers: {
+          "@type": "Offer",
+          url: pageUrl,
+          itemOffered: {
+            "@type": "Vehicle",
+            name: aircraft.displayTitle,
+            manufacturer: {
+              "@type": "Organization",
+              name: aircraft.manufacturer,
+            },
+            model: aircraft.model,
+            vehicleConfiguration: aircraft.variant,
+            additionalProperty: aircraft.specifications.map((spec) => ({
+              "@type": "PropertyValue",
+              name: spec.label,
+              value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
+            })),
+          },
+        },
+      },
+    ],
   };
 }
 
@@ -638,50 +678,72 @@ export function buildFleetAircraftJsonLd(
   heroImage?: MediaAsset
 ) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/fleet/${aircraft.slug}`;
+  const serviceName = `${aircraft.displayTitle} Private Charter`;
   const imgUrl = aircraft.gallery[0]?.url
     ? `${siteUrl}${aircraft.gallery[0].url}`
     : heroImage
       ? `${siteUrl}${heroImage.path}`
       : `${siteUrl}/media/v1/og-default.jpg`;
+  const imageNode = {
+    "@type": "ImageObject",
+    url: imgUrl,
+    width: aircraft.gallery[0]?.width ?? heroImage?.width ?? 1400,
+    height: aircraft.gallery[0]?.height ?? heroImage?.height ?? 900,
+    caption: aircraft.gallery[0]?.caption ?? aircraft.displayTitle,
+  };
 
   return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${aircraft.displayTitle} Private Charter`,
-    serviceType: aircraft.classification,
-    description: aircraft.summary,
-    inLanguage: "en",
-    dateModified: aircraft.reviewedAt || "2026-12-06",
-    url: `${siteUrl}/fleet/${aircraft.slug}`,
-    image: {
-      "@type": "ImageObject",
-      url: imgUrl,
-      width: aircraft.gallery[0]?.width ?? heroImage?.width ?? 1400,
-      height: aircraft.gallery[0]?.height ?? heroImage?.height ?? 900,
-      caption: aircraft.gallery[0]?.caption ?? aircraft.displayTitle,
-    },
-    provider: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Jayant Charter",
-      url: siteUrl,
-    },
-    about: {
-      "@type": "Vehicle",
-      name: aircraft.displayTitle,
-      manufacturer: {
-        "@type": "Organization",
-        name: aircraft.manufacturer,
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: serviceName,
+        description: aircraft.summary,
+        inLanguage: "en",
+        dateModified: aircraft.reviewedAt || "2026-12-06",
+        isPartOf: { "@id": `${siteUrl}/#website` },
+        primaryImageOfPage: imageNode,
+        mainEntity: { "@id": `${pageUrl}#service` },
       },
-      model: aircraft.model,
-      vehicleConfiguration: aircraft.classification,
-      seatingCapacity: aircraft.seating.maxSeatsNumeric,
-      additionalProperty: aircraft.specifications.map((spec) => ({
-        "@type": "PropertyValue",
-        name: spec.label,
-        value: spec.metricValue,
-      })),
-    },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: serviceName,
+        serviceType: aircraft.classification,
+        description: aircraft.summary,
+        url: pageUrl,
+        image: imageNode,
+        provider: {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "Jayant Charter",
+          url: siteUrl,
+        },
+        offers: {
+          "@type": "Offer",
+          url: pageUrl,
+          itemOffered: {
+            "@type": "Vehicle",
+            name: aircraft.displayTitle,
+            manufacturer: {
+              "@type": "Organization",
+              name: aircraft.manufacturer,
+            },
+            model: aircraft.model,
+            vehicleConfiguration: aircraft.classification,
+            vehicleSeatingCapacity: aircraft.seating.maxSeatsNumeric,
+            additionalProperty: aircraft.specifications.map((spec) => ({
+              "@type": "PropertyValue",
+              name: spec.label,
+              value: spec.metricValue,
+            })),
+          },
+        },
+      },
+    ],
   };
 }
 
@@ -689,21 +751,22 @@ export function buildPricingCatalogJsonLd(
   cards: CharterCatalog["pricing"]["cards"]
 ) {
   const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/pricing`;
   return {
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     name: "Jayant Charter Hourly & Bespoke Charter Rates",
-    url: `${siteUrl}/pricing`,
-    provider: {
-      "@id": `${siteUrl}/#organization`,
-    },
+    url: pageUrl,
     itemListElement: cards.map((card) => {
       const hasNumericBaseline = /1\.7\s*Lac/i.test(card.startingPrice);
       return {
         "@type": "Offer",
         name: card.title,
         description: card.summary,
-        url: `${siteUrl}/pricing`,
+        url: pageUrl,
+        offeredBy: {
+          "@id": `${siteUrl}/#organization`,
+        },
         itemOffered: {
           "@type": "Service",
           name: card.title,

@@ -87,7 +87,7 @@ export function WhoWeFlyTabs({ items, mediaById }: WhoWeFlyTabsProps) {
 
         <div className="p-6 sm:p-8">
           <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)] tabular-nums">
-            {activeItem.number} · Operational profile
+            Operational profile {activeItem.number}
           </p>
           <h3 className="mt-2 font-serif text-[28px] leading-snug text-[var(--jc-ink)]">
             {activeItem.label}

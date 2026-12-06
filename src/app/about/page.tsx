@@ -54,7 +54,7 @@ const CHARTER_PARTNERSHIPS = [
   },
   {
     title: "Strategic aviation infrastructure",
-    detail: "Collaborating with private FBO terminals, helipad operators, and ground transport teams to deliver seamless door-to-sky arrivals.",
+    detail: "Collaborating with private FBO terminals, helipad operators, and ground transport teams to deliver direct door-to-sky arrivals.",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
     description:
       "Learn how Jayant Charter operates as a founder-led global private aviation inquiry desk in Delhi NCR for jets, group airliners, helicopters, and cargo.",
     path: "/about",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
     mainEntity: personNode,

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-export type BrandLogoVariant = "horizontal" | "primary" | "monogram" | "icon";
-export type BrandLogoTone = "on-light" | "on-dark" | "white" | "black";
+export type BrandLogoVariant = "horizontal" | "primary" | "monogram";
+export type BrandLogoTone = "on-light" | "on-dark";
 
 interface BrandAssetSpec {
   src: string;
@@ -27,18 +27,6 @@ const BRAND_ASSET_MAP: Record<
       width: 600,
       height: 63,
     },
-    white: {
-      src: "/brand/website-horizontal-dark.webp",
-      avifSrc: "/brand/website-horizontal-dark.avif",
-      width: 600,
-      height: 63,
-    },
-    black: {
-      src: "/brand/website-horizontal.webp",
-      avifSrc: "/brand/website-horizontal.avif",
-      width: 600,
-      height: 63,
-    },
   },
   primary: {
     "on-light": {
@@ -50,18 +38,6 @@ const BRAND_ASSET_MAP: Record<
     "on-dark": {
       src: "/brand/primary-dark.webp",
       avifSrc: "/brand/primary-dark.avif",
-      width: 720,
-      height: 330,
-    },
-    white: {
-      src: "/brand/primary-white.webp",
-      avifSrc: "/brand/primary-white.avif",
-      width: 720,
-      height: 330,
-    },
-    black: {
-      src: "/brand/primary-black.webp",
-      avifSrc: "/brand/primary-black.avif",
       width: 720,
       height: 330,
     },
@@ -79,24 +55,6 @@ const BRAND_ASSET_MAP: Record<
       width: 280,
       height: 141,
     },
-    white: {
-      src: "/brand/monogram-white.webp",
-      avifSrc: "/brand/monogram-white.avif",
-      width: 280,
-      height: 141,
-    },
-    black: {
-      src: "/brand/monogram-transparent.webp",
-      avifSrc: "/brand/monogram-transparent.avif",
-      width: 280,
-      height: 141,
-    },
-  },
-  icon: {
-    "on-light": { src: "/brand/icon-512.png", width: 512, height: 512 },
-    "on-dark": { src: "/brand/icon-512.png", width: 512, height: 512 },
-    white: { src: "/brand/icon-512.png", width: 512, height: 512 },
-    black: { src: "/brand/icon-512.png", width: 512, height: 512 },
   },
 };
 

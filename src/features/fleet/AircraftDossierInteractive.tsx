@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   CheckCircle2,
@@ -10,7 +10,6 @@ import {
   Plane,
   Printer,
   ShieldAlert,
-  Sparkles,
 } from "lucide-react";
 import type { FleetAircraftRecord } from "@/content/schemas";
 import { CabinFitVisualizer } from "./CabinFitVisualizer";
@@ -29,12 +28,27 @@ export function AircraftShareAndPrintButtons({
   displayTitle: string;
 }) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2200);
     } catch {
       // Fallback if clipboard blocked
     }
@@ -162,7 +176,7 @@ export function AircraftDossierInteractive({
             {/* Amenities Checklist Grid */}
             <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-5 sm:p-7">
               <div className="flex items-center gap-2 border-b border-[var(--jc-line-light)] pb-4 text-[13px] font-semibold text-[var(--jc-teal)]">
-                <Sparkles aria-hidden="true" className="size-4 shrink-0" />
+                <Plane aria-hidden="true" className="size-4 shrink-0" />
                 <span>Cabin amenities &amp; systems</span>
               </div>
 

@@ -8,7 +8,7 @@
 
 ## Core Hubs, Tools & Documentation
 - [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe
-- [Fleet & Safety Standards](/fleet): Six aircraft categories (helicopters, light to large jets, chartered airliners) and DGCA MRO safety protocols
+- [Fleet, Aircraft Dossiers & Safety Standards (15 Models)](/fleet): Searchable 15-model aircraft and helicopter catalogue with six category comparison specs, cabin height checks, non-stop range reach, and DGCA MRO safety protocols
 - [Flexible Travel Options](/options): Daily leases, seasonal contracts, annual programs, on-demand scale-up, and discreet operations
 - [Transparent Charter Pricing](/pricing): Helicopter and jet hourly rates starting from INR 1.7 Lac/hr, 18% GST notes, and cancellation schedule
 - [Jayant Prive Flying Membership](/membership): 50, 100, and 200-hour annual plans from INR 2.25 Cr with ferry, landing, parking, and transfers included
@@ -19,8 +19,7 @@
 - [Interactive 3D Aircraft Showroom](/aircraft): Real-time 3D Hawker 4000 and Dassault Falcon 2000 Classic exterior studies and comparison table
 - [Hawker 4000 3D Exterior Study](/aircraft/hawker-4000): A composite-fuselage super mid-size business jet distinguished by its high T-tail, swept wings, and stand-up cabin class. Shown here in three static exterior configurations built from photographic reference.
 - [Dassault Falcon 2000 Classic 3D Exterior Study](/aircraft/falcon-2000-classic): The original Dassault Falcon 2000 Classic configuration, recognized by its wide fuselage cross-section, nine cabin windows per side, clean wing tips without winglets, and mid-fin horizontal tail.
-- [Aircraft & Helicopter Dossier Directory (17 Models)](/fleet): Searchable 17-aircraft fleet catalogue with side-by-side comparison, cabin fit height checks, and non-stop hub reach
-- [Dassault Falcon 2000LX](/fleet/dassault-falcon-2000lx): Large-cabin twin-engine business jet (8 to 10 passengers) - Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
+- [Dassault Falcon 2000LX](/fleet/dassault-falcon-2000lx): Large-cabin twin-engine business jet (8 to 9 passengers) - Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
 - [Embraer Legacy EMB-135BJ](/fleet/embraer-legacy-emb-135bj): Three-zone twin-engine heavy business jet (13 passengers) - A 13-seat three-zone executive jet offering six convertible sleeping beds, full galley, enclosed lavatory, and a class-leading 8.1 m3 total baggage hold.
 - [Bombardier Challenger 350](/fleet/bombardier-challenger-350): Super-midsize twin-engine business jet (8 to 9 passengers) - Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 nm range with 8 passengers, 1,542 kg max payload, and 1,474 m takeoff performance.
 - [Embraer ERJ-135LR](/fleet/embraer-erj-135lr): Twin-engine 37-seat regional group charter jet (Up to 37 passengers) - A 37-seat twin-engine regional jet tailored to wedding parties, corporate delegations, and sports groups with zero middle seats (1+2 layout) and 4,499 kg max payload.
@@ -35,13 +34,11 @@
 - [Mil Mi-172](/fleet/mil-mi-172): Twin-engine 26-seat heavy transport helicopter (Up to 26 passengers) - Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m cabin height, 13,000 kg Cat B MTOW, and up to 1,065 km aux-tank range.
 - [Leonardo AW139](/fleet/leonardo-aw139): Twin-engine intermediate executive helicopter (8 to 12 passengers) - Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-floor cabin (2.10 m W x 2.70 m L), 12 listed seats, 306 km/h max cruise, and 1,187 km range.
 - [AgustaWestland A109S Grand](/fleet/agustawestland-a109s-grand): Twin-engine light executive helicopter (5 to 6 passengers) - Agile six-seat twin-engine VIP helicopter built for executive transfers and luxury wedding arrivals, reaching 287 km/h max cruise and 800 km range.
-- [HAL Dhruv NG](/fleet/hal-dhruv-ng): Twin-engine civil helicopter (Delivery confirmed) (Up to 14 seats (HAL NG ref)) - Next-generation 5,500 kg twin-engine civil helicopter with four units delivered in September 2026 for passenger, medical, and offshore missions; tail specs pending.
-- [Bell 412 family](/fleet/bell-412-family): Twin-engine medium helicopter (Company mention) (6 to 13 passengers (412EP ref)) - Twin-engine medium utility helicopter named in operator recruitment notices; kept as a reference profile with Bell 412EP baseline specs pending permit confirmation.
 - [How It Works](/how-it-works): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow
 - [Private Aviation & Charter Glossary](/glossary): 24 plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)
 - [About Jayant Olhyan & Desk](/about): Founder-led inquiry accountability, client profiles, and carrier transparency
 - [Inquiry Center](/inquire): Direct callback and itinerary intake (only name, reachable phone, and consent required)
-- [Contact Desk](/contact): Charter departments, 24/7 support hours, and safety compliance desk
+- [Contact Desk](/contact): Charter departments, regional inquiry routing, and safety compliance desk
 - [Privacy Notice](/privacy): Staged permission before onward sharing and minimal data collection rules
 - [Terms and Role Disclosure](/terms): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions
 - [Refund & Cancellation Policy](/cancellation): Charter cancellation notice windows (80% / 50% / no refund), 7-14 working day refunds, and weather rules

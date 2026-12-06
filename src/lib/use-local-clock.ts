@@ -40,25 +40,23 @@ function resolveZoneAbbreviation(timeZone?: string): string {
   return "Local";
 }
 
-function formatLocalTime(
-  timeZone: string | undefined,
-  cityOverride: string | null
-): LocalClockState {
+function formatLocalTime(): LocalClockState {
   try {
     const now = new Date();
+    const detectedTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const time = new Intl.DateTimeFormat("en-GB", {
-      timeZone,
+      timeZone: detectedTz,
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
     }).format(now);
 
-    const detectedTz =
-      timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone;
-    const zoneLabel = cityOverride || resolveZoneAbbreviation(detectedTz);
-    const headerText = cityOverride
-      ? `${cityOverride} ${time}`
-      : `Local ${time} ${zoneLabel}`;
+    const zoneLabel = resolveZoneAbbreviation(detectedTz);
+    const city =
+      detectedTz && detectedTz.includes("/")
+        ? detectedTz.split("/").pop()?.replace(/_/g, " ")
+        : null;
+    const headerText = city ? `${city} ${time}` : `Local ${time} ${zoneLabel}`;
 
     return { time, zoneLabel, headerText, ready: true };
   } catch {
@@ -66,30 +64,9 @@ function formatLocalTime(
   }
 }
 
-let cachedVisitorGeo: Promise<{
-  timezone: string | null;
-  city: string | null;
-}> | null = null;
-
-function fetchVisitorGeo() {
-  if (!cachedVisitorGeo) {
-    cachedVisitorGeo = fetch("/api/visitor-time", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (data: { timezone?: string | null; city?: string | null } | null) => ({
-          timezone: data?.timezone ?? null,
-          city: data?.city ?? null,
-        })
-      )
-      .catch(() => ({ timezone: null, city: null }));
-  }
-  return cachedVisitorGeo;
-}
-
 /**
- * Live 24-hour clock strictly synced to the visitor's IP-derived timezone (via /api/visitor-time
- * edge headers when deployed) with immediate zero-latency fallback to the visitor's live
- * browser/OS timezone on local or direct connections.
+ * Live 24-hour clock formatted cleanly from the visitor's browser/OS IANA timezone
+ * via Intl.DateTimeFormat without network fetches.
  */
 export function useLocalClock(): LocalClockState {
   const [state, setState] = useState<LocalClockState>({
@@ -100,33 +77,13 @@ export function useLocalClock(): LocalClockState {
   });
 
   useEffect(() => {
-    let active = true;
-    let resolvedTz: string | undefined = undefined;
-    let resolvedCity: string | null = null;
-
     const update = () => {
-      if (!active) return;
-      setState(formatLocalTime(resolvedTz, resolvedCity));
+      setState(formatLocalTime());
     };
 
-    // Immediate paint in visitor's real local timezone
     update();
-
-    // Upgrade to IP-resolved timezone/city when available from edge headers
-    fetchVisitorGeo().then((geo) => {
-      if (!active) return;
-      if (geo.timezone) {
-        resolvedTz = geo.timezone;
-        resolvedCity = geo.city;
-        update();
-      }
-    });
-
     const interval = window.setInterval(update, 10_000);
-    return () => {
-      active = false;
-      window.clearInterval(interval);
-    };
+    return () => window.clearInterval(interval);
   }, []);
 
   return state;

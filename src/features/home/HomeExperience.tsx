@@ -1,14 +1,12 @@
 import Link from "next/link";
 import type {
   AircraftRecord,
-  CaseStudyRecord,
   CharterCatalog,
   FaqItem,
   MediaAsset,
   SceneRecord,
   ServiceRecord,
   SiteSettings,
-  TestimonialRecord,
 } from "@/content/schemas";
 import { JeskoOpeningHero } from "@/features/scroll/JeskoOpeningHero";
 import { JeskoCloudPhilosophy } from "@/features/scroll/JeskoCloudPhilosophy";
@@ -18,7 +16,6 @@ import { JeskoGlobalGlobe } from "@/features/home/JeskoGlobalGlobe";
 import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
 import { FlightAltimeterRail } from "@/components/layout/FlightAltimeterRail";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
-import { ConditionalProofSection } from "@/components/blocks/ConditionalProofSection";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { MediaPicture } from "@/components/media/MediaPicture";
 
@@ -29,8 +26,6 @@ interface HomeExperienceProps {
   arrivalScene: SceneRecord;
   catalog: CharterCatalog;
   faqs: FaqItem[];
-  caseStudies: CaseStudyRecord[];
-  testimonials: TestimonialRecord[];
   mediaById: Record<string, MediaAsset>;
 }
 
@@ -53,14 +48,12 @@ export function HomeExperience({
   arrivalScene,
   catalog,
   faqs,
-  caseStudies,
-  testimonials,
   mediaById,
 }: HomeExperienceProps) {
-  const skyDaylight = mediaById["jesko-sky-daylight"] || mediaById["hero-sky-plate"];
-  const cloudsMarquee = mediaById["jesko-clouds-marquee"] || mediaById["hero-sky-plate"];
-  const cabinWindowPhoto = mediaById["jesko-cabin-window-photo"];
-  const windowShadePhoto = mediaById["jesko-window-shade-photo"];
+  const skyDaylight = mediaById["sky-daylight"] || mediaById["hero-sky-plate"];
+  const cloudsMarquee = mediaById["clouds-marquee"] || mediaById["hero-sky-plate"];
+  const cabinWindowPhoto = mediaById["cabin-window-photo"];
+  const windowShadePhoto = mediaById["window-shade-photo"];
   const heroJet = mediaById["hawker-hero"];
   const blueprintMedia = mediaById["hawker-blueprint-planform"];
   const falconHero = mediaById["falcon-hero"];
@@ -365,7 +358,7 @@ export function HomeExperience({
           <div className="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
             <div>
               <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
-                What we fly · DGCA compliant &amp; zero-accident record
+                What we arrange across India &amp; globally
               </p>
               <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
                 Six ways up, one call.
@@ -454,7 +447,7 @@ export function HomeExperience({
                 On your terms, always.
               </h2>
               <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[var(--jc-muted)]">
-                From a single wedding transfer or multi-city campaign to an annual program with guaranteed availability, structure flying around how you actually travel.
+                From a single wedding transfer or multi-city campaign to an annual program with priority sourcing, structure flying around how you actually travel.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/options" className="jc-btn-teal">
@@ -551,7 +544,7 @@ export function HomeExperience({
               <article className="flex flex-col justify-between rounded-[18px] border border-[var(--jc-teal)] bg-[var(--jc-teal)] p-7 text-[var(--jc-ivory)]">
                 <div>
                   <p className="m-0 text-[12.5px] font-medium text-[var(--jc-gold)]">
-                    Jayant Privé · By invitation
+                    Jayant Privé by invitation
                   </p>
                   <h3 className="mt-1.5 font-serif text-[23px] text-[var(--jc-ivory)]">
                     Annual Flying Membership
@@ -576,12 +569,6 @@ export function HomeExperience({
           </div>
         </div>
       </section>
-
-      {/* Conditional Approved Proof (hidden while empty per AC17) */}
-      <ConditionalProofSection
-        caseStudies={caseStudies}
-        testimonials={testimonials}
-      />
 
       {/* Compact Editorial FAQ */}
       <section

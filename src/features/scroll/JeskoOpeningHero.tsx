@@ -77,10 +77,31 @@ export function JeskoOpeningHero({
     return () => window.removeEventListener("resize", syncViewport);
   }, []);
 
-  // Altimeter intro sequence triggered strictly on manual Replay (initial lift uses CSS .jc-shade-lift)
+  // Respect jc_intro_seen across soft navigation + handle manual Replay
   useEffect(() => {
     const shadeEl = shadeRef.current;
     const dimEl = cabinDimRef.current;
+
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("jc_intro_seen") === "1";
+    } catch {
+      alreadySeen = false;
+    }
+
+    if (alreadySeen) {
+      if (shadeEl) {
+        shadeEl.style.animation = "none";
+        shadeEl.style.transform = "translateY(-73%)";
+      }
+      if (dimEl) dimEl.style.opacity = "0";
+    } else {
+      try {
+        window.sessionStorage.setItem("jc_intro_seen", "1");
+      } catch {
+        // ignore private-mode storage errors
+      }
+    }
 
     let cancelled = false;
     let rafId: number | null = null;
@@ -276,9 +297,12 @@ export function JeskoOpeningHero({
     }
     import("gsap")
       .then(({ default: gsap }) => {
+        gsap.killTweensOf(shadeEl);
+        const currentY = Number(gsap.getProperty(shadeEl, "yPercent"));
+        const fromY = Number.isFinite(currentY) ? currentY : nextPeek ? -73 : -36;
         gsap.fromTo(
           shadeEl,
-          { yPercent: nextPeek ? -73 : -36 },
+          { yPercent: fromY },
           {
             yPercent: targetY,
             duration: 0.65,
@@ -532,9 +556,9 @@ export function JeskoOpeningHero({
             />
             <span
               ref={flReadoutRef}
-              className="mt-5 inline-block text-[12px] font-semibold tracking-[0.18em] text-[var(--jc-gold)] tabular-nums"
+              className="mt-5 inline-block text-[12px] font-semibold text-[var(--jc-gold)] tabular-nums"
             >
-              FL000
+              FL410
             </span>
           </div>
 

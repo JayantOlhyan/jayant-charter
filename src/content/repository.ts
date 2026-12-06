@@ -2,13 +2,7 @@ import siteSettingsRaw from "@content/site-settings.json";
 import mediaRaw from "@content/media.json";
 import servicesRaw from "@content/services.json";
 import aircraftRaw from "@content/aircraft.json";
-import scenariosRaw from "@content/scenarios.json";
 import faqsRaw from "@content/faqs.json";
-import claimEvidenceRaw from "@content/claim-evidence.json";
-import caseStudiesRaw from "@content/case-studies.json";
-import testimonialsRaw from "@content/testimonials.json";
-import editorialRaw from "@content/editorial.json";
-import campaignsRaw from "@content/campaigns.json";
 import scenesRaw from "@content/scenes.json";
 import fleetAircraftRaw from "@content/fleet-aircraft.json";
 import destinationsRaw from "@content/destinations.json";
@@ -18,12 +12,7 @@ import charterCatalogRaw from "@content/charter-catalog.json";
 
 import {
   AircraftSchema,
-  CampaignPageSchema,
-  CaseStudySchema,
   CharterCatalogSchema,
-  ClaimEvidenceSchema,
-  EditorialEntrySchema,
-  ExampleScenarioSchema,
   FaqItemSchema,
   FleetAircraftSchema,
   GlobalDestinationSchema,
@@ -33,14 +22,9 @@ import {
   SceneSchema,
   ServiceSchema,
   SiteSettingsSchema,
-  TestimonialSchema,
   type AircraftPreferenceOption,
   type AircraftRecord,
-  type CampaignPage,
-  type CaseStudyRecord,
   type CharterCatalog,
-  type EditorialEntry,
-  type ExampleScenario,
   type FaqItem,
   type FleetAircraftRecord,
   type GlobalDestination,
@@ -50,7 +34,6 @@ import {
   type SceneRecord,
   type ServiceRecord,
   type SiteSettings,
-  type TestimonialRecord,
 } from "./schemas";
 import { z } from "zod";
 
@@ -61,13 +44,7 @@ const aircraftList: AircraftRecord[] = z.array(AircraftSchema).parse(aircraftRaw
 const fleetAircraftList: FleetAircraftRecord[] = z
   .array(FleetAircraftSchema)
   .parse(fleetAircraftRaw);
-const scenariosList: ExampleScenario[] = z.array(ExampleScenarioSchema).parse(scenariosRaw);
 const faqsList: FaqItem[] = z.array(FaqItemSchema).parse(faqsRaw);
-const claimEvidenceList = z.array(ClaimEvidenceSchema).parse(claimEvidenceRaw);
-const caseStudiesList: CaseStudyRecord[] = z.array(CaseStudySchema).parse(caseStudiesRaw);
-const testimonialsList: TestimonialRecord[] = z.array(TestimonialSchema).parse(testimonialsRaw);
-const editorialList: EditorialEntry[] = z.array(EditorialEntrySchema).parse(editorialRaw);
-const campaignsList: CampaignPage[] = z.array(CampaignPageSchema).parse(campaignsRaw);
 const scenesList: SceneRecord[] = z.array(SceneSchema).parse(scenesRaw);
 const globalDestinationsList: GlobalDestination[] = z
   .array(GlobalDestinationSchema)
@@ -125,13 +102,13 @@ export function getAircraftById(id: string): AircraftRecord | undefined {
 }
 
 export function getAllFleetAircraftBaseline(): FleetAircraftRecord[] {
-  return [...fleetAircraftList].sort((a, b) => a.featuredOrder - b.featuredOrder);
+  return fleetAircraftList.toSorted((a, b) => a.featuredOrder - b.featuredOrder);
 }
 
 export function getPublishedFleetAircraftBaseline(): FleetAircraftRecord[] {
   return fleetAircraftList
     .filter((a) => a.status === "published")
-    .sort((a, b) => a.featuredOrder - b.featuredOrder);
+    .toSorted((a, b) => a.featuredOrder - b.featuredOrder);
 }
 
 export function getFleetAircraftBaselineBySlug(
@@ -167,10 +144,6 @@ export function getUnifiedAircraftPreferenceOptions(): AircraftPreferenceOption[
   return Array.from(map.values());
 }
 
-export function getPublishedScenarios(): ExampleScenario[] {
-  return scenariosList.filter((s) => s.status === "published");
-}
-
 export function getFaqsByScope(scope: FaqItem["scopes"][number]): FaqItem[] {
   return faqsList.filter((f) => f.scopes.includes(scope));
 }
@@ -185,36 +158,6 @@ export function getCharterCatalog(): CharterCatalog {
 
 export function getFaqsByIds(ids: string[]): FaqItem[] {
   return ids.map((id) => faqById.get(id)).filter((item): item is FaqItem => Boolean(item));
-}
-
-export function getPublishedCaseStudies(): CaseStudyRecord[] {
-  return caseStudiesList.filter(
-    (c) => c.status === "published" && c.anonymizationVerified
-  );
-}
-
-export function getCaseStudyBySlug(slug: string): CaseStudyRecord | undefined {
-  return getPublishedCaseStudies().find((c) => c.slug === slug);
-}
-
-export function getPublishedTestimonials(): TestimonialRecord[] {
-  return testimonialsList.filter((t) => t.status === "published");
-}
-
-export function getPublishedInsights(): EditorialEntry[] {
-  return editorialList.filter((e) => e.kind === "insight" && e.status === "published");
-}
-
-export function getInsightBySlug(slug: string): EditorialEntry | undefined {
-  return getPublishedInsights().find((e) => e.slug === slug);
-}
-
-export function getPublishedDestinations(): EditorialEntry[] {
-  return editorialList.filter((e) => e.kind === "destination" && e.status === "published");
-}
-
-export function getDestinationBySlug(slug: string): EditorialEntry | undefined {
-  return getPublishedDestinations().find((e) => e.slug === slug);
 }
 
 export function getPublishedGlobalDestinations(): GlobalDestination[] {
@@ -235,23 +178,4 @@ export function getPublishedGlossaryTerms(): GlossaryTerm[] {
 
 export function getGlobalRouteBySlug(slug: string): GlobalRoute | undefined {
   return getPublishedGlobalRoutes().find((r) => r.slug === slug);
-}
-
-export function getPublishedCampaigns(): CampaignPage[] {
-  return campaignsList.filter((c) => c.status === "published");
-}
-
-export function getCampaignBySlug(slug: string): CampaignPage | undefined {
-  return getPublishedCampaigns().find((c) => c.slug === slug);
-}
-
-export function getApprovedClaims() {
-  return claimEvidenceList.filter((c) => c.publicApproval);
-}
-
-export function getPublicNavigationVisibility() {
-  return {
-    showCaseStudies: getPublishedCaseStudies().length > 0,
-    showInsights: getPublishedInsights().length > 0,
-  };
 }

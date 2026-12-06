@@ -57,7 +57,7 @@ const SIX_FACTOR_COSTS = [
   {
     factor: "Value-added onboard & ground services",
     detail:
-      "Bespoke in-flight catering, Wi-Fi connectivity, dedicated destination vehicles, airport escort, or ceremonial requests are quoted explicitly on approval.",
+      "Custom in-flight catering, Wi-Fi connectivity, dedicated destination vehicles, airport escort, or ceremonial requests are quoted explicitly on approval.",
   },
 ] as const;
 
@@ -107,13 +107,13 @@ export default function PricingPage() {
                 data-speakable="true"
                 className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]"
               >
-                Every quote is bespoke, built from aircraft type, flight hours, fuel, crew availability, and the services you add, while the starting points and what is included remain transparent from the very first call.
+                Every quote is built from aircraft type, flight hours, fuel, crew availability, and the services you add, while the starting points and what is included remain transparent from the very first call.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <InquiryTriggerButton
                 label="Request a quote"
-                prefill={{ service: "decide", topic: "Bespoke Charter Quote" }}
+                prefill={{ service: "decide", topic: "Custom Charter Quote" }}
                 variant="gold"
               />
               <Link href="/fleet" className="jc-btn-outline-light">
@@ -337,9 +337,11 @@ export default function PricingPage() {
                         {cat.range}
                       </td>
                       <td className="px-6 py-4 font-medium text-[var(--jc-teal)]">
-                        {cat.category === "Airliners"
-                          ? "Bespoke group contract + handling"
-                          : "From ₹1.7 Lac / hr + 18% GST"}
+                        {cat.id === "helicopters" || cat.id === "light-jets"
+                          ? "From ₹1.7 Lac / hr + 18% GST"
+                          : cat.category === "Airliners"
+                            ? "Custom group contract + handling"
+                            : "Quoted per route & aircraft + 18% GST"}
                       </td>
                       <td className="px-6 py-4 text-[var(--jc-muted)]">
                         {cat.blurb}

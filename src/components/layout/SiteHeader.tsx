@@ -26,8 +26,6 @@ const CharterSearchAdvisorModal = dynamic(
 
 interface SiteHeaderProps {
   settings: SiteSettings;
-  showCaseStudies: boolean;
-  showInsights: boolean;
 }
 
 const CORE_SERVICE_LINKS = [
@@ -133,11 +131,7 @@ function RollLink({
  * Jesko-inspired floating edge-to-edge navigation with dynamic dark/light section
  * theme switching, IP-aware visitor local time clock, dual-layer roll-up links, and direct callback drawer trigger.
  */
-export function SiteHeader({
-  settings,
-  showCaseStudies,
-  showInsights,
-}: SiteHeaderProps) {
+export function SiteHeader({ settings }: SiteHeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const { openDrawer } = useCallbackDrawer();
@@ -185,16 +179,27 @@ export function SiteHeader({
       if (nextLight) setHasSeenLightTheme(true);
     };
 
+    let scrollRafId = 0;
+    const onScrollOrResize = () => {
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(() => {
+          scrollRafId = 0;
+          evaluateHeaderTheme();
+        });
+      }
+    };
+
     evaluateHeaderTheme();
-    const rafId = window.requestAnimationFrame(evaluateHeaderTheme);
+    const initRafId = window.requestAnimationFrame(evaluateHeaderTheme);
     const settleTimer = window.setTimeout(evaluateHeaderTheme, 120);
-    window.addEventListener("scroll", evaluateHeaderTheme, { passive: true });
-    window.addEventListener("resize", evaluateHeaderTheme, { passive: true });
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
     return () => {
-      window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(initRafId);
+      if (scrollRafId) window.cancelAnimationFrame(scrollRafId);
       window.clearTimeout(settleTimer);
-      window.removeEventListener("scroll", evaluateHeaderTheme);
-      window.removeEventListener("resize", evaluateHeaderTheme);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
     };
   }, [pathname]);
 
@@ -307,7 +312,7 @@ export function SiteHeader({
               <div
                 id="services-desktop-menu"
                 data-surface="dark"
-                className="absolute left-0 top-full mt-2 w-[610px] rounded-[10px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)] p-4 text-[var(--jc-ivory)] shadow-2xl"
+                className="absolute left-0 top-full mt-2 w-[610px] rounded-[10px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)] p-4 text-[var(--jc-ivory)]"
               >
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -341,7 +346,7 @@ export function SiteHeader({
 
                   <div>
                     <p className="px-3 pb-2 m-0 text-[12px] font-medium text-[var(--jc-ivory-muted)]">
-                      Mission-Critical &amp; Bespoke
+                      Specialist &amp; Custom
                     </p>
                     <ul className="m-0 list-none p-0">
                       {SPECIALIST_SERVICE_LINKS.map((item) => (
@@ -415,7 +420,7 @@ export function SiteHeader({
           <RollLink
             href="/fleet"
             label="Fleet"
-            active={pathname.startsWith("/fleet") || pathname.startsWith("/aircraft")}
+            active={pathname.startsWith("/fleet")}
             lightTheme={lightTheme}
           />
           <RollLink
@@ -449,23 +454,6 @@ export function SiteHeader({
             lightTheme={lightTheme}
             className="hidden xl:inline-flex"
           />
-
-          {showCaseStudies && (
-            <RollLink
-              href="/case-studies"
-              label="Case studies"
-              active={pathname.startsWith("/case-studies")}
-              lightTheme={lightTheme}
-            />
-          )}
-          {showInsights && (
-            <RollLink
-              href="/insights"
-              label="Insights"
-              active={pathname.startsWith("/insights")}
-              lightTheme={lightTheme}
-            />
-          )}
         </nav>
 
         <div className="flex items-center justify-start lg:hidden">
@@ -473,7 +461,7 @@ export function SiteHeader({
             type="button"
             onClick={() => openDrawer()}
             className={cn(
-              "inline-flex min-h-10 items-center rounded-full border px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer",
+              "inline-flex min-h-11 items-center rounded-full border px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer",
               lightTheme
                 ? "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
                 : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/60 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
@@ -535,7 +523,7 @@ export function SiteHeader({
             aria-label="Search site or ask Charter Advisor"
             aria-expanded={searchOpen}
             className={cn(
-              "inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer lg:size-auto lg:min-h-10 lg:gap-2 lg:px-3.5 lg:text-[13.5px] lg:font-medium lg:whitespace-nowrap",
+              "inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer lg:size-auto lg:min-h-11 lg:gap-2 lg:px-3.5 lg:text-[13.5px] lg:font-medium lg:whitespace-nowrap",
               lightTheme
                 ? "border-[var(--jc-line-strong)] bg-[var(--jc-paper)]/85 text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
                 : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/65 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
@@ -543,16 +531,6 @@ export function SiteHeader({
           >
             <Search aria-hidden="true" className="size-4 shrink-0" />
             <span className="hidden lg:inline">Search</span>
-            <kbd
-              className={cn(
-                "hidden rounded px-1.5 py-0.5 font-sans text-[11px] xl:inline-block",
-                lightTheme
-                  ? "bg-[var(--jc-stone)] text-[var(--jc-muted)]"
-                  : "bg-[var(--jc-teal-elevated)] text-[var(--jc-ivory-soft)]"
-              )}
-            >
-              ⌘K
-            </kbd>
           </button>
 
           <button

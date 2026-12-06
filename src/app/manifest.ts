@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Jayant Charter",
     short_name: "Jayant Charter",
     description:
-      "Worldwide private jets, group airliners, helicopters, and bespoke charter desk.",
+      "Worldwide private jets, group airliners, helicopters, and custom charter desk.",
     start_url: "/",
     display: "standalone",
     background_color: "#101C2C",

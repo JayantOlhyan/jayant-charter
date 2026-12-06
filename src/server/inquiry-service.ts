@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { and, desc, eq, gte } from "drizzle-orm";
+import { getDeployStore, getStore } from "@netlify/blobs";
 import { getInquiryDb } from "./db/client";
 import { deliveryJobs, inquiries, inquiryEvents, type InquiryStage } from "./db/schema";
 import {
@@ -12,6 +13,24 @@ import {
   type NotificationDispatcher,
 } from "./notification-adapter";
 import { safeOperationalLog } from "./redaction";
+
+function isNetlifyBlobsInquiryRuntime(): boolean {
+  return Boolean(
+    process.env.NETLIFY_BLOBS_CONTEXT ||
+      process.env.NETLIFY ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+}
+
+function getInquiryBlobsStore() {
+  if (
+    process.env.CONTEXT === "deploy-preview" ||
+    process.env.CONTEXT === "branch-deploy"
+  ) {
+    return getDeployStore({ name: "inquiries-preview", consistency: "strong" });
+  }
+  return getStore({ name: "inquiries-prod", consistency: "strong" });
+}
 
 export type CreateInquiryResult =
   | { kind: "created"; inquiryId: string; status: "received"; deliveryJobId: string }
@@ -43,48 +62,86 @@ export async function createDurableInquiry(
   const payloadHash = hashCanonicalPayload(input, normalizedPhone);
   const { db, sqlite } = getInquiryDb();
 
-  // 1. Check idempotency key first
-  const [existingByKey] = await db
-    .select()
-    .from(inquiries)
-    .where(eq(inquiries.submissionKey, input.submissionKey))
-    .limit(1);
-
-  if (existingByKey) {
-    if (existingByKey.payloadHash === payloadHash) {
-      safeOperationalLog("inquiry_idempotent_replay", {
-        inquiryId: existingByKey.id,
-      });
-      return { kind: "idempotent_replay", inquiryId: existingByKey.id, status: "received" };
+  // Check durable Netlify Blobs idempotency first in serverless runtime
+  if (isNetlifyBlobsInquiryRuntime()) {
+    try {
+      const store = getInquiryBlobsStore();
+      const existingBlob = (await store.get(`key/${input.submissionKey}`, {
+        type: "json",
+        consistency: "strong",
+      })) as { inquiryId: string; payloadHash: string } | null;
+      if (existingBlob) {
+        if (existingBlob.payloadHash === payloadHash) {
+          safeOperationalLog("inquiry_idempotent_replay", {
+            inquiryId: existingBlob.inquiryId,
+          });
+          return {
+            kind: "idempotent_replay",
+            inquiryId: existingBlob.inquiryId,
+            status: "received",
+          };
+        }
+        return {
+          kind: "conflict",
+          message:
+            "This submission key was already used for a different request. Please submit again.",
+        };
+      }
+    } catch {
+      // Proceed to transactional SQLite guard if Blobs read fails transiently
     }
-    return {
-      kind: "conflict",
-      message: "This submission key was already used for a different request. Please submit again.",
-    };
   }
-
-  // 2. Check for recent duplicate from same phone + service within 48h (flagged internally; never exposed)
-  const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
-  const [recentMatch] = await db
-    .select({ id: inquiries.id })
-    .from(inquiries)
-    .where(
-      and(
-        eq(inquiries.contactPhoneNormalized, normalizedPhone),
-        eq(inquiries.service, input.trip.service),
-        gte(inquiries.submittedAt, twoDaysAgo)
-      )
-    )
-    .orderBy(desc(inquiries.submittedAt))
-    .limit(1);
 
   const nowIso = new Date().toISOString();
   const inquiryId = generateInquiryId();
   const eventId = `EVT-${crypto.randomBytes(6).toString("hex")}`;
   const deliveryJobId = `JOB-${crypto.randomBytes(6).toString("hex")}`;
+  const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
 
-  // 3. Atomic SQLite transaction: persist inquiry + initial stage event + delivery outbox job
-  const tx = sqlite.transaction(() => {
+  // Atomic SQLite transaction: idempotency check + duplicate flag + inquiry + event + delivery outbox job
+  const tx = sqlite.transaction((): { outcome: CreateInquiryResult; possibleDuplicate: boolean } => {
+    const existingByKey = db
+      .select()
+      .from(inquiries)
+      .where(eq(inquiries.submissionKey, input.submissionKey))
+      .limit(1)
+      .all()[0];
+
+    if (existingByKey) {
+      if (existingByKey.payloadHash === payloadHash) {
+        return {
+          outcome: {
+            kind: "idempotent_replay",
+            inquiryId: existingByKey.id,
+            status: "received",
+          },
+          possibleDuplicate: Boolean(existingByKey.possibleDuplicateOf),
+        };
+      }
+      return {
+        outcome: {
+          kind: "conflict",
+          message:
+            "This submission key was already used for a different request. Please submit again.",
+        },
+        possibleDuplicate: false,
+      };
+    }
+
+    const recentMatch = db
+      .select({ id: inquiries.id })
+      .from(inquiries)
+      .where(
+        and(
+          eq(inquiries.contactPhoneNormalized, normalizedPhone),
+          eq(inquiries.service, input.trip.service),
+          gte(inquiries.submittedAt, twoDaysAgo)
+        )
+      )
+      .orderBy(desc(inquiries.submittedAt))
+      .limit(1)
+      .all()[0];
+
     db.insert(inquiries)
       .values({
         id: inquiryId,
@@ -154,14 +211,85 @@ export async function createDurableInquiry(
         updatedAt: nowIso,
       })
       .run();
+
+    return {
+      outcome: {
+        kind: "created",
+        inquiryId,
+        status: "received",
+        deliveryJobId,
+      },
+      possibleDuplicate: Boolean(recentMatch),
+    };
   });
 
-  tx();
+  let txResult: { outcome: CreateInquiryResult; possibleDuplicate: boolean };
+  try {
+    txResult = tx();
+  } catch (err) {
+    // Defensive handling if a concurrent process raced on UNIQUE(submission_key)
+    const msg = err instanceof Error ? err.message : "";
+    if (msg.includes("UNIQUE constraint failed") && msg.includes("submission_key")) {
+      const existing = db
+        .select()
+        .from(inquiries)
+        .where(eq(inquiries.submissionKey, input.submissionKey))
+        .limit(1)
+        .all()[0];
+      if (existing) {
+        return existing.payloadHash === payloadHash
+          ? { kind: "idempotent_replay", inquiryId: existing.id, status: "received" }
+          : {
+              kind: "conflict",
+              message:
+                "This submission key was already used for a different request. Please submit again.",
+            };
+      }
+    }
+    throw err;
+  }
+
+  if (txResult.outcome.kind === "idempotent_replay") {
+    safeOperationalLog("inquiry_idempotent_replay", {
+      inquiryId: txResult.outcome.inquiryId,
+    });
+    return txResult.outcome;
+  }
+
+  if (txResult.outcome.kind === "conflict") {
+    return txResult.outcome;
+  }
+
+  // Persist durable serverless record to Netlify Blobs so inquiries survive Lambda recycles
+  if (isNetlifyBlobsInquiryRuntime()) {
+    const store = getInquiryBlobsStore();
+    await Promise.all([
+      store.setJSON(`key/${input.submissionKey}`, {
+        inquiryId,
+        payloadHash,
+        submittedAt: nowIso,
+      }),
+      store.setJSON(`inquiry/${inquiryId}`, {
+        inquiryId,
+        submittedAt: nowIso,
+        contact: {
+          name: input.contact.name,
+          phoneNormalized: normalizedPhone,
+          email: input.contact.email || null,
+        },
+        trip: input.trip,
+        consents: input.consents,
+        source: input.source,
+        currentStage: "received",
+        ownerId: "jayant",
+      }),
+    ]);
+  }
 
   safeOperationalLog("inquiry_persisted", {
     inquiryId,
     service: input.trip.service,
-    possibleDuplicate: Boolean(recentMatch),
+    possibleDuplicate: txResult.possibleDuplicate,
   });
 
   // 4. Trigger initial non-blocking delivery attempt (never fails already-persisted inquiry!)
@@ -171,19 +299,14 @@ export async function createDurableInquiry(
       inquiryId,
       service: input.trip.service,
       submittedAt: nowIso,
-      possibleDuplicate: Boolean(recentMatch),
+      possibleDuplicate: txResult.possibleDuplicate,
     },
     options.dispatcher ?? defaultDispatcher
   ).catch(() => {
     // Persisted inquiry remains safe; outbox job retains pending/retry state
   });
 
-  return {
-    kind: "created",
-    inquiryId,
-    status: "received",
-    deliveryJobId,
-  };
+  return txResult.outcome;
 }
 
 /**

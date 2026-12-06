@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight, Box } from "lucide-react";
+import { AlertTriangle, Box } from "lucide-react";
 import {
+  getAircraftBySlug,
   getMediaAsset,
   getPublishedFleetAircraftBaseline,
   getSiteSettings,
@@ -10,6 +11,7 @@ import {
 import {
   getEffectiveFleetAircraftBySlug,
   getEffectiveFleetAircraftList,
+  sanitizeFleetAircraftForPublic,
 } from "@/server/fleet-cms-store";
 import type { FleetAircraftRecord } from "@/content/schemas";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -57,11 +59,17 @@ export default async function FleetAircraftDetailPage({
   params,
 }: FleetAircraftPageProps) {
   const { slug } = await params;
-  const aircraft = await getEffectiveFleetAircraftBySlug(slug);
-  if (!aircraft) notFound();
+  const rawAircraft = await getEffectiveFleetAircraftBySlug(slug);
+  if (!rawAircraft) notFound();
+  const aircraft = sanitizeFleetAircraftForPublic(rawAircraft);
 
   const settings = getSiteSettings();
-  const allFleet = await getEffectiveFleetAircraftList();
+  const allFleet = (await getEffectiveFleetAircraftList()).map(
+    sanitizeFleetAircraftForPublic
+  );
+  const relatedShowroomAircraft = aircraft.related3dShowroomSlug
+    ? getAircraftBySlug(aircraft.related3dShowroomSlug)
+    : undefined;
   const heroMedia = getMediaAsset(aircraft.heroMediaId);
   const aircraftLd = buildFleetAircraftJsonLd(aircraft, heroMedia);
 
@@ -244,7 +252,7 @@ export default async function FleetAircraftDetailPage({
                     <span>Interactive 3D comparison</span>
                   </div>
                   <h3 className="mt-2 m-0 font-serif text-[23px] text-[var(--jc-ink)]">
-                    Explore the Falcon 2000 Classic in 3D
+                    Explore {relatedShowroomAircraft?.displayTitle || "the 3D exterior"} in 3D
                   </h3>
                   <p className="mt-2.5 mb-0 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
                     {aircraft.related3dShowroomNote}
@@ -255,8 +263,7 @@ export default async function FleetAircraftDetailPage({
                     href={`/aircraft/${aircraft.related3dShowroomSlug}`}
                     className="jc-btn-outline-dark"
                   >
-                    <span>Open 3D Classic study</span>
-                    <ArrowRight aria-hidden="true" className="size-4" />
+                    Open 3D study
                   </Link>
                 </div>
               </aside>
@@ -347,7 +354,7 @@ export default async function FleetAircraftDetailPage({
                 }}
               />
               <Link href="/fleet" className="jc-btn-outline-light">
-                All 17 aircraft
+                All {allFleet.length} aircraft
               </Link>
             </div>
           </div>

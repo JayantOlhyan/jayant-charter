@@ -119,6 +119,8 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
         <div className="border-t border-[var(--jc-line-light)]">
           {EXPERIENCE_ROWS.map((row) => {
             const isOpen = row.id === activeId;
+            const rowMedia = mediaById[row.mediaId] || activeMedia;
+            const rowIsRender = rowMedia.type === "render";
             return (
               <div
                 key={row.id}
@@ -127,6 +129,7 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={`trust-panel-${row.id}`}
                   onClick={() => setActiveId(row.id)}
                   className="flex min-h-[76px] w-full items-center justify-between gap-4 py-6 text-left cursor-pointer"
                 >
@@ -157,6 +160,7 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                 </button>
 
                 <div
+                  id={`trust-panel-${row.id}`}
                   data-trust-panel="true"
                   hidden={!isOpen}
                   className="pb-7 pl-0 sm:pl-10"
@@ -168,24 +172,24 @@ export function TrustEditorialSplit({ mediaById }: TrustEditorialSplitProps) {
                     {row.detail}
                   </p>
 
-                  {/* Jesko mobile/tablet parity: show the synced editorial image inline inside the expanded item */}
+                  {/* Mobile inline image & noscript progressive enhancement per row */}
                   <div className="mt-5 overflow-hidden bg-[var(--jc-stone)] lg:hidden">
                     <div
                       className={cn(
                         "flex aspect-[4/3] w-full items-center justify-center overflow-hidden",
-                        isRender ? "bg-[var(--jc-stone)] p-6" : "bg-[var(--jc-teal-deep)]"
+                        rowIsRender ? "bg-[var(--jc-stone)] p-6" : "bg-[var(--jc-teal-deep)]"
                       )}
                     >
                       <MediaPicture
-                        src={activeMedia.path}
+                        src={rowMedia.path}
                         sizes="(max-width: 1023px) 92vw, 680px"
-                        alt={activeMedia.alt}
-                        width={activeMedia.width}
-                        height={activeMedia.height}
+                        alt={rowMedia.alt}
+                        width={rowMedia.width}
+                        height={rowMedia.height}
                         loading="lazy"
                         decoding="async"
                         className={cn(
-                          isRender
+                          rowIsRender
                             ? "jc-aircraft-shadow-light max-h-full w-full object-contain"
                             : "h-full w-full object-cover"
                         )}

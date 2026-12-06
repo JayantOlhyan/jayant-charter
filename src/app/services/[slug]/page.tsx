@@ -7,11 +7,14 @@ import {
   getGlobalDestinationBySlug,
   getGlobalRouteBySlug,
   getMediaAsset,
-  getPublishedFleetAircraftBaseline,
   getPublishedServices,
   getServiceBySlug,
   getSiteSettings,
 } from "@/content/repository";
+import {
+  getEffectiveFleetAircraftList,
+  sanitizeFleetAircraftForPublic,
+} from "@/server/fleet-cms-store";
 import type {
   AircraftRecord,
   GlobalDestination,
@@ -60,7 +63,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const relatedAircraft = service.relatedAircraftIds
     .map((id) => getAircraftById(id))
     .filter((item): item is AircraftRecord => Boolean(item));
-  const allFleetDossiers = getPublishedFleetAircraftBaseline();
+  const allFleetDossiers = (await getEffectiveFleetAircraftList()).map(
+    sanitizeFleetAircraftForPublic
+  );
   const matchingFleetDossiers = (() => {
     if (service.inquiryServiceKey === "helicopter") {
       return allFleetDossiers.filter((f) => f.inquiryServiceKey === "helicopter");
@@ -194,7 +199,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <h2 className="jc-display-section text-[var(--jc-ink)]">
-              How {service.title.toLowerCase()} are arranged worldwide
+              How we arrange {service.title.toLowerCase()} worldwide
             </h2>
             <p
               data-speakable="true"
@@ -366,165 +371,120 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </div>
       </section>
 
-      {/* Relevant aircraft examples (poster cards only; omitted for group & helicopter per PRD) */}
-      {relatedAircraft.length > 0 && (
+      {/* Unified Aircraft & Helicopter Dossiers + 3D Showroom Links */}
+      {(matchingFleetDossiers.length > 0 || relatedAircraft.length > 0) && (
         <section
           data-nav-theme="light"
           data-surface="light"
-          className="surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-28"
+          className="surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-24"
         >
           <div className="jc-container">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <h2 className="jc-display-section text-[var(--jc-ink)]">
-                  Illustrative aircraft examples
+                  Representative aircraft &amp; helicopter dossiers
                 </h2>
-                <p className="mt-3 max-w-[54ch] text-[16px] text-[var(--jc-muted)]">
-                  Open an aircraft profile to inspect the interactive 3D exterior and close-up renders.
+                <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+                  Compare cabin headroom, floorplan configuration, baggage limits, maximum take-off weight, and non-stop hub range across representative platforms for this mission.
                 </p>
               </div>
-              <Link href="/aircraft" className="jc-btn-outline-dark">
-                All aircraft examples
-              </Link>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                {relatedAircraft.length > 0 && (
+                  <Link href="/aircraft" className="jc-btn-teal">
+                    Explore 3D Showroom
+                  </Link>
+                )}
+                <Link href="/fleet" className="jc-btn-outline-dark">
+                  Compare all {allFleetDossiers.length} models
+                </Link>
+              </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {relatedAircraft.map((ac) => {
-                const poster = getMediaAsset(ac.posterId);
+            {relatedAircraft.length > 0 && (
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <span className="text-[13px] font-medium text-[var(--jc-muted)]">
+                  Interactive 3D models:
+                </span>
+                {relatedAircraft.map((ac) => (
+                  <Link
+                    key={ac.id}
+                    href={`/aircraft/${ac.slug}`}
+                    className="inline-flex min-h-11 items-center rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-4 text-[13.5px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)]"
+                  >
+                    {ac.displayTitle} in 3D
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {matchingFleetDossiers.map((ac) => {
+                const showroomMatch = relatedAircraft.find(
+                  (a) =>
+                    a.slug === ac.slug ||
+                    (ac.slug === "dassault-falcon-2000lx" && a.slug === "falcon-2000-classic")
+                );
                 return (
                   <article
-                    key={ac.id}
-                    className="flex flex-col overflow-hidden rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)]"
+                    key={ac.slug}
+                    className="jc-editorial-card flex flex-col justify-between border border-[var(--jc-line-light)] p-6 transition-colors hover:border-[var(--jc-teal)]"
                   >
-                    <div className="flex items-center justify-center bg-[var(--jc-stone)] p-8">
-                      <img
-                        src={poster.path}
-                        alt={poster.alt}
-                        width={poster.width}
-                        height={poster.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="jc-aircraft-shadow-light max-h-[240px] w-full object-contain"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-between p-7">
-                      <div>
-                        <p className="m-0 text-[13px] text-[var(--jc-muted)]">
-                          {ac.variant}
-                        </p>
-                        <h3 className="mt-1.5 font-serif text-[28px] text-[var(--jc-ink)]">
-                          {ac.displayTitle}
-                        </h3>
-                        <p className="mt-3 text-[15px] leading-relaxed text-[var(--jc-muted)]">
-                          {ac.summary}
-                        </p>
-                      </div>
-                      <div className="mt-6 flex flex-wrap gap-3 border-t border-[var(--jc-line-light)] pt-4">
+                    <div>
+                      <p className="m-0 text-[12.5px] font-medium text-[var(--jc-muted)]">
+                        {ac.classification}
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-[23px] leading-snug text-[var(--jc-ink)]">
                         <Link
-                          href={`/aircraft/${ac.slug}`}
-                          className="jc-btn-teal !min-h-[44px]"
+                          href={`/fleet/${ac.slug}`}
+                          className="hover:text-[var(--jc-teal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jc-teal)]"
                         >
-                          Explore in 3D
+                          {ac.displayTitle}
                         </Link>
-                        <InquiryTriggerButton
-                          label="Ask about this model"
-                          prefill={{
-                            service: "private-jet",
-                            aircraftId: ac.id,
-                            topic: service.inquiryTopic,
-                          }}
-                          variant="outline-dark"
-                          className="!min-h-[44px]"
-                        />
-                      </div>
+                      </h3>
+                      <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--jc-muted)]">
+                        {ac.summary}
+                      </p>
                     </div>
+
+                    <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--jc-line-light)] pt-4 text-[13px]">
+                      <div>
+                        <dt className="text-[var(--jc-muted)]">Passenger fit</dt>
+                        <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                          {ac.seating.sellablePassengerRange}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[var(--jc-muted)]">Cabin height</dt>
+                        <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                          {ac.cabin.heightLabelMetric}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[var(--jc-muted)]">Max range</dt>
+                        <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                          {ac.performance.rangeLabelMetric}
+                        </dd>
+                      </div>
+                      <div className="flex flex-wrap items-end justify-end gap-3">
+                        {showroomMatch && (
+                          <Link
+                            href={`/aircraft/${showroomMatch.slug}`}
+                            className="text-[13px] font-semibold text-[var(--jc-muted)] underline underline-offset-4 hover:text-[var(--jc-ink)]"
+                          >
+                            3D view
+                          </Link>
+                        )}
+                        <Link
+                          href={`/fleet/${ac.slug}`}
+                          className="text-[13px] font-semibold text-[var(--jc-teal)] underline underline-offset-4"
+                        >
+                          Open dossier
+                        </Link>
+                      </div>
+                    </dl>
                   </article>
                 );
               })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Matching Fleet Aircraft & Helicopter Dossiers (Topic-Cluster Cross-Linking) */}
-      {matchingFleetDossiers.length > 0 && (
-        <section
-          data-nav-theme="light"
-          data-surface="light"
-          className={
-            relatedAircraft.length > 0
-              ? "surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-24"
-              : "surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-24"
-          }
-        >
-          <div className="jc-container">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <h2 className="jc-display-section text-[var(--jc-ink)]">
-                  Matching aircraft &amp; helicopter dossiers
-                </h2>
-                <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
-                  Inspect cabin headroom, floorplan configuration, baggage limits, maximum take-off weight, and non-stop hub range across representative platforms for this mission.
-                </p>
-              </div>
-              <Link href="/fleet" className="jc-btn-outline-dark shrink-0">
-                Compare all 17 models
-              </Link>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {matchingFleetDossiers.map((ac) => (
-                <article
-                  key={ac.slug}
-                  className="jc-editorial-card flex flex-col justify-between border border-[var(--jc-line-light)] p-6 transition-colors hover:border-[var(--jc-teal)]"
-                >
-                  <div>
-                    <p className="m-0 text-[12.5px] font-medium text-[var(--jc-muted)]">
-                      {ac.classification}
-                    </p>
-                    <h3 className="mt-1.5 font-serif text-[23px] leading-snug text-[var(--jc-ink)]">
-                      <Link
-                        href={`/fleet/${ac.slug}`}
-                        className="hover:text-[var(--jc-teal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jc-teal)]"
-                      >
-                        {ac.displayTitle}
-                      </Link>
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--jc-muted)]">
-                      {ac.summary}
-                    </p>
-                  </div>
-
-                  <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--jc-line-light)] pt-4 text-[13px]">
-                    <div>
-                      <dt className="text-[var(--jc-muted)]">Passenger fit</dt>
-                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
-                        {ac.seating.sellablePassengerRange}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--jc-muted)]">Cabin height</dt>
-                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
-                        {ac.cabin.heightLabelMetric}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--jc-muted)]">Max range</dt>
-                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
-                        {ac.performance.rangeLabelMetric}
-                      </dd>
-                    </div>
-                    <div className="flex items-end justify-end">
-                      <Link
-                        href={`/fleet/${ac.slug}`}
-                        className="text-[13px] font-semibold text-[var(--jc-teal)] underline underline-offset-4"
-                      >
-                        Open dossier
-                      </Link>
-                    </div>
-                  </dl>
-                </article>
-              ))}
             </div>
           </div>
         </section>

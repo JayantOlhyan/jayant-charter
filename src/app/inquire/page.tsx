@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCharterCatalog, getMediaAsset, getSiteSettings, getUnifiedAircraftPreferenceOptions } from "@/content/repository";
@@ -27,7 +28,7 @@ export default function InquirePage() {
     description:
       "Start a worldwide private jet, group charter, helicopter, air ambulance, or cargo inquiry with Jayant Charter. Only name, phone, and consent are required.",
     path: "/inquire",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });
@@ -52,7 +53,18 @@ export default function InquirePage() {
 
       <section className="surface-stone py-16 md:py-24">
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.75fr)] lg:gap-16">
-          <InquirePageClient settings={settings} aircraftList={aircraftList} />
+          <Suspense
+            fallback={
+              <div
+                className="jc-editorial-card min-h-[520px] p-7 text-[15px] text-[var(--jc-muted)] sm:p-10"
+                aria-busy="true"
+              >
+                Loading inquiry form...
+              </div>
+            }
+          >
+            <InquirePageClient settings={settings} aircraftList={aircraftList} />
+          </Suspense>
 
           <aside className="space-y-6">
             <div className="jc-editorial-card p-7 sm:p-8">
@@ -70,6 +82,10 @@ export default function InquirePage() {
                 <li>Jayant reaches out directly to clarify your schedule and requirements.</li>
                 <li>With your explicit permission, trip details go to the aviation sourcing team for feasibility checks and written quotes.</li>
               </ol>
+
+              <p className="mt-4 m-0 text-[14px] leading-relaxed text-[var(--jc-muted)]">
+                When ready, sharing departure and arrival cities, tentative dates, approximate headcount, baggage needs, or helicopter venue notes helps narrow cabin class, runway reach, and permit lead times during the first call.
+              </p>
 
               <div className="mt-6 border-t border-[var(--jc-line-light)] pt-5">
                 <h3 className="m-0 font-serif text-[19px] text-[var(--jc-ink)]">

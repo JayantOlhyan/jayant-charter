@@ -2,20 +2,20 @@ import type { MetadataRoute } from "next";
 import {
   getMediaAsset,
   getPublishedAircraft,
-  getPublishedCampaigns,
-  getPublishedCaseStudies,
-  getPublishedFleetAircraftBaseline,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
-  getPublishedInsights,
   getPublishedServices,
   getSiteSettings,
 } from "@/content/repository";
+import {
+  getEffectiveFleetAircraftList,
+  sanitizeFleetAircraftForPublic,
+} from "@/server/fleet-cms-store";
 import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const siteUpdatedAt = new Date("2026-12-06T00:00:00Z");
   const settings = getSiteSettings();
@@ -153,54 +153,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   );
 
-  const fleetEntries: MetadataRoute.Sitemap =
-    getPublishedFleetAircraftBaseline().map((a) => {
-      const heroPath = a.gallery[0]?.url || getMediaAsset(a.heroMediaId).path;
-      return {
-        url: `${baseUrl}/fleet/${a.slug}`,
-        lastModified: new Date(`${a.reviewedAt}T00:00:00Z`),
-        images: [
-          heroPath.startsWith("http") ? heroPath : `${baseUrl}${heroPath}`,
-        ],
-      };
-    });
-
-  const caseStudies = getPublishedCaseStudies();
-  const caseEntries: MetadataRoute.Sitemap =
-    caseStudies.length > 0
-      ? [
-          {
-            url: `${baseUrl}/case-studies`,
-            lastModified: siteUpdatedAt,
-          },
-          ...caseStudies.map((c) => ({
-            url: `${baseUrl}/case-studies/${c.slug}`,
-            lastModified: siteUpdatedAt,
-          })),
-        ]
-      : [];
-
-  const insights = getPublishedInsights();
-  const insightEntries: MetadataRoute.Sitemap =
-    insights.length > 0
-      ? [
-          {
-            url: `${baseUrl}/insights`,
-            lastModified: siteUpdatedAt,
-          },
-          ...insights.map((i) => ({
-            url: `${baseUrl}/insights/${i.slug}`,
-            lastModified: new Date(`${i.reviewedAt}T00:00:00Z`),
-          })),
-        ]
-      : [];
-
-  const campaignEntries: MetadataRoute.Sitemap = getPublishedCampaigns()
-    .filter((c) => !c.seo.noIndex)
-    .map((c) => ({
-      url: `${baseUrl}/charter/${c.slug}`,
-      lastModified: siteUpdatedAt,
-    }));
+  const effectiveFleet = (await getEffectiveFleetAircraftList()).map(
+    sanitizeFleetAircraftForPublic
+  );
+  const fleetEntries: MetadataRoute.Sitemap = effectiveFleet.map((a) => {
+    const heroPath = a.gallery[0]?.url || getMediaAsset(a.heroMediaId).path;
+    return {
+      url: `${baseUrl}/fleet/${a.slug}`,
+      lastModified: new Date(`${a.reviewedAt}T00:00:00Z`),
+      images: [
+        heroPath.startsWith("http") ? heroPath : `${baseUrl}${heroPath}`,
+      ],
+    };
+  });
 
   return [
     ...staticEntries,
@@ -209,8 +174,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...routeEntries,
     ...aircraftEntries,
     ...fleetEntries,
-    ...caseEntries,
-    ...insightEntries,
-    ...campaignEntries,
   ];
 }

@@ -7,13 +7,14 @@ import {
   getMediaAsset,
   getSiteSettings,
 } from "@/content/repository";
-import { getEffectiveFleetAircraftList } from "@/server/fleet-cms-store";
-import type { MediaAsset } from "@/content/schemas";
+import {
+  getEffectiveFleetAircraftList,
+  sanitizeFleetAircraftForPublic,
+} from "@/server/fleet-cms-store";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { EditorialByline } from "@/components/blocks/EditorialByline";
-import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
 import { FleetDirectoryClient } from "@/features/fleet/FleetDirectoryClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -29,7 +30,7 @@ export const revalidate = 60;
 export const metadata: Metadata = buildPageMetadata({
   title: "Charter Fleet Catalogue & DGCA Safety",
   description:
-    "Compare 17 private jet, group charter, turboprop, and helicopter reference profiles with cabin heights, baggage holds, range reach, and DGCA safety standards.",
+    "Compare private jet, group charter, turboprop, and helicopter reference profiles with cabin heights, baggage holds, range reach, and DGCA safety standards.",
   canonicalPath: "/fleet",
   ogImage,
 });
@@ -38,18 +39,15 @@ export default async function FleetPage() {
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const fleetFaqs = getFaqsByScope("fleet");
-  const fleetAircraft = await getEffectiveFleetAircraftList();
-
-  const mediaById: Record<string, MediaAsset> = {};
-  for (const item of catalog.fleetCategories) {
-    mediaById[item.mediaId] = getMediaAsset(item.mediaId);
-  }
+  const fleetAircraft = (await getEffectiveFleetAircraftList()).map(
+    sanitizeFleetAircraftForPublic
+  );
 
   const pageLd = buildWebPageJsonLd({
     type: "WebPage",
     name: "Charter Fleet Categories & DGCA Safety",
     description:
-      "Compare twin-engine helicopters, light to large-cabin jets, and chartered airliners across 500+ Indian cities with DGCA MRO safety and insurance.",
+      "Compare single-engine helicopters, twin-engine helicopters, light-to-large jets, and chartered airliners with DGCA and international AOC standards.",
     path: "/fleet",
     dateModified: "2026-12-06",
     imagePath: ogImage.path,
@@ -59,7 +57,7 @@ export default async function FleetPage() {
   const collectionLd = buildCollectionJsonLd({
     name: "Charter Aircraft Catalogue & Reference Profiles",
     description:
-      "17 private jet, regional group charter, turboprop, and helicopter reference profiles with cabin dimensions, seating, baggage, range, and DGCA safety benchmarks.",
+      "Private jet, regional group charter, turboprop, and helicopter reference profiles with cabin dimensions, seating, baggage, range, and DGCA safety benchmarks.",
     path: "/fleet",
     items: [
       ...fleetAircraft.map((ac) => ({
@@ -101,7 +99,7 @@ export default async function FleetPage() {
                 data-speakable="true"
                 className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]"
               >
-                Every journey balances speed, cabin comfort, and absolute operational discipline. Through NSOP-licensed carriers across 500+ Indian cities and international hubs, every flight meets strict Directorate General of Civil Aviation (DGCA) and international MRO benchmarks.
+                Every journey balances speed, cabin comfort, and operational discipline. Through NSOP and international AOC licensed carriers, flights are matched to verified aircraft across Indian and global airports.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 {catalog.safetyBadges.map((badge) => (
@@ -156,7 +154,7 @@ export default async function FleetPage() {
               Individual aircraft reference pages
             </p>
             <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
-              Explore all 17 aircraft &amp; helicopter profiles.
+              Explore {fleetAircraft.length} aircraft &amp; helicopter profiles.
             </h2>
             <p className="mt-3 m-0 text-[16px] leading-relaxed text-[var(--jc-muted)]">
               Open any dedicated landing page below to test passenger cabin height fit, review seating layouts, check luggage volume, inspect non-stop hub routes, or compare up to three models side by side.
@@ -168,7 +166,7 @@ export default async function FleetPage() {
           {/* SSR Semantic HTML Full 17-Aircraft Specification Matrix (zero-JS & SEO/GEO crawlable) */}
           <div className="mt-16">
             <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
-              Complete 17-aircraft technical specification index
+              Complete {fleetAircraft.length}-aircraft technical specification index
             </h3>
             <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
               Reference values cover baseline manufacturer and regulatory specifications. Exact cabin seating, luggage weight, and runway or helipad feasibility are confirmed per itinerary by the licensed operating carrier.
@@ -177,7 +175,7 @@ export default async function FleetPage() {
             <div
               tabIndex={0}
               role="region"
-              aria-label="Complete 17-aircraft technical comparison matrix"
+              aria-label={`Complete ${fleetAircraft.length}-aircraft technical comparison matrix`}
               className="jc-responsive-table-wrap mt-5"
             >
               <table className="jc-responsive-table">
@@ -226,78 +224,27 @@ export default async function FleetPage() {
         </div>
       </section>
 
-      {/* Six Aircraft Categories */}
+      {/* Interactive 3D Showroom Link */}
       <section
         data-nav-theme="light"
         data-surface="light"
-        className="surface-ivory border-b border-[var(--jc-line-light)] py-16 md:py-24"
+        className="surface-ivory border-b border-[var(--jc-line-light)] py-14 md:py-16"
       >
-        <div className="jc-container">
-          <div className="mb-10 max-w-[60ch]">
+        <div className="jc-container flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-[58ch]">
             <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
-              What we fly
+              Interactive 3D Showroom
             </p>
             <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
-              Six aircraft classes, one charter desk.
+              Inspect flagship jet cabins in 3D.
             </h2>
-            <p className="mt-3 m-0 text-[16px] leading-relaxed text-[var(--jc-muted)]">
-              From short-hop twin-engine helicopters for rallies, temple circuits, and aerial flower showers to intercontinental large-cabin jets and 50 to 180-seat chartered airliners.
+            <p className="mt-3 m-0 text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+              Rotate exterior airframes, inspect parked vs. boarding configurations, and compare hangar studio models in our Interactive 3D Showroom.
             </p>
           </div>
-
-          <FleetCategoryExplorer
-            categories={catalog.fleetCategories}
-            mediaById={mediaById}
-          />
-
-          {/* Side-by-side Semantic Comparison Matrix (SSR readable for SEO/GEO/AEO) */}
-          <div className="mt-14">
-            <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
-              Side-by-side category comparison matrix
-            </h3>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
-              All categories below are arranged through verified NSOP and international AOC operators; aircraft shown across this website remain illustrative rather than an owned fleet claim.
-            </p>
-            <div className="jc-editorial-card mt-5 overflow-x-auto border border-[var(--jc-line-light)]">
-              <table className="w-full border-collapse text-left text-[15px]">
-                <thead>
-                  <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)] text-[13px] font-semibold text-[var(--jc-ink)]">
-                    <th className="px-5 py-4">Category</th>
-                    <th className="px-5 py-4">Classification</th>
-                    <th className="px-5 py-4">Typical seats</th>
-                    <th className="px-5 py-4">Range</th>
-                    <th className="px-5 py-4">Primary missions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--jc-line-light)]">
-                  {catalog.fleetCategories.map((cat) => (
-                    <tr key={`row-${cat.id}`}>
-                      <td className="px-5 py-4 font-semibold text-[var(--jc-ink)]">
-                        <Link
-                          href={`/services/${cat.serviceSlug}`}
-                          className="underline decoration-[var(--jc-line-strong)] underline-offset-4 hover:decoration-[var(--jc-teal)]"
-                        >
-                          {cat.name}
-                        </Link>
-                      </td>
-                      <td className="px-5 py-4 text-[var(--jc-teal)] font-medium whitespace-nowrap">
-                        {cat.tag}
-                      </td>
-                      <td className="px-5 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
-                        {cat.seats}
-                      </td>
-                      <td className="px-5 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
-                        {cat.range}
-                      </td>
-                      <td className="px-5 py-4 text-[var(--jc-muted)]">
-                        {cat.blurb}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <Link href="/aircraft" className="jc-btn-teal shrink-0">
+            Open Interactive 3D Showroom
+          </Link>
         </div>
       </section>
 

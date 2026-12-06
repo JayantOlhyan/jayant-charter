@@ -54,7 +54,7 @@ export default function HowItWorksPage() {
     description:
       "Five-stage private aviation inquiry, permissioned handoff, feasibility check, and licensed carrier confirmation process at Jayant Charter.",
     path: "/how-it-works",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     steps: STAGES.map((stage) => ({
       name: stage.title,
       text: stage.body,
@@ -116,7 +116,7 @@ export default function HowItWorksPage() {
 
           <EditorialByline
             settings={settings}
-            reviewedAt="2026-11-29"
+            reviewedAt="2026-12-06"
             sourceNote="Step-by-step inquiry handling, staged onward consent, and carrier identification workflow."
           />
 

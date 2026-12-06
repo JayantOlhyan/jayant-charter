@@ -1,11 +1,13 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/server/admin-auth";
+import { ZodError } from "zod";
+import { getAdminSession, verifyAdminOrigin } from "@/server/admin-auth";
 import {
   getEffectiveFleetAircraftBySlug,
   resetFleetAircraftOverride,
   saveFleetAircraftOverride,
 } from "@/server/fleet-cms-store";
+import { invalidateSearchIndexCache } from "@/server/search-index";
 
 export async function GET(
   _req: Request,
@@ -33,6 +35,13 @@ export async function PUT(
   req: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
+  if (!verifyAdminOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const session = await getAdminSession();
   if (!session.authenticated) {
     return NextResponse.json(
@@ -55,6 +64,7 @@ export async function PUT(
       body,
       session.actor || "jayant-admin"
     );
+    invalidateSearchIndexCache();
     revalidatePath("/fleet");
     revalidatePath(`/fleet/${slug}`);
     revalidatePath("/sitemap.xml");
@@ -63,7 +73,12 @@ export async function PUT(
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to save aircraft";
+    const message =
+      err instanceof ZodError
+        ? err.issues.map((i) => i.message).slice(0, 3).join(" ") || "Invalid aircraft fields."
+        : err instanceof Error
+          ? err.message
+          : "Failed to save aircraft";
     return NextResponse.json(
       { error: message },
       { status: 400, headers: { "Cache-Control": "no-store" } }
@@ -72,9 +87,16 @@ export async function PUT(
 }
 
 export async function DELETE(
-  _req: Request,
+  req: Request,
   context: { params: Promise<{ slug: string }> }
 ) {
+  if (!verifyAdminOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const session = await getAdminSession();
   if (!session.authenticated) {
     return NextResponse.json(
@@ -86,6 +108,7 @@ export async function DELETE(
   const { slug } = await context.params;
   try {
     const aircraft = await resetFleetAircraftOverride(slug);
+    invalidateSearchIndexCache();
     revalidatePath("/fleet");
     revalidatePath(`/fleet/${slug}`);
     revalidatePath("/sitemap.xml");

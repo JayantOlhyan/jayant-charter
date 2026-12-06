@@ -4,9 +4,7 @@ import {
   getFaqsByScope,
   getMediaAsset,
   getPublishedAircraft,
-  getPublishedCaseStudies,
   getPublishedServices,
-  getPublishedTestimonials,
   getSceneById,
   getSiteSettings,
 } from "@/content/repository";
@@ -34,17 +32,15 @@ export default function HomePage() {
   const services = getPublishedServices();
   const aircraftList = getPublishedAircraft();
   const faqs = getFaqsByScope("home");
-  const caseStudies = getPublishedCaseStudies();
-  const testimonials = getPublishedTestimonials();
   const arrivalScene = getSceneById("home-arrival-approach");
   const catalog = getCharterCatalog();
 
   const requiredMediaIds = [
     "hero-sky-plate",
-    "jesko-sky-daylight",
-    "jesko-clouds-marquee",
-    "jesko-cabin-window-photo",
-    "jesko-window-shade-photo",
+    "sky-daylight",
+    "clouds-marquee",
+    "cabin-window-photo",
+    "window-shade-photo",
     "hawker-hero",
     "hawker-low-angle",
     "hawker-blueprint-planform",
@@ -79,8 +75,6 @@ export default function HomePage() {
         arrivalScene={arrivalScene}
         catalog={catalog}
         faqs={faqs}
-        caseStudies={caseStudies}
-        testimonials={testimonials}
         mediaById={mediaById}
       />
     </>

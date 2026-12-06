@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-11-29",
-  "totalRoutes": 89,
+  "capturedAt": "2026-12-06",
+  "totalRoutes": 87,
   "routes": {
     "/": {
       "status": 200,
@@ -23,7 +23,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -35,16 +34,16 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "38e39b8f584d5fc7",
+      "schemaHash": "d137c9fc19ff947e",
       "ogTitle": "Global Private Jet & Air Charter Desk | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1873,
+      "wordCount": 1867,
       "imgCount": 27
     },
     "/services": {
       "status": 200,
       "title": "Worldwide Air Charter Services Hub | Jayant Charter",
-      "description": "Explore 18 global aviation charter services arranged by Jayant Charter: private jets, group airliners, helicopters, medevac, cargo, and bespoke missions.",
+      "description": "Explore 18 global aviation charter services arranged by Jayant Charter: private jets, group airliners, helicopters, medevac, cargo, and custom missions.",
       "canonicalPath": "/services",
       "robots": "",
       "h1": [
@@ -64,7 +63,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -73,7 +71,7 @@
         "Service",
         "WebSite"
       ],
-      "schemaHash": "e56c8060d6671b86",
+      "schemaHash": "ca849320d75fb146",
       "ogTitle": "Worldwide Air Charter Services Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 540,
@@ -82,14 +80,14 @@
     "/fleet": {
       "status": 200,
       "title": "Charter Fleet Catalogue & DGCA Safety | Jayant Charter",
-      "description": "Compare 17 private jet, group charter, turboprop, and helicopter reference profiles with cabin heights, baggage holds, range reach, and DGCA safety standards.",
+      "description": "Compare private jet, group charter, turboprop, and helicopter reference profiles with cabin heights, baggage holds, range reach, and DGCA safety standards.",
       "canonicalPath": "/fleet",
       "robots": "",
       "h1": [
         "Six ways up, one standard."
       ],
       "h2Count": 8,
-      "h3Count": 47,
+      "h3Count": 38,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -104,7 +102,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -116,11 +113,11 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "fab8dfb0b24f91b5",
+      "schemaHash": "9b07f4f19a028322",
       "ogTitle": "Charter Fleet Catalogue & DGCA Safety | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 3144,
-      "imgCount": 26
+      "wordCount": 2604,
+      "imgCount": 18
     },
     "/options": {
       "status": 200,
@@ -146,7 +143,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -158,10 +154,10 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "967cce534b460f84",
+      "schemaHash": "0c10903b6ca6b75f",
       "ogTitle": "Flexible Charter Options & Programs | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1260,
+      "wordCount": 1256,
       "imgCount": 4
     },
     "/pricing": {
@@ -187,7 +183,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -200,10 +195,10 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "5962bf6224a84ca2",
+      "schemaHash": "6dcfe06d68218db5",
       "ogTitle": "Transparent Private Charter Pricing | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1685,
+      "wordCount": 1689,
       "imgCount": 3
     },
     "/membership": {
@@ -229,7 +224,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -243,10 +237,10 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "a22c1456cfeb4280",
+      "schemaHash": "a6725a9ece793c4f",
       "ogTitle": "Jayant Prive Flying Membership Tiers | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1540,
+      "wordCount": 1549,
       "imgCount": 3
     },
     "/faq": {
@@ -272,7 +266,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -284,10 +277,10 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "0c3638d6639024d6",
+      "schemaHash": "97f6c8e8459b19ba",
       "ogTitle": "Private Jet & Helicopter Charter FAQs | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 4395,
+      "wordCount": 4388,
       "imgCount": 3
     },
     "/destinations": {
@@ -313,7 +306,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -322,7 +314,7 @@
         "Service",
         "WebSite"
       ],
-      "schemaHash": "b49ee0304b9ae171",
+      "schemaHash": "c26e05db19840b53",
       "ogTitle": "Global Private Aviation Hubs & FBOs | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 863,
@@ -351,7 +343,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -360,7 +351,7 @@
         "Service",
         "WebSite"
       ],
-      "schemaHash": "3fa12a18d1bf55b3",
+      "schemaHash": "1f5528d42dc2d5f6",
       "ogTitle": "Global Private Jet Charter Routes | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 770,
@@ -389,7 +380,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -398,10 +388,10 @@
         "Service",
         "WebSite"
       ],
-      "schemaHash": "d423a81982de84e4",
+      "schemaHash": "84631b6d168d69a0",
       "ogTitle": "Interactive 3D Jet Charter Models | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 383,
+      "wordCount": 387,
       "imgCount": 11
     },
     "/inquire": {
@@ -426,7 +416,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -436,16 +425,16 @@
         "SpeakableSpecification",
         "WebSite"
       ],
-      "schemaHash": "65404c1e3a16cca9",
+      "schemaHash": "e9f5b95bc8067f6c",
       "ogTitle": "Inquiry Center & Callback Request | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 380,
+      "wordCount": 315,
       "imgCount": 3
     },
     "/contact": {
       "status": 200,
-      "title": "Contact the 24/7 Charter Desk & Team | Jayant Charter",
-      "description": "Reach our 24/7 private charter desk, membership advisors, and safety compliance team in New Delhi for bespoke jet, helicopter, and airliner quotes.",
+      "title": "Contact Our Private Charter Desk & Team | Jayant Charter",
+      "description": "Reach our private charter desk, membership advisors, and safety compliance team in New Delhi for private jet, helicopter, and airliner quotes.",
       "canonicalPath": "/contact",
       "robots": "",
       "h1": [
@@ -466,7 +455,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -477,10 +465,10 @@
         "SpeakableSpecification",
         "WebSite"
       ],
-      "schemaHash": "ba86534639db6fea",
-      "ogTitle": "Contact the 24/7 Charter Desk & Team | Jayant Charter",
+      "schemaHash": "8891ea63e39214a8",
+      "ogTitle": "Contact Our Private Charter Desk & Team | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 819,
+      "wordCount": 818,
       "imgCount": 3
     },
     "/how-it-works": {
@@ -507,7 +495,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -519,7 +506,7 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "567435a47266d464",
+      "schemaHash": "dfa6cead8938d0da",
       "ogTitle": "How Private Charter Inquiries Work | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 571,
@@ -550,7 +537,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -560,10 +546,10 @@
         "Service",
         "WebSite"
       ],
-      "schemaHash": "dc418bf7e5cd82cf",
+      "schemaHash": "ba91ca0d8effc840",
       "ogTitle": "Private Aviation & Charter Glossary | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 2520,
+      "wordCount": 2524,
       "imgCount": 3
     },
     "/about": {
@@ -588,7 +574,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -599,10 +584,10 @@
         "SpeakableSpecification",
         "WebSite"
       ],
-      "schemaHash": "12e5da217fc7f31e",
+      "schemaHash": "07df0e1e948c6099",
       "ogTitle": "About Jayant Olhyan & Charter Desk | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 531,
+      "wordCount": 527,
       "imgCount": 3
     },
     "/privacy": {
@@ -626,16 +611,16 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
         "PostalAddress",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ac73e14c137ec375",
+      "schemaHash": "88a78e24aebc033e",
       "ogTitle": "Privacy Notice & Data Handling Policy | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 384,
@@ -662,16 +647,16 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
         "PostalAddress",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "4cc3275051e0727a",
+      "schemaHash": "f28e0e1f1228d68c",
       "ogTitle": "Terms of Use & Broker Role Policy | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 561,
@@ -700,7 +685,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -712,10 +696,10 @@
         "WebPage",
         "WebSite"
       ],
-      "schemaHash": "779f1bfd34a419ff",
+      "schemaHash": "7226a8bf1d5a9c0d",
       "ogTitle": "Charter Refund & Cancellation Policy | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 684,
+      "wordCount": 661,
       "imgCount": 3
     },
     "/services/private-jets": {
@@ -727,8 +711,8 @@
       "h1": [
         "Private jets arranged around your schedule, not an airline timetable."
       ],
-      "h2Count": 14,
-      "h3Count": 17,
+      "h2Count": 13,
+      "h3Count": 15,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -741,7 +725,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -749,13 +732,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "eb634565378d54f1",
+      "schemaHash": "0992252cb5a49d78",
       "ogTitle": "Global Private Jet Charter Services | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1306,
-      "imgCount": 6
+      "wordCount": 1218,
+      "imgCount": 4
     },
     "/services/group-charter": {
       "status": 200,
@@ -780,7 +764,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -788,9 +771,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "7d075c668df160f4",
+      "schemaHash": "79cf7d761bee8ace",
       "ogTitle": "Group & Airliner Charter Worldwide | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 1142,
@@ -806,7 +790,7 @@
         "Helicopter transfers and venue arrivals checked from the ground up."
       ],
       "h2Count": 13,
-      "h3Count": 23,
+      "h3Count": 21,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -819,7 +803,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -827,12 +810,13 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "dab7d2d5dc15f6a9",
+      "schemaHash": "0997e782ae1c674c",
       "ogTitle": "Global Helicopter Charter & Transfers | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1622,
+      "wordCount": 1515,
       "imgCount": 4
     },
     "/services/executive-roadshows": {
@@ -844,8 +828,8 @@
       "h1": [
         "Multi-city corporate roadshows engineered around tight meeting windows."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -858,7 +842,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -866,13 +849,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "1f1c754c5411a576",
+      "schemaHash": "effa420373bb739b",
       "ogTitle": "Corporate & Financial Roadshow Jets | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1141,
-      "imgCount": 6
+      "wordCount": 1053,
+      "imgCount": 4
     },
     "/services/empty-legs": {
       "status": 200,
@@ -883,8 +867,8 @@
       "h1": [
         "Repositioning and empty leg opportunities checked for flexible travellers."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -897,7 +881,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -905,13 +888,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "f4f86d7f6c89c889",
+      "schemaHash": "29eed3e816fe466a",
       "ogTitle": "Empty Leg & Repositioning Flights | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1169,
-      "imgCount": 6
+      "wordCount": 1081,
+      "imgCount": 4
     },
     "/services/ultra-long-range": {
       "status": 200,
@@ -922,8 +906,8 @@
       "h1": [
         "Non-stop intercontinental reach across every ocean and hemisphere."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -936,7 +920,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -944,13 +927,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "0eba4d3eb54aac15",
+      "schemaHash": "05d36631ed548b6f",
       "ogTitle": "Ultra-Long-Range Jet Charter Desk | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1124,
-      "imgCount": 6
+      "wordCount": 1036,
+      "imgCount": 4
     },
     "/services/air-ambulance": {
       "status": 200,
@@ -975,7 +959,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -983,9 +966,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "7d726d1398a65aaf",
+      "schemaHash": "1e4c683b3726e21d",
       "ogTitle": "Air Ambulance & Medevac Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 1100,
@@ -1014,7 +998,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1022,9 +1005,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "f9de696081c94105",
+      "schemaHash": "2069a2280918d208",
       "ogTitle": "Air Cargo, Heavy Freight & AOG Desk | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 1176,
@@ -1039,8 +1023,8 @@
       "h1": [
         "High-discretion diplomatic and government aviation coordination."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -1053,7 +1037,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1061,13 +1044,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "4772abd492fe3a72",
+      "schemaHash": "966c0d5f8454e500",
       "ogTitle": "Diplomatic & Government Air Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1105,
-      "imgCount": 6
+      "wordCount": 1017,
+      "imgCount": 4
     },
     "/services/emergency-evacuation": {
       "status": 200,
@@ -1092,7 +1076,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1100,9 +1083,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "95010e70d1322641",
+      "schemaHash": "87e4c53dbaa12c24",
       "ogTitle": "Emergency Evacuation & Relief Airlift | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 1073,
@@ -1131,7 +1115,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1139,9 +1122,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "9b85bbdb42991432",
+      "schemaHash": "9e48a327662d4921",
       "ogTitle": "Oil, Gas & Mining Crew Air Charters | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 952,
@@ -1170,7 +1154,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1178,9 +1161,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "2409961ec2d02a2b",
+      "schemaHash": "f51b659c587834ad",
       "ogTitle": "ACMI Wet-Lease & Airline Sub-Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 955,
@@ -1193,7 +1177,7 @@
       "canonicalPath": "/services/wedding-event-charter",
       "robots": "",
       "h1": [
-        "Coordinated wedding guest airlift and bespoke arrival aviation worldwide."
+        "Coordinated wedding guest airlift and tailored arrival aviation worldwide."
       ],
       "h2Count": 13,
       "h3Count": 13,
@@ -1209,7 +1193,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1217,9 +1200,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "a3c9637a4be91a71",
+      "schemaHash": "aa048e1a275656a3",
       "ogTitle": "Destination Wedding & Event Aviation | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 1039,
@@ -1248,7 +1232,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1256,9 +1239,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "b7d595bf04b416d8",
+      "schemaHash": "04e06dcc9a99ce8c",
       "ogTitle": "Sports Team & League Charter Flights | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 988,
@@ -1273,8 +1257,8 @@
       "h1": [
         "Touring aviation for artists, film crews, and live production schedules."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -1287,7 +1271,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1295,13 +1278,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e4d81abb2ebadd5c",
+      "schemaHash": "b284571c2b03a34b",
       "ogTitle": "Music Tour & Film Production Jets | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1121,
-      "imgCount": 6
+      "wordCount": 1033,
+      "imgCount": 4
     },
     "/services/pet-friendly-charter": {
       "status": 200,
@@ -1312,8 +1296,8 @@
       "h1": [
         "Fly with your pets beside you in the cabin, never in cargo holds."
       ],
-      "h2Count": 14,
-      "h3Count": 15,
+      "h2Count": 13,
+      "h3Count": 13,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -1326,7 +1310,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1334,13 +1317,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "01cf968368ec089f",
+      "schemaHash": "74205dd9ced305a3",
       "ogTitle": "Pet-Friendly Private Jet Charters | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1145,
-      "imgCount": 6
+      "wordCount": 1057,
+      "imgCount": 4
     },
     "/services/yacht-resort-transfers": {
       "status": 200,
@@ -1352,7 +1336,7 @@
         "Coordinated jet-to-helicopter connections to yachts, islands, and alpine peaks."
       ],
       "h2Count": 13,
-      "h3Count": 21,
+      "h3Count": 19,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -1365,7 +1349,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1373,25 +1356,26 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "9a833635cd1c4505",
+      "schemaHash": "e19ca2f14381f5a4",
       "ogTitle": "Superyacht & Alpine Heli Transfers | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1503,
+      "wordCount": 1396,
       "imgCount": 4
     },
     "/services/bespoke-anything-missions": {
       "status": 200,
       "title": "Custom & Special-Mission Aviation | Jayant Charter",
-      "description": "Tell Jayant Charter what you need flown anywhere in the world: multi-aircraft logistics, pilgrimage circuits, aerial filming, and bespoke missions.",
+      "description": "Tell Jayant Charter what you need flown anywhere in the world: multi-aircraft logistics, pilgrimage circuits, aerial filming, and custom missions.",
       "canonicalPath": "/services/bespoke-anything-missions",
       "robots": "",
       "h1": [
         "Any aircraft, any mission, anywhere in the world."
       ],
-      "h2Count": 14,
-      "h3Count": 17,
+      "h2Count": 13,
+      "h3Count": 15,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -1404,7 +1388,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1412,13 +1395,14 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e46717141a32024a",
+      "schemaHash": "2a57414863bda3ae",
       "ogTitle": "Custom & Special-Mission Aviation | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
-      "wordCount": 1256,
-      "imgCount": 6
+      "wordCount": 1168,
+      "imgCount": 4
     },
     "/destinations/london": {
       "status": 200,
@@ -1443,7 +1427,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1451,9 +1434,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ae056798ce8812b9",
+      "schemaHash": "6d1de7c02c5406a1",
       "ogTitle": "London Private Jet & Charter Flights | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 832,
@@ -1482,7 +1466,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1490,9 +1473,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "5083cc63676771ee",
+      "schemaHash": "5f92e79010b537d6",
       "ogTitle": "New York Private Jet & Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 829,
@@ -1521,7 +1505,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1529,9 +1512,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "542d330058498347",
+      "schemaHash": "b4451723e4f41f8e",
       "ogTitle": "Dubai Private Jet & Air Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 742,
@@ -1560,7 +1544,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1568,9 +1551,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "2d329f39d0691f87",
+      "schemaHash": "e1deafd01e4a6f96",
       "ogTitle": "Geneva Private Jet & Alpine Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 718,
@@ -1599,7 +1583,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1607,9 +1590,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "76af1b4fb075699a",
+      "schemaHash": "2eefcb22c949c091",
       "ogTitle": "Paris Le Bourget Jet Charter Flights | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 706,
@@ -1638,7 +1622,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1646,9 +1629,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "42a39ed19842df51",
+      "schemaHash": "b525844160b926c2",
       "ogTitle": "Zurich Private Jet & Davos Heli Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 695,
@@ -1677,7 +1661,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1685,9 +1668,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "4e243be5fa202fe4",
+      "schemaHash": "acbf3e8791f0b5f1",
       "ogTitle": "Nice & Monaco Private Jet Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 772,
@@ -1716,7 +1700,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1724,9 +1707,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ba26bae9160c24b4",
+      "schemaHash": "69c6d287434df635",
       "ogTitle": "Miami & South Florida Jet Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 772,
@@ -1755,7 +1739,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1763,9 +1746,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "69acd248579ab8f3",
+      "schemaHash": "c740d7b6ea4533de",
       "ogTitle": "Los Angeles Van Nuys Jet Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 763,
@@ -1794,7 +1778,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1802,9 +1785,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "efb2e48caff60a42",
+      "schemaHash": "49978526f5ba103b",
       "ogTitle": "Riyadh Private Jet & GACA Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 707,
@@ -1833,7 +1817,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1841,9 +1824,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "cb3efaa4225e09ff",
+      "schemaHash": "808459e0ad2ec28e",
       "ogTitle": "Delhi NCR Private Jet & Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 727,
@@ -1872,7 +1856,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1880,9 +1863,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "89d66cb5452cfcc5",
+      "schemaHash": "fdbfa0860309fad3",
       "ogTitle": "Mumbai Private Jet & Helicopter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 719,
@@ -1911,7 +1895,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1919,9 +1902,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "0a682de71ecadc93",
+      "schemaHash": "c230bbce1d347690",
       "ogTitle": "Rajasthan Udaipur & Jaipur Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 765,
@@ -1950,7 +1934,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1958,9 +1941,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ccfa2fdbc15f0ba8",
+      "schemaHash": "a18c74b0a7cfdb89",
       "ogTitle": "Goa Mopa & Dabolim Jet Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 696,
@@ -1989,7 +1973,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -1997,9 +1980,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ed424f20bbcbb4e6",
+      "schemaHash": "5bc9d52b407f5b54",
       "ogTitle": "Singapore Seletar & Changi Jet Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 718,
@@ -2028,7 +2012,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2036,9 +2019,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "2255484ca309ada5",
+      "schemaHash": "44dae56d4685c75c",
       "ogTitle": "Tokyo Haneda & Narita Charter Hub | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 707,
@@ -2067,7 +2051,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2075,9 +2058,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "3fca797d126511e0",
+      "schemaHash": "f1b24719f8026e2c",
       "ogTitle": "Hong Kong HKBAC Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 700,
@@ -2106,7 +2090,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2114,9 +2097,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e545f52ad3ef5a07",
+      "schemaHash": "4b0e9b6783cf8887",
       "ogTitle": "Sydney Private Jet & Charter Flights | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 673,
@@ -2145,7 +2129,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2153,9 +2136,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "692aefcd8af2a0f1",
+      "schemaHash": "6f3d90569748311f",
       "ogTitle": "New York to London Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 801,
@@ -2184,7 +2168,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2192,9 +2175,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "627760693c3b2422",
+      "schemaHash": "d124d1419d859713",
       "ogTitle": "London to Dubai Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 763,
@@ -2223,7 +2207,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2231,9 +2214,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "5cfc6b5927c611da",
+      "schemaHash": "132c207f39b560ba",
       "ogTitle": "London to Geneva Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 761,
@@ -2262,7 +2246,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2270,9 +2253,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "3adf3a2c4e9db48c",
+      "schemaHash": "abb98028de059d52",
       "ogTitle": "London to Nice & Monaco Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 776,
@@ -2301,7 +2285,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2309,9 +2292,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "0860a6b39a9c7b06",
+      "schemaHash": "91aba19ca7e5a166",
       "ogTitle": "Paris to Geneva Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 698,
@@ -2340,7 +2324,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2348,9 +2331,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "49717f9f71a403ab",
+      "schemaHash": "86bf7791ac298c94",
       "ogTitle": "New York to Miami Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 778,
@@ -2379,7 +2363,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2387,9 +2370,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e115b5323b559f39",
+      "schemaHash": "0ca86b15a1b9deb3",
       "ogTitle": "New York to Los Angeles Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 789,
@@ -2418,7 +2402,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2426,9 +2409,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ff5d3e1b07500aa2",
+      "schemaHash": "930b9d53c4f120fe",
       "ogTitle": "Dubai to Mumbai Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 788,
@@ -2457,7 +2441,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2465,9 +2448,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "a2aeeb0cfdec6817",
+      "schemaHash": "39478ef12d6428a2",
       "ogTitle": "Dubai to Geneva Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 721,
@@ -2496,7 +2480,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2504,9 +2487,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "de8ec0f2706d4879",
+      "schemaHash": "71ea98cfe807f042",
       "ogTitle": "Dubai to Riyadh Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 739,
@@ -2535,7 +2519,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2543,9 +2526,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "51ec2613cc24235c",
+      "schemaHash": "e4bda7598eb11365",
       "ogTitle": "Delhi NCR to Mumbai Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 723,
@@ -2574,7 +2558,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2582,9 +2565,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ef9f02d32fb5163d",
+      "schemaHash": "9bed8fbddc3c3c15",
       "ogTitle": "Mumbai to Udaipur Private & Group Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 768,
@@ -2613,7 +2597,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2621,9 +2604,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "5bca6fac235fea5d",
+      "schemaHash": "0fba824c7437d313",
       "ogTitle": "Delhi to London Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 715,
@@ -2652,7 +2636,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2660,9 +2643,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "446407a519017d1a",
+      "schemaHash": "bd46c2649ba33faa",
       "ogTitle": "Singapore to Tokyo Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 700,
@@ -2691,7 +2675,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2699,9 +2682,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "ba7d390800fd27cf",
+      "schemaHash": "e6d19f6a0bd11d82",
       "ogTitle": "Singapore to Hong Kong Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 713,
@@ -2730,7 +2714,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2738,9 +2721,10 @@
         "Question",
         "SearchAction",
         "Service",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e00cf5e6c749458f",
+      "schemaHash": "26cef3add0f100c1",
       "ogTitle": "Singapore to Sydney Private Jet Charter | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 697,
@@ -2767,7 +2751,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2776,9 +2759,10 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "f0096c59480f9e11",
+      "schemaHash": "be281c8c4de7008d",
       "ogTitle": "Hawker 4000 Super Midsize 3D Study | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 702,
@@ -2805,7 +2789,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2814,9 +2797,10 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "fddfb84c0aac433e",
+      "schemaHash": "f3d725252c8f4af3",
       "ogTitle": "Dassault Falcon 2000 Classic Study | Jayant Charter",
       "ogImagePath": "/media/v1/og-default.jpg",
       "wordCount": 626,
@@ -2831,8 +2815,8 @@
       "h1": [
         "Dassault Falcon 2000LX"
       ],
-      "h2Count": 12,
-      "h3Count": 12,
+      "h2Count": 13,
+      "h3Count": 11,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -2845,7 +2829,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2855,12 +2838,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "e8727bbc50c43bf3",
+      "schemaHash": "d6e470a8e609dcc6",
       "ogTitle": "Dassault Falcon 2000LX Charter Specs | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/dassault-falcon-2000lx-1.webp",
-      "wordCount": 1503,
+      "ogImagePath": "/media/v1/fleet/dassault-falcon-2000lx-3.webp",
+      "wordCount": 1449,
       "imgCount": 10
     },
     "/fleet/embraer-legacy-emb-135bj": {
@@ -2872,8 +2856,8 @@
       "h1": [
         "Embraer Legacy EMB-135BJ"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -2886,7 +2870,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2896,12 +2879,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "bd3d57013a33dc4a",
+      "schemaHash": "3b45d888423d0abd",
       "ogTitle": "Embraer Legacy EMB-135BJ Jet Specs | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/embraer-legacy-emb-135bj-1.webp",
-      "wordCount": 1483,
+      "wordCount": 1429,
       "imgCount": 10
     },
     "/fleet/bombardier-challenger-350": {
@@ -2913,8 +2897,8 @@
       "h1": [
         "Bombardier Challenger 350"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -2927,7 +2911,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2937,12 +2920,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "aad8cdbba90ea63b",
+      "schemaHash": "f4865c0ae4134a59",
       "ogTitle": "Bombardier Challenger 350 Charter | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/bombardier-challenger-350-1.webp",
-      "wordCount": 1449,
+      "wordCount": 1403,
       "imgCount": 10
     },
     "/fleet/embraer-erj-135lr": {
@@ -2954,8 +2938,8 @@
       "h1": [
         "Embraer ERJ-135LR"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -2968,7 +2952,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -2978,12 +2961,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "be41cfa508a7ef87",
+      "schemaHash": "9dc01f6ab69e2a6c",
       "ogTitle": "Embraer ERJ-135LR 37-Seat Group Jet | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/embraer-erj-135lr-1.webp",
-      "wordCount": 1437,
+      "wordCount": 1405,
       "imgCount": 10
     },
     "/fleet/pilatus-pc-12-47e": {
@@ -2995,8 +2979,8 @@
       "h1": [
         "Pilatus PC-12/47E"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3009,7 +2993,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3019,12 +3002,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "25b3526f7957fbc0",
+      "schemaHash": "6a82cb31a4fbb880",
       "ogTitle": "Pilatus PC-12/47E Charter & Cabin | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/pilatus-pc-12-47e-1.webp",
-      "wordCount": 1502,
+      "wordCount": 1458,
       "imgCount": 10
     },
     "/fleet/bell-206l-4-longranger": {
@@ -3036,8 +3020,8 @@
       "h1": [
         "Bell 206L-4 LongRanger"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3050,7 +3034,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3060,12 +3043,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "4733aa64d56e9706",
+      "schemaHash": "d61a8eb04f1a6ef4",
       "ogTitle": "Bell 206L-4 LongRanger Charter Specs | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/bell-206l-4-longranger-1.webp",
-      "wordCount": 1465,
+      "ogImagePath": "/media/v1/helicopter-arrival.webp",
+      "wordCount": 1421,
       "imgCount": 10
     },
     "/fleet/bell-407": {
@@ -3077,8 +3061,8 @@
       "h1": [
         "Bell 407"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3091,7 +3075,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3101,12 +3084,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "cc97356ff0c6c2bb",
+      "schemaHash": "f53f5bbe6178a186",
       "ogTitle": "Bell 407 Helicopter Charter & Specs | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/bell-407-1.webp",
-      "wordCount": 1500,
+      "wordCount": 1421,
       "imgCount": 10
     },
     "/fleet/airbus-as350-b3-ecureuil": {
@@ -3118,8 +3102,8 @@
       "h1": [
         "Airbus AS350 B3 Ecureuil"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3132,7 +3116,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3142,12 +3125,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "9a7e84c24a2a5c1d",
+      "schemaHash": "9979f192edd43550",
       "ogTitle": "Airbus AS350 B3 Ecureuil Helicopter | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/airbus-as350-b3-ecureuil-1.webp",
-      "wordCount": 1446,
+      "ogImagePath": "/media/v1/helicopter-arrival.webp",
+      "wordCount": 1397,
       "imgCount": 10
     },
     "/fleet/dauphin-2-sa365n": {
@@ -3159,8 +3143,8 @@
       "h1": [
         "Dauphin 2 / SA365N"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3173,7 +3157,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3183,12 +3166,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "93045e25e381e1e4",
+      "schemaHash": "0c36d7442c5d1172",
       "ogTitle": "Dauphin 2 SA365N Helicopter Charter | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/dauphin-2-sa365n-1.webp",
-      "wordCount": 1498,
+      "wordCount": 1409,
       "imgCount": 10
     },
     "/fleet/airbus-as365-n3-dauphin": {
@@ -3200,8 +3184,8 @@
       "h1": [
         "Airbus AS365 N3 Dauphin"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3214,7 +3198,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3224,12 +3207,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "894b8707e238cc69",
+      "schemaHash": "b2f3afee9c37c408",
       "ogTitle": "Airbus AS365 N3 Dauphin Helicopter | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/airbus-as365-n3-dauphin-1.webp",
-      "wordCount": 1540,
+      "ogImagePath": "/media/v1/helicopter-arrival.webp",
+      "wordCount": 1437,
       "imgCount": 10
     },
     "/fleet/sikorsky-s-76d": {
@@ -3241,8 +3225,8 @@
       "h1": [
         "Sikorsky S-76D"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3255,7 +3239,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3265,12 +3248,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "da2839951c76dadc",
+      "schemaHash": "9b3a154c5fced476",
       "ogTitle": "Sikorsky S-76D Helicopter Charter | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/sikorsky-s-76d-1.webp",
-      "wordCount": 1436,
+      "wordCount": 1395,
       "imgCount": 10
     },
     "/fleet/hal-dhruv-alh": {
@@ -3282,8 +3266,8 @@
       "h1": [
         "HAL Dhruv ALH"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3296,7 +3280,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3306,12 +3289,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "75bc4b5c0f54a6ce",
+      "schemaHash": "f6ee0db115f9d0e1",
       "ogTitle": "HAL Dhruv ALH Helicopter Charter Specs | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/hal-dhruv-alh-1.webp",
-      "wordCount": 1430,
+      "ogImagePath": "/media/v1/helicopter-arrival.webp",
+      "wordCount": 1416,
       "imgCount": 10
     },
     "/fleet/mil-mi-172": {
@@ -3323,8 +3307,8 @@
       "h1": [
         "Mil Mi-172"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3337,7 +3321,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3347,12 +3330,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "4725b43ef60386fa",
+      "schemaHash": "1750f566f18b553a",
       "ogTitle": "Mil Mi-172 26-Seat Helicopter Specs | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/mil-mi-172-1.webp",
-      "wordCount": 1529,
+      "ogImagePath": "/media/v1/helicopter-arrival.webp",
+      "wordCount": 1495,
       "imgCount": 10
     },
     "/fleet/leonardo-aw139": {
@@ -3364,8 +3348,8 @@
       "h1": [
         "Leonardo AW139"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3378,7 +3362,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3388,12 +3371,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "357b6149efb10fe0",
+      "schemaHash": "ed6b49cc3737157c",
       "ogTitle": "Leonardo AW139 Helicopter Charter | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/leonardo-aw139-1.webp",
-      "wordCount": 1490,
+      "wordCount": 1469,
       "imgCount": 10
     },
     "/fleet/agustawestland-a109s-grand": {
@@ -3405,8 +3389,8 @@
       "h1": [
         "AgustaWestland A109S Grand"
       ],
-      "h2Count": 12,
-      "h3Count": 11,
+      "h2Count": 13,
+      "h3Count": 10,
       "schemaTypes": [
         "Answer",
         "BreadcrumbList",
@@ -3419,7 +3403,6 @@
         "LocalBusiness",
         "Offer",
         "OfferCatalog",
-        "OpeningHoursSpecification",
         "Organization",
         "Person",
         "Place",
@@ -3429,94 +3412,13 @@
         "SearchAction",
         "Service",
         "Vehicle",
+        "WebPage",
         "WebSite"
       ],
-      "schemaHash": "7f7fd891c4efd9c7",
+      "schemaHash": "b6f813e618b94e0b",
       "ogTitle": "AgustaWestland A109S Grand Charter | Jayant Charter",
       "ogImagePath": "/media/v1/fleet/agustawestland-a109s-grand-1.webp",
-      "wordCount": 1431,
-      "imgCount": 10
-    },
-    "/fleet/hal-dhruv-ng": {
-      "status": 200,
-      "title": "HAL Dhruv NG Civil Helicopter Profile | Jayant Charter",
-      "description": "Review HAL Dhruv NG delivery profile: 4 of 10 delivered Sept 2026, updated twin civil engines, reference cabin specs, and pending permit verification.",
-      "canonicalPath": "/fleet/hal-dhruv-ng",
-      "robots": "",
-      "h1": [
-        "HAL Dhruv NG"
-      ],
-      "h2Count": 12,
-      "h3Count": 11,
-      "schemaTypes": [
-        "Answer",
-        "BreadcrumbList",
-        "ContactPoint",
-        "EntryPoint",
-        "FAQPage",
-        "GeoCoordinates",
-        "ImageObject",
-        "ListItem",
-        "LocalBusiness",
-        "Offer",
-        "OfferCatalog",
-        "OpeningHoursSpecification",
-        "Organization",
-        "Person",
-        "Place",
-        "PostalAddress",
-        "PropertyValue",
-        "Question",
-        "SearchAction",
-        "Service",
-        "Vehicle",
-        "WebSite"
-      ],
-      "schemaHash": "ab157ce0235a6508",
-      "ogTitle": "HAL Dhruv NG Civil Helicopter Profile | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/hal-dhruv-ng-1.webp",
-      "wordCount": 1522,
-      "imgCount": 10
-    },
-    "/fleet/bell-412-family": {
-      "status": 200,
-      "title": "Bell 412 Helicopter Reference Profile | Jayant Charter",
-      "description": "Review Bell 412 medium twin helicopter reference profile: 5,398 kg gross weight (412EP ref), 6-13 seat class, and pending permit verification.",
-      "canonicalPath": "/fleet/bell-412-family",
-      "robots": "",
-      "h1": [
-        "Bell 412 family"
-      ],
-      "h2Count": 12,
-      "h3Count": 11,
-      "schemaTypes": [
-        "Answer",
-        "BreadcrumbList",
-        "ContactPoint",
-        "EntryPoint",
-        "FAQPage",
-        "GeoCoordinates",
-        "ImageObject",
-        "ListItem",
-        "LocalBusiness",
-        "Offer",
-        "OfferCatalog",
-        "OpeningHoursSpecification",
-        "Organization",
-        "Person",
-        "Place",
-        "PostalAddress",
-        "PropertyValue",
-        "Question",
-        "SearchAction",
-        "Service",
-        "Vehicle",
-        "WebSite"
-      ],
-      "schemaHash": "3a1bd480ec0a2781",
-      "ogTitle": "Bell 412 Helicopter Reference Profile | Jayant Charter",
-      "ogImagePath": "/media/v1/fleet/bell-412-family-1.webp",
-      "wordCount": 1504,
+      "wordCount": 1410,
       "imgCount": 10
     }
   }

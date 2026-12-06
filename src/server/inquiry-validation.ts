@@ -14,13 +14,27 @@ export const EnginePreferenceEnum = z.enum(["no-preference", "single-engine", "t
 
 const IsoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
+function isValidIsoDate(v: string): boolean {
+  if (!IsoDateRegex.test(v)) return false;
+  const [yStr, mStr, dStr] = v.split("-");
+  const y = Number(yStr);
+  const m = Number(mStr);
+  const d = Number(dStr);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() + 1 === m &&
+    dt.getUTCDate() === d
+  );
+}
+
 export const TripLegSchema = z.object({
   from: z.string().trim().max(120).optional().default(""),
   to: z.string().trim().max(120).optional().default(""),
   localDate: z
     .string()
     .trim()
-    .refine((v) => v === "" || IsoDateRegex.test(v), "Use YYYY-MM-DD date format.")
+    .refine((v) => v === "" || isValidIsoDate(v), "Enter a valid calendar date in YYYY-MM-DD format.")
     .optional()
     .default(""),
   localTimeWindow: z.string().trim().max(60).optional().default(""),
@@ -64,7 +78,7 @@ export const CreateInquiryPayloadSchema = z
         returnDate: z
           .string()
           .trim()
-          .refine((v) => v === "" || IsoDateRegex.test(v), "Use YYYY-MM-DD format for return date.")
+          .refine((v) => v === "" || isValidIsoDate(v), "Enter a valid return calendar date in YYYY-MM-DD format.")
           .optional()
           .default(""),
         flexibleDates: z.boolean().optional().default(false),
@@ -93,11 +107,11 @@ export const CreateInquiryPayloadSchema = z
         notes: "",
       }),
     consents: z.object({
-      inquiryContact: z.literal(true, {
-        errorMap: () => ({
+      inquiryContact: z
+        .boolean()
+        .refine((val): val is true => val === true, {
           message: "Permission is required so Jayant can contact you about this inquiry.",
         }),
-      }),
       noticeVersion: z.string().trim().min(2).max(40).default("2026-11-25-v1"),
       marketing: z.boolean().optional().default(false),
     }),
@@ -136,9 +150,9 @@ export const CreateInquiryPayloadSchema = z
       });
     }
 
-    // Validate return date >= outbound date if both supplied
+    // Validate return date >= outbound date only when trip type is "return"
     const outboundDate = data.trip.legs[0]?.localDate ?? "";
-    const returnDate = data.trip.returnDate ?? "";
+    const returnDate = data.trip.type === "return" ? (data.trip.returnDate ?? "") : "";
     if (outboundDate && returnDate && returnDate < outboundDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

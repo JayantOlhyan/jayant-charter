@@ -361,7 +361,7 @@ export function FleetDirectoryClient({
                   key={`chip-${item.slug}`}
                   type="button"
                   onClick={() => toggleCompare(item.slug)}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-3 text-[12.5px] text-[var(--jc-ivory)] cursor-pointer"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-3 text-[12.5px] text-[var(--jc-ivory)] cursor-pointer"
                 >
                   <span>{item.displayTitle}</span>
                   <X aria-hidden="true" className="size-3.5" />
@@ -372,7 +372,7 @@ export function FleetDirectoryClient({
               <button
                 type="button"
                 onClick={() => setCompareSlugs([])}
-                className="jc-btn-outline-light !min-h-10 !px-3.5 !text-[13px]"
+                className="jc-btn-outline-light !min-h-11 !px-3.5 !text-[13px]"
               >
                 Clear
               </button>

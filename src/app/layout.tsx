@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
 import {
   getMediaAsset,
   getPublishedServices,
-  getPublicNavigationVisibility,
   getSiteSettings,
   getUnifiedAircraftPreferenceOptions,
 } from "@/content/repository";
 import { buildOrganizationAndWebsiteJsonLd, getSiteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScrollProvider } from "@/features/scroll/SmoothScrollProvider";
@@ -26,15 +26,6 @@ const archivo = localFont({
   style: "normal",
   variable: "--font-archivo",
   display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["600"],
-  style: ["normal"],
-  variable: "--font-cinzel",
-  display: "swap",
-  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -115,7 +106,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const navVisibility = getPublicNavigationVisibility();
   const aircraftList = getUnifiedAircraftPreferenceOptions();
   const servicesList = getPublishedServices();
 
@@ -124,7 +114,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${cinzel.variable} ${plusJakartaSans.variable}`}
+      className={`${archivo.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen flex flex-col">
         <noscript>
@@ -141,6 +131,7 @@ export default function RootLayout({
 
         <JsonLd data={organizationLd} />
         <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        <ConsentBanner measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
 
         <Suspense fallback={null}>
           <AttributionTracker />
@@ -151,11 +142,7 @@ export default function RootLayout({
             settings={settings}
             aircraftOptions={aircraftList}
           >
-            <SiteHeader
-              settings={settings}
-              showCaseStudies={navVisibility.showCaseStudies}
-              showInsights={navVisibility.showInsights}
-            />
+            <SiteHeader settings={settings} />
             <main
               id="main-content"
               tabIndex={-1}
@@ -163,11 +150,7 @@ export default function RootLayout({
             >
               <PageTransition>{children}</PageTransition>
             </main>
-            <SiteFooter
-              settings={settings}
-              showCaseStudies={navVisibility.showCaseStudies}
-              showInsights={navVisibility.showInsights}
-            />
+            <SiteFooter settings={settings} />
           </CallbackDrawerProvider>
         </SmoothScrollProvider>
       </body>

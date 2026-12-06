@@ -372,47 +372,50 @@ export function CabinFloorplanDiagram({
           />
 
           {/* Interactive Cabin Zones */}
-          {zones.map((zone) => {
-            const active = activeZone?.id === zone.id;
-            return (
-              <g
-                key={zone.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`${zone.label}: ${zone.detail}`}
-                onClick={() => setSelectedZoneId(zone.id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedZoneId(zone.id);
-                  }
-                }}
-                className="cursor-pointer outline-none"
-              >
-                <rect
-                  x={zone.x}
-                  y={zone.y}
-                  width={zone.w}
-                  height={zone.h}
-                  rx="4"
-                  fill={active ? "var(--jc-teal)" : "var(--jc-stone)"}
-                  stroke={active ? "var(--jc-gold)" : "var(--jc-line-strong)"}
-                  strokeWidth={active ? "2" : "1"}
-                />
-                <text
-                  x={zone.x + zone.w / 2}
-                  y={zone.y + zone.h / 2}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill={active ? "var(--jc-ivory)" : "var(--jc-ink)"}
-                  fontSize="11.5"
-                  fontWeight="600"
+          <g role="group" aria-label="Interactive cabin zones">
+            {zones.map((zone) => {
+              const active = activeZone?.id === zone.id;
+              return (
+                <g
+                  key={zone.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={active}
+                  aria-label={`${zone.label}: ${zone.detail}`}
+                  onClick={() => setSelectedZoneId(zone.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedZoneId(zone.id);
+                    }
+                  }}
+                  className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jc-teal)]"
                 >
-                  {zone.label}
-                </text>
-              </g>
-            );
-          })}
+                  <rect
+                    x={zone.x}
+                    y={zone.y}
+                    width={zone.w}
+                    height={zone.h}
+                    rx="4"
+                    fill={active ? "var(--jc-teal)" : "var(--jc-stone)"}
+                    stroke={active ? "var(--jc-gold)" : "var(--jc-line-strong)"}
+                    strokeWidth={active ? "2" : "1"}
+                  />
+                  <text
+                    x={zone.x + zone.w / 2}
+                    y={zone.y + zone.h / 2}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill={active ? "var(--jc-ivory)" : "var(--jc-ink)"}
+                    fontSize="11.5"
+                    fontWeight="600"
+                  >
+                    {zone.label}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
 
           {/* Nose direction indicator */}
           <text

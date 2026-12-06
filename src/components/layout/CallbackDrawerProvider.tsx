@@ -12,7 +12,12 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Plane, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { useModalFocus } from "@/lib/use-modal-focus";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { useSmoothScroll } from "@/features/scroll/SmoothScrollProvider";
 import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 import type { InquiryPrefillOptions, ServicePref } from "@/lib/inquire-links";
 import { cn } from "@/lib/utils";
@@ -77,10 +82,8 @@ export function CallbackDrawerProvider({
   const [hiddenBySection, setHiddenBySection] = useState(false);
   const [hoverTick, setHoverTick] = useState(0);
 
+  const { lockScroll, unlockScroll } = useSmoothScroll();
   const magneticRef = useRef<HTMLButtonElement>(null);
-  const drawerOverlayRef = useRef<HTMLDivElement>(null);
-  const drawerPanelRef = useRef<HTMLDivElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const labelRow1Ref = useRef<HTMLSpanElement>(null);
   const labelRow2Ref = useRef<HTMLSpanElement>(null);
   const plane1Ref = useRef<HTMLSpanElement>(null);
@@ -110,51 +113,12 @@ export function CallbackDrawerProvider({
     setIsOpen(false);
   }, [pathname]);
 
-  // Trap focus, mark background landmarks inert, close on Escape, and restore focus on close
-  useModalFocus({
-    isOpen,
-    containerRef: drawerPanelRef,
-    initialFocusRef: closeButtonRef,
-    onClose: closeDrawer,
-  });
-
-  // Body scroll lock & slide-up GSAP entrance while drawer is open
+  // Coordinate smooth-scroll & body scroll lock cleanly while drawer is open
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.body.setAttribute("data-lenis-prevent", "");
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    let cancelled = false;
-    if (!prefersReduced && drawerOverlayRef.current && drawerPanelRef.current) {
-      const overlayEl = drawerOverlayRef.current;
-      const panelEl = drawerPanelRef.current;
-      import("gsap")
-        .then(({ default: gsap }) => {
-          if (cancelled) return;
-          gsap.fromTo(
-            overlayEl,
-            { opacity: 0 },
-            { opacity: 1, duration: 0.45, ease: "power3.out" }
-          );
-          gsap.fromTo(
-            panelEl,
-            { yPercent: 100 },
-            { yPercent: 0, duration: 0.72, ease: "power4.out" }
-          );
-        })
-        .catch(() => {});
-    }
-
-    return () => {
-      cancelled = true;
-      document.body.style.overflow = prevOverflow;
-      document.body.removeAttribute("data-lenis-prevent");
-    };
-  }, [isOpen]);
+    lockScroll();
+    return () => unlockScroll();
+  }, [isOpen, lockScroll, unlockScroll]);
 
   // Auto-hide pill over #global, footer, and (on < lg mobile) over interactive inline-CTA / accordion sections so it never overlaps taps or copy
   useEffect(() => {
@@ -254,7 +218,7 @@ export function CallbackDrawerProvider({
       btn.removeEventListener("mousemove", onMove);
       btn.removeEventListener("mouseleave", onLeave);
     };
-  }, []);
+  }, [pathname, isPillSuppressedRoute]);
 
   // Jesko exact hover animation: vertical character roll + diagonal plane takeoff
   const handlePillEnter = () => {
@@ -418,88 +382,79 @@ export function CallbackDrawerProvider({
         </div>
       )}
 
-      {/* Jesko-inspired Slide-Up In-Place Callback Drawer */}
-      {isOpen && (
-        <div
+      {/* Slide-Up In-Place Callback Drawer powered by @base-ui/react Sheet */}
+      <Sheet
+        open={isOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) closeDrawer();
+        }}
+      >
+        <SheetContent
+          side="bottom"
+          showCloseButton={false}
           id="jayant-callback-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="callback-drawer-title"
-          className="fixed inset-0 z-[55] flex items-end justify-center p-0 sm:p-4 md:p-6"
+          data-surface="light"
+          className="jc-drawer-sheet mx-auto max-h-[92svh] w-full max-w-[820px] gap-0 overflow-y-auto rounded-t-[26px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] px-5 pb-7 pt-4 text-[var(--jc-ink)] sm:bottom-6 sm:rounded-[24px] sm:px-9 sm:pb-8 sm:pt-7"
         >
+          {/* Subtle mobile grab handle */}
           <div
-            ref={drawerOverlayRef}
-            onClick={closeDrawer}
             aria-hidden="true"
-            className="absolute inset-0 bg-[var(--jc-scrim-dark)] backdrop-blur-sm"
+            className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--jc-line-strong)] sm:hidden"
           />
 
-          <div
-            ref={drawerPanelRef}
-            data-surface="light"
-            className="jc-drawer-sheet relative z-10 max-h-[92svh] w-full max-w-[820px] overflow-y-auto rounded-t-[26px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] px-5 pb-7 pt-4 text-[var(--jc-ink)] sm:rounded-[24px] sm:px-9 sm:pb-8 sm:pt-7"
-          >
-            {/* Subtle mobile grab handle */}
-            <div
-              aria-hidden="true"
-              className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--jc-line-strong)] sm:hidden"
-            />
-
-            <div className="jc-drawer-header mb-4 flex items-start justify-between gap-4 border-b border-[var(--jc-line-light)] pb-3.5 sm:mb-5 sm:gap-6 sm:pb-4">
-              <div>
-                <BrandLogo
-                  variant="horizontal"
-                  tone="on-light"
-                  decorative
-                  className="mb-1.5 h-[18px] w-auto sm:h-[20px]"
-                />
-                <h2
-                  id="callback-drawer-title"
-                  className="jc-display-title mt-1 m-0 text-[var(--jc-ink)] sm:mt-1.5"
-                >
-                  Request a callback
-                </h2>
-                <p className="mt-1 m-0 max-w-[54ch] text-[13px] leading-relaxed text-[var(--jc-muted)] sm:mt-1.5 sm:text-[13.5px]">
-                  Start with your name, phone number, and contact permission. Jayant responds directly before onward feasibility checks begin.
-                </p>
-              </div>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={closeDrawer}
-                aria-label="Close inquiry drawer"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] transition-colors duration-200 hover:border-[var(--jc-teal)] hover:bg-[var(--jc-teal)] hover:text-[var(--jc-ivory)] cursor-pointer"
+          <div className="jc-drawer-header mb-4 flex items-start justify-between gap-4 border-b border-[var(--jc-line-light)] pb-3.5 sm:mb-5 sm:gap-6 sm:pb-4">
+            <div>
+              <BrandLogo
+                variant="horizontal"
+                tone="on-light"
+                decorative
+                className="mb-1.5 h-[18px] w-auto sm:h-[20px]"
+              />
+              <SheetTitle
+                id="callback-drawer-title"
+                className="jc-display-title mt-1 m-0 text-[var(--jc-ink)] sm:mt-1.5"
               >
-                <X className="size-4" />
-              </button>
-            </div>
-
-            {settings.featureFlags.showPreviewBanner && (
-              <p
-                role="status"
-                className="jc-drawer-banner mb-4 border-l-2 border-[var(--jc-gold-muted)] bg-[var(--jc-stone)] px-3.5 py-2 text-[12.5px] leading-relaxed text-[var(--jc-muted)] sm:mb-5 sm:px-4 sm:py-2 sm:text-[13px]"
-              >
-                Preview environment: inquiries are recorded locally while direct email and WhatsApp channels remain paused.
+                Request a callback
+              </SheetTitle>
+              <p className="mt-1 m-0 max-w-[54ch] text-[13px] leading-relaxed text-[var(--jc-muted)] sm:mt-1.5 sm:text-[13.5px]">
+                Start with your name, phone number, and contact permission. Jayant responds directly before onward feasibility checks begin.
               </p>
-            )}
-
-            <ProgressiveInquiryForm
-              key={formKey}
-              settings={settings}
-              aircraftOptions={aircraftOptions}
-              defaultService={defaultService}
-              defaultAircraftId={defaultAircraftId}
-              defaultTopic={defaultTopic}
-              defaultFrom={defaultFrom}
-              defaultTo={defaultTo}
-              defaultVenue={defaultVenue}
-              defaultPassengers={defaultPassengers}
-              entryPage={pathname || "/"}
-              embedded
-            />
+            </div>
+            <button
+              type="button"
+              onClick={closeDrawer}
+              aria-label="Close inquiry drawer"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] transition-colors duration-200 hover:border-[var(--jc-teal)] hover:bg-[var(--jc-teal)] hover:text-[var(--jc-ivory)] cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
           </div>
-        </div>
-      )}
+
+          {settings.featureFlags.showPreviewBanner && (
+            <p
+              role="status"
+              className="jc-drawer-banner mb-4 border-l-2 border-[var(--jc-gold-muted)] bg-[var(--jc-stone)] px-3.5 py-2 text-[12.5px] leading-relaxed text-[var(--jc-muted)] sm:mb-5 sm:px-4 sm:py-2 sm:text-[13px]"
+            >
+              Preview environment: inquiries are recorded locally while direct email and WhatsApp channels remain paused.
+            </p>
+          )}
+
+          <ProgressiveInquiryForm
+            key={formKey}
+            settings={settings}
+            aircraftOptions={aircraftOptions}
+            defaultService={defaultService}
+            defaultAircraftId={defaultAircraftId}
+            defaultTopic={defaultTopic}
+            defaultFrom={defaultFrom}
+            defaultTo={defaultTo}
+            defaultVenue={defaultVenue}
+            defaultPassengers={defaultPassengers}
+            entryPage={pathname || "/"}
+            embedded
+          />
+        </SheetContent>
+      </Sheet>
     </CallbackDrawerContext.Provider>
   );
 }

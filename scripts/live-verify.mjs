@@ -1,12 +1,15 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright-core";
 
 const BASE_URL = process.env.AUDIT_URL || "http://localhost:3105";
 const OUT_DIR =
   process.env.AUDIT_OUT ||
-  "/Users/jayantolhyan/.gemini/antigravity/brain/2cd24464-c9c6-4ab4-84ca-58bb7804e6b7/scratch/audit-jesko";
-const CHROME_PATH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  path.join(os.tmpdir(), "jayant-audit-jesko");
+const CHROME_PATH =
+  process.env.CHROME_PATH ||
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
@@ -48,12 +51,13 @@ async function main() {
     "/sitemap.xml",
     "/robots.txt",
     "/api/health",
-    "/api/visitor-time",
   ];
   const expected404 = [
+    "/charter",
     "/case-studies",
     "/case-studies/draft-template-example",
     "/insights",
+    "/api/visitor-time",
     "/does-not-exist",
   ];
 
@@ -95,10 +99,10 @@ async function main() {
     await page.waitForTimeout(2500); // allow 0.85s altimeter preloader + 1.15s shade pull-up to settle completely
     results.heroWindowRendered = await page.evaluate(() => {
       const winImg = document.querySelector(
-        "[data-plane='hero-window'] img[src*='jesko-cabin-window-photo']"
+        "[data-plane='hero-window'] img[src*='cabin-window-photo']"
       );
       const shadeImg = document.querySelector(
-        "[data-plane='hero-window'] img[src*='jesko-window-shade-photo']"
+        "[data-plane='hero-window'] img[src*='window-shade-photo']"
       );
       return Boolean(
         winImg &&

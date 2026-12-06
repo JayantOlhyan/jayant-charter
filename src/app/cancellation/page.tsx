@@ -79,7 +79,7 @@ export default function CancellationPage() {
             Refund &amp; cancellation policy
           </h1>
           <p className="mt-4 text-[14px] text-[var(--jc-muted)]">
-            Legal · {policy.updatedLabel} · Applies to private jet, helicopter, and chartered airliner bookings
+            {policy.updatedLabel}, applicable to private jet, helicopter, and chartered airliner bookings.
           </p>
 
           <div className="mt-10 space-y-10 text-[16px] leading-relaxed text-[var(--jc-muted)]">

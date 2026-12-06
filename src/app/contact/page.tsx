@@ -17,9 +17,9 @@ import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact the 24/7 Charter Desk & Team",
+  title: "Contact Our Private Charter Desk & Team",
   description:
-    "Reach our 24/7 private charter desk, membership advisors, and safety compliance team in New Delhi for bespoke jet, helicopter, and airliner quotes.",
+    "Reach our private charter desk, membership advisors, and safety compliance team in New Delhi for private jet, helicopter, and airliner quotes.",
   canonicalPath: "/contact",
   ogImage,
 });
@@ -32,9 +32,9 @@ export default function ContactPage() {
 
   const pageLd = buildWebPageJsonLd({
     type: "ContactPage",
-    name: "Contact the 24/7 Charter Desk & Team",
+    name: "Contact Our Private Charter Desk & Team",
     description:
-      "Reach our 24/7 private charter desk, membership advisors, and safety compliance team in New Delhi for bespoke jet, helicopter, and airliner quotes.",
+      "Reach our private charter desk, membership advisors, and safety compliance team in New Delhi for private jet, helicopter, and airliner quotes.",
     path: "/contact",
     dateModified: "2026-12-06",
     imagePath: ogImage.path,
@@ -59,7 +59,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
             <div>
               <p className="m-0 text-[13px] font-medium text-[var(--jc-gold)]">
-                Contact · New Delhi Charter Desk
+                New Delhi Charter Desk
               </p>
               <h1 className="jc-display-hero mt-2 m-0 text-[var(--jc-ivory)]">
                 Any questions? We have got you.

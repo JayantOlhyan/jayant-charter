@@ -179,7 +179,7 @@ export default function GlossaryPage() {
 
           <EditorialByline
             settings={settings}
-            reviewedAt="2026-11-29"
+            reviewedAt="2026-12-06"
             sourceNote="Definitions cross-checked against ICAO, DGCA India, FAA, EASA, UK CAA, and NBAA operational terminology."
           />
         </div>

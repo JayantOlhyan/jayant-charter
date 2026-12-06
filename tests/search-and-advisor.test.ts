@@ -75,7 +75,8 @@ describe("Hybrid Vector Search & Sandboxed Charter Advisor", () => {
     });
     expect(groupDecision.recommendation?.aircraftClass).toContain("Chartered Airliner");
     expect(groupDecision.prefill.service).toBe("group-charter");
-    expect(groupDecision.prefill.to).toBe("Delhi to Udaipur");
+    expect(groupDecision.prefill.from).toBe("Delhi");
+    expect(groupDecision.prefill.to).toBe("Udaipur");
 
     const annualDecision = await runSandboxedAdvisor({
       mode: "decide",

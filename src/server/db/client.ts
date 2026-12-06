@@ -12,6 +12,7 @@ let cachedDb: InquiryDb | null = null;
 let cachedDbPath: string | null = null;
 
 function ensureTables(sqlite: Database.Database) {
+  sqlite.pragma("busy_timeout = 5000");
   sqlite.pragma("journal_mode = WAL");
   sqlite.pragma("foreign_keys = ON");
 
@@ -89,16 +90,25 @@ function ensureTables(sqlite: Database.Database) {
 }
 
 function resolveInquiryDbPath(): string {
-  if (process.env.INQUIRY_DB_PATH) {
-    return process.env.INQUIRY_DB_PATH;
-  }
   const isServerlessRuntime = Boolean(
     process.env.NETLIFY ||
       process.env.AWS_LAMBDA_FUNCTION_NAME ||
       process.env.LAMBDA_TASK_ROOT
   );
+  const envPath = process.env.INQUIRY_DB_PATH?.trim();
+
   if (isServerlessRuntime) {
-    return path.join(os.tmpdir(), "jayant-charter.db");
+    // Prevent read-only bundle crashes (EROFS) if .env.example "./data/..." is copied into Lambda env
+    if (envPath === ":memory:") return ":memory:";
+    const tmpRoot = path.resolve(os.tmpdir());
+    if (envPath && path.resolve(envPath).startsWith(tmpRoot + path.sep)) {
+      return envPath;
+    }
+    return path.join(tmpRoot, "jayant-charter.db");
+  }
+
+  if (envPath) {
+    return envPath;
   }
   return path.join(process.cwd(), "data", "jayant-charter.db");
 }

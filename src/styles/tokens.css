@@ -6,8 +6,6 @@
 
   /* Jesko-inspired Core Palette tuned for Jayant Charter */
   --jc-brand-navy: #101c2c;
-  --jc-brand-gold: #b29564;
-  --jc-brand-cream: #f5f1e8;
   --jc-cabin-wall: #17120d;
   --jc-cabin-edge-blend: inset 0 0 38px 20px #17120d;
   --jc-teal-deep: #141010;
@@ -17,7 +15,7 @@
   --jc-ivory: #fff8ed;
   --jc-stone: #f3ece0;
   --jc-paper: #fffcf7;
-  --jc-ink: #312726;
+  --jc-ink: #181413;
   --jc-muted: #635b57;
   --jc-ivory-soft: #dfd5c9;
   --jc-ivory-muted: #a89c95;
@@ -27,7 +25,6 @@
   --jc-sky-deep: #015aa9;
   --jc-sky-mid: #6daed0;
   --jc-sky-soft: #8fc2d7;
-  --jc-stone-mid: #7a716e;
   --jc-danger: #9e2e1b;
   --jc-danger-bg: #fdf1ee;
   --jc-danger-border: #d9a094;
@@ -42,13 +39,11 @@
   --jc-scrim-light: rgba(255, 248, 237, 0.92);
   --jc-nav-scrolled-dark: rgba(20, 16, 16, 0.8);
   --jc-nav-scrolled-light: rgba(255, 248, 237, 0.88);
-  --jc-banner-line: rgba(49, 39, 38, 0.14);
   --jc-panel-dark: rgba(20, 16, 16, 0.56);
   --jc-panel-dark-strong: rgba(20, 16, 16, 0.9);
   --jc-dock-dark: rgba(20, 16, 16, 0.82);
   --jc-dock-light: rgba(255, 248, 237, 0.9);
   --jc-ghost-wordmark: rgba(255, 248, 237, 0.08);
-  --jc-globe-wordmark: linear-gradient(180deg, rgba(255, 248, 237, 0.08) 0%, rgba(0, 0, 0, 0.65) 100%);
   --jc-shadow-aircraft-dark: drop-shadow(0 38px 46px rgba(10, 8, 8, 0.48));
   --jc-shadow-aircraft-light: drop-shadow(0 28px 34px rgba(49, 39, 38, 0.18));
   --jc-hover-tint-light: rgba(255, 248, 237, 0.1);
@@ -108,18 +103,6 @@
     #000000 45%,
     transparent 100%
   );
-  --jc-window-vignette: radial-gradient(
-    50% 50% at 50% 50%,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(0, 0, 0, 0.2) 80%,
-    rgba(0, 0, 0, 0.36) 100%
-  );
-  --jc-mobile-hero-scrim: linear-gradient(
-    180deg,
-    rgba(24, 18, 17, 0.72) 0%,
-    rgba(24, 18, 17, 0.42) 48%,
-    rgba(24, 18, 17, 0.88) 100%
-  );
   --jc-glass-sheen: linear-gradient(
     122deg,
     transparent 28%,
@@ -142,9 +125,6 @@
     #000000 82%,
     transparent 100%
   );
-  --jc-window-brand-shadow: 0 1px 0 rgba(255, 248, 237, 0.96),
-    0 3px 14px rgba(255, 248, 237, 0.92),
-    0 8px 26px rgba(24, 18, 17, 0.28);
   --jc-window-monogram-shadow: drop-shadow(0 2px 14px rgba(255, 248, 237, 0.92))
     drop-shadow(0 0 2px rgba(255, 248, 237, 0.85));
   --jc-intro-navy-scrim: radial-gradient(
@@ -166,14 +146,6 @@
   --jc-field-shadow: inset 0 1px 2px rgba(24, 20, 19, 0.035),
     0 1px 0 rgba(255, 255, 255, 0.85);
   --jc-field-focus-ring: 0 0 0 4px rgba(184, 137, 66, 0.18);
-  --jc-cloud-veil: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 248, 237, 0.22) 24%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(255, 248, 237, 0.22) 76%,
-    transparent 100%
-  );
   --jc-stage-twilight: radial-gradient(
     ellipse at 50% 54%,
     rgba(58, 48, 46, 0.78) 0%,
@@ -191,13 +163,6 @@
     rgba(1, 90, 169, 0.42) 0%,
     rgba(18, 29, 42, 0.94) 58%,
     #0a0c10 100%
-  );
-  --jc-hero-cinema-scrim: linear-gradient(
-    180deg,
-    rgba(20, 16, 16, 0.42) 0%,
-    rgba(20, 16, 16, 0.1) 30%,
-    rgba(20, 16, 16, 0.14) 70%,
-    rgba(20, 16, 16, 0.65) 100%
   );
   --jc-city-mask: linear-gradient(
     180deg,
@@ -241,6 +206,7 @@
   /* Typography tokens: Expanded Grotesque Display (Archivo wdth:125) + Crisp Sans Body (Plus Jakarta Sans) */
   --font-display: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   /* Jesko-proportioned Type Scale tuned across 360px phones through 2560px ultrawides */
   --text-monumental: clamp(1.95rem, 5.4vw, 6.05rem);
@@ -248,10 +214,7 @@
   --text-hero: clamp(1.95rem, 4.9vw, 4.65rem);
   --text-section: clamp(1.55rem, 3.6vw, 3.2rem);
   --text-title: clamp(1.2rem, 1.95vw, 1.85rem);
-  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
-  --text-body: 1rem;
   --text-label: 0.875rem;
-  --text-caption: 0.8125rem;
 
   /* Spacing scale (8px rhythm) */
   --space-1: 4px;
@@ -274,21 +237,13 @@
   --gutter: clamp(20px, 4.2vw, 56px);
   --header-height: 68px;
   --chrome-height: 68px;
-  --z-base: 1;
-  --z-stage: 10;
   --z-sticky: 30;
+  --z-overlay: 40;
   --z-sticky-nav: 45;
-  --z-overlay: 60;
-  --z-modal: 80;
-  --z-preloader: 80;
+  --z-modal: 70;
+  --z-preloader: 90;
 
-  /* Jesko Exact CustomEase Curves */
-  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Easing and timing */
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
-  --ease-glide: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-settle: cubic-bezier(0.76, 0, 0.24, 1);
   --duration-fast: 180ms;
-  --duration-base: 320ms;
-  --duration-slow: 600ms;
 }

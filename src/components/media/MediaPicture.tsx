@@ -1,10 +1,10 @@
 import type { ImgHTMLAttributes } from "react";
 
 const AVIF_MEDIA_SIZES: Record<string, { smWidth: number; fullWidth: number }> = {
-  "jesko-cabin-window-photo": { smWidth: 800, fullWidth: 1376 },
-  "jesko-window-shade-photo": { smWidth: 360, fullWidth: 440 },
-  "jesko-sky-daylight": { smWidth: 800, fullWidth: 1376 },
-  "jesko-clouds-marquee": { smWidth: 800, fullWidth: 1376 },
+  "cabin-window-photo": { smWidth: 800, fullWidth: 1376 },
+  "window-shade-photo": { smWidth: 360, fullWidth: 520 },
+  "sky-daylight": { smWidth: 800, fullWidth: 1376 },
+  "clouds-marquee": { smWidth: 800, fullWidth: 1376 },
   "hawker-blueprint-planform": { smWidth: 560, fullWidth: 896 },
   "hawker-4000-hero": { smWidth: 800, fullWidth: 1866 },
   "falcon-2000-hero": { smWidth: 800, fullWidth: 1237 },

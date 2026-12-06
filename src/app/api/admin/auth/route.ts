@@ -5,28 +5,39 @@ import {
   buildSessionCookieOptions,
   createAdminSessionToken,
   getAdminSession,
+  verifyAdminOrigin,
   verifyAdminPassword,
 } from "@/server/admin-auth";
-import { checkRateLimit } from "@/server/rate-limit";
+import { checkRateLimit, getClientIp } from "@/server/rate-limit";
 
 const LoginBodySchema = z.object({
   password: z.string().min(1).max(200),
 });
 
-function getClientIp(req: Request): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0]?.trim() || "unknown";
-  return req.headers.get("x-real-ip") || "unknown";
-}
-
 export async function GET() {
   const session = await getAdminSession();
-  return NextResponse.json(session, {
-    headers: { "Cache-Control": "no-store" },
-  });
+  const safeConfig =
+    process.env.NODE_ENV === "production" && !session.authenticated
+      ? { configured: session.config.configured, isDevFallback: false }
+      : session.config;
+  return NextResponse.json(
+    {
+      authenticated: session.authenticated,
+      ...(session.actor ? { actor: session.actor } : {}),
+      config: safeConfig,
+    },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
 
 export async function POST(req: Request) {
+  if (!verifyAdminOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const ip = getClientIp(req);
   const limit = checkRateLimit(`admin-login:${ip}`, {
     maxRequests: 10,
@@ -84,19 +95,26 @@ export async function POST(req: Request) {
     { headers: { "Cache-Control": "no-store" } }
   );
   res.cookies.set({
-    ...buildSessionCookieOptions(),
+    ...buildSessionCookieOptions(undefined, req),
     value: token,
   });
   return res;
 }
 
-export async function DELETE() {
+export async function DELETE(req: Request) {
+  if (!verifyAdminOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+
   const res = NextResponse.json(
     { authenticated: false },
     { headers: { "Cache-Control": "no-store" } }
   );
   res.cookies.set({
-    ...buildSessionCookieOptions(0),
+    ...buildSessionCookieOptions(0, req),
     name: ADMIN_COOKIE_NAME,
     value: "",
   });

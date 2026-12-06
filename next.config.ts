@@ -1,16 +1,32 @@
 import type { NextConfig } from "next";
 
 const hasGa = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim());
+const scriptEvalDirective =
+  process.env.NODE_ENV === "production" ? "'wasm-unsafe-eval'" : "'unsafe-eval'";
 
 const scriptSrc = hasGa
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://www.googletagmanager.com"
-  : "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:";
+  ? `script-src 'self' 'unsafe-inline' ${scriptEvalDirective} blob: https://www.googletagmanager.com`
+  : `script-src 'self' 'unsafe-inline' ${scriptEvalDirective} blob:`;
 const imgSrc = hasGa
   ? "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com"
   : "img-src 'self' data: blob:";
 const connectSrc = hasGa
   ? "connect-src 'self' blob: data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
   : "connect-src 'self' blob: data:";
+
+const adminCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "frame-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
 
 const isIndexableAtBuild =
   process.env.SITE_INDEXABLE !== "false" &&
@@ -36,7 +52,8 @@ const securityHeaders = [
       connectSrc,
       "worker-src 'self' blob:",
       "media-src 'self' blob:",
-      "frame-src 'self' https://www.google.com",
+      "object-src 'none'",
+      "frame-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -95,10 +112,15 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        source: "/api/((?!fleet-media).*)",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
         source: "/admin/:path*",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
           { key: "Cache-Control", value: "no-store" },
+          { key: "Content-Security-Policy", value: adminCsp },
         ],
       },
       {

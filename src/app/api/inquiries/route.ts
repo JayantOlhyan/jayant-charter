@@ -2,18 +2,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSiteSettings } from "@/content/repository";
 import { CreateInquiryPayloadSchema } from "@/server/inquiry-validation";
 import { createDurableInquiry } from "@/server/inquiry-service";
-import { checkRateLimit } from "@/server/rate-limit";
+import { checkRateLimit, getClientIp } from "@/server/rate-limit";
 import { safeOperationalLog } from "@/server/redaction";
 
 const MAX_BODY_BYTES = 16 * 1024;
-
-function getClientKey(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip") || "local";
-}
+const NO_STORE_HEADERS = { "Cache-Control": "no-store" };
 
 export async function POST(request: NextRequest) {
   const settings = getSiteSettings();
@@ -23,7 +16,7 @@ export async function POST(request: NextRequest) {
         error: "intake_unavailable",
         message: "Online inquiry intake is temporarily paused. Please try again shortly.",
       },
-      { status: 503 }
+      { status: 503, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -34,11 +27,11 @@ export async function POST(request: NextRequest) {
         error: "payload_too_large",
         message: "Request payload exceeds the maximum allowed size.",
       },
-      { status: 413 }
+      { status: 413, headers: NO_STORE_HEADERS }
     );
   }
 
-  const rate = checkRateLimit(`inquiries:${getClientKey(request)}`);
+  const rate = checkRateLimit(`inquiries:${getClientIp(request)}`);
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -48,7 +41,10 @@ export async function POST(request: NextRequest) {
       },
       {
         status: 429,
-        headers: { "Retry-After": String(rate.retryAfterSeconds) },
+        headers: {
+          "Retry-After": String(rate.retryAfterSeconds),
+          ...NO_STORE_HEADERS,
+        },
       }
     );
   }
@@ -120,7 +116,7 @@ export async function POST(request: NextRequest) {
           error: "idempotency_conflict",
           message: outcome.message,
         },
-        { status: 409 }
+        { status: 409, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -130,7 +126,7 @@ export async function POST(request: NextRequest) {
           inquiryId: outcome.inquiryId,
           status: outcome.status,
         },
-        { status: 200 }
+        { status: 200, headers: NO_STORE_HEADERS }
       );
     }
 
@@ -139,7 +135,7 @@ export async function POST(request: NextRequest) {
         inquiryId: outcome.inquiryId,
         status: outcome.status,
       },
-      { status: 201 }
+      { status: 201, headers: NO_STORE_HEADERS }
     );
   } catch (err) {
     safeOperationalLog("inquiry_persistence_error", {
@@ -151,7 +147,7 @@ export async function POST(request: NextRequest) {
         message:
           "We could not save your inquiry right now. Your entered details have been kept on screen so you can retry shortly.",
       },
-      { status: 503 }
+      { status: 503, headers: NO_STORE_HEADERS }
     );
   }
 }
@@ -160,6 +156,6 @@ export async function GET() {
   // PRD Section 19.3: Do not expose a public status endpoint that reveals personal information
   return NextResponse.json(
     { error: "method_not_allowed", message: "Use POST to submit an inquiry." },
-    { status: 405 }
+    { status: 405, headers: NO_STORE_HEADERS }
   );
 }

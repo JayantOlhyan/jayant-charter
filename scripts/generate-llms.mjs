@@ -49,7 +49,7 @@ const llmsLines = [
   "",
   "## Core Hubs, Tools & Documentation",
   `- [Home](${withOrigin("/")}): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe`,
-  `- [Fleet & Safety Standards](${withOrigin("/fleet")}): Six aircraft categories (helicopters, light to large jets, chartered airliners) and DGCA MRO safety protocols`,
+  `- [Fleet, Aircraft Dossiers & Safety Standards (${fleetAircraft.length} Models)](${withOrigin("/fleet")}): Searchable ${fleetAircraft.length}-model aircraft and helicopter catalogue with six category comparison specs, cabin height checks, non-stop range reach, and DGCA MRO safety protocols`,
   `- [Flexible Travel Options](${withOrigin("/options")}): Daily leases, seasonal contracts, annual programs, on-demand scale-up, and discreet operations`,
   `- [Transparent Charter Pricing](${withOrigin("/pricing")}): Helicopter and jet hourly rates starting from INR 1.7 Lac/hr, 18% GST notes, and cancellation schedule`,
   `- [Jayant Prive Flying Membership](${withOrigin("/membership")}): 50, 100, and 200-hour annual plans from INR 2.25 Cr with ferry, landing, parking, and transfers included`,
@@ -62,7 +62,6 @@ const llmsLines = [
     (ac) =>
       `- [${ac.displayTitle} 3D Exterior Study](${withOrigin(`/aircraft/${ac.slug}`)}): ${ac.summary}`
   ),
-  `- [Aircraft & Helicopter Dossier Directory (${fleetAircraft.length} Models)](${withOrigin("/fleet")}): Searchable 17-aircraft fleet catalogue with side-by-side comparison, cabin fit height checks, and non-stop hub reach`,
   ...fleetAircraft.map(
     (ac) =>
       `- [${ac.displayTitle}](${withOrigin(`/fleet/${ac.slug}`)}): ${ac.classification} (${ac.seating.sellablePassengerRange}) - ${ac.summary}`
@@ -71,7 +70,7 @@ const llmsLines = [
   `- [Private Aviation & Charter Glossary](${withOrigin("/glossary")}): ${glossary.length} plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)`,
   `- [About ${site.founder?.name || "Jayant"} & Desk](${withOrigin("/about")}): Founder-led inquiry accountability, client profiles, and carrier transparency`,
   `- [Inquiry Center](${withOrigin("/inquire")}): Direct callback and itinerary intake (only name, reachable phone, and consent required)`,
-  `- [Contact Desk](${withOrigin("/contact")}): Charter departments, 24/7 support hours, and safety compliance desk`,
+  `- [Contact Desk](${withOrigin("/contact")}): Charter departments, regional inquiry routing, and safety compliance desk`,
   `- [Privacy Notice](${withOrigin("/privacy")}): Staged permission before onward sharing and minimal data collection rules`,
   `- [Terms and Role Disclosure](${withOrigin("/terms")}): Intermediary role terms, illustrative aircraft disclosures, and third-party asset attributions`,
   `- [Refund & Cancellation Policy](${withOrigin("/cancellation")}): Charter cancellation notice windows (80% / 50% / no refund), 7-14 working day refunds, and weather rules`,

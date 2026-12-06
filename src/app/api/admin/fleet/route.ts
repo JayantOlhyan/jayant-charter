@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/server/admin-auth";
+import { getAdminSession, verifyAdminOrigin } from "@/server/admin-auth";
 import {
   getCmsStorageBackend,
   getEffectiveFleetAircraftList,
@@ -25,7 +25,13 @@ export async function GET() {
   );
 }
 
-export async function POST() {
+export async function POST(req: Request) {
+  if (!verifyAdminOrigin(req)) {
+    return NextResponse.json(
+      { error: "Forbidden cross-origin request." },
+      { status: 403, headers: { "Cache-Control": "no-store" } }
+    );
+  }
   const session = await getAdminSession();
   if (!session.authenticated) {
     return NextResponse.json(

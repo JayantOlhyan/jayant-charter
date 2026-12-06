@@ -8,6 +8,13 @@ import {
 
 const SAFE_KEY_REGEX = /^[a-z0-9-]+\.(webp|png|jpg|glb)$/;
 
+const ALLOWED_MIME_TYPES = new Set([
+  "image/webp",
+  "image/png",
+  "image/jpeg",
+  "model/gltf-binary",
+]);
+
 export async function GET(
   _req: Request,
   context: { params: Promise<{ key: string }> }
@@ -17,7 +24,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid media key" }, { status: 400 });
   }
 
-  const contentType = key.endsWith(".glb")
+  const fallbackType = key.endsWith(".glb")
     ? "model/gltf-binary"
     : key.endsWith(".png")
       ? "image/png"
@@ -35,10 +42,16 @@ export async function GET(
       if (entry === null || !entry.data) {
         return NextResponse.json({ error: "Not found" }, { status: 404 });
       }
+      const metaType =
+        typeof entry.metadata?.contentType === "string" &&
+        ALLOWED_MIME_TYPES.has(entry.metadata.contentType)
+          ? entry.metadata.contentType
+          : fallbackType;
       return new Response(entry.data, {
         status: 200,
         headers: {
-          "Content-Type": contentType,
+          "Content-Type": metaType,
+          "X-Content-Type-Options": "nosniff",
           "Cache-Control": "public, max-age=31536000, immutable",
         },
       });
@@ -63,7 +76,8 @@ export async function GET(
   return new Response(bytes, {
     status: 200,
     headers: {
-      "Content-Type": contentType,
+      "Content-Type": fallbackType,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });

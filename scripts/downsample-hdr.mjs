@@ -104,7 +104,11 @@ function encodeRadianceHdr(width, height, floats) {
   return Buffer.concat([header, body]);
 }
 
-const srcPath = "/Users/jayantolhyan/Documents/ChatGPT/Private jets/models/hawker-4000-realistic/studio.hdr";
+const srcPath = process.env.HDR_SRC || process.argv[2];
+if (!srcPath) {
+  console.error("Usage: HDR_SRC=/path/to/studio.hdr node scripts/downsample-hdr.mjs");
+  process.exit(1);
+}
 const outPath = path.join(process.cwd(), "public", "models", "v1", "studio-env.hdr");
 
 const src = decodeRadianceHdr(fs.readFileSync(srcPath));

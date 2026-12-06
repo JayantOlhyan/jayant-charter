@@ -553,7 +553,7 @@
       "Estimated baggage and catering requirements",
       "Exact travel dates or multi-week itinerary outline"
     ],
-    "heroMediaId": "jesko-sky-daylight",
+    "heroMediaId": "sky-daylight",
     "relatedAircraftIds": [
       "falcon-2000-classic",
       "hawker-4000"
@@ -1167,10 +1167,10 @@
     "slug": "wedding-event-charter",
     "inquiryServiceKey": "group-charter",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Destination weddings & private events",
     "shortSummary": "Synchronized guest airliners, family private jets, and palace or estate helicopter arrivals.",
-    "headline": "Coordinated wedding guest airlift and bespoke arrival aviation worldwide.",
+    "headline": "Coordinated wedding guest airlift and tailored arrival aviation worldwide.",
     "summary": "Move close family, bridal parties, and 22 to 300+ celebration guests smoothly into Udaipur, Lake Como, Nice, Goa, Napa, or Marrakech with aligned baggage and ground logistics.",
     "citableDefinition": "Destination wedding and private event aviation combines private jets for immediate family, group charter airliners for 22 to 300+ guests, and helicopter arrivals into vetted celebration venues. Jayant Charter acts as one calm contact for wedding planners and families worldwide, aligning flight slots, oversized ceremonial luggage, and airport-to-resort ground transfers.",
     "inquiryTopic": "Destination Wedding & Event Aviation",
@@ -1267,7 +1267,7 @@
     "slug": "sports-team-charter",
     "inquiryServiceKey": "group-charter",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Sports team & league charter",
     "shortSummary": "Custom airliners and team jets engineered for athletes, coaching staff, and kit.",
     "headline": "Sports team, franchise, and tournament aviation built around recovery.",
@@ -1360,7 +1360,7 @@
     "slug": "music-entertainment-tours",
     "inquiryServiceKey": "private-jet",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Music tours, film & entertainment",
     "shortSummary": "Concert tour routing, film unit location moves, and freight support for instruments.",
     "headline": "Touring aviation for artists, film crews, and live production schedules.",
@@ -1456,7 +1456,7 @@
     "slug": "pet-friendly-charter",
     "inquiryServiceKey": "private-jet",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Pet-friendly private jet charter",
     "shortSummary": "Keep dogs, cats, and companion animals beside you in the cabin across borders.",
     "headline": "Fly with your pets beside you in the cabin, never in cargo holds.",
@@ -1552,7 +1552,7 @@
     "slug": "yacht-resort-transfers",
     "inquiryServiceKey": "helicopter",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Superyacht, island & alpine heli transfers",
     "shortSummary": "Synchronized jet-to-helicopter hops connecting FBOs to yachts, islands, and ski chalets.",
     "headline": "Coordinated jet-to-helicopter connections to yachts, islands, and alpine peaks.",
@@ -1646,7 +1646,7 @@
     "slug": "bespoke-anything-missions",
     "inquiryServiceKey": "decide",
     "category": "events-lifestyle",
-    "categoryLabel": "Events, Lifestyle & Bespoke",
+    "categoryLabel": "Events, Lifestyle & Custom",
     "title": "Custom & special-mission aviation",
     "shortSummary": "Pilgrimage charters, aerial survey, polar & expedition flights, multi-aircraft ops, and any unique mission.",
     "headline": "Any aircraft, any mission, anywhere in the world.",
@@ -1689,7 +1689,7 @@
         "detail": "Multi-week global routing combining long-range jets with remote turboprops and rotorcraft."
       },
       {
-        "title": "Aerial filming, survey & bespoke requests",
+        "title": "Aerial filming, survey & custom requests",
         "detail": "Gyro-stabilized camera ship coordination, scientific equipment flights, or unconventional transport briefs."
       }
     ],
@@ -1733,7 +1733,7 @@
     "reviewedAt": "2026-11-29",
     "seo": {
       "title": "Custom & Special-Mission Aviation",
-      "description": "Tell Jayant Charter what you need flown anywhere in the world: multi-aircraft logistics, pilgrimage circuits, aerial filming, and bespoke missions.",
+      "description": "Tell Jayant Charter what you need flown anywhere in the world: multi-aircraft logistics, pilgrimage circuits, aerial filming, and custom missions.",
       "ogImageId": "hawker-hero-og"
     },
     "status": "published"

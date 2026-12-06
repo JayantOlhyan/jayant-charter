@@ -4,9 +4,8 @@ import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
-const SOURCE_ROOT = "/Users/jayantolhyan/Documents/ChatGPT/Private jets";
-const BRAIN_DIR =
-  "/Users/jayantolhyan/.gemini/antigravity/brain/2cd24464-c9c6-4ab4-84ca-58bb7804e6b7";
+const SOURCE_ROOT = process.env.ASSETS_SOURCE_ROOT || "";
+const BRAIN_DIR = process.env.ASSETS_BRAIN_DIR || "";
 
 const PUBLIC_MEDIA = path.join(ROOT, "public", "media", "v1");
 const PUBLIC_MODELS = path.join(ROOT, "public", "models", "v1");
@@ -94,6 +93,12 @@ async function generateOgImage() {
 }
 
 async function main() {
+  if (!SOURCE_ROOT || !BRAIN_DIR) {
+    console.error(
+      "Set ASSETS_SOURCE_ROOT and ASSETS_BRAIN_DIR environment variables before running optimize-assets.mjs."
+    );
+    process.exit(1);
+  }
   console.log("1. Processing high-res aircraft renders and editorial plates...");
 
   // Bespoke generated plates

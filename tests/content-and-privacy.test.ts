@@ -6,17 +6,16 @@ import {
   getAllFaqs,
   getAllFleetAircraftBaseline,
   getPublishedAircraft,
-  getPublishedCaseStudies,
   getPublishedFleetAircraftBaseline,
   getPublishedGlossaryTerms,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
   getPublishedServices,
-  getPublicNavigationVisibility,
   getSceneById,
   getServiceBySlug,
   getSiteSettings,
 } from "@/content/repository";
+import caseStudiesRaw from "@content/case-studies.json";
 import { getSiteUrl, isSiteIndexable } from "@/lib/seo";
 
 describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, AC20, AC23, AC24)", () => {
@@ -42,11 +41,20 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     expect(group?.relatedAircraftIds).toEqual([]);
   });
 
-  it("AC17: hides draft case studies and empty proof sections until published", () => {
-    expect(getPublishedCaseStudies()).toHaveLength(0);
-    const nav = getPublicNavigationVisibility();
-    expect(nav.showCaseStudies).toBe(false);
-    expect(nav.showInsights).toBe(false);
+  it("AC17: keeps draft case studies unpublished and empty scaffolds removed", () => {
+    const publishedStudies = caseStudiesRaw.filter(
+      (c: { status?: string }) => c.status === "published"
+    );
+    expect(publishedStudies).toHaveLength(0);
+    expect(
+      fs.existsSync(path.join(process.cwd(), "src/app/case-studies"))
+    ).toBe(false);
+    expect(fs.existsSync(path.join(process.cwd(), "src/app/insights"))).toBe(
+      false
+    );
+    expect(fs.existsSync(path.join(process.cwd(), "src/app/charter"))).toBe(
+      false
+    );
   });
 
   it("AC23: preserves contact-setup pause until live channels are configured", () => {
@@ -118,7 +126,7 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     const allFaqs = getAllFaqs();
 
     expect(getAllFleetAircraftBaseline()).toHaveLength(17);
-    expect(fleetAircraft).toHaveLength(17);
+    expect(fleetAircraft).toHaveLength(15);
 
     expect(glossary.length).toBeGreaterThanOrEqual(24);
     for (const term of glossary) {
@@ -134,6 +142,7 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     }
 
     for (const ac of fleetAircraft) {
+      expect(ac.operatorDisclosure.mode).toBe("hidden");
       expect(ac.faqs.length).toBeGreaterThanOrEqual(3);
       for (const faq of ac.faqs) {
         const wc = faq.answer.trim().split(/\s+/).length;

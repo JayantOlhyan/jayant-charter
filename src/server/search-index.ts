@@ -9,6 +9,7 @@ import {
   getPublishedServices,
   getSiteSettings,
 } from "@/content/repository";
+import { getEffectiveFleetAircraftList } from "./fleet-cms-store";
 import type { InquiryPrefillOptions } from "@/lib/inquire-links";
 
 export type SearchDocumentCategory =
@@ -67,8 +68,8 @@ export interface SearchResponsePayload {
   results: SearchHit[];
 }
 
-const VECTOR_DIM = 256;
-const CONCEPT_OFFSET = 220; // Dims 220..255 reserved for the 36 Aviation Semantic Clusters
+const VECTOR_DIM = 264;
+const CONCEPT_OFFSET = 224; // Dims 224..263 reserved for all 40 Aviation Semantic Clusters
 
 const STOP_WORDS = new Set([
   "a",
@@ -278,14 +279,21 @@ interface CorpusIndex {
 }
 
 let cachedCorpus: CorpusIndex | null = null;
-let cachedGeminiVectors: Map<string, number[]> | null = null;
+let cachedDynamicCorpus: { index: CorpusIndex; builtAt: number } | null = null;
 
-function buildRawDocuments(): SearchIndexDocument[] {
+export function invalidateSearchIndexCache() {
+  cachedCorpus = null;
+  cachedDynamicCorpus = null;
+}
+
+function buildRawDocuments(
+  fleetOverride?: ReturnType<typeof getPublishedFleetAircraftBaseline>
+): SearchIndexDocument[] {
   const docs: SearchIndexDocument[] = [];
   const catalog = getCharterCatalog();
   const services = getPublishedServices();
   const aircraft = getPublishedAircraft();
-  const fleetAircraft = getPublishedFleetAircraftBaseline();
+  const fleetAircraft = fleetOverride ?? getPublishedFleetAircraftBaseline();
   const destinations = getPublishedGlobalDestinations();
   const routes = getPublishedGlobalRoutes();
   const glossary = getPublishedGlossaryTerms();
@@ -569,11 +577,11 @@ function buildRawDocuments(): SearchIndexDocument[] {
     id: "desk-contact",
     category: "Desk",
     filterGroup: "policies",
-    title: "24/7 Charter Desk, Departments & New Delhi Office",
-    snippet: "General inquiries, Private charter services, Jayant Prive membership, and Emergencies/safety compliance.",
+    title: "New Delhi Charter Desk, Departments & Support",
+    snippet: "General inquiries, Private charter services, Jayant Prive membership, and emergency coordination.",
     body: `${catalog.contactDepartments.map((d) => `${d.title} ${d.detail}`).join(" ")} ${catalog.supportHours.map((h) => `${h.label} ${h.value}`).join(" ")} New Delhi Delhi NCR safety compliance`,
     href: "/contact",
-    keywords: ["contact", "desk", "24/7", "departments", "support hours", "delhi"],
+    keywords: ["contact", "desk", "departments", "support hours", "delhi"],
   });
 
   docs.push({
@@ -594,7 +602,7 @@ function buildRawDocuments(): SearchIndexDocument[] {
     filterGroup: "policies",
     title: "About Jayant Olhyan & Jayant Charter",
     snippet: settings.founder?.bioSummary || settings.roleDisclosure,
-    body: `${settings.founder?.name || "Jayant Olhyan"} ${settings.founder?.credentials || ""} ${settings.founder?.bioSummary || ""} ${settings.roleDisclosure} 500+ cities 30+ aircraft 24/7 desk 1,000+ safe flight hours`,
+    body: `${settings.founder?.name || "Jayant Olhyan"} ${settings.founder?.credentials || ""} ${settings.founder?.bioSummary || ""} ${settings.roleDisclosure} founder-led charter coordination NSOP AOC written quotes`,
     href: "/about",
     keywords: ["about", "jayant", "founder", "partnerships"],
   });
@@ -602,10 +610,7 @@ function buildRawDocuments(): SearchIndexDocument[] {
   return docs;
 }
 
-function getCorpusIndex(): CorpusIndex {
-  if (cachedCorpus) return cachedCorpus;
-
-  const docs = buildRawDocuments();
+function buildCorpusFromDocs(docs: SearchIndexDocument[]): CorpusIndex {
   const df = new Map<string, number>();
   const entries: IndexedEntry[] = [];
   let totalLen = 0;
@@ -636,12 +641,28 @@ function getCorpusIndex(): CorpusIndex {
     idf.set(term, Math.log(1 + (N - count + 0.5) / (count + 0.5)));
   }
 
-  cachedCorpus = {
+  return {
     entries,
     idf,
     avgDocLen: totalLen / N,
   };
+}
+
+function getCorpusIndex(): CorpusIndex {
+  if (cachedCorpus) return cachedCorpus;
+  cachedCorpus = buildCorpusFromDocs(buildRawDocuments());
   return cachedCorpus;
+}
+
+async function getDynamicCorpusIndex(): Promise<CorpusIndex> {
+  const now = Date.now();
+  if (cachedDynamicCorpus && now - cachedDynamicCorpus.builtAt < 60_000) {
+    return cachedDynamicCorpus.index;
+  }
+  const effectiveFleet = await getEffectiveFleetAircraftList();
+  const index = buildCorpusFromDocs(buildRawDocuments(effectiveFleet));
+  cachedDynamicCorpus = { index, builtAt: now };
+  return index;
 }
 
 export function isAirTaxiQuery(query: string): boolean {
@@ -672,15 +693,17 @@ function scoreBm25(
   return score;
 }
 
-export function searchCharterIndex(params: {
-  query: string;
-  category?: SearchFilterGroup;
-  limit?: number;
-}): SearchResponsePayload {
+function searchWithCorpus(
+  corpus: CorpusIndex,
+  params: {
+    query: string;
+    category?: SearchFilterGroup;
+    limit?: number;
+  }
+): SearchResponsePayload {
   const rawQuery = params.query.trim();
   const limit = Math.min(20, Math.max(1, params.limit ?? 8));
   const category = params.category ?? "all";
-  const corpus = getCorpusIndex();
   const notice = isAirTaxiQuery(rawQuery) ? AIR_TAXI_CLARIFICATION : null;
 
   if (!rawQuery) {
@@ -765,146 +788,22 @@ export function searchCharterIndex(params: {
   };
 }
 
-async function fetchGeminiEmbedding(
-  text: string,
-  apiKey: string
-): Promise<number[] | null> {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "models/text-embedding-004",
-          content: { parts: [{ text: text.slice(0, 2000) }] },
-        }),
-        signal: controller.signal,
-      }
-    );
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const data = (await res.json()) as { embedding?: { values?: number[] } };
-    return Array.isArray(data.embedding?.values) ? data.embedding.values : null;
-  } catch {
-    return null;
-  }
-}
-
-async function ensureGeminiCorpusVectors(
-  apiKey: string,
-  entries: IndexedEntry[]
-): Promise<Map<string, number[]> | null> {
-  if (cachedGeminiVectors && cachedGeminiVectors.size === entries.length) {
-    return cachedGeminiVectors;
-  }
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7000);
-    const requests = entries.map((e) => ({
-      model: "models/text-embedding-004",
-      content: { parts: [{ text: `${e.doc.title}. ${e.doc.snippet}` }] },
-    }));
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requests }),
-        signal: controller.signal,
-      }
-    );
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const data = (await res.json()) as {
-      embeddings?: Array<{ values?: number[] }>;
-    };
-    if (!Array.isArray(data.embeddings) || data.embeddings.length !== entries.length) {
-      return null;
-    }
-    const map = new Map<string, number[]>();
-    entries.forEach((e, idx) => {
-      const vals = data.embeddings?.[idx]?.values;
-      if (Array.isArray(vals)) map.set(e.doc.id, vals);
-    });
-    cachedGeminiVectors = map;
-    return map;
-  } catch {
-    return null;
-  }
+export function searchCharterIndex(params: {
+  query: string;
+  category?: SearchFilterGroup;
+  limit?: number;
+}): SearchResponsePayload {
+  return searchWithCorpus(getCorpusIndex(), params);
 }
 
 /**
- * Optional Gemini embedding upgrade with automatic local 256-dim vector + BM25 fallback.
+ * Deterministic local concept-cluster + BM25 search synchronized with live CMS fleet status.
  */
 export async function searchCharterIndexHybrid(params: {
   query: string;
   category?: SearchFilterGroup;
   limit?: number;
 }): Promise<SearchResponsePayload> {
-  const localResult = searchCharterIndex(params);
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || !params.query.trim()) {
-    return localResult;
-  }
-
-  const corpus = getCorpusIndex();
-  const [queryEmb, corpusMap] = await Promise.all([
-    fetchGeminiEmbedding(params.query, apiKey),
-    ensureGeminiCorpusVectors(apiKey, corpus.entries),
-  ]);
-
-  if (!queryEmb || !corpusMap) {
-    return localResult;
-  }
-
-  const limit = Math.min(20, Math.max(1, params.limit ?? 8));
-  const category = params.category ?? "all";
-  const queryLower = params.query.trim().toLowerCase();
-  const queryTokens = tokenize(params.query);
-
-  const candidates = corpus.entries.filter(
-    (e) => category === "all" || e.doc.filterGroup === category
-  );
-  const rawBm25Scores = candidates.map((entry) =>
-    scoreBm25(entry, queryTokens, corpus.idf, corpus.avgDocLen)
-  );
-  const maxBm25 = Math.max(1, ...rawBm25Scores);
-
-  const rescored = candidates.map((entry, idx) => {
-    const docEmb = corpusMap.get(entry.doc.id);
-    const geminiCos = docEmb ? Math.max(0, cosineSimilarity(queryEmb, docEmb)) : 0;
-    const localCos = Math.max(0, cosineSimilarity(embedTextToVector(params.query), entry.vector));
-    const bm25Norm = rawBm25Scores[idx] / maxBm25;
-    const exactBoost = entry.titleLower.includes(queryLower) ? 0.2 : 0;
-    const total = 0.45 * geminiCos + 0.25 * localCos + 0.3 * bm25Norm + exactBoost;
-    return { entry, total };
-  });
-
-  rescored.sort((a, b) => b.total - a.total);
-  const top = rescored.filter((item) => item.total > 0.22).slice(0, limit);
-
-  if (top.length === 0) {
-    return localResult;
-  }
-
-  return {
-    query: params.query.trim(),
-    engine: "hybrid-gemini-vector",
-    total: top.length,
-    notice: localResult.notice,
-    results: top.map(({ entry, total }) => ({
-      id: entry.doc.id,
-      category: entry.doc.category,
-      filterGroup: entry.doc.filterGroup,
-      title: entry.doc.title,
-      snippet: entry.doc.snippet,
-      href: entry.doc.href,
-      score: Number(total.toFixed(3)),
-      matchReason: "Gemini semantic + BM25",
-      prefill: entry.doc.prefill,
-    })),
-  };
+  const corpus = await getDynamicCorpusIndex();
+  return searchWithCorpus(corpus, params);
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { ProgressiveInquiryForm } from "./ProgressiveInquiryForm";
 import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 
@@ -22,66 +23,41 @@ function sanitizeQueryText(raw: string | null, maxLen: number): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-interface ParsedQueryPrefill {
-  key: string;
-  defaultService: "private-jet" | "group-charter" | "helicopter" | "decide";
-  validAircraftId: string | null;
-  defaultTopic: string | null;
-  defaultFrom: string | null;
-  defaultTo: string | null;
-  defaultVenue: string | null;
-  defaultPassengers: number | null;
-}
-
-const DEFAULT_PREFILL: ParsedQueryPrefill = {
-  key: "ssr-default",
-  defaultService: "decide",
-  validAircraftId: null,
-  defaultTopic: null,
-  defaultFrom: null,
-  defaultTo: null,
-  defaultVenue: null,
-  defaultPassengers: null,
-};
-
 export function InquirePageClient({
   settings,
   aircraftList,
 }: InquirePageClientProps) {
-  const [prefill, setPrefill] = useState<ParsedQueryPrefill>(DEFAULT_PREFILL);
+  const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const search = window.location.search;
-    if (!search) return;
-    const params = new URLSearchParams(search);
-    const rawService = params.get("service") || "decide";
+  const prefill = useMemo(() => {
+    const rawService = searchParams.get("service") || "decide";
     const defaultService = (
       VALID_SERVICES.has(rawService) ? rawService : "decide"
     ) as "private-jet" | "group-charter" | "helicopter" | "decide";
 
-    const rawAircraft = params.get("aircraft");
+    const rawAircraft = searchParams.get("aircraft");
     const validAircraftId = aircraftList.some((a) => a.id === rawAircraft)
       ? rawAircraft
       : null;
 
-    const rawPax = params.get("passengers");
+    const rawPax = searchParams.get("passengers");
     const parsedPax = rawPax ? Number(rawPax) : NaN;
     const defaultPassengers =
       Number.isInteger(parsedPax) && parsedPax >= 1 && parsedPax <= 500
         ? parsedPax
         : null;
 
-    setPrefill({
-      key: `client-${search}`,
+    return {
+      key: `qp-${searchParams.toString()}`,
       defaultService,
       validAircraftId,
-      defaultTopic: sanitizeQueryText(params.get("topic"), 90),
-      defaultFrom: sanitizeQueryText(params.get("from"), 100),
-      defaultTo: sanitizeQueryText(params.get("to"), 100),
-      defaultVenue: sanitizeQueryText(params.get("venue"), 120),
+      defaultTopic: sanitizeQueryText(searchParams.get("topic"), 90),
+      defaultFrom: sanitizeQueryText(searchParams.get("from"), 100),
+      defaultTo: sanitizeQueryText(searchParams.get("to"), 100),
+      defaultVenue: sanitizeQueryText(searchParams.get("venue"), 120),
       defaultPassengers,
-    });
-  }, [aircraftList]);
+    };
+  }, [searchParams, aircraftList]);
 
   return (
     <ProgressiveInquiryForm

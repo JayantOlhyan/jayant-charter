@@ -58,8 +58,6 @@ async function submitToNetlifyForms(
   payload: CreateInquiryInput,
   inquiryId: string
 ): Promise<boolean> {
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
   try {
     const routeSummary = payload.trip.legs
       .map((leg) =>
@@ -85,6 +83,12 @@ async function submitToNetlifyForms(
     body.set("tripType", payload.trip.type);
     body.set("routeSummary", routeSummary);
     body.set(
+      "returnDate",
+      payload.trip.type === "return" ? payload.trip.returnDate || "" : ""
+    );
+    body.set("flexibleDates", String(Boolean(payload.trip.flexibleDates)));
+    body.set("timezone", payload.trip.timezone || "");
+    body.set(
       "passengers",
       payload.trip.passengers != null ? String(payload.trip.passengers) : ""
     );
@@ -98,18 +102,18 @@ async function submitToNetlifyForms(
     body.set("utmMedium", payload.source.utmMedium || "");
     body.set("utmCampaign", payload.source.utmCampaign || "");
     body.set("consentNoticeVersion", payload.consents.noticeVersion);
+    body.set("marketingConsent", String(Boolean(payload.consents.marketing)));
 
     const res = await fetch("/__forms.html", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: body.toString(),
-      signal: controller.signal,
+      keepalive: true,
+      signal: AbortSignal.timeout(5000),
     });
     return res.ok;
   } catch {
     return false;
-  } finally {
-    window.clearTimeout(timeoutId);
   }
 }
 
@@ -238,7 +242,7 @@ export function ProgressiveInquiryForm({
         notes: "",
       },
       consents: {
-        inquiryContact: undefined as unknown as true,
+        inquiryContact: false,
         noticeVersion: settings.contactNoticeVersion,
         marketing: false,
       },
@@ -355,7 +359,7 @@ export function ProgressiveInquiryForm({
       setSubmitState({
         kind: "error",
         message:
-          "You appear to be offline. Your trip details remain on screen—reconnect and press Request a callback to submit safely.",
+          "You appear to be offline. Your trip details remain on screen; reconnect and press Request a callback to submit safely.",
       });
       focusErrorSummary();
       return;
@@ -363,13 +367,19 @@ export function ProgressiveInquiryForm({
 
     setSubmitState({ kind: "submitting" });
 
-    // Strip orphaned multi-stop legs when user switches back to one-way or return
+    // Strip orphaned fields when user switches trip type or service
     const normalizedLegs =
       values.trip.type === "multi-stop"
         ? values.trip.legs
         : values.trip.legs.slice(0, 1);
+    const normalizedReturnDate =
+      values.trip.type === "return" ? (values.trip.returnDate ?? "") : "";
+    const normalizedVenue =
+      values.trip.service === "helicopter" || values.trip.service === "group-charter"
+        ? (values.trip.venue ?? "")
+        : "";
 
-    // Attach mission focus, aircraft category, and value-added preferences cleanly into notes without requiring backend schema changes
+    // Attach mission focus, aircraft category, and value-added preferences without clipping user notes
     const prefixParts: string[] = [];
     if (missionTopic) prefixParts.push(`[Service focus: ${missionTopic}]`);
     if (selectedAircraftCategory) prefixParts.push(`[Aircraft type: ${selectedAircraftCategory}]`);
@@ -378,34 +388,43 @@ export function ProgressiveInquiryForm({
     }
     const topicPrefix = prefixParts.join(" ");
     const trimmedNotes = values.trip.notes?.trim() ?? "";
-    const combinedNotes =
-      topicPrefix && !trimmedNotes.includes(topicPrefix)
-        ? (trimmedNotes ? `${topicPrefix} ${trimmedNotes}` : topicPrefix).slice(0, 1200)
-        : trimmedNotes;
+    let combinedNotes = trimmedNotes;
+    if (topicPrefix && !trimmedNotes.includes(topicPrefix)) {
+      if (!trimmedNotes) {
+        combinedNotes = topicPrefix.slice(0, 1200);
+      } else if (topicPrefix.length + 1 + trimmedNotes.length <= 1200) {
+        combinedNotes = `${topicPrefix} ${trimmedNotes}`;
+      } else {
+        const prefixBudget = Math.max(0, 1200 - trimmedNotes.length - 1);
+        combinedNotes =
+          prefixBudget >= 12
+            ? `${topicPrefix.slice(0, prefixBudget)} ${trimmedNotes}`
+            : trimmedNotes.slice(0, 1200);
+      }
+    }
 
     const payload: CreateInquiryInput = {
       ...values,
       submissionKey,
+      consents: {
+        ...values.consents,
+        inquiryContact: true,
+      },
       trip: {
         ...values.trip,
         legs: normalizedLegs,
+        returnDate: normalizedReturnDate,
+        venue: normalizedVenue,
         notes: combinedNotes,
       },
     };
-
-    const controller = new AbortController();
-    let timedOut = false;
-    const timeoutId = window.setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-    }, 15000);
 
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        signal: controller.signal,
+        signal: AbortSignal.timeout(15000),
       });
 
       const data = (await response.json().catch(() => ({}))) as {
@@ -419,7 +438,7 @@ export function ProgressiveInquiryForm({
 
       if (response.status === 201 || response.status === 200) {
         const inquiryId = data.inquiryId || "RECORDED";
-        void submitToNetlifyForms(payload, inquiryId).catch(() => {});
+        await submitToNetlifyForms(payload, inquiryId).catch(() => false);
         setSubmitState({ kind: "success", inquiryId });
         trackSafeEvent({
           name: "inquiry_submitted",
@@ -471,7 +490,7 @@ export function ProgressiveInquiryForm({
         return;
       }
 
-      if (response.status === 503) {
+      if (response.status === 503 && data.error !== "intake_unavailable") {
         const fallbackId = `JC-NF-${Date.now().toString(36).toUpperCase()}`;
         const capturedByNetlify = await submitToNetlifyForms(payload, fallbackId);
         if (capturedByNetlify) {
@@ -494,17 +513,18 @@ export function ProgressiveInquiryForm({
         unavailable: response.status === 503,
       });
       focusErrorSummary();
-    } catch {
+    } catch (err) {
+      const timedOut =
+        err instanceof Error &&
+        (err.name === "TimeoutError" || err.name === "AbortError");
       // Network interruption or timeout: keep identical submissionKey so retry is safely idempotent (AC12)
       setSubmitState({
         kind: "error",
         message: timedOut
-          ? "The inquiry request timed out before confirmation arrived. Your trip details remain on screen—press Request a callback to retry safely without creating a duplicate."
+          ? "The inquiry request timed out before confirmation arrived. Your trip details remain on screen; press Request a callback to retry safely without creating a duplicate."
           : "Connection interrupted before confirmation arrived. Press Request a callback again to safely retry without creating a duplicate inquiry.",
       });
       focusErrorSummary();
-    } finally {
-      window.clearTimeout(timeoutId);
     }
   };
 
@@ -545,7 +565,7 @@ export function ProgressiveInquiryForm({
         notes: "",
       },
       consents: {
-        inquiryContact: undefined as unknown as true,
+        inquiryContact: false,
         noticeVersion: settings.contactNoticeVersion,
         marketing: false,
       },
@@ -634,32 +654,64 @@ export function ProgressiveInquiryForm({
     );
   }
 
-  const firstLegDateError = Array.isArray(errors.trip?.legs)
-    ? errors.trip.legs.find((l) => l?.localDate?.message)?.localDate?.message
-    : undefined;
+  const legErrorEntries: Array<{ id: string; text: string; inDetails: boolean }> = [];
+  if (Array.isArray(errors.trip?.legs)) {
+    errors.trip.legs.forEach((legErr, index) => {
+      if (legErr?.from?.message) {
+        legErrorEntries.push({
+          id: `${formId}-from-${index}`,
+          text: legErr.from.message,
+          inDetails: true,
+        });
+      }
+      if (legErr?.to?.message) {
+        legErrorEntries.push({
+          id: `${formId}-to-${index}`,
+          text: legErr.to.message,
+          inDetails: true,
+        });
+      }
+      if (legErr?.localDate?.message) {
+        legErrorEntries.push({
+          id: `${formId}-date-${index}`,
+          text: legErr.localDate.message,
+          inDetails: true,
+        });
+      }
+    });
+  }
 
   const errorEntries = [
-    errors.contact?.name?.message && { id: `${formId}-name`, text: errors.contact.name.message },
-    errors.contact?.phone?.message && { id: `${formId}-phone`, text: errors.contact.phone.message },
-    errors.contact?.email?.message && { id: `${formId}-email`, text: errors.contact.email.message },
-    firstLegDateError && { id: `${formId}-date-0`, text: firstLegDateError },
+    errors.contact?.name?.message && { id: `${formId}-name`, text: errors.contact.name.message, inDetails: false },
+    errors.contact?.phone?.message && { id: `${formId}-phone`, text: errors.contact.phone.message, inDetails: false },
+    errors.contact?.email?.message && { id: `${formId}-email`, text: errors.contact.email.message, inDetails: true },
+    ...legErrorEntries,
     errors.trip?.returnDate?.message && {
       id: `${formId}-return-date`,
       text: errors.trip.returnDate.message,
+      inDetails: true,
     },
     errors.trip?.passengers?.message && {
       id: `${formId}-passengers`,
       text: errors.trip.passengers.message,
+      inDetails: true,
+    },
+    errors.trip?.venue?.message && {
+      id: `${formId}-venue`,
+      text: errors.trip.venue.message,
+      inDetails: true,
     },
     errors.trip?.notes?.message && {
       id: `${formId}-notes`,
       text: errors.trip.notes.message,
+      inDetails: false,
     },
     errors.consents?.inquiryContact?.message && {
       id: `${formId}-consent`,
       text: errors.consents.inquiryContact.message,
+      inDetails: false,
     },
-  ].filter((item): item is { id: string; text: string } => Boolean(item));
+  ].filter((item): item is { id: string; text: string; inDetails: boolean } => Boolean(item));
 
   return (
     <form
@@ -705,7 +757,21 @@ export function ProgressiveInquiryForm({
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {errorEntries.map((err) => (
                     <li key={err.id}>
-                      <a href={`#${err.id}`} className="underline underline-offset-2">
+                      <a
+                        href={`#${err.id}`}
+                        onClick={(e) => {
+                          if (err.inDetails && !detailsOpen) {
+                            e.preventDefault();
+                            setDetailsOpen(true);
+                            requestAnimationFrame(() => {
+                              const el = document.getElementById(err.id);
+                              el?.scrollIntoView({ block: "center" });
+                              el?.focus();
+                            });
+                          }
+                        }}
+                        className="underline underline-offset-2"
+                      >
                         {err.text}
                       </a>
                     </li>
@@ -821,7 +887,7 @@ export function ProgressiveInquiryForm({
           <button
             type="button"
             onClick={() => setMissionTopic(null)}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 text-[13px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 text-[13px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)] cursor-pointer"
           >
             <X aria-hidden="true" className="size-3.5" />
             <span>Remove</span>
@@ -844,7 +910,7 @@ export function ProgressiveInquiryForm({
           <button
             type="button"
             onClick={() => setValue("trip.aircraftPreferenceId", null)}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 text-[13px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)] cursor-pointer"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3.5 text-[13px] font-medium text-[var(--jc-ink)] transition-colors hover:border-[var(--jc-teal)] cursor-pointer"
           >
             <X aria-hidden="true" className="size-3.5" />
             <span>Remove</span>
@@ -925,7 +991,7 @@ export function ProgressiveInquiryForm({
                       <button
                         type="button"
                         onClick={() => removeLeg(index)}
-                        className="inline-flex min-h-9 items-center gap-1 text-[13px] text-[var(--jc-danger)] hover:underline cursor-pointer"
+                        className="inline-flex min-h-11 items-center gap-1 text-[13px] text-[var(--jc-danger)] hover:underline cursor-pointer"
                       >
                         <Trash2 aria-hidden="true" className="size-3.5" />
                         <span>Remove leg</span>
@@ -1194,7 +1260,7 @@ export function ProgressiveInquiryForm({
                           setSelectedAircraftCategory((prev) => (prev === cat ? "" : cat))
                         }
                         className={cn(
-                          "min-h-9 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                          "min-h-11 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
                           active
                             ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                             : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
@@ -1228,7 +1294,7 @@ export function ProgressiveInquiryForm({
                           )
                         }
                         className={cn(
-                          "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                          "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
                           active
                             ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                             : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"

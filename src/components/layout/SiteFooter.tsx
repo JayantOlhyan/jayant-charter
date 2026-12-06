@@ -1,19 +1,14 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { ReplayIntroButton } from "@/components/brand/ReplayIntroButton";
+import { ConsentPreferencesButton } from "@/components/analytics/ConsentBanner";
 import type { SiteSettings } from "@/content/schemas";
 
 interface SiteFooterProps {
   settings: SiteSettings;
-  showCaseStudies: boolean;
-  showInsights: boolean;
 }
 
-export function SiteFooter({
-  settings,
-  showCaseStudies,
-  showInsights,
-}: SiteFooterProps) {
+export function SiteFooter({ settings }: SiteFooterProps) {
   const hasAnyChannel = Boolean(
     settings.channels.email ||
       settings.channels.phone ||
@@ -223,26 +218,6 @@ export function SiteFooter({
                     Inquiry Center
                   </Link>
                 </li>
-                {showCaseStudies && (
-                  <li>
-                    <Link
-                      href="/case-studies"
-                      className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
-                    >
-                      Case studies
-                    </Link>
-                  </li>
-                )}
-                {showInsights && (
-                  <li>
-                    <Link
-                      href="/insights"
-                      className="inline-block py-1 transition-colors hover:text-[var(--jc-ivory)]"
-                    >
-                      Insights
-                    </Link>
-                  </li>
-                )}
               </ul>
             </div>
           </div>
@@ -305,6 +280,9 @@ export function SiteFooter({
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <ReplayIntroButton />
+            <ConsentPreferencesButton
+              measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
+            />
             <Link href="/privacy" className="py-1 transition-colors hover:text-[var(--jc-ivory)]">
               Privacy
             </Link>

@@ -1,5 +1,3 @@
-"use client";
-
 import { Scale } from "lucide-react";
 import type { FleetAircraftRecord } from "@/content/schemas";
 

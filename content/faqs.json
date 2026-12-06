@@ -301,7 +301,7 @@
   },
   {
     "id": "fleet-catering-dietary-meals",
-    "question": "Can private jet catering accommodate Jain, vegetarian, halal, or bespoke menus?",
+    "question": "Can private jet catering accommodate Jain, vegetarian, halal, or custom menus?",
     "answer": "Yes. Flight coordinators arrange customized in-flight dining ranging from pure Jain vegetarian, Indian regional menus, halal, vegan, and allergen-free meals to fine celebration cakes and specific vintages. Share dietary restrictions at least 24 hours before departure so FBO VIP catering kitchens prepare fresh orders cleanly.",
     "scopes": ["faq", "faq-services", "options", "private-jets"]
   },
@@ -338,7 +338,7 @@
   {
     "id": "safety-cabotage-india-rules",
     "question": "Can a foreign-registered private jet fly domestic sectors inside India?",
-    "answer": "Generally no. Cabotage regulations prohibit foreign-registered commercial charter aircraft from picking up and dropping off paying passengers between two domestic airports inside India, such as Delhi to Udaipur. For domestic sectors within multi-leg international visits, we seamlessly pair an Indian DGCA NSOP aircraft cleanly.",
+    "answer": "Generally no. Cabotage regulations prohibit foreign-registered commercial charter aircraft from picking up and dropping off paying passengers between two domestic airports inside India, such as Delhi to Udaipur. For domestic sectors within multi-leg international visits, we directly pair an Indian DGCA NSOP aircraft cleanly.",
     "scopes": ["faq", "faq-safety", "faq-routes", "private-jets", "executive-roadshows"]
   },
   {
@@ -422,7 +422,7 @@
   {
     "id": "missions-group-wedding-airliner",
     "question": "How do 50 to 180-seat chartered airliners work for weddings and corporate offsites?",
-    "answer": "For large wedding entourages, corporate conferences, or dealer incentives, we charter whole regional turboprops, narrowbody Boeing or Airbus aircraft, or widebody airliners. Guests board through dedicated group check-in counters, with custom headrest covers, tailored meal service, and synchronized ground coaches arranged seamlessly.",
+    "answer": "For large wedding entourages, corporate conferences, or dealer incentives, we charter whole regional turboprops, narrowbody Boeing or Airbus aircraft, or widebody airliners. Guests board through dedicated group check-in counters, with custom headrest covers, tailored meal service, and synchronized ground coaches arranged together.",
     "scopes": ["faq", "faq-missions", "options", "group-charter", "wedding-event-charter"]
   },
   {
@@ -434,13 +434,13 @@
   {
     "id": "missions-diplomatic-discretion",
     "question": "How do you protect confidentiality for diplomatic, board, and VIP charters?",
-    "answer": "High-discretion itineraries enforce strict need-to-know handling for passenger manifests, private FBO or diplomatic apron arrivals that bypass main passenger terminals, confidential coordination workflows, direct tarmac ramp transfers where local airport security permits, and twin-engine security-vetted flight crews aligned seamlessly with official protocol teams.",
+    "answer": "High-discretion itineraries enforce strict need-to-know handling for passenger manifests, private FBO or diplomatic apron arrivals that bypass main passenger terminals, confidential coordination workflows, direct tarmac ramp transfers where local airport security permits, and twin-engine security-vetted flight crews aligned closely with official protocol teams.",
     "scopes": ["faq", "faq-missions", "options", "diplomatic-government", "executive-roadshows"]
   },
   {
     "id": "missions-options-leasing-contracts",
     "question": "Can I arrange a monthly contract or multi-city tour without buying a membership?",
-    "answer": "Yes. Beyond single ad-hoc charters and Jayant Prive annual memberships, Jayant Charter arranges short-term daily leases for weddings or film shoots, seasonal monthly contracts for election campaigns or infrastructure projects, and bespoke ACMI wet-leases tailored to recurring corporate flight schedules.",
+    "answer": "Yes. Beyond single ad-hoc charters and Jayant Prive annual memberships, Jayant Charter arranges short-term daily leases for weddings or film shoots, seasonal monthly contracts for election campaigns or infrastructure projects, and custom ACMI wet-leases tailored to recurring corporate flight schedules.",
     "scopes": ["faq", "faq-services", "faq-missions", "options", "acmi-wet-lease"]
   },
   {

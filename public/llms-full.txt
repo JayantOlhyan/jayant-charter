@@ -169,7 +169,7 @@ Verification standards:
 - Rapid 24-hour operations desk coordination for urgent AOG rescue sectors.
 
 ### Destination weddings & private events (/services/wedding-event-charter)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Destination wedding and private event aviation combines private jets for immediate family, group charter airliners for 22 to 300+ guests, and helicopter arrivals into vetted celebration venues. Jayant Charter acts as one calm contact for wedding planners and families worldwide, aligning flight slots, oversized ceremonial luggage, and airport-to-resort ground transfers.
 
 Typical aircraft classes:
@@ -183,7 +183,7 @@ Verification standards:
 - Dedicated off-airport helipad surveys completed well ahead of celebration dates.
 
 ### Sports team & league charter (/services/sports-team-charter)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Sports team and league charter arranges dedicated regional jets, narrowbodies, and widebody aircraft tailored for professional clubs, national federations, motorsport teams, and tournament organizers. Jayant Charter coordinates late-night post-match departures, extra legroom seating, athletic nutrition catering, and bulky team equipment holds through licensed commercial operators worldwide.
 
 Typical aircraft classes:
@@ -196,7 +196,7 @@ Verification standards:
 - Private tarmac team-coach boarding away from public terminal crowds.
 
 ### Music tours, film & entertainment (/services/music-entertainment-tours)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Music tour and film production aviation coordinates private jets for talent, group charter aircraft for crew and orchestra personnel, and dedicated cargo lifts for delicate instruments, lighting, and cinema camera packages. Jayant Charter aligns late-night concert wrap departures, curfew-free alternate airports, and discreet private ramp transfers worldwide.
 
 Typical aircraft classes:
@@ -209,7 +209,7 @@ Verification standards:
 - Baggage and flight-case dimension checks for instruments and cinema gear.
 
 ### Pet-friendly private jet charter (/services/pet-friendly-charter)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Pet-friendly private jet charter allows dogs, cats, and approved companion animals to travel directly inside the pressurized passenger cabin alongside their owners rather than in cargo holds. Jayant Charter confirms pet-friendly operator approvals, cabin cleaning terms, and international border entry requirements such as UK DEFRA or EU health certificates before booking.
 
 Typical aircraft classes:
@@ -222,7 +222,7 @@ Verification standards:
 - Clear checklist of veterinary microchips, rabies titers, and export/import permits needed.
 
 ### Superyacht, island & alpine heli transfers (/services/yacht-resort-transfers)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Superyacht, island, and alpine helicopter transfers synchronize private jet arrivals with twin-engine rotorcraft hops directly to coastal heliports, ski-resort pads, or certified yacht helidecks. Jayant Charter coordinates timing, baggage weight limits, yacht captain clearance, and mountain weather contingencies across Mediterranean, Alpine, Caribbean, and Indian Ocean corridors.
 
 Typical aircraft classes:
@@ -235,7 +235,7 @@ Verification standards:
 - Pre-planned ground transfer backup if alpine visibility or sea state prevents visual landing.
 
 ### Custom & special-mission aviation (/services/bespoke-anything-missions)
-Category: Events, Lifestyle & Bespoke
+Category: Events, Lifestyle & Custom
 Custom and special-mission aviation handles non-standard flight requirements anywhere in the world that fall outside routine point-to-point passenger trips, including pilgrimage circuits, multi-aircraft expedition logistics, aerial survey platforms, scientific supply lifts, and multi-modal jet-plus-helicopter journeys. Jayant Charter scopes every brief directly and checks operator, permit, and aircraft suitability globally.
 
 Typical aircraft classes:
@@ -519,7 +519,7 @@ Arrival options: Dubai Al Maktoum (OMDW), Dubai International VIP (OMDB)
 
 ### London (EGLF) to Geneva (LSGG) (/routes/london-to-geneva)
 Band: Europe | Indicative distance: 405 nm | Indicative flight time: 1h 25m to 1h 40m
-London to Geneva is continental Europe's busiest private aviation shuttle at roughly 405 nautical miles (1 hour 25 minutes flight time). Very light, light, and midsize jets cover the leg effortlessly for single-day financial meetings, UN diplomacy, and winter Alpine ski weekends connecting onward by helicopter to Verbier, Gstaad, and Courchevel.
+London to Geneva is continental Europe's busiest private aviation shuttle at roughly 405 nautical miles (1 hour 25 minutes flight time). Very light, light, and midsize jets cover the leg comfortably for single-day financial meetings, UN diplomacy, and winter Alpine ski weekends connecting onward by helicopter to Verbier, Gstaad, and Courchevel.
 Departure options: Farnborough (EGLF), Biggin Hill (EGKB), London Luton (EGGW)
 Arrival options: Geneva Cointrin FBO (LSGG), Annecy Reliever (LFLP)
 - Light & Very Light Jets (1,200 to 1,900 nm): 4 to 7 passengers; cost-efficient for quick financial day-returns.
@@ -679,12 +679,12 @@ Disclaimer: Illustrative Falcon 2000 Classic display model. Seating, range, payl
 
 ---
 
-## 4B. Charter Aircraft & Helicopter Dossiers (17 Models)
+## 4B. Charter Aircraft & Helicopter Dossiers (15 Models)
 
 ### Dassault Falcon 2000LX (/fleet/dassault-falcon-2000lx)
 Dassault Aviation | Large-cabin twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
 Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
-- Seating: 8 to 10 passengers (Double-club executive seating and dining conference group across a flat-floor wide cabin; enclosed aft lavatory.)
+- Seating: 8 to 9 passengers (Double-club executive seating and dining conference group across a flat-floor wide cabin; enclosed aft lavatory.)
 - Cabin dimensions: 1.88 m (stand-up) (6 ft 2 in (stand-up)) H x 2.34 m W x 9.45 m approx. L | Volume: 35.1 m3
 - Baggage: 3.7 m3 approx., Confirmed per mission payload
 - Weights: MTOW 19,414 kg (42,800 lbs)
@@ -799,7 +799,7 @@ Upgraded FADEC-powered twin Dauphin with 4,300 kg MTOW, 1.40 m H x 1.98 m W cabi
 - Performance: Range 791 km (no-reserve ref) (427 nm (no-reserve ref)), Cruise ~145 kt (269 km/h) fast cruise ref, Ceiling 15,000 ft max density altitude
 - Q: How does the Airbus AS365 N3 Dauphin differ from the older SA365N? A: The AS365 N3 upgrades the Dauphin airframe to FADEC-equipped Turbomeca Arriel 2C engines and raises maximum takeoff weight to 4,300 kilograms, improving hot-and-high twin-engine climb margins while retaining a 5.10 cubic meter cabin and 1.98 meter width across 4.20 square meters.
 - Q: How many passengers can travel on the Airbus AS365 N3 Dauphin? A: Permit-listed configurations span 11 to 13 total seats depending on the specific tail, with 4.20 square meters of cabin floor space. Executive or offshore charter assignments confirm exact usable passenger seating, air conditioning trim, and luggage capacity for each mission.
-- Q: What verification checks apply before quoting an AS365 N3 Dauphin? A: Before confirming any charter quote, the operating carrier verifies the specific airworthy registration assigned to your itinerary, confirms passenger seating and baggage capacity, and excludes unverified permit entries such as VT-PHY whose return to service after its accident remains unconfirmed.
+- Q: What verification checks apply before quoting an AS365 N3 Dauphin? A: Before confirming any charter quote, the operating carrier verifies the specific airworthy registration assigned to your itinerary, confirms passenger seating and baggage capacity, and excludes unverified permit entries such as aircraft lacking current airworthiness confirmation. Exact cabin fit and performance figures are verified in writing before booking confirmation.
 
 ### Sikorsky S-76D (/fleet/sikorsky-s-76d)
 Sikorsky (Lockheed Martin) | Twin-engine medium executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
@@ -816,12 +816,12 @@ Executive twin-engine helicopter featuring Active Vibration Control, Silencer ac
 ### HAL Dhruv ALH (/fleet/hal-dhruv-alh)
 Hindustan Aeronautics Limited (HAL) | Twin-engine civil medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Indigenous 5,500 kg twin-engine helicopter featuring a 7.33 m3 cabin, 2.16 m3 cargo hold, 9-seat VIP configuration, and 6,000 m high-altitude ceiling.
-- Seating: Up to 9 passengers (VIP ref) (HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; VT-HAU is permit-listed at 9 seats.)
+- Seating: Up to 9 passengers (VIP ref) (HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; the assigned aircraft is permit-listed at 9 seats.)
 - Cabin dimensions: ~1.42 m ref (confirm tail) (~4 ft 8 in ref (confirm tail)) H x ~1.95 m ref (confirm tail) W x ~2.68 m ref (confirm tail) L | Volume: 7.33 m3 (HAL civil ref)
 - Baggage: 2.16 m3, Confirmed per tail payload
 - Weights: MTOW 5,500 kg (12,125 lbs)
 - Performance: Range 630 km ferry (20-min reserve) (340 nm ferry (20-min reserve)), Cruise 240 km/h max speed at sea level, Ceiling 6,000 m (19,685 ft) ceiling
-- Q: How large is the cabin on the civil HAL Dhruv ALH? A: HAL's upgraded civil brochure lists a 7.33 cubic meter passenger cabin alongside 2.16 cubic meters of cargo volume, supporting a spacious nine-seat VIP layout or a 14-seat utility arrangement. Exact interior dimensions and VIP trim on VT-HAU are confirmed per booking.
+- Q: How large is the cabin on the civil HAL Dhruv ALH? A: HAL's upgraded civil brochure lists a 7.33 cubic meter passenger cabin alongside 2.16 cubic meters of cargo volume, supporting a spacious nine-seat VIP layout or a 14-seat utility arrangement. Exact interior dimensions and VIP trim on the assigned aircraft are confirmed per booking.
 - Q: What altitude capability does the HAL Dhruv ALH offer? A: Engineered for high-elevation operations across India, the civil HAL Dhruv ALH carries a 6,000 meter or roughly 19,685 foot service ceiling with twin-engine power, making it well suited to mountain helipads, pilgrimage routes, and demanding high-altitude regional corridors across terrains.
 - Q: How far can the HAL Dhruv ALH fly on a charter leg? A: HAL's technical brochure publishes a 630 kilometer or 340 nautical mile ferry range with a 20-minute fuel reserve and 240 kilometer per hour maximum sea-level speed. Actual mission range varies with passenger count, cargo load, ambient temperature, and helipad elevation.
 
@@ -833,7 +833,7 @@ Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m
 - Baggage: Rear cabin stowage (confirm tail), 4,000 kg total max payload ref
 - Weights: MTOW 12,000 kg Cat A / 13,000 kg Cat B (26,455 lbs Cat A / 28,660 lbs Cat B)
 - Performance: Range 620 km main / 1,065 km aux tanks (335 nm main / 575 nm aux tanks), Cruise 230 km/h (124 kt) cruise ref, Ceiling 6,000 m ceiling ref
-- Q: Can passengers stand upright inside the Mil Mi-172 helicopter? A: Yes. Unlike light or medium helicopters, the heavy Mil Mi-172 cabin offers approximately 1.80 meters or nearly 6 feet of standing headroom alongside a 2.34 meter width, though exact installed cabin trim, seats, and ceiling lining are confirmed on VT-PHG.
+- Q: Can passengers stand upright inside the Mil Mi-172 helicopter? A: Yes. Unlike light or medium helicopters, the heavy Mil Mi-172 cabin offers approximately 1.80 meters or nearly 6 feet of standing headroom alongside a 2.34 meter width, though exact installed cabin trim, seats, and ceiling lining are confirmed on the assigned aircraft.
 - Q: How many passengers and how much baggage fit on the Mil Mi-172? A: The Mil Mi-172 is DGCA-listed for 26 passenger seats with a published 4,000 kilogram maximum payload. When flying near full 26-passenger density, baggage stowage inside the rear cabin is limited, so per-passenger luggage weight and dimensions are confirmed ahead of dispatch.
 - Q: What landing pad size and range apply to the Mil Mi-172? A: With a 21.29 meter main rotor diameter and up to 13,000 kilogram Category B gross weight, the Mil Mi-172 requires heavy-helicopter-rated airports or certified helipads and covers 620 kilometers on main tanks or 1,065 kilometers when fitted with auxiliary tanks.
 
@@ -846,7 +846,7 @@ Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-flo
 - Weights: MTOW 6,400 kg std (6,800 / 7,000 kg kit) (14,110 lbs std (up to 15,432 lbs kit))
 - Performance: Range 1,187 km (aux fuel, no reserve) (641 nm (aux fuel, no reserve)), Cruise 165 kt (306 km/h) max cruise, Ceiling 20,000 ft (6,096 m) ceiling ref
 - Q: Why is the Leonardo AW139 regarded as a flagship VIP twin helicopter? A: The Leonardo AW139 offers the largest unobstructed flat-floor passenger cabin in the intermediate twin class at 8.00 cubic meters, paired with a smooth five-blade main rotor, dual wide sliding doors, and a rapid 165 knot or 306 kilometer per hour maximum cruise speed.
-- Q: How many guests can fly on the Leonardo AW139? A: VT-JSA is DGCA-listed for 12 seats. Depending on the installed executive interior completion, the AW139 typically accommodates six to ten passengers in luxury armchairs or up to 12 travelers in a corporate shuttle seating layout, all verified directly before dispatch.
+- Q: How many guests can fly on the Leonardo AW139? A: Permit-listed aircraft are certified for up to 12 seats. Depending on the installed executive interior completion, the AW139 typically accommodates six to ten passengers in luxury armchairs or up to 12 travelers in a corporate shuttle seating layout, all verified directly before dispatch.
 - Q: What is the maximum range of the Leonardo AW139? A: Leonardo's civil brochure records up to 641 nautical miles or 1,187 kilometers with auxiliary fuel and no reserves at 5,000 feet. Operational charter range with standard fuel tanks and mandatory IFR fuel reserves is verified per itinerary and passenger load.
 
 ### AgustaWestland A109S Grand (/fleet/agustawestland-a109s-grand)
@@ -858,32 +858,8 @@ Agile six-seat twin-engine VIP helicopter built for executive transfers and luxu
 - Weights: MTOW 3,175 kg (7,000 lbs)
 - Performance: Range 800 km (operator ref) (432 nm (operator ref)), Cruise 287 km/h (155 kt) max cruise, Ceiling 16,000+ ft ceiling ref
 - Q: Why is the AgustaWestland A109S Grand popular for weddings and VIP hops? A: The AgustaWestland A109S Grand combines twin-engine safety and retractable wheeled landing gear with a compact 10.83 meter rotor diameter, letting it land at luxury palace hotels and estates while cruising rapidly across regional routes at up to 287 kilometers per hour.
-- Q: How many passengers and bags fit in the A109S Grand? A: VT-JSF is DGCA-listed for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement.
+- Q: How many passengers and bags fit in the A109S Grand? A: Permit-listed aircraft are certified for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement.
 - Q: What is the range and cabin height of the AgustaWestland A109S Grand? A: Comparable A109S operator references list a 1.28 meter cabin height for comfortable seated headroom and up to 432 nautical miles or 800 kilometers of range powered by twin Pratt & Whitney Canada PW207C turboshaft engines with very smooth cruise handling.
-
-### HAL Dhruv NG (/fleet/hal-dhruv-ng)
-Hindustan Aeronautics Limited (HAL) | Twin-engine civil helicopter (Delivery confirmed) | Category: twin-engine-helicopter | Verification: delivery-confirmed-pending
-Next-generation 5,500 kg twin-engine civil helicopter with four units delivered in September 2026 for passenger, medical, and offshore missions; tail specs pending.
-- Seating: Up to 14 seats (HAL NG ref) (Delivered interior layouts unverified; HAL civil NG technical reference supports up to 14 crashworthy passenger seats or VIP / EMS conversions.)
-- Cabin dimensions: Unverified (NG dims pending) (Unverified (NG dims pending)) H x Unverified (NG dims pending) W x Unverified (NG dims pending) L | Volume: 7.33 m3 (HAL family ref)
-- Baggage: Unverified (~2.16 m3 family ref), Pending delivered configuration verification
-- Weights: MTOW Unverified (5,500 kg NG ref) (Unverified (12,125 lbs NG ref))
-- Performance: Range Unverified (~650 km NG ref) (Unverified (~351 nm NG ref)), Cruise Unverified (~291 km/h Vne ref), Ceiling Unverified (~6,500 m NG ref)
-- Q: Are the HAL Dhruv NG helicopters currently listed on the DGCA charter permit? A: Government announcements confirm four of ten ordered HAL Dhruv NG helicopters were delivered on 18 September 2026 for passenger, medical, and offshore missions, while individual tail registrations, seat counts, and DGCA permit endorsements still require direct carrier verification before quoting.
-- Q: How is the HAL Dhruv NG different from the earlier civil Dhruv ALH? A: The HAL Dhruv NG introduces an updated civil engine configuration, modern TSO-certified glass cockpit avionics, four-axis digital flight control, passenger air conditioning, and active vibration isolation. Specific delivered cabin dimensions, gross weight limits, and cruise performance figures remain pending verification.
-- Q: Can clients inquire about HAL Dhruv NG availability for upcoming missions? A: Yes. Clients may attach the HAL Dhruv NG delivery profile to an inquiry so Jayant can verify directly with the operating carrier whether a delivered unit has completed DGCA permit endorsement and is officially open for commercial passenger charter operations.
-
-### Bell 412 family (/fleet/bell-412-family)
-Bell Textron | Twin-engine medium helicopter (Company mention) | Category: twin-engine-helicopter | Verification: operator-mention-pending
-Twin-engine medium utility helicopter named in operator recruitment notices; kept as a reference profile with Bell 412EP baseline specs pending permit confirmation.
-- Seating: 6 to 13 passengers (412EP ref) (Operator interior unverified; Bell 412EP reference accommodates 6 to 8 VIP seats or up to 13 high-density passenger seats.)
-- Cabin dimensions: ~1.32 m (412EP ref) (~4 ft 4 in (412EP ref)) H x ~2.44 m (412EP ref) W x ~2.62 m (412EP ref) L | Volume: ~6.2 m3 (412EP ref)
-- Baggage: ~0.8 m3 aft hold (412EP ref), Unverified (~181 kg 412EP ref)
-- Weights: MTOW 5,398 kg (412EP model ref) (11,900 lbs (412EP model ref))
-- Performance: Range Unverified (~574 km 412EP ref) (Unverified (~310 nm 412EP ref)), Cruise Unverified (~233 km/h 412EP ref), Ceiling Unverified (~16,500 ft 412EP ref)
-- Q: Is the Bell 412 currently active on the DGCA charter permit list? A: No. While Pawan Hans recruitment notices mention the Bell 412, the 31 October 2026 DGCA permit list does not yet show any registered Bell 412 tail under Pawan Hans. This page serves as a planning reference until registration and commercial availability are established.
-- Q: What capacity and gross weight does a Bell 412EP reference configuration offer? A: Bell's 412EP reference specification lists a 5,398 kilogram internal gross weight, an approximately 6.2 cubic meter cabin supporting six to 13 passenger seats, and wide sliding cabin doors suitable for executive transfers, offshore logistics, or medical evacuation layouts when certified.
-- Q: Can I inquire about Bell 412 availability for a future charter? A: Yes. Submitting an inquiry attaches the Bell 412 family as a preference so Jayant can check directly with licensed twin-engine helicopter operators for either a newly inducted Bell 412 or an equivalent medium twin such as the AW139 or S-76D.
 
 ---
 
@@ -975,7 +951,7 @@ Indian VIP security protocols and political aviation guidelines routinely mandat
 
 ### General Aviation (GA) Terminal
 A General Aviation (GA) terminal is a specialized private flight facility separated from main commercial airline concourses, offering dedicated security screening, private departure lounges, on-site border clearance, and rapid tarmac transfer. Travelers arrive fifteen to twenty minutes before departure without commercial terminal congestion.
-Across major Indian and global hubs including Delhi IGI GA Terminal, Mumbai CSMIA, Dubai South Jet Terminal, and Farnborough, dedicated GA terminals streamline diplomatic, corporate, and family departures seamlessly.
+Across major Indian and global hubs including Delhi IGI GA Terminal, Mumbai CSMIA, Dubai South Jet Terminal, and Farnborough, dedicated GA terminals keep diplomatic, corporate, and family departures moving smoothly.
 
 ### Occupied-Hour Aviation Membership
 An occupied-hour aviation membership pre-commits an annual bank of passenger flight hours where only sectors with travelers on board deduct from your balance. Empty aircraft ferry legs, standard airport landing fees, parking charges, and chauffeured transfers are absorbed into the membership rather than billed piecemeal.
@@ -1039,13 +1015,13 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 - **Do all private jets have a stand-up cabin and an enclosed private lavatory?**: Most midsize, super-midsize, and large-cabin jets offer full stand-up cabin height and enclosed belted aft lavatories with running water and galley service. Smaller light jets or entry turboprops typically feature lower cabin ceilings or compact emergency-only lavatories, so verify height and cabin amenities before contracting.
 - **How much luggage, golf gear, or wedding cargo fits on a private jet?**: Baggage capacity varies widely by airframe: light jets fit soft duffels rather than rigid oversized trunks, whereas super-midsize jets like the Hawker 4000 and Falcon 2000 Classic carry substantial suitcases plus skis or golf bags. Share exact bag counts and hard-case dimensions so load limits are checked beforehand.
 - **Do private jets include in-flight Wi-Fi for calls and executive work?**: High-speed Ku-band, Ka-band, or LEO satellite Wi-Fi is installed on many modern midsize, super-midsize, and ultra-long-range aircraft, though older regional tails and helicopters may lack broadband connectivity. Tell our charter desk if streaming video calls or uninterrupted corporate connectivity is mandatory so Wi-Fi tails are prioritized.
-- **Can private jet catering accommodate Jain, vegetarian, halal, or bespoke menus?**: Yes. Flight coordinators arrange customized in-flight dining ranging from pure Jain vegetarian, Indian regional menus, halal, vegan, and allergen-free meals to fine celebration cakes and specific vintages. Share dietary restrictions at least 24 hours before departure so FBO VIP catering kitchens prepare fresh orders cleanly.
+- **Can private jet catering accommodate Jain, vegetarian, halal, or custom menus?**: Yes. Flight coordinators arrange customized in-flight dining ranging from pure Jain vegetarian, Indian regional menus, halal, vegan, and allergen-free meals to fine celebration cakes and specific vintages. Share dietary restrictions at least 24 hours before departure so FBO VIP catering kitchens prepare fresh orders cleanly.
 - **Is a cabin attendant included on every private jet flight?**: Two type-rated pilots fly every private jet, while a dedicated cabin flight attendant is standard on super-midsize, heavy, ultra-long-range jets, and all chartered airliners. Light and compact midsize jets sometimes operate two-pilot only with self-serve refreshment galleys unless a third cabin crew member is requested.
 - **Are the Hawker 4000 and Falcon 2000 Classic on your site aircraft you own?**: No. Jayant Charter never claims ownership of any fleet. The Hawker 4000 and Dassault Falcon 2000 Classic 3D exterior studies in our showroom illustrate aircraft proportions, wing geometry, and boarding ramp scale. Your flight is always quoted and operated by an identified licensed air carrier.
 - **How can I verify that my charter flight operator is legally licensed?**: Before you sign a charter agreement, your quotation clearly names the operating air carrier and its commercial license authority, such as a DGCA Non-Scheduled Operator Permit (NSOP) in India, FAA Part 135 in the United States, or EASA and UK CAA Air Operator Certificate approvals.
 - **How do Flight Duty Time Limitations (FDTL) affect long days or roadshows?**: Civil aviation regulators enforce strict Flight Duty Time Limitations capping how many consecutive hours pilots can remain on duty and fly. If meetings overrun or a multi-city roadshow exceeds single-crew duty windows, operators schedule an augmented relief crew or overnight rest to preserve non-negotiable safety margins.
 - **What happens if Delhi winter fog delays or diverts a private charter?**: Severe winter fog across North India frequently lowers runway visibility below visual minima. Before takeoff, licensed operators verify aircraft CAT III / Low Visibility Procedures authorization and pilot currency, designate alternate airfields like Jaipur or Ahmedabad, and advise schedule adjustments when weather restricts safe departures.
-- **Can a foreign-registered private jet fly domestic sectors inside India?**: Generally no. Cabotage regulations prohibit foreign-registered commercial charter aircraft from picking up and dropping off paying passengers between two domestic airports inside India, such as Delhi to Udaipur. For domestic sectors within multi-leg international visits, we seamlessly pair an Indian DGCA NSOP aircraft cleanly.
+- **Can a foreign-registered private jet fly domestic sectors inside India?**: Generally no. Cabotage regulations prohibit foreign-registered commercial charter aircraft from picking up and dropping off paying passengers between two domestic airports inside India, such as Delhi to Udaipur. For domestic sectors within multi-leg international visits, we directly pair an Indian DGCA NSOP aircraft cleanly.
 - **How are chartered aircraft maintained and inspected between flights?**: All sourced commercial charter tails adhere to manufacturer maintenance intervals carried out inside DGCA-approved or international Part 145 MRO facilities, paired with digital component lifecycle tracking, mandatory pre-flight airworthiness releases, and independent safety audits such as WYVERN or ARGUS when specified by corporate clients.
 - **How early do passengers need to arrive at a private jet FBO terminal?**: At dedicated General Aviation terminals and private FBOs, passengers typically arrive just fifteen to twenty minutes prior to departure. Bag screening, passport verification on international sectors, and ramp boarding take minutes rather than the two-to-three-hour queues required inside commercial airline concourses.
 - **How does customs and immigration work when flying internationally by private jet?**: On cross-border flights, you clear Customs, Immigration, and Quarantine through dedicated private GA suites or airport diplomatic lounges, or border officers meet the aircraft directly on the apron at airports like Farnborough, Teterboro, Dubai South, Geneva, New Delhi IGI GA Terminal, or Mumbai CSMIA.
@@ -1059,10 +1035,10 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 - **What happens if the assigned aircraft develops a technical issue before departure?**: If your assigned aircraft encounters an unscheduled technical snag or AOG issue before boarding, the licensed carrier and our 24/7 charter desk work immediately to source a comparable or upgraded recovery aircraft across the network or issue a full refund if delivery is impossible.
 - **Can I change departure times or update passenger names after booking?**: Minor passenger manifest substitutions and modest schedule adjustments are usually accommodated smoothly when notified well before FBO cutoff deadlines, subject to airport slot revisions, crew duty rules, and international permit updates. Major date shifts within 48 hours may be treated under rescheduling fees.
 - **Are my inquiry details shared with brokers or operators automatically?**: No. Your initial inquiry goes solely to Jayant Olhyan's founder desk to clarify timing, route, and privacy expectations. Personal contact numbers and sensitive details are only shared with sourcing partners or the specific operating carrier once you confirm permission for your active trip.
-- **How do 50 to 180-seat chartered airliners work for weddings and corporate offsites?**: For large wedding entourages, corporate conferences, or dealer incentives, we charter whole regional turboprops, narrowbody Boeing or Airbus aircraft, or widebody airliners. Guests board through dedicated group check-in counters, with custom headrest covers, tailored meal service, and synchronized ground coaches arranged seamlessly.
+- **How do 50 to 180-seat chartered airliners work for weddings and corporate offsites?**: For large wedding entourages, corporate conferences, or dealer incentives, we charter whole regional turboprops, narrowbody Boeing or Airbus aircraft, or widebody airliners. Guests board through dedicated group check-in counters, with custom headrest covers, tailored meal service, and synchronized ground coaches arranged together.
 - **What medical equipment and doctors fly aboard an ICU air ambulance?**: Accredited aeromedical jets carry FAA, EASA, or DGCA-certified ICU stretchers, multiparameter cardiac monitors, transport ventilators, infusion syringe pumps, onboard medical oxygen cylinders, and defibrillators. Specialist emergency flight physicians and critical-care nurses accompany the patient continuously, coordinating synchronized bed-to-bed ground ambulances between sending and receiving hospitals.
-- **How do you protect confidentiality for diplomatic, board, and VIP charters?**: High-discretion itineraries enforce strict need-to-know handling for passenger manifests, private FBO or diplomatic apron arrivals that bypass main passenger terminals, confidential coordination workflows, direct tarmac ramp transfers where local airport security permits, and twin-engine security-vetted flight crews aligned seamlessly with official protocol teams.
-- **Can I arrange a monthly contract or multi-city tour without buying a membership?**: Yes. Beyond single ad-hoc charters and Jayant Prive annual memberships, Jayant Charter arranges short-term daily leases for weddings or film shoots, seasonal monthly contracts for election campaigns or infrastructure projects, and bespoke ACMI wet-leases tailored to recurring corporate flight schedules.
+- **How do you protect confidentiality for diplomatic, board, and VIP charters?**: High-discretion itineraries enforce strict need-to-know handling for passenger manifests, private FBO or diplomatic apron arrivals that bypass main passenger terminals, confidential coordination workflows, direct tarmac ramp transfers where local airport security permits, and twin-engine security-vetted flight crews aligned closely with official protocol teams.
+- **Can I arrange a monthly contract or multi-city tour without buying a membership?**: Yes. Beyond single ad-hoc charters and Jayant Prive annual memberships, Jayant Charter arranges short-term daily leases for weddings or film shoots, seasonal monthly contracts for election campaigns or infrastructure projects, and custom ACMI wet-leases tailored to recurring corporate flight schedules.
 - **Can chartered airliners include dedicated check-in counters and cabin branding?**: Yes. For corporate delegations, sports franchises, and destination wedding charters carrying 50 to 180 guests, operators can arrange dedicated airport check-in counters, synchronized baggage tags, custom headrest covers, tailored multi-course menus, and coordinated arrival tarmac coaches so large groups move smoothly on one unified schedule.
 
 ---
@@ -1070,12 +1046,12 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 ## 7. Fleet Categories, Pricing, Travel Options & Jayant Prive Membership
 
 ### Six Aircraft Categories (/fleet)
-- **Helicopters** (Twin engine, 4 to 6 seats, Up to 600 km): Short hops, city-to-city moves, political rallies, temple circuits, aerial flower showers, and fast site visits.
-- **Light Jets** (Luxury travel, 6 to 8 seats, Up to 2,500 km): Nimble and efficient for regional business trips and weekend escapes.
-- **Midsize Jets** (Luxury travel, 8 to 9 seats, Up to 4,000 km): Stand-up cabins and non-stop reach between major metros.
-- **Super Midsize Jets** (Luxury travel, 9 to 10 seats, Up to 6,000 km): Wide cabins, full galley, and the range for international sectors.
-- **Large Jets** (Luxury travel, 12 to 16 seats, Up to 11,000 km): Intercontinental comfort for delegations, executive boards, and families.
-- **Chartered Airliners** (Regional, 50 to 180 seats, Pan-India & global): Ideal for destination weddings, tours, corporate offsites, and large delegations.
+- **Helicopters** (Single & twin engine, 3 to 26 seats, Up to 1,180 km): Short hops, city-to-city moves, campaign tours, temple circuits, aerial flower drops, and site inspections.
+- **Light Jets** (Regional travel, 6 to 8 seats, Up to 2,500 km): Nimble and efficient for regional business trips and weekend escapes.
+- **Midsize Jets** (Metro routes, 8 to 9 seats, Up to 4,000 km): Stand-up cabins and non-stop reach between major metros.
+- **Super Midsize Jets** (International sectors, 9 to 10 seats, Up to 6,000 km): Wide cabins, full galley, and the range for international sectors.
+- **Large Jets** (Intercontinental, 10 to 16 seats, Up to 11,000 km): Intercontinental comfort for delegations, executive boards, and families.
+- **Chartered Airliners** (Group airlift, 22 to 180+ seats, Pan-India & global): Ideal for destination weddings, tours, corporate offsites, and large delegations.
 
 ### Safety Standards
 - 01 Pilot expertise: Highly trained pilots with thousands of flight hours ensure precision, safety, and confidence on every mission.
@@ -1086,18 +1062,18 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 ### Five Travel Options (/options)
 - 01 Daily & Short-Term Leases: For weddings, VIP movements, temple circuits, and film shoots.
 - 02 Seasonal / Monthly Contracts: For election campaigns, recurring corporate projects, and scheduled multi-city tours.
-- 03 Annual Programs: With guaranteed availability, dedicated desk coordination, and customized service-level agreements (SLAs).
+- 03 Annual Programs: With priority sourcing, dedicated desk coordination, and structured service-level agreements (SLAs).
 - 04 Scale Up On Demand: Additional helicopters, jets, or airliners sourced quickly across the operator network when schedules expand.
 - 05 Discreet Operations: With tailored itineraries, confidential passenger handling, and secure private terminal coordination.
 
 ### Transparent Pricing (/pricing)
 - Helicopter Charters: INR 1.7 Lac / hour - Twin-engine helicopters with DGCA-certified crew.
 - Jet Charters: INR 1.7 Lac / hour - Light to large-cabin jets, sourced across the network.
-- Chartered Airliners: Bespoke quote 50 to 180 seats - Regional and narrowbody airliners for weddings, events, and delegations.
-- Pricing includes base-to-departure ferry charges and airport handling fees.
+- Chartered Airliners: Custom quote 22 to 180+ seats - Regional and narrowbody airliners for weddings, events, and delegations.
+- Written quotes itemize base-to-departure ferry positioning, airport handling, landing, parking, and crew costs separately before confirmation.
 - 18% GST applicable as per Government of India.
 - Final cost depends on route, duration, aircraft selection, and passenger requirements.
-- Every quote is bespoke, built from aircraft type, flight hours, fuel, crew availability, and any value-added services you select.
+- Every quote is built from aircraft type, flight hours, fuel, crew availability, and any value-added services you select.
 
 ### Jayant Prive Annual Membership (/membership)
 - **JC 50** (50 hrs/year, ₹2.25 Cr): For the executive who flies a few times a month. [Ferry, landing & parking included; Complimentary home to airport transfers; Private helipad helicopter pick-up; Domestic flying]
@@ -1105,8 +1081,8 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 - **JC 200** (200 hrs/year, ₹8.50 Cr): For those whose calendar lives in the sky. [Ferry, landing & parking included; Complimentary home to airport transfers; Up to 18 international hours (182 domestic); Complimentary air ambulance]
 
 ### Charter Cancellation Policy (/cancellation)
-All payments made towards charter bookings are considered final. Refunds are processed within 7 to 14 working days to the original payment method where applicable, with bank charges, transaction fees, and applicable GST deducted.
+Confirmed charter payments are governed by the written booking schedule. Eligible refunds are processed within 7 to 14 working days to the original payment method, subject to bank charges, transaction fees, and applicable GST rules.
 - More than 72 hours prior to departure: 80% refund (20% retained as service fee.)
 - Between 48 and 72 hours prior to departure: 50% refund (50% retained for crew and slot commitments.)
 - Less than 48 hours prior to departure or no-show: No refund (No-shows or failure to arrive for the booked service are treated as used service.)
-In case of natural calamities, political unrest, DGCA restrictions, or force majeure events, Jayant Charter and the operating carrier reserve the right to issue a partial refund, credit note, or reschedule the booking as appropriate. Flights cancelled due to weather or regulatory reasons are refunded in full or rebooked at no additional cost.
+Where verified weather closures, airspace restrictions, or DGCA/ATC directives prevent flight operation, Jayant Charter coordinates a penalty-free reschedule, credit note, or refund in accordance with the confirmed operating carrier's charter terms.

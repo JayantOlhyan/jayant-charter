@@ -62,6 +62,7 @@ export function JeskoPlanformBlueprint({
   const [stageInView, setStageInView] = useState(false);
   const [shouldMount3D, setShouldMount3D] = useState(false);
   const [live3DReady, setLive3DReady] = useState(false);
+  const [modelFailed, setModelFailed] = useState(false);
   const [manualView, setManualView] = useState<"auto" | "exterior" | "blueprint">("auto");
   const manualViewRef = useRef<"auto" | "exterior" | "blueprint">("auto");
   const latestProgressRef = useRef<number>(0);
@@ -70,35 +71,49 @@ export function JeskoPlanformBlueprint({
     aircraft.configurations.find((c) => c.id === "flight") ||
     aircraft.configurations[0];
 
-  // Decide desktop pinned cinema vs clean mobile/reduced-motion layout
+  // Decide desktop pinned cinema vs clean mobile/reduced-motion layout (reactive to resize / reduced-motion changes)
   useEffect(() => {
-    const cap = detectViewerCapability();
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    const allowPin = isDesktop && !cap.prefersReducedMotion;
-    setUsePinned(allowPin);
-    setCanAutoLoad3D(
-      Boolean(
-        allowPin &&
-          enableLive3D &&
-          cap.shouldAutoLoad &&
-          scene.qualityPolicy.desktopAutoUpgrade
-      )
-    );
+    const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+    const syncLayout = () => {
+      const cap = detectViewerCapability();
+      const allowPin = desktopMq.matches && !motionMq.matches;
+      setUsePinned(allowPin);
+      setCanAutoLoad3D(
+        Boolean(
+          allowPin &&
+            enableLive3D &&
+            cap.shouldAutoLoad &&
+            scene.qualityPolicy.desktopAutoUpgrade
+        )
+      );
+    };
+    syncLayout();
+    window.addEventListener("resize", syncLayout, { passive: true });
+    motionMq.addEventListener("change", syncLayout);
+    desktopMq.addEventListener("change", syncLayout);
+    return () => {
+      window.removeEventListener("resize", syncLayout);
+      motionMq.removeEventListener("change", syncLayout);
+      desktopMq.removeEventListener("change", syncLayout);
+    };
   }, [enableLive3D, scene.qualityPolicy.desktopAutoUpgrade]);
 
   // Lazy-load model-viewer.min.js ONLY once the user scrolls near #flight
   useEffect(() => {
-    if (!stageInView || !canAutoLoad3D || shouldMount3D) return;
+    if (!stageInView || !canAutoLoad3D || shouldMount3D || modelFailed) return;
     let cancelled = false;
     ensureModelViewerLoaded()
       .then(() => {
         if (!cancelled) setShouldMount3D(true);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!cancelled) setModelFailed(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [stageInView, canAutoLoad3D, shouldMount3D]);
+  }, [stageInView, canAutoLoad3D, shouldMount3D, modelFailed]);
 
   // Pre-warm live 3D overhead planform cleanly well before entering view (single model-viewer on /)
   useEffect(() => {
@@ -117,26 +132,55 @@ export function JeskoPlanformBlueprint({
     return () => observer.disconnect();
   }, [usePinned]);
 
-  // Lock camera immediately into overhead vertical planform when loaded
+  // Lock camera into overhead planform with timeout, error, and WebGL context-loss fallback
   useEffect(() => {
-    if (!shouldMount3D || !stageInView) return;
+    if (!shouldMount3D || !stageInView || modelFailed) return;
     const mv = mvRef.current;
     if (!mv) return;
 
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      if (!settled) {
+        setLive3DReady(false);
+        setModelFailed(true);
+      }
+    }, 10000);
+
     const onLoad = () => {
+      settled = true;
+      window.clearTimeout(timer);
       mv.cameraOrbit = "90deg 14deg 86%";
       mv.fieldOfView = "29deg";
       mv.jumpCameraToGoal?.();
       setLive3DReady(true);
     };
 
+    const onError = () => {
+      settled = true;
+      window.clearTimeout(timer);
+      setLive3DReady(false);
+      setModelFailed(true);
+    };
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      onError();
+    };
+
     if (mv.loaded) onLoad();
-    else mv.addEventListener("load", onLoad);
+    else {
+      mv.addEventListener("load", onLoad);
+      mv.addEventListener("error", onError);
+      mv.addEventListener("webglcontextlost", onContextLost);
+    }
 
     return () => {
+      window.clearTimeout(timer);
       mv.removeEventListener("load", onLoad);
+      mv.removeEventListener("error", onError);
+      mv.removeEventListener("webglcontextlost", onContextLost);
     };
-  }, [shouldMount3D, stageInView]);
+  }, [shouldMount3D, stageInView, modelFailed]);
 
   // Apply manual Exterior / Blueprint override cleanly when toggled (and restore current scroll wipe on "auto")
   useEffect(() => {
@@ -159,8 +203,10 @@ export function JeskoPlanformBlueprint({
       bp.style.clipPath = `inset(${(100 - wipePct).toFixed(1)}% 0 0 0)`;
       if (scanBeamRef.current) {
         const beamActive = wipeRatio > 0.02 && wipeRatio < 0.98;
+        const hostH = jetContainerRef.current?.clientHeight || 600;
+        const beamY = (1 - wipeRatio) * hostH;
         scanBeamRef.current.style.opacity = beamActive ? "1" : "0";
-        scanBeamRef.current.style.top = `${(100 - wipePct).toFixed(1)}%`;
+        scanBeamRef.current.style.transform = `translate3d(0, ${beamY.toFixed(1)}px, 0)`;
       }
     }
   }, [manualView]);
@@ -229,13 +275,16 @@ export function JeskoPlanformBlueprint({
                 blueprintLayerRef.current.style.clipPath = `inset(${(100 - wipePct).toFixed(1)}% 0 0 0)`;
                 if (scanBeamRef.current) {
                   const beamActive = wipeRatio > 0.02 && wipeRatio < 0.98;
+                  const hostH = jetContainerRef.current?.clientHeight || 600;
+                  const beamY = (1 - wipeRatio) * hostH;
                   scanBeamRef.current.style.opacity = beamActive ? "1" : "0";
-                  scanBeamRef.current.style.top = `${(100 - wipePct).toFixed(1)}%`;
+                  scanBeamRef.current.style.transform = `translate3d(0, ${beamY.toFixed(1)}px, 0)`;
                 }
               }
             },
           });
         }, track);
+        ScrollTrigger.refresh();
       })
       .catch(() => {});
 
@@ -265,24 +314,26 @@ export function JeskoPlanformBlueprint({
             data-plane="planform-jet"
             className="pointer-events-none relative z-10 flex h-[min(86vh,760px)] w-[min(46vw,560px)] items-center justify-center will-change-transform"
           >
-            {/* Exterior Layer (Live 3D Overhead Planform with WebP fallback) */}
+            {/* Exterior Layer (Live 3D Overhead Planform with studio fallback) */}
             <div
               ref={exteriorLayerRef}
-              className="absolute inset-0 flex items-center justify-center transition-[clip-path] duration-150"
+              className="absolute inset-0 flex items-center justify-center"
               style={{ clipPath: "inset(0 0 0% 0)" }}
             >
               {!live3DReady && (
-                <img
+                <MediaPicture
                   src={blueprintMedia.path}
+                  sizes="560px"
                   alt={blueprintMedia.alt}
                   width={blueprintMedia.width}
                   height={blueprintMedia.height}
+                  loading="eager"
                   decoding="async"
                   className="h-[92%] w-full object-contain opacity-45"
                 />
               )}
 
-              {shouldMount3D && stageInView && (
+              {shouldMount3D && stageInView && !modelFailed && (
                 <div
                   className={cn(
                     "h-full w-full transition-opacity duration-500",
@@ -314,7 +365,7 @@ export function JeskoPlanformBlueprint({
             {/* Technical CAD Blueprint Layer directly aligned underneath (X-ray wipe reveal!) */}
             <div
               ref={blueprintLayerRef}
-              className="absolute inset-0 flex items-center justify-center transition-[clip-path] duration-150"
+              className="absolute inset-0 flex items-center justify-center"
               style={{ clipPath: "inset(100% 0 0 0)" }}
             >
               <MediaPicture
@@ -333,7 +384,7 @@ export function JeskoPlanformBlueprint({
             <div
               ref={scanBeamRef}
               aria-hidden="true"
-              className="jc-xray-beam pointer-events-none absolute inset-x-4 z-30 h-[2px] opacity-0 transition-opacity duration-200"
+              className="jc-xray-beam pointer-events-none absolute inset-x-4 top-0 z-30 h-[2px] opacity-0 transition-opacity duration-200 will-change-transform"
             />
           </div>
 
@@ -451,9 +502,10 @@ export function JeskoPlanformBlueprint({
                     <button
                       key={opt.id}
                       type="button"
+                      aria-pressed={manualView === opt.id}
                       onClick={() => setManualView(opt.id)}
                       className={cn(
-                        "min-h-9 rounded-full px-3.5 text-[12px] font-medium transition-colors cursor-pointer",
+                        "min-h-11 rounded-full px-3.5 text-[12px] font-medium transition-colors cursor-pointer",
                         manualView === opt.id
                           ? "bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                           : "text-[var(--jc-muted)] hover:text-[var(--jc-ink)]"
@@ -509,9 +561,10 @@ export function JeskoPlanformBlueprint({
           >
             <button
               type="button"
+              aria-pressed={!showMobileExterior}
               onClick={() => setManualView("blueprint")}
               className={cn(
-                "min-h-9 rounded-full px-4 text-[12px] font-medium transition-colors cursor-pointer",
+                "min-h-11 rounded-full px-4 text-[12px] font-medium transition-colors cursor-pointer",
                 !showMobileExterior
                   ? "bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                   : "text-[var(--jc-muted)] hover:text-[var(--jc-ink)]"
@@ -521,9 +574,10 @@ export function JeskoPlanformBlueprint({
             </button>
             <button
               type="button"
+              aria-pressed={showMobileExterior}
               onClick={() => setManualView("exterior")}
               className={cn(
-                "min-h-9 rounded-full px-4 text-[12px] font-medium transition-colors cursor-pointer",
+                "min-h-11 rounded-full px-4 text-[12px] font-medium transition-colors cursor-pointer",
                 showMobileExterior
                   ? "bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                   : "text-[var(--jc-muted)] hover:text-[var(--jc-ink)]"

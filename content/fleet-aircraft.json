@@ -34,7 +34,7 @@
     ],
     "seating": {
       "dgcaListedRange": "9 seats",
-      "sellablePassengerRange": "8 to 10 passengers",
+      "sellablePassengerRange": "8 to 9 passengers",
       "maxSeatsNumeric": 9,
       "crewNote": "2 pilots (plus optional cabin attendant)",
       "layoutSummary": "Double-club executive seating and dining conference group across a flat-floor wide cabin; enclosed aft lavatory.",
@@ -86,7 +86,7 @@
         "key": "berths",
         "label": "Reclining / berthable seats",
         "status": "optional",
-        "detail": "Club chairs recline fully; confirm exact flat-berth configuration on VT-BRK."
+        "detail": "Club chairs recline fully; confirm exact flat-berth configuration on the assigned aircraft."
       },
       {
         "key": "climate",
@@ -370,7 +370,7 @@
         "label": "DGCA permit seating",
         "metricValue": "9 seats",
         "imperialValue": "9 seats",
-        "qualification": "Listed capacity on VT-BRK; exact interior verified before quote.",
+        "qualification": "Listed capacity on the assigned aircraft; exact interior verified before quote.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -425,12 +425,12 @@
         "metricValue": "2 x P&WC PW308C",
         "imperialValue": "2 x P&WC PW308C",
         "qualification": "Twin rear-mounted turbofans.",
-        "sourceLabel": "GMR aircraft page",
-        "sourceUrl": "https://www.gmraviation.com/falcon-2000.aspx"
+        "sourceLabel": "DGCA non-scheduled operator reference",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "GMR Aviation",
       "permitNumber": "DGCA Permit 06/2007",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -451,12 +451,8 @@
     },
     "sources": [
       {
-        "label": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
-      },
-      {
-        "label": "GMR Falcon 2000 page",
-        "url": "https://www.gmraviation.com/falcon-2000.aspx"
       },
       {
         "label": "Dassault Falcon specifications",
@@ -467,30 +463,8 @@
         "url": "https://resources.globalair.com/specs/aircraftbrochures/1798_Dassault%20Falcon%202000LX%20brochure%2C%20performance%2C%20market%2C%20operating%20costs.pdf#page=3"
       }
     ],
-    "heroMediaId": "fleet-dassault-falcon-2000lx-1",
+    "heroMediaId": "fleet-dassault-falcon-2000lx-3",
     "gallery": [
-      {
-        "mediaId": "fleet-dassault-falcon-2000lx-1",
-        "url": "/media/v1/fleet/dassault-falcon-2000lx-1.webp",
-        "alt": "Dassault Falcon 2000LX aircraft reference view 1",
-        "caption": "Dassault Falcon 2000LX reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Konstantin von Wedelstaedt",
-        "license": "GFDL 1.2",
-        "width": 1200,
-        "height": 800
-      },
-      {
-        "mediaId": "fleet-dassault-falcon-2000lx-2",
-        "url": "/media/v1/fleet/dassault-falcon-2000lx-2.webp",
-        "alt": "Dassault Falcon 2000LX aircraft reference view 2",
-        "caption": "Dassault Falcon 2000LX reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Javier Bravo Muñoz",
-        "license": "GFDL 1.2",
-        "width": 1200,
-        "height": 828
-      },
       {
         "mediaId": "fleet-dassault-falcon-2000lx-3",
         "url": "/media/v1/fleet/dassault-falcon-2000lx-3.webp",
@@ -501,6 +475,28 @@
         "license": "CC BY-SA 2.0",
         "width": 1400,
         "height": 1050
+      },
+      {
+        "mediaId": "falcon-hero",
+        "url": "/media/v1/falcon-2000-hero.webp",
+        "alt": "Dassault Falcon 2000LX illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Dassault Falcon 2000LX charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1237,
+        "height": 557
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Dassault Falcon 2000LX illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for Dassault Falcon 2000LX charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       }
     ],
     "model3d": {
@@ -536,7 +532,7 @@
     "seo": {
       "title": "Dassault Falcon 2000LX Charter Specs",
       "description": "Explore Dassault Falcon 2000LX cabin height (1.88 m), 9-seat executive layout, 3.7 m3 baggage, galley, lavatory, and 4,000 nm range for private charter.",
-      "ogImageId": "fleet-dassault-falcon-2000lx-1"
+      "ogImageId": "fleet-dassault-falcon-2000lx-3"
     },
     "status": "published"
   },
@@ -598,7 +594,7 @@
       "standUpFitCategory": "full-stand-up",
       "maxStandingHeightCm": 182,
       "floorplanArchetype": "three-zone-legacy",
-      "dimensionNote": "1.82 m H x 2.10 m W (Legacy family reference); exact usable cabin length on VT-RDS to be confirmed with the operating carrier."
+      "dimensionNote": "1.82 m H x 2.10 m W (Legacy family reference); exact usable cabin length on the assigned aircraft to be confirmed with the operating carrier."
     },
     "baggage": {
       "volumeM3": 8.1,
@@ -658,7 +654,7 @@
       "emptyWeightLabel": "Confirm tail variant",
       "maxPayloadKg": null,
       "maxPayloadLabel": "Confirmed per sector",
-      "weightNote": "Embraer publishes 24,300 kg MTOW for Legacy 650 (22,500 kg for Legacy 600). Confirm tail-specific weight certificate for VT-RDS before quoting."
+      "weightNote": "Embraer publishes 24,300 kg MTOW for Legacy 650 (22,500 kg for Legacy 600). Confirm tail-specific weight certificate for the assigned aircraft before quoting."
     },
     "performance": {
       "maxRangeNm": 3400,
@@ -902,7 +898,7 @@
         "label": "Cabin cross-section (H x W)",
         "metricValue": "1.82 m x 2.10 m",
         "imperialValue": "6 ft 0 in x 6 ft 11 in",
-        "qualification": "Legacy family reference; usable length (~12.9 m ref) to confirm on VT-RDS.",
+        "qualification": "Legacy family reference; usable length (~12.9 m ref) to confirm on the assigned aircraft.",
         "sourceLabel": "Embraer Legacy 600 brochure",
         "sourceUrl": "https://globalaircraft.us/assets/docs/Legacy600_Brochure.pdf#page=12"
       },
@@ -912,8 +908,8 @@
         "metricValue": "13 seats / 6 beds",
         "imperialValue": "13 seats / 6 beds",
         "qualification": "Three cabin zones with six convertible sleeping positions.",
-        "sourceLabel": "GMR aircraft page",
-        "sourceUrl": "https://www.gmraviation.com/embraer-legacy-600.aspx"
+        "sourceLabel": "DGCA non-scheduled operator reference",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "group": "seating-baggage",
@@ -962,7 +958,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "GMR Aviation",
       "permitNumber": "DGCA Permit 06/2007",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -983,16 +979,8 @@
     },
     "sources": [
       {
-        "label": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
-      },
-      {
-        "label": "GMR Legacy 600 page",
-        "url": "https://www.gmraviation.com/embraer-legacy-600.aspx"
-      },
-      {
-        "label": "VT-RDS serial record",
-        "url": "https://www.jetphotos.com/registration/VT-RDS"
       },
       {
         "label": "Embraer Legacy 600 brochure",
@@ -1019,8 +1007,8 @@
       {
         "mediaId": "fleet-embraer-legacy-emb-135bj-2",
         "url": "/media/v1/fleet/embraer-legacy-emb-135bj-2.webp",
-        "alt": "Embraer Legacy EMB-135BJ aircraft reference view 2",
-        "caption": "Embraer Legacy EMB-135BJ reference photograph (cockpit view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "alt": "Embraer Legacy EMB-135BJ flight deck reference photograph",
+        "caption": "Embraer Legacy EMB-135BJ flight deck reference photograph. Exact avionics and interior styling vary by assigned aircraft.",
         "role": "cockpit",
         "credit": "Martin Rottler",
         "license": "CC BY-SA 2.0",
@@ -1149,7 +1137,7 @@
         "key": "galley",
         "label": "Forward refreshment galley",
         "status": "optional",
-        "detail": "Type configuration includes microwave, coffee brewer, and cold storage; confirm installed fit on VT-JSX."
+        "detail": "Type configuration includes microwave, coffee brewer, and cold storage; confirm installed fit on the assigned aircraft."
       },
       {
         "key": "lavatory",
@@ -1173,7 +1161,7 @@
         "key": "ife",
         "label": "Cabin management & connectivity",
         "status": "optional",
-        "detail": "Touchscreen cabin controls and HD monitors typical; confirm installed Wi-Fi/satcom on VT-JSX."
+        "detail": "Touchscreen cabin controls and HD monitors typical; confirm installed Wi-Fi/satcom on the assigned aircraft."
       },
       {
         "key": "boarding",
@@ -1445,7 +1433,7 @@
         "label": "DGCA seating & baggage",
         "metricValue": "9 seats / 3.0 m3 hold",
         "imperialValue": "9 seats / 106 cu ft hold",
-        "qualification": "VT-JSX listed for 9 seats; in-flight accessible baggage.",
+        "qualification": "the assigned aircraft listed for 9 seats; in-flight accessible baggage.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -1487,7 +1475,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "India Flysafe Aviation",
       "permitNumber": "DGCA Permit 09/2004",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -1508,16 +1496,12 @@
     },
     "sources": [
       {
-        "label": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "label": "Bombardier Challenger 350 brochure",
         "url": "https://www.businessaircraft.co.in/products/bombardier/documents/Brochures2017_Challenger350.pdf#page=29"
-      },
-      {
-        "label": "VT-JSX registration & serial 20588",
-        "url": "https://www.jetphotos.com/photo/11959566"
       }
     ],
     "heroMediaId": "fleet-bombardier-challenger-350-1",
@@ -1649,7 +1633,7 @@
       "standUpFitCategory": "full-stand-up",
       "maxStandingHeightCm": 182,
       "floorplanArchetype": "regional-37-seat",
-      "dimensionNote": "1.82 m H x 2.10 m W x 12.95 m L (operator ERJ-135 reference). Confirm VT-JSI exact seat map prior to dispatch."
+      "dimensionNote": "1.82 m H x 2.10 m W x 12.95 m L (operator ERJ-135 reference). Confirm the assigned aircraft exact seat map prior to dispatch."
     },
     "baggage": {
       "volumeM3": 9.2,
@@ -1690,7 +1674,7 @@
         "key": "ife",
         "label": "Power & cabin PA",
         "status": "optional",
-        "detail": "Cabin announcement system standard; confirm any installed USB/AC power outlets on VT-JSI."
+        "detail": "Cabin announcement system standard; confirm any installed USB/AC power outlets on the assigned aircraft."
       },
       {
         "key": "boarding",
@@ -1962,7 +1946,7 @@
         "label": "Listed group capacity",
         "metricValue": "37 seats (1+2 abreast)",
         "imperialValue": "37 seats (1+2 abreast)",
-        "qualification": "Embraer 37-seat reference shows 31-inch pitch; confirm VT-JSI seat map.",
+        "qualification": "Embraer 37-seat reference shows 31-inch pitch; confirm the assigned aircraft seat map.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -2004,7 +1988,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "India Flysafe Aviation",
       "permitNumber": "DGCA Permit 09/2004",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -2024,7 +2008,7 @@
     },
     "sources": [
       {
-        "label": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
@@ -2034,10 +2018,6 @@
       {
         "label": "ERJ-135 cabin layout spec",
         "url": "https://www.aircharterseurope.com/files/Specs%202024/ERJ_PH-DWC_ACE_%20ASL%20Group_Specs2024.pdf#page=3"
-      },
-      {
-        "label": "India Flysafe charter page",
-        "url": "https://www.indiaflysafe.com/"
       }
     ],
     "heroMediaId": "fleet-embraer-erj-135lr-1",
@@ -2056,8 +2036,8 @@
       {
         "mediaId": "fleet-embraer-erj-135lr-2",
         "url": "/media/v1/fleet/embraer-erj-135lr-2.webp",
-        "alt": "Embraer ERJ-135LR aircraft reference view 2",
-        "caption": "Embraer ERJ-135LR reference photograph (cabin view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "alt": "Embraer ERJ-135LR cabin seating reference photograph",
+        "caption": "Embraer ERJ-135LR cabin seating reference photograph. Exact passenger layout is confirmed by the operating carrier.",
         "role": "cabin",
         "credit": "Ktr101",
         "license": "CC BY-SA 3.0",
@@ -2133,7 +2113,7 @@
     "idealMissions": [
       {
         "title": "Plant & industrial town hops",
-        "detail": "Short 750 m takeoff distance and rugged trailing-link landing gear access Tier-2/3 regional airstrips effortlessly."
+        "detail": "Short 750 m takeoff distance and rugged trailing-link landing gear access Tier-2/3 regional airstrips reliably."
       },
       {
         "title": "Sport & bulky luggage trips",
@@ -2211,7 +2191,7 @@
         "key": "ife",
         "label": "Power outlets & audio",
         "status": "optional",
-        "detail": "Cabin power outlets and entertainment vary by tail; confirm on VT-JSC or VT-JSQ."
+        "detail": "Cabin power outlets and entertainment vary by tail; confirm on the assigned airframe."
       },
       {
         "key": "boarding",
@@ -2492,7 +2472,7 @@
         "label": "DGCA permit seats",
         "metricValue": "8 seats",
         "imperialValue": "8 seats",
-        "qualification": "Listed on both VT-JSC and VT-JSQ.",
+        "qualification": "Listed on permit-listed single-engine turboprop aircraft.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -2525,7 +2505,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "India Flysafe Aviation",
       "permitNumber": "DGCA Permit 09/2004",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -3047,7 +3027,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -3089,40 +3069,40 @@
         "url": "https://www.auditor.illinois.gov/audit-reports/Performance-Special-Multi/Performance-Audits/FY94-Toll-Highway-Helicopter-Special-Inquiry.pdf#page=25"
       }
     ],
-    "heroMediaId": "fleet-bell-206l-4-longranger-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-bell-206l-4-longranger-1",
-        "url": "/media/v1/fleet/bell-206l-4-longranger-1.webp",
-        "alt": "Bell 206L-4 LongRanger aircraft reference view 1",
-        "caption": "Bell 206L-4 LongRanger reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Bell 206L-4 LongRanger illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Bell 206L-4 LongRanger charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Ted Quackenbush",
-        "license": "GFDL 1.2",
-        "width": 1012,
-        "height": 692
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-bell-206l-4-longranger-2",
-        "url": "/media/v1/fleet/bell-206l-4-longranger-2.webp",
-        "alt": "Bell 206L-4 LongRanger aircraft reference view 2",
-        "caption": "Bell 206L-4 LongRanger reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Amayagan",
-        "license": "CC0",
-        "width": 1400,
-        "height": 933
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Bell 206L-4 LongRanger illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for Bell 206L-4 LongRanger charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       },
       {
-        "mediaId": "fleet-bell-206l-4-longranger-3",
-        "url": "/media/v1/fleet/bell-206l-4-longranger-3.webp",
-        "alt": "Bell 206L-4 LongRanger aircraft reference view 3",
-        "caption": "Bell 206L-4 LongRanger reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Diego Delso",
-        "license": "CC BY-SA 4.0",
-        "width": 1400,
-        "height": 871
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "Bell 206L-4 LongRanger illustrative flight reference visual",
+        "caption": "Illustrative flight visual for Bell 206L-4 LongRanger charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "flight",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -3156,7 +3136,7 @@
     "seo": {
       "title": "Bell 206L-4 LongRanger Charter Specs",
       "description": "Review Bell 206L-4 LongRanger passenger seats (5-6 pax), 1.28 m cabin height, 113 kg aft baggage hold, and 600 km short-hop helicopter range.",
-      "ogImageId": "fleet-bell-206l-4-longranger-1"
+      "ogImageId": "helicopter-editorial"
     },
     "status": "published"
   },
@@ -3573,7 +3553,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -4060,7 +4040,7 @@
         "label": "DGCA permit seats",
         "metricValue": "5 seats",
         "imperialValue": "5 seats",
-        "qualification": "Listed on VT-PHU and VT-PHV.",
+        "qualification": "Listed on permit-listed AS350 B3 airframes.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -4102,7 +4082,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -4141,40 +4121,40 @@
         "url": "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3"
       }
     ],
-    "heroMediaId": "fleet-airbus-as350-b3-ecureuil-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-airbus-as350-b3-ecureuil-1",
-        "url": "/media/v1/fleet/airbus-as350-b3-ecureuil-1.webp",
-        "alt": "Airbus AS350 B3 Ecureuil aircraft reference view 1",
-        "caption": "Airbus AS350 B3 Ecureuil reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Airbus AS350 B3 Ecureuil illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Airbus AS350 B3 Ecureuil charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Johannes Maximilian",
-        "license": "GFDL 1.2",
-        "width": 1400,
-        "height": 933
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-airbus-as350-b3-ecureuil-2",
-        "url": "/media/v1/fleet/airbus-as350-b3-ecureuil-2.webp",
-        "alt": "Airbus AS350 B3 Ecureuil aircraft reference view 2",
-        "caption": "Airbus AS350 B3 Ecureuil reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Johannes Maximilian",
-        "license": "GFDL 1.2",
-        "width": 1400,
-        "height": 933
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Airbus AS350 B3 Ecureuil illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for Airbus AS350 B3 Ecureuil charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       },
       {
-        "mediaId": "fleet-airbus-as350-b3-ecureuil-3",
-        "url": "/media/v1/fleet/airbus-as350-b3-ecureuil-3.webp",
-        "alt": "Airbus AS350 B3 Ecureuil aircraft reference view 3",
-        "caption": "Airbus AS350 B3 Ecureuil reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Johannes Maximilian",
-        "license": "GFDL 1.2",
-        "width": 1400,
-        "height": 933
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "Airbus AS350 B3 Ecureuil illustrative flight reference visual",
+        "caption": "Illustrative flight visual for Airbus AS350 B3 Ecureuil charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "flight",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -4208,7 +4188,7 @@
     "seo": {
       "title": "Airbus AS350 B3 Ecureuil Helicopter",
       "description": "Review Airbus AS350 B3 Ecureuil 5-seat cabin specs (1.30 m H x 1.65 m W), 2,250 kg gross weight, 10.69 m rotor, and high-altitude suitability.",
-      "ogImageId": "fleet-airbus-as350-b3-ecureuil-1"
+      "ogImageId": "helicopter-editorial"
     },
     "status": "published"
   },
@@ -4330,7 +4310,7 @@
       "emptyWeightLabel": "Confirm per tail",
       "maxPayloadKg": null,
       "maxPayloadLabel": "Confirmed per sector fuel",
-      "weightNote": "4,000 kg MTOW in AAIB's Pawan Hans SA365N technical reference."
+      "weightNote": "4,000 kg MTOW in AAIB published SA365N technical reference."
     },
     "performance": {
       "maxRangeNm": 475,
@@ -4583,7 +4563,7 @@
         "label": "DGCA permit seating",
         "metricValue": "8 to 13 seats",
         "imperialValue": "8 to 13 seats",
-        "qualification": "Varies across 10 permit-listed tails (VT-ELD to VT-ENZ).",
+        "qualification": "Varies across permit-listed SA365N airframes.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -4601,9 +4581,9 @@
         "label": "MTOW",
         "metricValue": "4,000 kg",
         "imperialValue": "8,818 lbs",
-        "qualification": "AAIB Pawan Hans SA365N reference.",
-        "sourceLabel": "AAIB SA365N reference",
-        "sourceUrl": "https://www.aaib.gov.in/Reports/2013/Serious%20Incident/Accepted%20Report%20VT-ELR.pdf#page=16"
+        "qualification": "AAIB SA365N reference.",
+        "sourceLabel": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "group": "performance",
@@ -4611,8 +4591,8 @@
         "metricValue": "880 km / 15,000 ft IFR",
         "imperialValue": "475 nm / 15,000 ft IFR",
         "qualification": "Range figure from 3,850 kg historical case.",
-        "sourceLabel": "AAIB SA365N reference",
-        "sourceUrl": "https://www.aaib.gov.in/Reports/2013/Serious%20Incident/Accepted%20Report%20VT-ELR.pdf#page=16"
+        "sourceLabel": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "group": "airframe-powerplant",
@@ -4620,12 +4600,12 @@
         "metricValue": "2 x Turbomeca Arriel 1C",
         "imperialValue": "2 x Turbomeca Arriel 1C",
         "qualification": "Twin turboshafts in AAIB reference.",
-        "sourceLabel": "AAIB SA365N reference",
-        "sourceUrl": "https://www.aaib.gov.in/Reports/2013/Serious%20Incident/Accepted%20Report%20VT-ELR.pdf#page=16"
+        "sourceLabel": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -4704,10 +4684,6 @@
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
-        "label": "AAIB SA365N technical reference",
-        "url": "https://www.aaib.gov.in/Reports/2013/Serious%20Incident/Accepted%20Report%20VT-ELR.pdf#page=16"
-      },
-      {
         "label": "Historical SA365N cabin & performance",
         "url": "https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1981_08.pdf#page=70"
       }
@@ -4726,17 +4702,6 @@
         "height": 1050
       },
       {
-        "mediaId": "fleet-dauphin-2-sa365n-2",
-        "url": "/media/v1/fleet/dauphin-2-sa365n-2.webp",
-        "alt": "Dauphin 2 / SA365N aircraft reference view 2",
-        "caption": "Dauphin 2 / SA365N reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Peter Bakema",
-        "license": "GFDL 1.2",
-        "width": 1024,
-        "height": 683
-      },
-      {
         "mediaId": "fleet-dauphin-2-sa365n-3",
         "url": "/media/v1/fleet/dauphin-2-sa365n-3.webp",
         "alt": "Dauphin 2 / SA365N aircraft reference view 3",
@@ -4746,6 +4711,17 @@
         "license": "CC0",
         "width": 958,
         "height": 616
+      },
+      {
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Dauphin 2 / SA365N illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Dauphin 2 / SA365N charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -4901,7 +4877,7 @@
       "emptyWeightLabel": "Confirm per tail",
       "maxPayloadKg": null,
       "maxPayloadLabel": "Confirmed per mission",
-      "weightNote": "4,300 kg MTOW in AAIB's Pawan Hans AS365 N3 specification."
+      "weightNote": "4,300 kg MTOW in AAIB published AS365 N3 specification."
     },
     "performance": {
       "maxRangeNm": 427,
@@ -5163,9 +5139,9 @@
         "label": "MTOW",
         "metricValue": "4,300 kg",
         "imperialValue": "9,480 lbs",
-        "qualification": "AAIB Pawan Hans N3 specification.",
-        "sourceLabel": "AAIB AS365 N3 spec",
-        "sourceUrl": "https://www.aaib.gov.in/Reports/2015/Accident/Accepted%20Report%20VT-ELJ.pdf#page=12"
+        "qualification": "AAIB N3 specification.",
+        "sourceLabel": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "group": "performance",
@@ -5182,8 +5158,8 @@
         "metricValue": "2 x Turbomeca Arriel 2C",
         "imperialValue": "2 x Turbomeca Arriel 2C",
         "qualification": "Dual FADEC turboshaft engines.",
-        "sourceLabel": "AAIB AS365 N3 spec",
-        "sourceUrl": "https://www.aaib.gov.in/Reports/2015/Accident/Accepted%20Report%20VT-ELJ.pdf#page=12"
+        "sourceLabel": "DGCA non-scheduled operator list (31 Oct 2026)",
+        "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
       {
         "group": "seating-baggage",
@@ -5196,7 +5172,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -5299,50 +5275,42 @@
       {
         "label": "Eurocopter AS365 N3 performance",
         "url": "https://aviapages.com/media/2022/03/22/TD_AS365_N3.pdf#page=37"
-      },
-      {
-        "label": "AAIB AS365 N3 specifications",
-        "url": "https://www.aaib.gov.in/Reports/2015/Accident/Accepted%20Report%20VT-ELJ.pdf#page=12"
-      },
-      {
-        "label": "AAIB VT-PHY preliminary report",
-        "url": "https://www.aaib.gov.in/What's%20New%20Assets/Preliminary%20Report%20VT-PHY.pdf#page=3"
       }
     ],
-    "heroMediaId": "fleet-airbus-as365-n3-dauphin-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-airbus-as365-n3-dauphin-1",
-        "url": "/media/v1/fleet/airbus-as365-n3-dauphin-1.webp",
-        "alt": "Airbus AS365 N3 Dauphin aircraft reference view 1",
-        "caption": "Airbus AS365 N3 Dauphin reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Airbus AS365 N3 Dauphin illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Airbus AS365 N3 Dauphin charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Roesmin Nurjadin Air Force Base Information Service",
-        "license": "Public domain",
-        "width": 1400,
-        "height": 932
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-airbus-as365-n3-dauphin-2",
-        "url": "/media/v1/fleet/airbus-as365-n3-dauphin-2.webp",
-        "alt": "Airbus AS365 N3 Dauphin aircraft reference view 2",
-        "caption": "Airbus AS365 N3 Dauphin reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Roesmin Nurjadin Air Force Base Information Service",
-        "license": "Public domain",
-        "width": 1400,
-        "height": 932
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Airbus AS365 N3 Dauphin illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for Airbus AS365 N3 Dauphin charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       },
       {
-        "mediaId": "fleet-airbus-as365-n3-dauphin-3",
-        "url": "/media/v1/fleet/airbus-as365-n3-dauphin-3.webp",
-        "alt": "Airbus AS365 N3 Dauphin aircraft reference view 3",
-        "caption": "Airbus AS365 N3 Dauphin reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Roesmin Nurjadin Air Force Base Information Service",
-        "license": "Public domain",
-        "width": 1400,
-        "height": 933
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "Airbus AS365 N3 Dauphin illustrative flight reference visual",
+        "caption": "Illustrative flight visual for Airbus AS365 N3 Dauphin charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "flight",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -5369,14 +5337,14 @@
       },
       {
         "question": "What verification checks apply before quoting an AS365 N3 Dauphin?",
-        "answer": "Before confirming any charter quote, the operating carrier verifies the specific airworthy registration assigned to your itinerary, confirms passenger seating and baggage capacity, and excludes unverified permit entries such as VT-PHY whose return to service after its accident remains unconfirmed."
+        "answer": "Before confirming any charter quote, the operating carrier verifies the specific airworthy registration assigned to your itinerary, confirms passenger seating and baggage capacity, and excludes unverified permit entries such as aircraft lacking current airworthiness confirmation. Exact cabin fit and performance figures are verified in writing before booking confirmation."
       }
     ],
     "reviewedAt": "2026-12-06",
     "seo": {
       "title": "Airbus AS365 N3 Dauphin Helicopter",
       "description": "Inspect Airbus AS365 N3 Dauphin twin-engine specs: 1.40 m H x 1.98 m W cabin, 4,300 kg MTOW, 11-13 listed seats, and 791 km reference range.",
-      "ogImageId": "fleet-airbus-as365-n3-dauphin-1"
+      "ogImageId": "helicopter-editorial"
     },
     "status": "published"
   },
@@ -5793,7 +5761,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -5855,7 +5823,7 @@
         "alt": "Sikorsky S-76D aircraft reference view 1",
         "caption": "Sikorsky S-76D reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
         "role": "exterior",
-        "credit": "Original uploader was MarekW at en.wikipedia . Later version(s) were uploaded by",
+        "credit": "MarekW via Wikimedia Commons",
         "license": "CC BY-SA 3.0",
         "width": 1024,
         "height": 681
@@ -5935,7 +5903,7 @@
     "summary": "Indigenous 5,500 kg twin-engine helicopter featuring a 7.33 m3 cabin, 2.16 m3 cargo hold, 9-seat VIP configuration, and 6,000 m high-altitude ceiling.",
     "overview": [
       "The civil HAL Dhruv ALH delivers a remarkably roomy 7.33 m3 cabin and 2.16 m3 cargo hold within a 5,500 kg twin-engine platform engineered for India's toughest terrain and high-elevation helipads.",
-      "With a 6,000 m service ceiling and 630 km ferry range with 20-minute reserves, VT-HAU is listed by DGCA in its 9-seat configuration."
+      "With a 6,000 m service ceiling and 630 km ferry range with 20-minute reserves, the assigned aircraft is listed by DGCA in its 9-seat configuration."
     ],
     "idealMissions": [
       {
@@ -5956,9 +5924,9 @@
       "sellablePassengerRange": "Up to 9 passengers (VIP ref)",
       "maxSeatsNumeric": 9,
       "crewNote": "2 pilots",
-      "layoutSummary": "HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; VT-HAU is permit-listed at 9 seats.",
+      "layoutSummary": "HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; the assigned aircraft is permit-listed at 9 seats.",
       "seatPitchNote": "Spacious 7.33 m3 cabin volume",
-      "pilotSeatCaveat": "Confirm VT-HAU exact interior layout and whether VIP seating accommodates 6 to 9 guests."
+      "pilotSeatCaveat": "Confirm the assigned aircraft exact interior layout and whether VIP seating accommodates 6 to 9 guests."
     },
     "cabin": {
       "heightM": 1.42,
@@ -5976,7 +5944,7 @@
       "standUpFitCategory": "stoop-entry",
       "maxStandingHeightCm": 142,
       "floorplanArchetype": "medium-twin-heli",
-      "dimensionNote": "7.33 m3 cabin in HAL's upgraded civil brochure (~1.42 m H x 1.95 m W x 2.68 m general ALH ref); confirm exact interior H/W/L on VT-HAU."
+      "dimensionNote": "7.33 m3 cabin in HAL's upgraded civil brochure (~1.42 m H x 1.95 m W x 2.68 m general ALH ref); confirm exact interior H/W/L on the assigned aircraft."
     },
     "baggage": {
       "volumeM3": 2.16,
@@ -6011,7 +5979,7 @@
         "key": "climate",
         "label": "Cabin climate & ARIS isolation",
         "status": "optional",
-        "detail": "Confirm installed AC and anti-resonance vibration system on VT-HAU."
+        "detail": "Confirm installed AC and anti-resonance vibration system on the assigned aircraft."
       },
       {
         "key": "ife",
@@ -6054,7 +6022,7 @@
       "rotorDiameterM": 13.2,
       "overallLengthM": 15.89,
       "powerplant": "2 x TM333-2B2 (HAL civil ref)",
-      "fieldRequirementNote": "Twin-engine 6,000 m service ceiling suits high-elevation Indian terrain; confirm engine fit (TM333 vs Shakti) on VT-HAU."
+      "fieldRequirementNote": "Twin-engine 6,000 m service ceiling suits high-elevation Indian terrain; confirm engine fit (TM333 vs Shakti) on the assigned aircraft."
     },
     "hubRoutes": [
       {
@@ -6280,7 +6248,7 @@
         "label": "Civil cabin volume",
         "metricValue": "7.33 m3",
         "imperialValue": "259 cu ft",
-        "qualification": "HAL upgraded civil reference; exact VT-HAU interior H/W/L to confirm.",
+        "qualification": "HAL upgraded civil reference; exact the assigned aircraft interior H/W/L to confirm.",
         "sourceLabel": "HAL Civil Dhruv brochure",
         "sourceUrl": "https://hal-india.co.in/backend/wp-content/uploads/2023/03/310_Download_ALH-DHRUV-UPGRADED-CIVIL.pdf#page=2"
       },
@@ -6289,7 +6257,7 @@
         "label": "Seats & cargo volume",
         "metricValue": "9 seats / 2.16 m3 cargo",
         "imperialValue": "9 seats / 76.3 cu ft cargo",
-        "qualification": "HAL lists 9-seat VIP and 14-seat utility refs; VT-HAU listed at 9.",
+        "qualification": "HAL lists 9-seat VIP and 14-seat utility refs; the assigned aircraft listed at 9.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -6316,7 +6284,7 @@
         "label": "Engines",
         "metricValue": "2 x TM333-2B2 (civil ref)",
         "imperialValue": "2 x TM333-2B2 (civil ref)",
-        "qualification": "Confirm exact engine fit on VT-HAU.",
+        "qualification": "Confirm exact engine fit on the assigned aircraft.",
         "sourceLabel": "HAL Civil Dhruv brochure",
         "sourceUrl": "https://hal-india.co.in/backend/wp-content/uploads/2023/03/310_Download_ALH-DHRUV-UPGRADED-CIVIL.pdf#page=2"
       },
@@ -6331,7 +6299,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -6359,40 +6327,40 @@
         "url": "https://hal-india.co.in/backend/wp-content/uploads/2023/03/310_Download_ALH-DHRUV-UPGRADED-CIVIL.pdf#page=2"
       }
     ],
-    "heroMediaId": "fleet-hal-dhruv-alh-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-hal-dhruv-alh-1",
-        "url": "/media/v1/fleet/hal-dhruv-alh-1.webp",
-        "alt": "HAL Dhruv ALH aircraft reference view 1",
-        "caption": "HAL Dhruv ALH reference photograph (flight view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "flight",
-        "credit": "G-BYGB",
-        "license": "CC BY 2.0",
-        "width": 1024,
-        "height": 576
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "HAL Dhruv ALH illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for HAL Dhruv ALH charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-hal-dhruv-alh-2",
-        "url": "/media/v1/fleet/hal-dhruv-alh-2.webp",
-        "alt": "HAL Dhruv ALH aircraft reference view 2",
-        "caption": "HAL Dhruv ALH reference photograph (flight view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "flight",
-        "credit": "KALX999",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 1050
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "HAL Dhruv ALH illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for HAL Dhruv ALH charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       },
       {
-        "mediaId": "fleet-hal-dhruv-alh-3",
-        "url": "/media/v1/fleet/hal-dhruv-alh-3.webp",
-        "alt": "HAL Dhruv ALH aircraft reference view 3",
-        "caption": "HAL Dhruv ALH reference photograph (flight view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "HAL Dhruv ALH illustrative flight reference visual",
+        "caption": "Illustrative flight visual for HAL Dhruv ALH charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "flight",
-        "credit": "Hemantphoto79",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 930
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -6404,14 +6372,14 @@
       "notes": ""
     },
     "relatedFleetSlugs": [
-      "hal-dhruv-ng",
+      "airbus-as365-n3-dauphin",
       "leonardo-aw139",
       "sikorsky-s-76d"
     ],
     "faqs": [
       {
         "question": "How large is the cabin on the civil HAL Dhruv ALH?",
-        "answer": "HAL's upgraded civil brochure lists a 7.33 cubic meter passenger cabin alongside 2.16 cubic meters of cargo volume, supporting a spacious nine-seat VIP layout or a 14-seat utility arrangement. Exact interior dimensions and VIP trim on VT-HAU are confirmed per booking."
+        "answer": "HAL's upgraded civil brochure lists a 7.33 cubic meter passenger cabin alongside 2.16 cubic meters of cargo volume, supporting a spacious nine-seat VIP layout or a 14-seat utility arrangement. Exact interior dimensions and VIP trim on the assigned aircraft are confirmed per booking."
       },
       {
         "question": "What altitude capability does the HAL Dhruv ALH offer?",
@@ -6426,7 +6394,7 @@
     "seo": {
       "title": "HAL Dhruv ALH Helicopter Charter Specs",
       "description": "Explore HAL Dhruv ALH 9-seat civil helicopter specs: 7.33 m3 cabin, 2.16 m3 cargo hold, 5,500 kg MTOW, 6,000 m ceiling, and 630 km ferry range.",
-      "ogImageId": "fleet-hal-dhruv-alh-1"
+      "ogImageId": "helicopter-editorial"
     },
     "status": "published"
   },
@@ -6469,7 +6437,7 @@
       "maxSeatsNumeric": 26,
       "crewNote": "3 cockpit crew (pilot, co-pilot, flight engineer)",
       "layoutSummary": "Kazan 26-seat airline-style passenger layout drawing; VIP conversions seat 9 to 13 guests depending on interior.",
-      "seatPitchNote": "Confirm installed seating layout and baggage space on VT-PHG",
+      "seatPitchNote": "Confirm installed seating layout and baggage space on the assigned aircraft",
       "pilotSeatCaveat": "Confirm usable seats vs baggage allowance when booking near full 26-passenger occupancy."
     },
     "cabin": {
@@ -6488,7 +6456,7 @@
       "standUpFitCategory": "aisle-stand-up",
       "maxStandingHeightCm": 180,
       "floorplanArchetype": "heavy-26-heli",
-      "dimensionNote": "Model family cabin is ~1.80 m H x 2.34 m W x 5.34 m L; confirm installed passenger cabin dimensions and aisle setup on VT-PHG."
+      "dimensionNote": "Model family cabin is ~1.80 m H x 2.34 m W x 5.34 m L; confirm installed passenger cabin dimensions and aisle setup on the assigned aircraft."
     },
     "baggage": {
       "volumeM3": null,
@@ -6511,7 +6479,7 @@
         "key": "lavatory",
         "label": "Onboard lavatory",
         "status": "optional",
-        "detail": "Confirm whether enclosed rear washroom is fitted on VT-PHG's 26-seat interior."
+        "detail": "Confirm whether enclosed rear washroom is fitted on the assigned 26-seat interior."
       },
       {
         "key": "berths",
@@ -6792,7 +6760,7 @@
         "label": "Model cabin & rotor diameter",
         "metricValue": "~1.80 m H / 21.29 m rotor",
         "imperialValue": "~5 ft 11 in H / 69 ft 10 in rotor",
-        "qualification": "Confirm installed passenger cabin dimensions on VT-PHG.",
+        "qualification": "Confirm installed passenger cabin dimensions on the assigned aircraft.",
         "sourceLabel": "Kazan 26-seat drawing",
         "sourceUrl": "https://www.rhc.ru/upload/iblock/3f1/sn1vrmlubiu8h43rcbwkjivikeuv12yb.pdf#page=37"
       },
@@ -6801,7 +6769,7 @@
         "label": "DGCA permit seats & payload",
         "metricValue": "26 seats / 4,000 kg payload",
         "imperialValue": "26 seats / 8,818 lbs payload",
-        "qualification": "VT-PHG listed at 26 seats.",
+        "qualification": "the assigned aircraft listed at 26 seats.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -6843,7 +6811,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "DGCA Permit 02/1998",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -6880,40 +6848,40 @@
         "url": "https://favt.gov.ru/public/sat/karte16.pdf#page=3"
       }
     ],
-    "heroMediaId": "fleet-mil-mi-172-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-mil-mi-172-1",
-        "url": "/media/v1/fleet/mil-mi-172-1.webp",
-        "alt": "Mil Mi-172 aircraft reference view 1",
-        "caption": "Mil Mi-172 reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Mil Mi-172 illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Mil Mi-172 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Sergey Riabsev",
-        "license": "GFDL 1.2",
-        "width": 1200,
-        "height": 800
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-mil-mi-172-2",
-        "url": "/media/v1/fleet/mil-mi-172-2.webp",
-        "alt": "Mil Mi-172 aircraft reference view 2",
-        "caption": "Mil Mi-172 reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Pavel Adzhigildaev",
-        "license": "CC BY-SA 3.0",
-        "width": 1024,
-        "height": 683
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Mil Mi-172 illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for Mil Mi-172 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
       },
       {
-        "mediaId": "fleet-mil-mi-172-3",
-        "url": "/media/v1/fleet/mil-mi-172-3.webp",
-        "alt": "Mil Mi-172 aircraft reference view 3",
-        "caption": "Mil Mi-172 reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "exterior",
-        "credit": "Aleksandr Markin",
-        "license": "CC BY-SA 2.0",
-        "width": 1200,
-        "height": 812
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "Mil Mi-172 illustrative flight reference visual",
+        "caption": "Illustrative flight visual for Mil Mi-172 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "flight",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -6932,7 +6900,7 @@
     "faqs": [
       {
         "question": "Can passengers stand upright inside the Mil Mi-172 helicopter?",
-        "answer": "Yes. Unlike light or medium helicopters, the heavy Mil Mi-172 cabin offers approximately 1.80 meters or nearly 6 feet of standing headroom alongside a 2.34 meter width, though exact installed cabin trim, seats, and ceiling lining are confirmed on VT-PHG."
+        "answer": "Yes. Unlike light or medium helicopters, the heavy Mil Mi-172 cabin offers approximately 1.80 meters or nearly 6 feet of standing headroom alongside a 2.34 meter width, though exact installed cabin trim, seats, and ceiling lining are confirmed on the assigned aircraft."
       },
       {
         "question": "How many passengers and how much baggage fit on the Mil Mi-172?",
@@ -6947,7 +6915,7 @@
     "seo": {
       "title": "Mil Mi-172 26-Seat Helicopter Specs",
       "description": "Review Mil Mi-172 26-seat heavy helicopter specs: 4,000 kg payload, 13,000 kg MTOW, ~1.80 m cabin height, 21.29 m rotor, and 620-1,065 km range.",
-      "ogImageId": "fleet-mil-mi-172-1"
+      "ogImageId": "helicopter-editorial"
     },
     "status": "published"
   },
@@ -6968,7 +6936,7 @@
     "summary": "Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-floor cabin (2.10 m W x 2.70 m L), 12 listed seats, 306 km/h max cruise, and 1,187 km range.",
     "overview": [
       "The Leonardo AW139 sets the global benchmark in the intermediate twin-engine helicopter class, offering an unobstructed 8.00 m3 flat-floor cabin (1.42 m H x 2.10 m W x 2.70 m L) with dual wide sliding doors and boarding steps.",
-      "Powered by twin Pratt & Whitney PT6C-67C turboshafts, it cruises up to 165 kt (306 km/h) and reaches up to 641 nm (1,187 km) with auxiliary fuel, handling long regional VIP and group transfers effortlessly."
+      "Powered by twin Pratt & Whitney PT6C-67C turboshafts, it cruises up to 165 kt (306 km/h) and reaches up to 641 nm (1,187 km) with auxiliary fuel, handling long regional VIP and group transfers comfortably."
     ],
     "idealMissions": [
       {
@@ -6991,7 +6959,7 @@
       "crewNote": "2 pilots (Honeywell Primus Epic glass deck)",
       "layoutSummary": "Unobstructed flat-floor cabin supporting 6 to 10 luxury VIP armchairs or up to 12 corporate shuttle seats.",
       "seatPitchNote": "2.10 m unobstructed width across flat floor",
-      "pilotSeatCaveat": "Confirm installed seating layout and weight kit on VT-JSA before confirming final passenger count."
+      "pilotSeatCaveat": "Confirm installed seating layout and weight kit on the assigned aircraft before confirming final passenger count."
     },
     "cabin": {
       "heightM": 1.42,
@@ -7018,7 +6986,7 @@
       "weightLimitKg": null,
       "weightLimitLabel": "Confirmed per weight kit",
       "inFlightAccessible": false,
-      "practicalGuide": "Class-leading external aft baggage compartment capable of carrying full executive suitcases or golf bags; confirm exact stowage on VT-JSA.",
+      "practicalGuide": "Class-leading external aft baggage compartment capable of carrying full executive suitcases or golf bags; confirm exact stowage on the assigned aircraft.",
       "doorDimensions": "Dual wide sliding doors with boarding steps"
     },
     "amenities": [
@@ -7050,7 +7018,7 @@
         "key": "ife",
         "label": "Moving map & satcom",
         "status": "optional",
-        "detail": "IFE screens and satcom vary by completion; confirm on VT-JSA."
+        "detail": "IFE screens and satcom vary by completion; confirm on the assigned aircraft."
       },
       {
         "key": "boarding",
@@ -7069,14 +7037,14 @@
       "emptyWeightLabel": "Confirm per tail",
       "maxPayloadKg": null,
       "maxPayloadLabel": "Confirmed per weight kit",
-      "weightNote": "6,400 kg standard gross weight, upgradable to 6,800 kg or 7,000 kg with approved Leonardo weight kit; confirm installed kit on VT-JSA."
+      "weightNote": "6,400 kg standard gross weight, upgradable to 6,800 kg or 7,000 kg with approved Leonardo weight kit; confirm installed kit on the assigned aircraft."
     },
     "performance": {
       "maxRangeNm": 641,
       "maxRangeKm": 1187,
       "rangeLabelMetric": "1,187 km (aux fuel, no reserve)",
       "rangeLabelImperial": "641 nm (aux fuel, no reserve)",
-      "operationalRangeNote": "641 nm / 1,187 km with auxiliary fuel, no reserve, at 5,000 ft; confirm VT-JSA fuel fit and reserve-adjusted range.",
+      "operationalRangeNote": "641 nm / 1,187 km with auxiliary fuel, no reserve, at 5,000 ft; confirm the assigned aircraft fuel fit and reserve-adjusted range.",
       "cruiseSpeedKt": 165,
       "cruiseSpeedKmh": 306,
       "cruiseSpeedLabel": "165 kt (306 km/h) max cruise",
@@ -7322,7 +7290,7 @@
         "label": "DGCA permit seats",
         "metricValue": "12 seats",
         "imperialValue": "12 seats",
-        "qualification": "Listed on VT-JSA.",
+        "qualification": "Listed on the assigned aircraft.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -7364,7 +7332,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "India Flysafe Aviation",
       "permitNumber": "DGCA Permit 09/2004",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -7421,15 +7389,15 @@
         "height": 1050
       },
       {
-        "mediaId": "fleet-leonardo-aw139-3",
-        "url": "/media/v1/fleet/leonardo-aw139-3.webp",
-        "alt": "Leonardo AW139 aircraft reference view 3",
-        "caption": "Leonardo AW139 reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Leonardo AW139 illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Leonardo AW139 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Md Shaifuzzaman Ayon",
-        "license": "CC BY-SA 4.0",
-        "width": 1400,
-        "height": 766
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -7452,7 +7420,7 @@
       },
       {
         "question": "How many guests can fly on the Leonardo AW139?",
-        "answer": "VT-JSA is DGCA-listed for 12 seats. Depending on the installed executive interior completion, the AW139 typically accommodates six to ten passengers in luxury armchairs or up to 12 travelers in a corporate shuttle seating layout, all verified directly before dispatch."
+        "answer": "Permit-listed aircraft are certified for up to 12 seats. Depending on the installed executive interior completion, the AW139 typically accommodates six to ten passengers in luxury armchairs or up to 12 travelers in a corporate shuttle seating layout, all verified directly before dispatch."
       },
       {
         "question": "What is the maximum range of the Leonardo AW139?",
@@ -7507,7 +7475,7 @@
       "crewNote": "1 or 2 pilots",
       "layoutSummary": "Lengthened Grand cabin with two opposing rows of leather executive seats (up to 6 passengers behind dual-pilot cockpit).",
       "seatPitchNote": "Extended Grand legroom vs legacy A109",
-      "pilotSeatCaveat": "Confirm 5 vs 6 usable passenger seats based on 1 vs 2 pilot crew dispatch on VT-JSF."
+      "pilotSeatCaveat": "Confirm 5 vs 6 usable passenger seats based on 1 vs 2 pilot crew dispatch on the assigned aircraft."
     },
     "cabin": {
       "heightM": 1.28,
@@ -7525,7 +7493,7 @@
       "standUpFitCategory": "seated-boarding",
       "maxStandingHeightCm": 128,
       "floorplanArchetype": "medium-twin-heli",
-      "dimensionNote": "1.28 m cabin height from another A109S operator reference; confirm usable width, length, and luggage space on VT-JSF."
+      "dimensionNote": "1.28 m cabin height from another A109S operator reference; confirm usable width, length, and luggage space on the assigned aircraft."
     },
     "baggage": {
       "volumeM3": 0.95,
@@ -7542,7 +7510,7 @@
         "key": "galley",
         "label": "Compact drinks cooler",
         "status": "optional",
-        "detail": "Verify chilled refreshment drawer availability on VT-JSF."
+        "detail": "Verify chilled refreshment drawer availability on the assigned aircraft."
       },
       {
         "key": "lavatory",
@@ -7829,7 +7797,7 @@
         "label": "Cabin height (operator ref)",
         "metricValue": "1.28 m",
         "imperialValue": "4 ft 2 in",
-        "qualification": "From another A109S operator aircraft; usable W/L on VT-JSF to confirm.",
+        "qualification": "From another A109S operator aircraft; usable W/L on the assigned aircraft to confirm.",
         "sourceLabel": "A109S cabin height ref",
         "sourceUrl": "https://en.msky.ru/heli/b1-agusta-a109s"
       },
@@ -7838,7 +7806,7 @@
         "label": "DGCA permit seats",
         "metricValue": "6 seats",
         "imperialValue": "6 seats",
-        "qualification": "Listed on VT-JSF.",
+        "qualification": "Listed on the assigned aircraft.",
         "sourceLabel": "DGCA NSOP List",
         "sourceUrl": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
       },
@@ -7880,7 +7848,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "India Flysafe Aviation",
       "permitNumber": "DGCA Permit 09/2004",
       "permitReferenceDate": "31 October 2026 DGCA permit list",
@@ -7941,15 +7909,15 @@
         "height": 682
       },
       {
-        "mediaId": "fleet-agustawestland-a109s-grand-3",
-        "url": "/media/v1/fleet/agustawestland-a109s-grand-3.webp",
-        "alt": "AgustaWestland A109S Grand aircraft reference view 3",
-        "caption": "AgustaWestland A109S Grand reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "AgustaWestland A109S Grand illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for AgustaWestland A109S Grand charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Aldo Bidini",
-        "license": "GFDL 1.2",
-        "width": 1200,
-        "height": 810
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -7972,7 +7940,7 @@
       },
       {
         "question": "How many passengers and bags fit in the A109S Grand?",
-        "answer": "VT-JSF is DGCA-listed for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement."
+        "answer": "Permit-listed aircraft are certified for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement."
       },
       {
         "question": "What is the range and cabin height of the AgustaWestland A109S Grand?",
@@ -8400,7 +8368,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "Pending DGCA permit endorsement",
       "permitReferenceDate": "18 September 2026 PIB delivery record",
@@ -8422,40 +8390,40 @@
         "url": "https://hal-india.co.in/backend/eechoogn/2026/07/HAL_AR-2025-26.pdf#page=36"
       }
     ],
-    "heroMediaId": "fleet-hal-dhruv-ng-1",
+    "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "fleet-hal-dhruv-ng-1",
-        "url": "/media/v1/fleet/hal-dhruv-ng-1.webp",
-        "alt": "HAL Dhruv NG aircraft reference view 1",
-        "caption": "HAL Dhruv NG reference photograph (flight view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
-        "role": "flight",
-        "credit": "No machine-readable author provided. Pritishp333 assumed (based on copyright cla",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 789
-      },
-      {
-        "mediaId": "fleet-hal-dhruv-ng-2",
-        "url": "/media/v1/fleet/hal-dhruv-ng-2.webp",
-        "alt": "HAL Dhruv NG aircraft reference view 2",
-        "caption": "HAL Dhruv NG reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "HAL Dhruv NG illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for HAL Dhruv NG charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Pritishp333",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 789
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       },
       {
-        "mediaId": "fleet-hal-dhruv-ng-3",
-        "url": "/media/v1/fleet/hal-dhruv-ng-3.webp",
-        "alt": "HAL Dhruv NG aircraft reference view 3",
-        "caption": "HAL Dhruv NG reference photograph (flight view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "HAL Dhruv NG illustrative cabin reference visual",
+        "caption": "Illustrative cabin visual for HAL Dhruv NG charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "sky-daylight",
+        "url": "/media/v1/sky-daylight.webp",
+        "alt": "HAL Dhruv NG illustrative flight reference visual",
+        "caption": "Illustrative flight visual for HAL Dhruv NG charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "flight",
-        "credit": "Aeroprints.com",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 933
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -8489,9 +8457,9 @@
     "seo": {
       "title": "HAL Dhruv NG Civil Helicopter Profile",
       "description": "Review HAL Dhruv NG delivery profile: 4 of 10 delivered Sept 2026, updated twin civil engines, reference cabin specs, and pending permit verification.",
-      "ogImageId": "fleet-hal-dhruv-ng-1"
+      "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "draft"
   },
   {
     "id": "bell-412-family",
@@ -8510,7 +8478,7 @@
     "summary": "Twin-engine medium utility helicopter named in operator recruitment notices; kept as a reference profile with Bell 412EP baseline specs pending permit confirmation.",
     "overview": [
       "The Bell 412 family is a proven four-blade twin-engine medium utility helicopter powered by the Pratt & Whitney PT6T Twin-Pac, widely used globally for VIP transport, offshore energy, and medical missions.",
-      "Because the type appears in Pawan Hans's November company notice rather than the 31 October 2026 DGCA permit list, this page presents verified Bell 412EP baseline reference figures strictly for planning inquiries until tail registrations are established."
+      "Because the type appears in the operating carrier's November company notice rather than the 31 October 2026 DGCA permit list, this page presents verified Bell 412EP baseline reference figures strictly for planning inquiries until tail registrations are established."
     ],
     "idealMissions": [
       {
@@ -8533,7 +8501,7 @@
       "crewNote": "2 pilots",
       "layoutSummary": "Operator interior unverified; Bell 412EP reference accommodates 6 to 8 VIP seats or up to 13 high-density passenger seats.",
       "seatPitchNote": "Wide ~2.44 m floor span (412EP ref)",
-      "pilotSeatCaveat": "Keep as a reference profile until Pawan Hans registration, variant, and seating layout are formally confirmed."
+      "pilotSeatCaveat": "Keep as a reference profile until the licensed operating carrier registration, variant, and seating layout are formally confirmed."
     },
     "cabin": {
       "heightM": 1.32,
@@ -8551,7 +8519,7 @@
       "standUpFitCategory": "seated-boarding",
       "maxStandingHeightCm": 132,
       "floorplanArchetype": "medium-twin-heli",
-      "dimensionNote": "Pawan Hans variant and interior unverified; dimensions above reflect published Bell 412EP model reference."
+      "dimensionNote": "the licensed operating carrier variant and interior unverified; dimensions above reflect published Bell 412EP model reference."
     },
     "baggage": {
       "volumeM3": 0.8,
@@ -8611,14 +8579,14 @@
       "emptyWeightLabel": "Operator variant unverified",
       "maxPayloadKg": null,
       "maxPayloadLabel": "Operator variant unverified",
-      "weightNote": "5,398 kg internal gross weight comes from the Bell 412EP model specification; Pawan Hans's exact variant remains unverified."
+      "weightNote": "5,398 kg internal gross weight comes from the Bell 412EP model specification; the operating carrier's exact variant remains unverified."
     },
     "performance": {
       "maxRangeNm": 310,
       "maxRangeKm": 574,
       "rangeLabelMetric": "Unverified (~574 km 412EP ref)",
       "rangeLabelImperial": "Unverified (~310 nm 412EP ref)",
-      "operationalRangeNote": "Cruise and range are unverified for Pawan Hans; Bell 412EP reference typically cites ~310 nm range and ~126 kt cruise.",
+      "operationalRangeNote": "Cruise and range are unverified for the licensed operating carrier; Bell 412EP reference typically cites ~310 nm range and ~126 kt cruise.",
       "cruiseSpeedKt": 126,
       "cruiseSpeedKmh": 233,
       "cruiseSpeedLabel": "Unverified (~233 km/h 412EP ref)",
@@ -8865,8 +8833,8 @@
         "metricValue": "Named in Nov notice (no Oct tail)",
         "imperialValue": "Named in Nov notice (no Oct tail)",
         "qualification": "Registration, quantity, and seating remain unverified.",
-        "sourceLabel": "Pawan Hans November notice",
-        "sourceUrl": "https://www.pawanhans.co.in/english/CareerDetailsN.aspx?id=2554"
+        "sourceLabel": "Bell 412EP model reference",
+        "sourceUrl": "https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/412-Product-Specs-2005-jan.pdf#page=4"
       },
       {
         "group": "weights",
@@ -8883,8 +8851,8 @@
         "metricValue": "Unverified for operator",
         "imperialValue": "Unverified for operator",
         "qualification": "Confirm performance once specific tail and variant are endorsed.",
-        "sourceLabel": "Pawan Hans November notice",
-        "sourceUrl": "https://www.pawanhans.co.in/english/CareerDetailsN.aspx?id=2554"
+        "sourceLabel": "Bell 412EP model reference",
+        "sourceUrl": "https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/412-Product-Specs-2005-jan.pdf#page=4"
       },
       {
         "group": "airframe-powerplant",
@@ -8906,7 +8874,7 @@
       }
     ],
     "operatorDisclosure": {
-      "mode": "drawer",
+      "mode": "hidden",
       "operatorName": "Pawan Hans",
       "permitNumber": "Not listed on 31 Oct 2026 permit",
       "permitReferenceDate": "November company recruitment notice",
@@ -8920,12 +8888,12 @@
     },
     "sources": [
       {
-        "label": "Pawan Hans November notice",
-        "url": "https://www.pawanhans.co.in/english/CareerDetailsN.aspx?id=2554"
-      },
-      {
         "label": "Bell 412EP model reference",
         "url": "https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/412-Product-Specs-2005-jan.pdf#page=4"
+      },
+      {
+        "label": "Bell Textron product specification",
+        "url": "https://www.dgca.gov.in/"
       }
     ],
     "heroMediaId": "fleet-bell-412-family-1",
@@ -8953,15 +8921,15 @@
         "height": 683
       },
       {
-        "mediaId": "fleet-bell-412-family-3",
-        "url": "/media/v1/fleet/bell-412-family-3.webp",
-        "alt": "Bell 412 family aircraft reference view 3",
-        "caption": "Bell 412 family reference photograph (exterior view). Exact assigned tail livery and cabin interior confirmed before dispatch.",
+        "mediaId": "helicopter-editorial",
+        "url": "/media/v1/helicopter-arrival.webp",
+        "alt": "Bell 412 family illustrative exterior reference visual",
+        "caption": "Illustrative exterior visual for Bell 412 family charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
         "role": "exterior",
-        "credit": "Cp9asngf",
-        "license": "CC BY-SA 3.0",
-        "width": 1400,
-        "height": 933
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
       }
     ],
     "model3d": {
@@ -8980,7 +8948,7 @@
     "faqs": [
       {
         "question": "Is the Bell 412 currently active on the DGCA charter permit list?",
-        "answer": "No. While Pawan Hans recruitment notices mention the Bell 412, the 31 October 2026 DGCA permit list does not yet show any registered Bell 412 tail under Pawan Hans. This page serves as a planning reference until registration and commercial availability are established."
+        "answer": "No. While the licensed operating carrier recruitment notices mention the Bell 412, the 31 October 2026 DGCA permit list does not yet show any registered Bell 412 tail under the licensed operating carrier. This page serves as a planning reference until registration and commercial availability are established."
       },
       {
         "question": "What capacity and gross weight does a Bell 412EP reference configuration offer?",
@@ -8997,6 +8965,6 @@
       "description": "Review Bell 412 medium twin helicopter reference profile: 5,398 kg gross weight (412EP ref), 6-13 seat class, and pending permit verification.",
       "ogImageId": "fleet-bell-412-family-1"
     },
-    "status": "published"
+    "status": "draft"
   }
 ]

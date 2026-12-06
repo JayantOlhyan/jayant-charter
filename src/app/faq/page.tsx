@@ -66,7 +66,7 @@ export default function FaqPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
             <div>
               <p className="m-0 text-[13px] font-medium text-[var(--jc-gold)]">
-                24/7 Charter Desk · Answers
+                Charter Desk Answers
               </p>
               <h1 className="jc-display-hero mt-2 m-0 text-[var(--jc-ivory)]">
                 We have got you covered.
@@ -75,7 +75,7 @@ export default function FaqPage() {
                 data-speakable="true"
                 className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]"
               >
-                Everything you need to know about booking private helicopters, executive jets, and chartered airliners across India and worldwide: bespoke pricing, same-day requests, helipad clearances, onboard services, pet travel, insurance, and safety protocols.
+                Answers on arranging private helicopters, executive jets, and chartered airliners across India and worldwide: pricing structure, same-day requests, helipad clearances, catering, pet travel, insurance, and safety protocols.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">

@@ -1,40 +1,40 @@
 {
   "stats": [
     {
-      "value": "500+",
-      "label": "Indian cities covered plus global hubs",
-      "note": "Pan-India & worldwide reach"
+      "value": "Direct",
+      "label": "Founder-led charter coordination",
+      "note": "One desk from first call to dispatch"
     },
     {
-      "value": "30+",
-      "label": "aircraft options via network",
+      "value": "6",
+      "label": "Aircraft classes arranged",
       "note": "Helicopters, jets & airliners"
     },
     {
-      "value": "24/7",
-      "label": "charter desk availability",
-      "note": "Every day of the year"
+      "value": "NSOP / AOC",
+      "label": "Licensed operating carriers",
+      "note": "Verified before booking confirmation"
     },
     {
-      "value": "1,000+",
-      "label": "safe flight hours and counting",
-      "note": "Zero-accident safety record"
+      "value": "Written",
+      "label": "Itemized charter quotations",
+      "note": "Carrier & tail confirmed upfront"
     }
   ],
   "safetyBadges": [
-    "DGCA compliant",
-    "NSOP licensed carriers",
-    "Zero-accident record"
+    "DGCA & AOC aligned",
+    "Licensed operating carriers",
+    "Written operator disclosure"
   ],
   "fleetCategories": [
     {
       "id": "helicopters",
       "name": "Helicopters",
-      "tag": "Twin engine",
+      "tag": "Single & twin engine",
       "category": "Helicopters",
-      "seats": "4 to 6 seats",
-      "range": "Up to 600 km",
-      "blurb": "Short hops, city-to-city moves, political rallies, temple circuits, aerial flower showers, and fast site visits.",
+      "seats": "3 to 26 seats",
+      "range": "Up to 1,180 km",
+      "blurb": "Short hops, city-to-city moves, campaign tours, temple circuits, aerial flower drops, and site inspections.",
       "mediaId": "helicopter-editorial",
       "inquiryServiceKey": "helicopter",
       "serviceSlug": "helicopters"
@@ -42,31 +42,31 @@
     {
       "id": "light-jets",
       "name": "Light Jets",
-      "tag": "Luxury travel",
+      "tag": "Regional travel",
       "category": "Jets",
       "seats": "6 to 8 seats",
       "range": "Up to 2,500 km",
       "blurb": "Nimble and efficient for regional business trips and weekend escapes.",
-      "mediaId": "hawker-low-angle",
+      "mediaId": "cabin-editorial",
       "inquiryServiceKey": "private-jet",
       "serviceSlug": "private-jets"
     },
     {
       "id": "midsize-jets",
       "name": "Midsize Jets",
-      "tag": "Luxury travel",
+      "tag": "Metro routes",
       "category": "Jets",
       "seats": "8 to 9 seats",
       "range": "Up to 4,000 km",
       "blurb": "Stand-up cabins and non-stop reach between major metros.",
-      "mediaId": "falcon-hero",
+      "mediaId": "hawker-low-angle",
       "inquiryServiceKey": "private-jet",
       "serviceSlug": "private-jets"
     },
     {
       "id": "super-midsize-jets",
       "name": "Super Midsize Jets",
-      "tag": "Luxury travel",
+      "tag": "International sectors",
       "category": "Jets",
       "seats": "9 to 10 seats",
       "range": "Up to 6,000 km",
@@ -78,21 +78,21 @@
     {
       "id": "large-jets",
       "name": "Large Jets",
-      "tag": "Luxury travel",
+      "tag": "Intercontinental",
       "category": "Jets",
-      "seats": "12 to 16 seats",
+      "seats": "10 to 16 seats",
       "range": "Up to 11,000 km",
       "blurb": "Intercontinental comfort for delegations, executive boards, and families.",
-      "mediaId": "cabin-editorial",
+      "mediaId": "falcon-hero",
       "inquiryServiceKey": "private-jet",
       "serviceSlug": "ultra-long-range"
     },
     {
       "id": "chartered-airliners",
       "name": "Chartered Airliners",
-      "tag": "Regional",
+      "tag": "Group airlift",
       "category": "Airliners",
-      "seats": "50 to 180 seats",
+      "seats": "22 to 180+ seats",
       "range": "Pan-India & global",
       "blurb": "Ideal for destination weddings, tours, corporate offsites, and large delegations.",
       "mediaId": "group-charter-editorial",
@@ -136,7 +136,7 @@
     {
       "number": "03",
       "title": "Annual Programs",
-      "detail": "With guaranteed availability, dedicated desk coordination, and customized service-level agreements (SLAs)."
+      "detail": "With priority sourcing, dedicated desk coordination, and structured service-level agreements (SLAs)."
     },
     {
       "number": "04",
@@ -210,23 +210,23 @@
       {
         "id": "chartered-airliners",
         "title": "Chartered Airliners",
-        "startingPrice": "Bespoke quote",
+        "startingPrice": "Custom quote",
         "displayPrice": "Custom quote",
-        "unit": "50 to 180 seats",
+        "unit": "22 to 180+ seats",
         "summary": "Regional and narrowbody airliners for weddings, events, and delegations.",
         "serviceKey": "group-charter"
       }
     ],
     "inclusionsAndFootnotes": [
-      "Pricing includes base-to-departure ferry charges and airport handling fees.",
+      "Written quotes itemize base-to-departure ferry positioning, airport handling, landing, parking, and crew costs separately before confirmation.",
       "18% GST applicable as per Government of India.",
       "Final cost depends on route, duration, aircraft selection, and passenger requirements.",
-      "Every quote is bespoke, built from aircraft type, flight hours, fuel, crew availability, and any value-added services you select."
+      "Every quote is built from aircraft type, flight hours, fuel, crew availability, and any value-added services you select."
     ]
   },
   "cancellationPolicy": {
-    "updatedLabel": "Updated January 2026",
-    "refundSummary": "All payments made towards charter bookings are considered final. Refunds are processed within 7 to 14 working days to the original payment method where applicable, with bank charges, transaction fees, and applicable GST deducted.",
+    "updatedLabel": "Updated December 2026",
+    "refundSummary": "Confirmed charter payments are governed by the written booking schedule. Eligible refunds are processed within 7 to 14 working days to the original payment method, subject to bank charges, transaction fees, and applicable GST rules.",
     "refundEligibility": [
       "If the booking is cancelled due to technical issues, operational restrictions, or force majeure events.",
       "If the requested charter service cannot be delivered due to regulatory restrictions or aircraft unavailability."
@@ -248,7 +248,7 @@
         "detail": "No-shows or failure to arrive for the booked service are treated as used service."
       }
     ],
-    "exceptions": "In case of natural calamities, political unrest, DGCA restrictions, or force majeure events, Jayant Charter and the operating carrier reserve the right to issue a partial refund, credit note, or reschedule the booking as appropriate. Flights cancelled due to weather or regulatory reasons are refunded in full or rebooked at no additional cost."
+    "exceptions": "Where verified weather closures, airspace restrictions, or DGCA/ATC directives prevent flight operation, Jayant Charter coordinates a penalty-free reschedule, credit note, or refund in accordance with the confirmed operating carrier's charter terms."
   },
   "membership": {
     "programName": "Jayant Prive",
@@ -421,11 +421,11 @@
       },
       {
         "title": "Private transfer",
-        "detail": "Comfort. Privacy. On time."
+        "detail": "Direct vehicle pickup scheduled around your departure."
       },
       {
         "title": "Airport",
-        "detail": "Smooth. Fast. Effortless."
+        "detail": "Private terminal check-in without commercial queues."
       },
       {
         "title": "Private aircraft",
@@ -441,7 +441,7 @@
       {
         "number": "02",
         "title": "Helicopter transfer",
-        "detail": "A short, seamless helicopter flight."
+        "detail": "A direct helicopter flight from your pad to the airfield."
       },
       {
         "number": "03",
@@ -493,15 +493,15 @@
       },
       {
         "title": "Transparent pricing",
-        "detail": "No hidden costs. No surprises. Only clarity."
+        "detail": "Itemized membership terms with clear hour accounting."
       },
       {
         "title": "Member community",
         "detail": "A community of like-minded members."
       },
       {
-        "title": "24/7 member support",
-        "detail": "Always here for you, anytime, anywhere in the world."
+        "title": "Dedicated coordination",
+        "detail": "Consistent ground and flight planning on every trip."
       },
       {
         "title": "Premium experiences",
@@ -573,16 +573,16 @@
   ],
   "supportHours": [
     {
-      "label": "Charter desk",
-      "value": "24/7, every day of the year."
+      "label": "Online inquiry desk",
+      "value": "Open daily for itinerary, fleet, and membership requests."
     },
     {
-      "label": "Desk & email support",
-      "value": "Mon to Sat, 9:00 AM to 7:00 PM Indian Standard Time."
+      "label": "Founder review & callback",
+      "value": "Reviewed directly in New Delhi (IST) before operator outreach."
     },
     {
-      "label": "Active booking emergency helpline",
-      "value": "24/7 helpline shared directly in your booking confirmation."
+      "label": "Confirmed charter support",
+      "value": "Direct dispatch helpline shared in your written booking confirmation."
     }
   ]
 }

@@ -27,15 +27,39 @@ const MAX_RETRIES = 4;
  * When contact routing is paused (no external URL configured), keeps the durable outbox job
  * queued cleanly rather than pretending an external email/message succeeded.
  */
+function isAllowedWebhookUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === "https:") return true;
+    if (
+      process.env.NODE_ENV !== "production" &&
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export const defaultDispatcher: NotificationDispatcher = {
   async send(payload) {
-    const webhookUrl = process.env.OWNER_NOTIFICATION_WEBHOOK_URL;
+    const webhookUrl = process.env.OWNER_NOTIFICATION_WEBHOOK_URL?.trim();
     if (!webhookUrl) {
       return { ok: false, errorCode: "CHANNEL_PAUSED_UNCONFIGURED" };
     }
+    if (!isAllowedWebhookUrl(webhookUrl)) {
+      safeOperationalLog("webhook_rejected_insecure_url", {});
+      return { ok: false, errorCode: "INVALID_WEBHOOK_SCHEME" };
+    }
 
     const body = JSON.stringify(payload);
-    const secret = process.env.OWNER_NOTIFICATION_SECRET || "";
+    const secret = process.env.OWNER_NOTIFICATION_SECRET?.trim() || "";
+    if (!secret) {
+      safeOperationalLog("webhook_unsigned_warning", {});
+    }
     const signature = secret
       ? crypto.createHmac("sha256", secret).update(body).digest("hex")
       : "";
@@ -48,6 +72,7 @@ export const defaultDispatcher: NotificationDispatcher = {
           ...(signature ? { "X-Jayant-Signature": signature } : {}),
         },
         body,
+        redirect: "error",
         signal: AbortSignal.timeout(5000),
       });
 

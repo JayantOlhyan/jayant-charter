@@ -47,6 +47,7 @@ export default async function AdminFleetPage() {
         <div className="jc-container">
           <FleetCmsClient
             initialAuthenticated={session.authenticated}
+            initialActor={session.actor ?? null}
             initialConfig={session.config}
             initialBackend={backend}
             initialItems={items}

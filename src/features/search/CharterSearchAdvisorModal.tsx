@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -12,13 +11,17 @@ import {
   MessageSquareText,
   Search,
   ShieldCheck,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
-import { useModalFocus } from "@/lib/use-modal-focus";
+import { useSmoothScroll } from "@/features/scroll/SmoothScrollProvider";
 import type { InquiryPrefillOptions } from "@/lib/inquire-links";
 import type {
   SearchFilterGroup,
@@ -120,11 +123,20 @@ export function CharterSearchAdvisorModal({
   const router = useRouter();
   const { openDrawer } = useCallbackDrawer();
   const titleId = useId();
-  const dialogPanelRef = useRef<HTMLDivElement>(null);
   const searchTabRef = useRef<HTMLButtonElement>(null);
   const advisorTabRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const { lockScroll, unlockScroll } = useSmoothScroll();
+  const advisorAbortRef = useRef<AbortController | null>(null);
   const advisorInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      advisorAbortRef.current?.abort();
+      advisorAbortRef.current = null;
+      setAdvisorLoading(false);
+    }
+  }, [open]);
 
   const [mode, setMode] = useState<"search" | "advisor">(initialMode);
 
@@ -158,28 +170,14 @@ export function CharterSearchAdvisorModal({
     onOpenChange(false);
   }, [onOpenChange]);
 
-  // Trap focus, mark background landmarks inert, close on Escape, and restore focus on close
-  useModalFocus({
-    isOpen: open,
-    containerRef: dialogPanelRef,
-    initialFocusRef: initialMode === "advisor" ? advisorInputRef : searchInputRef,
-    onClose: closeDialog,
-  });
-
-  // Body scroll lock while open
+  // Coordinate Lenis + body scroll lock cleanly while dialog is open
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.body.setAttribute("data-lenis-prevent", "");
+    lockScroll();
+    return () => unlockScroll();
+  }, [lockScroll, open, unlockScroll]);
 
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.removeAttribute("data-lenis-prevent");
-    };
-  }, [open]);
-
-  // Debounced hybrid vector search with timeout & offline handling
+  // Debounced catalog search with timeout & offline handling
   useEffect(() => {
     if (!open || mode !== "search") return;
 
@@ -192,17 +190,11 @@ export function CharterSearchAdvisorModal({
     }
 
     const controller = new AbortController();
-    let timedOut = false;
-    let timeoutId: number | null = null;
     const delay = query.trim() ? 160 : 0;
 
     const timer = window.setTimeout(async () => {
       setSearchLoading(true);
       setSearchError(null);
-      timeoutId = window.setTimeout(() => {
-        timedOut = true;
-        controller.abort();
-      }, 12000);
 
       try {
         const res = await fetch("/api/search", {
@@ -213,7 +205,10 @@ export function CharterSearchAdvisorModal({
             category: filterGroup,
             limit: 10,
           }),
-          signal: controller.signal,
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(12000),
+          ]),
         });
         if (res.ok) {
           const data = (await res.json()) as SearchResponsePayload;
@@ -227,8 +222,8 @@ export function CharterSearchAdvisorModal({
               : "Search is temporarily unavailable. Please try again."
           );
         }
-      } catch {
-        if (timedOut) {
+      } catch (err) {
+        if (err instanceof Error && err.name === "TimeoutError") {
           setSearchError(
             "Search request timed out. Check your connection and retry."
           );
@@ -238,8 +233,7 @@ export function CharterSearchAdvisorModal({
           );
         }
       } finally {
-        if (timeoutId !== null) window.clearTimeout(timeoutId);
-        if (!controller.signal.aborted || timedOut) {
+        if (!controller.signal.aborted) {
           setSearchLoading(false);
         }
       }
@@ -247,7 +241,6 @@ export function CharterSearchAdvisorModal({
 
     return () => {
       window.clearTimeout(timer);
-      if (timeoutId !== null) window.clearTimeout(timeoutId);
       controller.abort();
     };
   }, [filterGroup, mode, open, query, searchRetryTick]);
@@ -272,23 +265,23 @@ export function CharterSearchAdvisorModal({
       return;
     }
 
+    advisorAbortRef.current?.abort();
+    const controller = new AbortController();
+    advisorAbortRef.current = controller;
+
     setAdvisorLoading(true);
     setAdvisorError(null);
     setAdvisorQuery("");
-
-    const controller = new AbortController();
-    let timedOut = false;
-    const timeoutId = window.setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-    }, 15000);
 
     try {
       const res = await fetch("/api/advisor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ mode: "qa", query: trimmed }),
-        signal: controller.signal,
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(15000),
+        ]),
       });
       const data = (await res.json().catch(() => ({}))) as AdvisorResponsePayload & {
         message?: string;
@@ -305,15 +298,18 @@ export function CharterSearchAdvisorModal({
         },
         ...prev,
       ]);
-    } catch {
+    } catch (err) {
+      if (controller.signal.aborted) return;
       setAdvisorError(
-        timedOut
+        err instanceof Error && err.name === "TimeoutError"
           ? "The advisor request timed out. Please try again."
           : "Network interruption. Please try again."
       );
     } finally {
-      window.clearTimeout(timeoutId);
-      setAdvisorLoading(false);
+      if (advisorAbortRef.current === controller) {
+        advisorAbortRef.current = null;
+        setAdvisorLoading(false);
+      }
     }
   }, []);
 
@@ -325,20 +321,17 @@ export function CharterSearchAdvisorModal({
       return;
     }
 
+    advisorAbortRef.current?.abort();
+    const controller = new AbortController();
+    advisorAbortRef.current = controller;
+
     setAdvisorLoading(true);
     setAdvisorError(null);
     const missionLabel =
       MISSION_OPTIONS.find((m) => m.value === mission)?.label || mission;
     const distLabel =
       DISTANCE_OPTIONS.find((d) => d.value === distance)?.label || distance;
-    const promptSummary = `Help me decide: ${missionLabel} · ${passengers} guests · ${distLabel}${routeHint.trim() ? ` · ${routeHint.trim()}` : ""}`;
-
-    const controller = new AbortController();
-    let timedOut = false;
-    const timeoutId = window.setTimeout(() => {
-      timedOut = true;
-      controller.abort();
-    }, 15000);
+    const promptSummary = `Help me decide: ${missionLabel} / ${passengers} guests / ${distLabel}${routeHint.trim() ? ` / ${routeHint.trim()}` : ""}`;
 
     try {
       const res = await fetch("/api/advisor", {
@@ -351,7 +344,10 @@ export function CharterSearchAdvisorModal({
           distance,
           route: routeHint.trim(),
         }),
-        signal: controller.signal,
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(15000),
+        ]),
       });
       const data = (await res.json().catch(() => ({}))) as AdvisorResponsePayload & {
         message?: string;
@@ -368,15 +364,18 @@ export function CharterSearchAdvisorModal({
         },
         ...prev,
       ]);
-    } catch {
+    } catch (err) {
+      if (controller.signal.aborted) return;
       setAdvisorError(
-        timedOut
+        err instanceof Error && err.name === "TimeoutError"
           ? "The recommendation request timed out. Please try again."
           : "Network interruption. Please try again."
       );
     } finally {
-      window.clearTimeout(timeoutId);
-      setAdvisorLoading(false);
+      if (advisorAbortRef.current === controller) {
+        advisorAbortRef.current = null;
+        setAdvisorLoading(false);
+      }
     }
   }, [distance, mission, passengers, routeHint]);
 
@@ -415,35 +414,23 @@ export function CharterSearchAdvisorModal({
     }
   };
 
-  if (!open || typeof document === "undefined") return null;
-
   const results: SearchHit[] = searchData?.results ?? [];
 
-  return createPortal(
-    <div
-      id="jayant-search-advisor-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      className="fixed inset-0 z-[70] flex items-start justify-center p-3 pt-12 sm:p-6 sm:pt-16"
-    >
-      <div
-        onClick={closeDialog}
-        aria-hidden="true"
-        className="fixed inset-0 bg-[var(--jc-scrim-dark)] backdrop-blur-sm"
-      />
-
-      <div
-        ref={dialogPanelRef}
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        showCloseButton={false}
+        id="jayant-search-advisor-dialog"
+        aria-labelledby={titleId}
         data-surface="light"
-        className="jc-drawer-sheet relative z-10 flex max-h-[84svh] w-full max-w-[880px] flex-col overflow-hidden rounded-[22px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] text-[var(--jc-ink)]"
+        className="jc-drawer-sheet top-12 left-1/2 flex max-h-[84svh] w-[calc(100%-1.5rem)] max-w-[880px] -translate-x-1/2 translate-y-0 flex-col gap-0 overflow-hidden rounded-[22px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] p-0 text-[var(--jc-ink)] sm:top-16 sm:max-w-[880px]"
       >
         {/* Top Bar: Mode Switcher + Close */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--jc-line-light)] bg-[var(--jc-paper)] px-5 py-4 sm:px-7">
           <div className="flex items-center gap-2">
-            <h2 id={titleId} className="sr-only">
+            <DialogTitle id={titleId} className="sr-only">
               Search Jayant Charter and Sandboxed Charter Advisor
-            </h2>
+            </DialogTitle>
             <div
               role="tablist"
               aria-label="Search or Sandboxed Advisor"
@@ -460,7 +447,7 @@ export function CharterSearchAdvisorModal({
                 tabIndex={mode === "search" ? 0 : -1}
                 onClick={() => setMode("search")}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors cursor-pointer",
+                  "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors cursor-pointer",
                   mode === "search"
                     ? "bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                     : "text-[var(--jc-ink)] hover:opacity-80"
@@ -479,7 +466,7 @@ export function CharterSearchAdvisorModal({
                 tabIndex={mode === "advisor" ? 0 : -1}
                 onClick={() => setMode("advisor")}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors cursor-pointer",
+                  "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-colors cursor-pointer",
                   mode === "advisor"
                     ? "bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                     : "text-[var(--jc-ink)] hover:opacity-80"
@@ -496,15 +483,13 @@ export function CharterSearchAdvisorModal({
 
           <div className="flex items-center gap-2">
             <span className="hidden text-[12px] text-[var(--jc-muted)] sm:inline">
-              {searchData?.engine === "hybrid-gemini-vector"
-                ? "Gemini + BM25 vector search"
-                : "Hybrid semantic search"}
+              Verified catalog search
             </span>
             <button
               type="button"
               onClick={closeDialog}
               aria-label="Close search and advisor"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] transition-colors hover:bg-[var(--jc-teal)] hover:text-[var(--jc-ivory)] cursor-pointer"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] transition-colors hover:bg-[var(--jc-teal)] hover:text-[var(--jc-ivory)] cursor-pointer"
             >
               <X className="size-4" />
             </button>
@@ -559,7 +544,7 @@ export function CharterSearchAdvisorModal({
                       aria-pressed={active}
                       onClick={() => setFilterGroup(grp.id)}
                       className={cn(
-                        "min-h-9 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
+                        "min-h-11 rounded-full border px-3.5 text-[12.5px] font-medium whitespace-nowrap transition-colors cursor-pointer",
                         active
                           ? "border-[var(--jc-teal)] bg-[var(--jc-teal)] text-[var(--jc-ivory)]"
                           : "border-[var(--jc-line-strong)] bg-[var(--jc-paper)] text-[var(--jc-ink)] hover:border-[var(--jc-teal)]"
@@ -762,7 +747,7 @@ export function CharterSearchAdvisorModal({
               {/* Guided Help Me Decide Wizard */}
               <div className="rounded-[16px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-5">
                 <div className="flex items-center gap-2">
-                  <Sparkles aria-hidden="true" className="size-4 text-[var(--jc-gold-muted)]" />
+                  <Compass aria-hidden="true" className="size-4 text-[var(--jc-gold-muted)]" />
                   <h3 className="m-0 font-serif text-[20px] text-[var(--jc-ink)]">
                     Help me decide the right charter
                   </h3>
@@ -999,7 +984,7 @@ export function CharterSearchAdvisorModal({
                         <button
                           type="button"
                           onClick={() => handleOpenCallback(turn.payload.prefill)}
-                          className="jc-btn-teal !min-h-10 !px-4 !text-[13px]"
+                          className="jc-btn-teal !min-h-11 whitespace-nowrap !px-4 !text-[13px]"
                         >
                           Request callback with this plan
                         </button>
@@ -1015,8 +1000,7 @@ export function CharterSearchAdvisorModal({
             </div>
           )}
         </div>
-      </div>
-    </div>,
-    document.body
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -12,7 +12,7 @@ const ogImage = getMediaAsset("hawker-hero-og");
 export const metadata: Metadata = buildPageMetadata({
   title: "Worldwide Air Charter Services Hub",
   description:
-    "Explore 18 global aviation charter services arranged by Jayant Charter: private jets, group airliners, helicopters, medevac, cargo, and bespoke missions.",
+    "Explore 18 global aviation charter services arranged by Jayant Charter: private jets, group airliners, helicopters, medevac, cargo, and custom missions.",
   canonicalPath: "/services",
   ogImage,
 });

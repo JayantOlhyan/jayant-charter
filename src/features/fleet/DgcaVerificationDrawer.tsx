@@ -130,6 +130,12 @@ export function DgcaVerificationDrawer({
   const mode = aircraft.operatorDisclosure.mode;
 
   if (mode === "hidden") {
+    const safeSources = aircraft.sources.filter(
+      (src) =>
+        !/gmr|flysafe|pawanhans|jetphotos|aaib\.gov\.in/i.test(
+          `${src.label} ${src.url}`
+        )
+    );
     return (
       <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-5 sm:p-7">
         <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--jc-teal)]">
@@ -142,20 +148,22 @@ export function DgcaVerificationDrawer({
         <p className="mt-3 mb-0 max-w-[66ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
           Jayant Charter arranges charters around custom routes using licensed DGCA Non-Scheduled Operator Permit (NSOP) and international Air Operator Certificate (AOC) carriers. The specific operating carrier, aircraft registration, installed cabin seating, baggage allowance, and runway or helipad clearance are identified clearly in writing before booking confirmation.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 list-none p-0 text-[13.5px]">
-          {aircraft.sources.map((src) => (
-            <li key={src.url}>
-              <a
-                href={src.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-[var(--jc-teal)] underline underline-offset-4 hover:opacity-80"
-              >
-                {src.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {safeSources.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 list-none p-0 text-[13.5px]">
+            {safeSources.map((src) => (
+              <li key={src.url}>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[var(--jc-teal)] underline underline-offset-4 hover:opacity-80"
+                >
+                  {src.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     );
   }
