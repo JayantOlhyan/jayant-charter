@@ -24,6 +24,13 @@ function collectFallbackUrls(base) {
   const staticPaths = [
     "",
     "/services",
+    "/fleet",
+    "/options",
+    "/pricing",
+    "/membership",
+    "/faq",
+    "/cancellation",
+    "/contact",
     "/destinations",
     "/routes",
     "/aircraft",
@@ -37,6 +44,9 @@ function collectFallbackUrls(base) {
   const services = readJson("services.json")
     .filter((s) => s.status === "published")
     .map((s) => `/services/${s.slug}`);
+  const fleet = readJson("fleet-aircraft.json")
+    .filter((f) => f.status === "published")
+    .map((f) => `/fleet/${f.slug}`);
   const destinations = readJson("destinations.json")
     .filter((d) => d.status === "published")
     .map((d) => `/destinations/${d.slug}`);
@@ -47,9 +57,14 @@ function collectFallbackUrls(base) {
     .filter((a) => a.status === "published")
     .map((a) => `/aircraft/${a.slug}`);
 
-  return [...staticPaths, ...services, ...destinations, ...routes, ...aircraft].map(
-    (p) => `${base}${p}`
-  );
+  return [
+    ...staticPaths,
+    ...services,
+    ...fleet,
+    ...destinations,
+    ...routes,
+    ...aircraft,
+  ].map((p) => `${base}${p}`);
 }
 
 async function main() {

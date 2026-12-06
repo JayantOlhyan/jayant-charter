@@ -1,8 +1,8 @@
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
 /**
- * Calm Server Component route transition boundary matching DESIGN.md tokens
- * and respecting prefers-reduced-motion.
+ * Calm Server Component loading boundary for the dynamic Admin Fleet CMS route,
+ * matching DESIGN.md tokens and respecting prefers-reduced-motion.
  */
 export default function Loading() {
   return (
@@ -28,7 +28,7 @@ export default function Loading() {
           <div className="h-full w-1/2 animate-pulse rounded-full bg-[var(--jc-teal)] motion-reduce:w-full motion-reduce:animate-none" />
         </div>
         <p className="mt-4 m-0 text-[13.5px] font-medium text-[var(--jc-muted)]">
-          Loading Jayant Charter…
+          Loading Fleet CMS…
         </p>
       </div>
     </section>

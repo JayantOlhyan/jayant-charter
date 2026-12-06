@@ -7,6 +7,7 @@ import {
   getGlobalDestinationBySlug,
   getGlobalRouteBySlug,
   getMediaAsset,
+  getPublishedFleetAircraftBaseline,
   getPublishedServices,
   getServiceBySlug,
   getSiteSettings,
@@ -59,6 +60,32 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const relatedAircraft = service.relatedAircraftIds
     .map((id) => getAircraftById(id))
     .filter((item): item is AircraftRecord => Boolean(item));
+  const allFleetDossiers = getPublishedFleetAircraftBaseline();
+  const matchingFleetDossiers = (() => {
+    if (service.inquiryServiceKey === "helicopter") {
+      return allFleetDossiers.filter((f) => f.inquiryServiceKey === "helicopter");
+    }
+    if (service.inquiryServiceKey === "group-charter") {
+      return allFleetDossiers.filter(
+        (f) =>
+          f.inquiryServiceKey === "group-charter" ||
+          f.slug === "mil-mi-172" ||
+          f.slug === "embraer-legacy-emb-135bj"
+      );
+    }
+    if (service.inquiryServiceKey === "private-jet") {
+      return allFleetDossiers.filter((f) => f.inquiryServiceKey === "private-jet");
+    }
+    return allFleetDossiers.filter((f) =>
+      [
+        "pilatus-pc-12-47e",
+        "dassault-falcon-2000lx",
+        "embraer-erj-135lr",
+        "leonardo-aw139",
+        "mil-mi-172",
+      ].includes(f.slug)
+    );
+  })();
   const faqs = getFaqsByIds(service.faqIds);
   const relatedServices = service.relatedServiceSlugs
     .map((s) => getServiceBySlug(s))
@@ -414,6 +441,90 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Matching Fleet Aircraft & Helicopter Dossiers (Topic-Cluster Cross-Linking) */}
+      {matchingFleetDossiers.length > 0 && (
+        <section
+          data-nav-theme="light"
+          data-surface="light"
+          className={
+            relatedAircraft.length > 0
+              ? "surface-ivory border-b border-[var(--jc-line-light)] py-20 md:py-24"
+              : "surface-stone border-b border-[var(--jc-line-light)] py-20 md:py-24"
+          }
+        >
+          <div className="jc-container">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <h2 className="jc-display-section text-[var(--jc-ink)]">
+                  Matching aircraft &amp; helicopter dossiers
+                </h2>
+                <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+                  Inspect cabin headroom, floorplan configuration, baggage limits, maximum take-off weight, and non-stop hub range across representative platforms for this mission.
+                </p>
+              </div>
+              <Link href="/fleet" className="jc-btn-outline-dark shrink-0">
+                Compare all 17 models
+              </Link>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {matchingFleetDossiers.map((ac) => (
+                <article
+                  key={ac.slug}
+                  className="jc-editorial-card flex flex-col justify-between border border-[var(--jc-line-light)] p-6 transition-colors hover:border-[var(--jc-teal)]"
+                >
+                  <div>
+                    <p className="m-0 text-[12.5px] font-medium text-[var(--jc-muted)]">
+                      {ac.classification}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-[23px] leading-snug text-[var(--jc-ink)]">
+                      <Link
+                        href={`/fleet/${ac.slug}`}
+                        className="hover:text-[var(--jc-teal)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--jc-teal)]"
+                      >
+                        {ac.displayTitle}
+                      </Link>
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--jc-muted)]">
+                      {ac.summary}
+                    </p>
+                  </div>
+
+                  <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--jc-line-light)] pt-4 text-[13px]">
+                    <div>
+                      <dt className="text-[var(--jc-muted)]">Passenger fit</dt>
+                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                        {ac.seating.sellablePassengerRange}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--jc-muted)]">Cabin height</dt>
+                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                        {ac.cabin.heightLabelMetric}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--jc-muted)]">Max range</dt>
+                      <dd className="m-0 mt-0.5 font-semibold text-[var(--jc-ink)] tabular-nums">
+                        {ac.performance.rangeLabelMetric}
+                      </dd>
+                    </div>
+                    <div className="flex items-end justify-end">
+                      <Link
+                        href={`/fleet/${ac.slug}`}
+                        className="text-[13px] font-semibold text-[var(--jc-teal)] underline underline-offset-4"
+                      >
+                        Open dossier
+                      </Link>
+                    </div>
+                  </dl>
+                </article>
+              ))}
             </div>
           </div>
         </section>

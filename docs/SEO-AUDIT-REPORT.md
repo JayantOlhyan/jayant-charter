@@ -98,3 +98,16 @@ Because code-only optimization cannot verify third-party accounts or build off-s
 2. **Google Search Console (GSC):** Verify ownership using `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, submit `https://<your-domain>/sitemap.xml`, confirm **Search generative AI** inclusion is enabled, and monitor real query impressions / Core Web Vitals field data.
 3. **Bing Webmaster Tools & IndexNow:** Verify ownership with `NEXT_PUBLIC_BING_VERIFICATION`, submit sitemap, and run `INDEXNOW_KEY=96bdff89bbcdd4928c8c1e8dc82c1c0f npm run indexnow:submit` after custom-domain DNS cutover (pushes URLs for Bing Search & Microsoft Copilot).
 4. **Off-Site Entity Profiles (`sameAs` Disambiguation):** Create official brand profiles on **LinkedIn Company + Founder**, **Google Business Profile (New Delhi)**, **YouTube**, and **X**, and add those canonical URLs to `content/site-settings.json` (`channels.*`) so AI models cleanly separate **Jayant Charter (Jayant Olhyan)** from unrelated aviation entities.
+
+---
+
+## 7. Milestone Q Expansion Audit (`89` Canonical Routes / `104` Built Routes — `2026-12-06`)
+
+Following the launch of all **17 `/fleet/[slug]` aircraft & helicopter landing pages**, the searchable/comparable `/fleet` directory, `/admin/fleet` CMS, and service-to-fleet topic-cluster cross-links on `/services/[slug]`, the live SEO/GEO/AEO audit and drift suite were re-executed against the production build:
+
+- **Synchronous `<main>` SSR Fix:** Moved `src/app/loading.tsx` to `src/app/admin/fleet/loading.tsx` so public static/ISR pages no longer wrap `<main>` inside a root `<Suspense>` shell (`B:0`), ensuring search bots and AI fetchers read full page copy (`>= 380` words) directly in initial HTML.
+- **Sitemap, IndexNow & LLMs Coverage:** Updated `src/app/sitemap.ts` (`89` canonical URLs + `<image:loc>` entries), `scripts/submit-indexnow.mjs` fallback manifest (`89` URLs), `scripts/generate-llms.mjs` (`public/llms.txt` `112` lines, `public/llms-full.txt` `1,112` lines, `100%` route coverage), and `scripts/audit-seo.mjs` (validating `Service` + `Vehicle` + `FAQPage` + `BreadcrumbList` across all 17 `/fleet/[slug]` routes, `Disallow: /admin/` in `robots.txt`, and `X-Robots-Tag: noindex, nofollow` on `/admin/fleet`).
+- **`AUDIT_URL=http://127.0.0.1:3000 npm run audit:seo` — PASSED (`0` failures):**
+  - `totalPages: 89` (`fleetPagesCount: 17`), `adminNoindexOk: true`, `aiBotsOk: true`, `securityHeadersOk: true`, `llmsCoveragePct: 100`, `minWordCount: 380`, `maxClickDepth: 2`, `orphanPages: []`, `maxDestinationOverlapPct: 18`, `maxRouteOverlapPct: 18`.
+- **`AUDIT_URL=http://127.0.0.1:3000 npm run seo:drift:baseline && compare` — PASSED:**
+  - `docs/seo-drift-baseline.json` refreshed to `89` canonical routes with `0` critical, `0` warning, and `0` info regressions.

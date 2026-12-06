@@ -94,6 +94,8 @@ async function main() {
   const warnings = [];
   const report = {
     totalPages: 0,
+    fleetPagesCount: 0,
+    adminNoindexOk: true,
     aiBotsOk: true,
     securityHeadersOk: true,
     llmsCoveragePct: 0,
@@ -102,6 +104,7 @@ async function main() {
     orphanPages: [],
     maxDestinationOverlapPct: 0,
     maxRouteOverlapPct: 0,
+    maxFleetOverlapPct: 0,
   };
 
   // 1. Check security & noindex headers on /, /__forms.html, /api/visitor-time
@@ -142,6 +145,17 @@ async function main() {
   }
   if (!robotsText.includes("Disallow: /\n") && !robotsText.includes("Content-Signal:")) {
     failures.push(`robots.txt in indexable mode is missing Content-Signal directives`);
+  }
+  if (!robotsText.includes("Disallow: /admin/")) {
+    failures.push(`robots.txt is missing "Disallow: /admin/" rule`);
+  }
+
+  // 2B. Verify /admin/fleet sends noindex header
+  const adminRes = await fetch(`${BASE_URL}/admin/fleet`, { redirect: "manual" });
+  const adminRobotsHdr = (adminRes.headers.get("x-robots-tag") || "").toLowerCase();
+  if (!adminRobotsHdr.includes("noindex")) {
+    report.adminNoindexOk = false;
+    failures.push(`/admin/fleet missing X-Robots-Tag: noindex header`);
   }
 
   // 3. Check AI crawler User-Agents receive 200 on /
@@ -213,6 +227,7 @@ async function main() {
   const adj = new Map(paths.map((p) => [p, new Set()]));
   const destTexts = new Map();
   const routeTexts = new Map();
+  const fleetTexts = new Map();
 
   for (const p of paths) {
     const res = await fetch(`${BASE_URL}${p}`, { redirect: "manual" });
@@ -383,6 +398,19 @@ async function main() {
     if (p === "/fleet" && (!ldTypes.has("CollectionPage") || !ldTypes.has("WebPage") || !ldTypes.has("FAQPage"))) {
       failures.push(`/fleet: missing CollectionPage, WebPage, or FAQPage schema`);
     }
+    if (p.startsWith("/fleet/")) {
+      report.fleetPagesCount += 1;
+      if (
+        !ldTypes.has("Service") ||
+        !ldTypes.has("Vehicle") ||
+        !ldTypes.has("FAQPage") ||
+        !ldTypes.has("BreadcrumbList")
+      ) {
+        failures.push(
+          `${p}: missing Service, Vehicle, FAQPage, or BreadcrumbList schema`
+        );
+      }
+    }
     if (p === "/options" && (!ldTypes.has("WebPage") || !ldTypes.has("ItemList") || !ldTypes.has("FAQPage"))) {
       failures.push(`/options: missing WebPage, ItemList, or FAQPage schema`);
     }
@@ -418,6 +446,7 @@ async function main() {
     // Pairwise overlap buckets
     if (p.startsWith("/destinations/")) destTexts.set(p, mainText);
     if (p.startsWith("/routes/")) routeTexts.set(p, mainText);
+    if (p.startsWith("/fleet/")) fleetTexts.set(p, mainText);
 
     // Collect internal links
     const hrefMatches = [...html.matchAll(/<a[^>]+href=["']([^"'#?]+)/gi)].map((m) => m[1]);
@@ -473,6 +502,13 @@ async function main() {
     for (let j = i + 1; j < routeEntries.length; j++) {
       const sim = Math.round(ngramOverlap(routeEntries[i][1], routeEntries[j][1]) * 100);
       if (sim > report.maxRouteOverlapPct) report.maxRouteOverlapPct = sim;
+    }
+  }
+  const fleetEntries = [...fleetTexts.entries()];
+  for (let i = 0; i < fleetEntries.length; i++) {
+    for (let j = i + 1; j < fleetEntries.length; j++) {
+      const sim = Math.round(ngramOverlap(fleetEntries[i][1], fleetEntries[j][1]) * 100);
+      if (sim > report.maxFleetOverlapPct) report.maxFleetOverlapPct = sim;
     }
   }
   if (report.maxDestinationOverlapPct >= 20) {
