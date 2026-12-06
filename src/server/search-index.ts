@@ -2,6 +2,7 @@ import {
   getAllFaqs,
   getCharterCatalog,
   getPublishedAircraft,
+  getPublishedFleetAircraftBaseline,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
   getPublishedGlossaryTerms,
@@ -127,6 +128,10 @@ const AVIATION_CONCEPT_CLUSTERS: ReadonlyArray<readonly string[]> = [
   ["cargo", "freight", "aog", "spares", "pallet", "crate", "heavy", "weight", "dimensions", "dangerous", "goods", "machinery"],
   ["group", "airliner", "airliners", "delegation", "team", "22", "50", "100", "180", "400", "seats", "crowd", "offsite"],
   ["light", "jet", "jets", "midsize", "super", "heavy", "large", "cabin", "hawker", "falcon", "4000", "2000", "3d"],
+  ["falcon", "2000lx", "dassault", "legacy", "600", "650", "challenger", "350", "bombardier", "embraer", "erj", "135", "37", "regional"],
+  ["pilatus", "pc12", "pc-12", "turboprop", "short", "runway", "unpaved", "utility"],
+  ["bell", "407", "206", "206l", "longranger", "412", "airbus", "as350", "h125", "ecureuil", "dauphin", "sa365n", "as365"],
+  ["sikorsky", "s76", "s-76", "s76d", "agusta", "aw109", "a109s", "aw139", "leonardo", "hal", "dhruv", "mi172", "mi-172"],
   ["empty", "leg", "legs", "repositioning", "ferry", "one-way", "discount", "return"],
   ["same", "day", "urgent", "tonight", "today", "tomorrow", "last", "minute", "fast", "quick", "immediately"],
   ["safety", "dgca", "nsop", "mro", "aoc", "pilot", "pilots", "insurance", "insured", "accident", "zero", "inspection", "compliance"],
@@ -280,6 +285,7 @@ function buildRawDocuments(): SearchIndexDocument[] {
   const catalog = getCharterCatalog();
   const services = getPublishedServices();
   const aircraft = getPublishedAircraft();
+  const fleetAircraft = getPublishedFleetAircraftBaseline();
   const destinations = getPublishedGlobalDestinations();
   const routes = getPublishedGlobalRoutes();
   const glossary = getPublishedGlossaryTerms();
@@ -356,6 +362,46 @@ function buildRawDocuments(): SearchIndexDocument[] {
       href: `/aircraft/${ac.slug}`,
       keywords: [ac.manufacturer, ac.model, "3d", "aircraft"],
       prefill: { service: "private-jet", aircraftId: ac.id, topic: ac.displayTitle },
+    });
+  }
+
+  // 4B. 17-Aircraft Charter Fleet Dossiers
+  for (const ac of fleetAircraft) {
+    docs.push({
+      id: `fleet-${ac.slug}`,
+      category: "Fleet",
+      filterGroup: "fleet",
+      title: `${ac.displayTitle} (${ac.classification})`,
+      snippet: ac.summary,
+      body: [
+        ac.displayTitle,
+        ac.manufacturer,
+        ac.model,
+        ac.classification,
+        ac.category,
+        ac.summary,
+        ac.seating.sellablePassengerRange,
+        ac.seating.layoutSummary,
+        `${ac.cabin.heightLabelMetric} ${ac.cabin.heightLabelImperial}`,
+        ac.performance.rangeLabelMetric,
+        ac.performance.powerplant,
+        ...ac.overview,
+        ...ac.amenities.map((am) => am.label),
+        ...ac.idealMissions.map((m) => m.title),
+      ].join(" "),
+      href: `/fleet/${ac.slug}`,
+      keywords: [
+        ac.manufacturer,
+        ac.model,
+        ac.classification,
+        ac.category,
+        ac.seating.sellablePassengerRange,
+      ],
+      prefill: {
+        service: ac.inquiryServiceKey,
+        aircraftId: ac.id,
+        topic: ac.displayTitle,
+      },
     });
   }
 

@@ -113,3 +113,10 @@ export const deliveryJobs = sqliteTable(
     index("idx_delivery_state").on(table.state),
   ]
 );
+
+export const fleetAircraftOverrides = sqliteTable("fleet_aircraft_overrides", {
+  slug: text("slug").primaryKey(),
+  overrideJson: text("override_json").notNull(),
+  updatedAt: text("updated_at").notNull(),
+  updatedBy: text("updated_by").notNull(),
+});

@@ -67,6 +67,7 @@
     line-height: 1.55;
     overflow-x: clip;
     scroll-padding-top: var(--header-height);
+    scroll-padding-bottom: 96px;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     scrollbar-color: var(--jc-muted) var(--jc-stone);
@@ -735,5 +736,194 @@ model-viewer {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Every-Aspect-Ratio & Foldable Adaptation (280px cover -> 2560px ultrawide)
+   ========================================================================== */
+
+@media (pointer: coarse) {
+  .jc-touch-target {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+.jc-safe-bottom-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.jc-tablist-scroll {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jc-tablist-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.jc-tablist-scroll > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* Container-aware KPI grid & studio layouts for foldable / split-screen widths */
+.jc-fleet-kpi-container {
+  container: fleet-kpi / inline-size;
+}
+
+.jc-fleet-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+@container fleet-kpi (inline-size < 310px) {
+  .jc-fleet-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container fleet-kpi (inline-size >= 560px) {
+  .jc-fleet-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container fleet-kpi (inline-size >= 880px) {
+  .jc-fleet-kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Modern Web Guidance: Responsive Table with @container stacked card layout */
+.jc-responsive-table-wrap {
+  container: spec-table / inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  background-color: var(--jc-paper);
+  border: 1px solid var(--jc-line-light);
+  border-radius: 4px;
+}
+
+.jc-responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.jc-responsive-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--jc-ivory);
+  border-bottom: 1px solid var(--jc-line-light);
+  padding: 0.9rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--jc-ink);
+}
+
+.jc-responsive-table tbody th,
+.jc-responsive-table tbody td {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid var(--jc-line-light);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.jc-responsive-table tbody tr:last-child th,
+.jc-responsive-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jc-responsive-table tbody th {
+  font-weight: 600;
+  color: var(--jc-ink);
+}
+
+@container spec-table (width < 600px) {
+  .jc-responsive-table,
+  .jc-responsive-table thead,
+  .jc-responsive-table tbody,
+  .jc-responsive-table tr,
+  .jc-responsive-table th,
+  .jc-responsive-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .jc-responsive-table thead {
+    display: none;
+  }
+
+  .jc-responsive-table tbody tr {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--jc-line-light);
+  }
+
+  .jc-responsive-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .jc-responsive-table tbody th {
+    padding: 0 0 0.5rem 0;
+    border-bottom: 1px solid var(--jc-line-light);
+    font-size: 0.9375rem;
+  }
+
+  .jc-responsive-table tbody td {
+    padding: 0.45rem 0 0 0;
+    border-bottom: 0;
+    font-size: 0.875rem;
+  }
+
+  .jc-responsive-table tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--jc-muted);
+    margin-inline-end: 0.25rem;
+  }
+}
+
+/* Printable Dossier PDF layout for /fleet/[slug] */
+@media print {
+  header,
+  footer,
+  nav[aria-label="Flight altitude section progress"],
+  [data-floating-pill="true"],
+  .jc-no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: var(--jc-paper) !important;
+    color: var(--jc-ink) !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    padding-block: 16px !important;
+  }
+
+  .surface-dark,
+  .jc-dark-espresso {
+    background: var(--jc-paper) !important;
+    color: var(--jc-ink) !important;
+    border-bottom: 1px solid var(--jc-line-light) !important;
+  }
+
+  .surface-dark *,
+  .jc-dark-espresso * {
+    color: var(--jc-ink) !important;
   }
 }

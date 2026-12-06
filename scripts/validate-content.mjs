@@ -30,6 +30,7 @@ const files = [
   "routes.json",
   "glossary.json",
   "charter-catalog.json",
+  "fleet-aircraft.json",
 ];
 
 // 1. Check JSON validity and forbidden private/unapproved copy across all content files
@@ -67,11 +68,14 @@ if (errors.length === 0) {
   const routes = readJson("routes.json");
   const glossary = readJson("glossary.json");
   const charterCatalog = readJson("charter-catalog.json");
+  const fleetAircraft = readJson("fleet-aircraft.json");
 
   const mediaIds = new Set(media.map((m) => m.id));
   const serviceIds = new Set(services.map((s) => s.id));
   const serviceSlugs = new Set(services.map((s) => s.slug));
   const aircraftIds = new Set(aircraft.map((a) => a.id));
+  const aircraftSlugs = new Set(aircraft.map((a) => a.slug));
+  const fleetSlugs = new Set(fleetAircraft.map((f) => f.slug));
   const faqIds = new Set(faqs.map((f) => f.id));
   const destinationSlugs = new Set(destinations.map((d) => d.slug));
   const routeSlugs = new Set(routes.map((r) => r.slug));
@@ -233,6 +237,37 @@ if (errors.length === 0) {
     }
     if (!serviceSlugs.has(tab.serviceSlug)) {
       errors.push(`Charter catalog whoWeFly ${tab.id} references missing serviceSlug: ${tab.serviceSlug}`);
+    }
+  }
+
+  for (const fa of fleetAircraft) {
+    if (!mediaIds.has(fa.heroMediaId)) {
+      errors.push(`Fleet aircraft ${fa.id} references missing heroMediaId: ${fa.heroMediaId}`);
+    }
+    if (!mediaIds.has(fa.seo.ogImageId)) {
+      errors.push(`Fleet aircraft ${fa.id} references missing seo.ogImageId: ${fa.seo.ogImageId}`);
+    }
+    if (/\|\s*Jayant Charter\s*$/i.test(fa.seo.title)) {
+      errors.push(`Fleet aircraft ${fa.id} seo.title must not repeat "| Jayant Charter".`);
+    }
+    for (const g of fa.gallery || []) {
+      if (g.mediaId && !mediaIds.has(g.mediaId)) {
+        errors.push(`Fleet aircraft ${fa.id} gallery item references missing mediaId: ${g.mediaId}`);
+      }
+      if (g.url.startsWith("/media/")) {
+        const assetFile = path.join(root, "public", g.url.replace(/^\//, ""));
+        if (!fs.existsSync(assetFile)) {
+          errors.push(`Fleet aircraft ${fa.id} gallery file missing on disk: public/${g.url.replace(/^\//, "")}`);
+        }
+      }
+    }
+    for (const rSlug of fa.relatedFleetSlugs || []) {
+      if (!fleetSlugs.has(rSlug)) {
+        errors.push(`Fleet aircraft ${fa.id} references missing relatedFleetSlug: ${rSlug}`);
+      }
+    }
+    if (fa.related3dShowroomSlug && !aircraftSlugs.has(fa.related3dShowroomSlug)) {
+      errors.push(`Fleet aircraft ${fa.id} references missing related3dShowroomSlug: ${fa.related3dShowroomSlug}`);
     }
   }
 }

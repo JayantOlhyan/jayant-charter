@@ -154,6 +154,7 @@ export function SiteHeader({
   const [hasSeenLightTheme, setHasSeenLightTheme] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const servicesTriggerRef = useRef<HTMLButtonElement>(null);
 
   // Track scroll & active light/dark section beneath the header midpoint
   useEffect(() => {
@@ -234,7 +235,10 @@ export function SiteHeader({
   useEffect(() => {
     if (!servicesOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setServicesOpen(false);
+      if (e.key === "Escape") {
+        setServicesOpen(false);
+        servicesTriggerRef.current?.focus();
+      }
     };
     const onClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -268,11 +272,12 @@ export function SiteHeader({
       <div className="mx-auto grid h-[var(--header-height)] w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-[var(--gutter)] sm:gap-4">
         {/* Left: Compact global navigation */}
         <nav
-          aria-label="Primary navigation"
+          aria-label="Primary"
           className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           <div className="relative" ref={menuRef}>
             <button
+              ref={servicesTriggerRef}
               type="button"
               aria-expanded={servicesOpen}
               aria-controls="services-desktop-menu"

@@ -65,10 +65,13 @@ export function JeskoGlobalGlobe() {
 
   const [activeCityIdx, setActiveCityIdx] = useState(0);
   const activeCityRef = useRef(CORRIDOR_CITIES[0]);
-  const [wheelPaused, setWheelPaused] = useState(false);
+  const [manualPaused, setManualPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [focusPaused, setFocusPaused] = useState(false);
   const [globeInView, setGlobeInView] = useState(false);
   const [globeReady, setGlobeReady] = useState(false);
 
+  const isWheelPaused = manualPaused || hoverPaused || focusPaused;
   const activeCity = CORRIDOR_CITIES[activeCityIdx];
 
   useEffect(() => {
@@ -107,7 +110,7 @@ export function JeskoGlobalGlobe() {
 
   // Smoothly fly the live 3D WebGL Globe to the selected city when user clicks a corridor
   const handleSelectCity = (idx: number) => {
-    setWheelPaused(true);
+    setManualPaused(true);
     setActiveCityIdx(idx);
     const target = CORRIDOR_CITIES[idx];
     if (target) {
@@ -124,18 +127,18 @@ export function JeskoGlobalGlobe() {
     }
   };
 
-  // Smooth looping city wheel (exact Jesko initLoopingWords rhythm: ~1.5s cycle, pauses on hover/reduced motion)
+  // Smooth looping city wheel (exact Jesko initLoopingWords rhythm: ~1.5s cycle, pauses on hover/focus/manual/reduced motion)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced || wheelPaused) return;
+    if (prefersReduced || isWheelPaused) return;
 
     const timer = window.setInterval(() => {
       setActiveCityIdx((prev) => (prev + 1) % CORRIDOR_CITIES.length);
     }, 1700);
     return () => window.clearInterval(timer);
-  }, [wheelPaused]);
+  }, [isWheelPaused]);
 
   // Lazy-mount WebGL Globe ONLY when approaching the closing chapter so single-active-WebGL policy holds
   useEffect(() => {
@@ -349,8 +352,14 @@ export function JeskoGlobalGlobe() {
           UPPER BAND: Jesko step_22 Feathered Looping City Wheel
       ===================================================================== */}
       <div
-        onMouseEnter={() => setWheelPaused(true)}
-        onMouseLeave={() => setWheelPaused(false)}
+        onMouseEnter={() => setHoverPaused(true)}
+        onMouseLeave={() => setHoverPaused(false)}
+        onFocusCapture={() => setFocusPaused(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setFocusPaused(false);
+          }
+        }}
         className="jc-container flex min-h-[68svh] flex-col justify-center py-20 md:min-h-[76svh] md:py-32"
       >
         <div className="grid grid-cols-1 items-center gap-6 text-center lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-12 lg:text-left">
@@ -371,15 +380,14 @@ export function JeskoGlobalGlobe() {
               >
                 Explore {activeCity.name} hub
               </Link>
-              {wheelPaused && (
-                <button
-                  type="button"
-                  onClick={() => setWheelPaused(false)}
-                  className="text-[var(--jc-gold)] underline underline-offset-4 cursor-pointer"
-                >
-                  Resume wheel
-                </button>
-              )}
+              <button
+                type="button"
+                aria-pressed={manualPaused}
+                onClick={() => setManualPaused((prev) => !prev)}
+                className="text-[var(--jc-gold)] underline underline-offset-4 cursor-pointer"
+              >
+                {manualPaused ? "Resume wheel" : "Pause wheel"}
+              </button>
             </div>
           </div>
 

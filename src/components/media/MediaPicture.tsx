@@ -23,6 +23,14 @@ export function getAvifSourceProps(
   webpPath: string,
   sizes = "(max-width: 767px) 100vw, 100vw"
 ): { srcSet: string; sizes: string } | null {
+  const fleetMatch = webpPath.match(/^\/media\/v1\/fleet\/([a-z0-9-]+)\.webp$/);
+  if (fleetMatch) {
+    const base = `/media/v1/fleet/${fleetMatch[1]}`;
+    return {
+      srcSet: `${base}-sm.avif 720w, ${base}.avif 1400w`,
+      sizes,
+    };
+  }
   const match = webpPath.match(/^\/media\/v1\/([a-z0-9-]+)\.webp$/);
   if (!match) return null;
   const spec = AVIF_MEDIA_SIZES[match[1]];

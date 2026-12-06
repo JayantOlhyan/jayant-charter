@@ -28,6 +28,9 @@ const routes = readJson("routes.json").filter((r) => r.status === "published");
 const aircraft = readJson("aircraft.json")
   .filter((a) => a.status === "published")
   .sort((a, b) => a.featuredOrder - b.featuredOrder);
+const fleetAircraft = readJson("fleet-aircraft.json")
+  .filter((a) => a.status === "published")
+  .sort((a, b) => a.featuredOrder - b.featuredOrder);
 const glossary = readJson("glossary.json").filter(
   (g) => g.status === "published"
 );
@@ -58,6 +61,11 @@ const llmsLines = [
   ...aircraft.map(
     (ac) =>
       `- [${ac.displayTitle} 3D Exterior Study](${withOrigin(`/aircraft/${ac.slug}`)}): ${ac.summary}`
+  ),
+  `- [Aircraft & Helicopter Dossier Directory (${fleetAircraft.length} Models)](${withOrigin("/fleet")}): Searchable 17-aircraft fleet catalogue with side-by-side comparison, cabin fit height checks, and non-stop hub reach`,
+  ...fleetAircraft.map(
+    (ac) =>
+      `- [${ac.displayTitle}](${withOrigin(`/fleet/${ac.slug}`)}): ${ac.classification} (${ac.seating.sellablePassengerRange}) - ${ac.summary}`
   ),
   `- [How It Works](${withOrigin("/how-it-works")}): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow`,
   `- [Private Aviation & Charter Glossary](${withOrigin("/glossary")}): ${glossary.length} plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)`,
@@ -189,6 +197,41 @@ for (const ac of aircraft) {
     );
   }
   fullLines.push(`Disclaimer: ${ac.disclaimer}`);
+  fullLines.push("");
+}
+
+fullLines.push(
+  "---",
+  "",
+  `## 4B. Charter Aircraft & Helicopter Dossiers (${fleetAircraft.length} Models)`,
+  ""
+);
+for (const ac of fleetAircraft) {
+  fullLines.push(`### ${ac.displayTitle} (/fleet/${ac.slug})`);
+  fullLines.push(
+    `${ac.manufacturer} | ${ac.classification} | Category: ${ac.category} | Verification: ${ac.verificationStatus}`
+  );
+  fullLines.push(ac.summary);
+  fullLines.push(
+    `- Seating: ${ac.seating.sellablePassengerRange} (${ac.seating.layoutSummary})`
+  );
+  fullLines.push(
+    `- Cabin dimensions: ${ac.cabin.heightLabelMetric} (${ac.cabin.heightLabelImperial}) H x ${ac.cabin.widthLabelMetric} W x ${ac.cabin.lengthLabelMetric} L | Volume: ${ac.cabin.volumeLabelMetric}`
+  );
+  fullLines.push(
+    `- Baggage: ${ac.baggage.volumeLabelMetric}, ${ac.baggage.weightLimitLabel}`
+  );
+  fullLines.push(
+    `- Weights: MTOW ${ac.weights.mtowLabelMetric} (${ac.weights.mtowLabelImperial})`
+  );
+  fullLines.push(
+    `- Performance: Range ${ac.performance.rangeLabelMetric} (${ac.performance.rangeLabelImperial}), Cruise ${ac.performance.cruiseSpeedLabel}, Ceiling ${ac.performance.ceilingLabel}`
+  );
+  if (ac.faqs?.length) {
+    for (const f of ac.faqs) {
+      fullLines.push(`- Q: ${f.question} A: ${f.answer}`);
+    }
+  }
   fullLines.push("");
 }
 

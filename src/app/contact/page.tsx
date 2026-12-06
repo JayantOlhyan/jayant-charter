@@ -4,8 +4,8 @@ import {
   getCharterCatalog,
   getFaqsByScope,
   getMediaAsset,
-  getPublishedAircraft,
   getSiteSettings,
+  getUnifiedAircraftPreferenceOptions,
 } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProgressiveInquiryForm } from "@/features/inquiry/ProgressiveInquiryForm";
@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function ContactPage() {
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
-  const aircraftList = getPublishedAircraft();
+  const aircraftList = getUnifiedAircraftPreferenceOptions();
   const contactFaqs = getFaqsByScope("contact");
 
   const pageLd = buildWebPageJsonLd({

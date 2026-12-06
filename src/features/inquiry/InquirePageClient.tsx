@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ProgressiveInquiryForm } from "./ProgressiveInquiryForm";
-import type { AircraftRecord, SiteSettings } from "@/content/schemas";
+import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 
 interface InquirePageClientProps {
   settings: SiteSettings;
-  aircraftList: AircraftRecord[];
+  aircraftList: AircraftPreferenceOption[];
 }
 
 const VALID_SERVICES = new Set([

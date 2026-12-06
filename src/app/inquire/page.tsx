@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCharterCatalog, getMediaAsset, getPublishedAircraft, getSiteSettings } from "@/content/repository";
+import { getCharterCatalog, getMediaAsset, getSiteSettings, getUnifiedAircraftPreferenceOptions } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { InquirePageClient } from "@/features/inquiry/InquirePageClient";
@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function InquirePage() {
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
-  const aircraftList = getPublishedAircraft();
+  const aircraftList = getUnifiedAircraftPreferenceOptions();
   const contactPageLd = buildWebPageJsonLd({
     type: "ContactPage",
     name: "Inquiry Center & Callback Request",

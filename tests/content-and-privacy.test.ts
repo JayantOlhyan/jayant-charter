@@ -4,8 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   getAircraftBySlug,
   getAllFaqs,
+  getAllFleetAircraftBaseline,
   getPublishedAircraft,
   getPublishedCaseStudies,
+  getPublishedFleetAircraftBaseline,
   getPublishedGlossaryTerms,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
@@ -111,8 +113,12 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     const destinations = getPublishedGlobalDestinations();
     const routes = getPublishedGlobalRoutes();
     const aircraft = getPublishedAircraft();
+    const fleetAircraft = getPublishedFleetAircraftBaseline();
     const glossary = getPublishedGlossaryTerms();
     const allFaqs = getAllFaqs();
+
+    expect(getAllFleetAircraftBaseline()).toHaveLength(17);
+    expect(fleetAircraft).toHaveLength(17);
 
     expect(glossary.length).toBeGreaterThanOrEqual(24);
     for (const term of glossary) {
@@ -127,7 +133,23 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
       expect(wc).toBeLessThanOrEqual(60);
     }
 
-    for (const item of [...services, ...destinations, ...routes, ...aircraft]) {
+    for (const ac of fleetAircraft) {
+      expect(ac.faqs.length).toBeGreaterThanOrEqual(3);
+      for (const faq of ac.faqs) {
+        const wc = faq.answer.trim().split(/\s+/).length;
+        expect(wc).toBeGreaterThanOrEqual(40);
+        expect(wc).toBeLessThanOrEqual(60);
+      }
+      expect(ac.gallery.length).toBeGreaterThanOrEqual(3);
+    }
+
+    for (const item of [
+      ...services,
+      ...destinations,
+      ...routes,
+      ...aircraft,
+      ...fleetAircraft,
+    ]) {
       const fullTitleLen = (item.seo.title + suffix).length;
       expect(fullTitleLen).toBeGreaterThanOrEqual(50);
       expect(fullTitleLen).toBeLessThanOrEqual(60);
@@ -145,6 +167,7 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     for (const svc of services) expect(llms).toContain(`/services/${svc.slug}`);
     for (const dest of destinations) expect(llms).toContain(`/destinations/${dest.slug}`);
     for (const rt of routes) expect(llms).toContain(`/routes/${rt.slug}`);
+    for (const fa of fleetAircraft) expect(llms).toContain(`/fleet/${fa.slug}`);
   });
 
   it("Netlify resilience: includes netlify.toml, __forms.html skeleton, and Netlify URL resolution", () => {

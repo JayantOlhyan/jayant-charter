@@ -12,7 +12,8 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Plane, X } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import type { AircraftRecord, SiteSettings } from "@/content/schemas";
+import { useModalFocus } from "@/lib/use-modal-focus";
+import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 import type { InquiryPrefillOptions, ServicePref } from "@/lib/inquire-links";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ export function useCallbackDrawer() {
 
 interface CallbackDrawerProviderProps {
   settings: SiteSettings;
-  aircraftOptions: AircraftRecord[];
+  aircraftOptions: AircraftPreferenceOption[];
   children: React.ReactNode;
 }
 
@@ -80,7 +81,6 @@ export function CallbackDrawerProvider({
   const drawerOverlayRef = useRef<HTMLDivElement>(null);
   const drawerPanelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
   const labelRow1Ref = useRef<HTMLSpanElement>(null);
   const labelRow2Ref = useRef<HTMLSpanElement>(null);
   const plane1Ref = useRef<HTMLSpanElement>(null);
@@ -88,7 +88,6 @@ export function CallbackDrawerProvider({
   const hoverAnimatingRef = useRef(false);
 
   const openDrawer = useCallback((opts?: InquiryPrefillOptions) => {
-    previousFocusRef.current = document.activeElement as HTMLElement | null;
     setDefaultService(opts?.service ?? "decide");
     setDefaultAircraftId(opts?.aircraftId ?? null);
     setDefaultTopic(opts?.topic ?? null);
@@ -111,21 +110,20 @@ export function CallbackDrawerProvider({
     setIsOpen(false);
   }, [pathname]);
 
-  // Escape key, focus management & body scroll lock while slide-up drawer is open
+  // Trap focus, mark background landmarks inert, close on Escape, and restore focus on close
+  useModalFocus({
+    isOpen,
+    containerRef: drawerPanelRef,
+    initialFocusRef: closeButtonRef,
+    onClose: closeDrawer,
+  });
+
+  // Body scroll lock & slide-up GSAP entrance while drawer is open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.body.setAttribute("data-lenis-prevent", "");
-
-    const rafFocus = window.requestAnimationFrame(() => {
-      closeButtonRef.current?.focus();
-    });
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -153,13 +151,8 @@ export function CallbackDrawerProvider({
 
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(rafFocus);
       document.body.style.overflow = prevOverflow;
       document.body.removeAttribute("data-lenis-prevent");
-      window.removeEventListener("keydown", onKeyDown);
-      if (previousFocusRef.current && previousFocusRef.current.isConnected) {
-        previousFocusRef.current.focus();
-      }
     };
   }, [isOpen]);
 

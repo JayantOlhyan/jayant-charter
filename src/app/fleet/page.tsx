@@ -7,12 +7,14 @@ import {
   getMediaAsset,
   getSiteSettings,
 } from "@/content/repository";
+import { getEffectiveFleetAircraftList } from "@/server/fleet-cms-store";
 import type { MediaAsset } from "@/content/schemas";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
+import { FleetDirectoryClient } from "@/features/fleet/FleetDirectoryClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildCollectionJsonLd,
@@ -22,18 +24,21 @@ import {
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
+export const revalidate = 60;
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Charter Fleet Categories & DGCA Safety",
+  title: "Charter Fleet Catalogue & DGCA Safety",
   description:
-    "Compare twin-engine helicopters, light to large-cabin jets, and chartered airliners across 500+ Indian cities with DGCA MRO safety and insurance.",
+    "Compare 17 private jet, group charter, turboprop, and helicopter reference profiles with cabin heights, baggage holds, range reach, and DGCA safety standards.",
   canonicalPath: "/fleet",
   ogImage,
 });
 
-export default function FleetPage() {
+export default async function FleetPage() {
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const fleetFaqs = getFaqsByScope("fleet");
+  const fleetAircraft = await getEffectiveFleetAircraftList();
 
   const mediaById: Record<string, MediaAsset> = {};
   for (const item of catalog.fleetCategories) {
@@ -52,14 +57,20 @@ export default function FleetPage() {
   });
 
   const collectionLd = buildCollectionJsonLd({
-    name: "Charter Aircraft Categories & Safety Standards",
+    name: "Charter Aircraft Catalogue & Reference Profiles",
     description:
-      "Twin-engine helicopters, light jets, midsize jets, super midsize jets, large jets, and chartered airliners arranged through DGCA-compliant NSOP carriers.",
+      "17 private jet, regional group charter, turboprop, and helicopter reference profiles with cabin dimensions, seating, baggage, range, and DGCA safety benchmarks.",
     path: "/fleet",
-    items: catalog.fleetCategories.map((cat) => ({
-      name: cat.name,
-      path: `/services/${cat.serviceSlug}`,
-    })),
+    items: [
+      ...fleetAircraft.map((ac) => ({
+        name: ac.displayTitle,
+        path: `/fleet/${ac.slug}`,
+      })),
+      ...catalog.fleetCategories.map((cat) => ({
+        name: cat.name,
+        path: `/services/${cat.serviceSlug}`,
+      })),
+    ],
   });
 
   return (
@@ -129,6 +140,89 @@ export default function FleetPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Dedicated 17-Aircraft Charter Dossier Directory & Side-by-Side Comparator */}
+      <section
+        id="aircraft-directory"
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone border-b border-[var(--jc-line-light)] py-16 md:py-24"
+      >
+        <div className="jc-container">
+          <div className="mb-10 max-w-[66ch]">
+            <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+              Individual aircraft reference pages
+            </p>
+            <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+              Explore all 17 aircraft &amp; helicopter profiles.
+            </h2>
+            <p className="mt-3 m-0 text-[16px] leading-relaxed text-[var(--jc-muted)]">
+              Open any dedicated landing page below to test passenger cabin height fit, review seating layouts, check luggage volume, inspect non-stop hub routes, or compare up to three models side by side.
+            </p>
+          </div>
+
+          <FleetDirectoryClient aircraftList={fleetAircraft} />
+
+          {/* SSR Semantic HTML Full 17-Aircraft Specification Matrix (zero-JS & SEO/GEO crawlable) */}
+          <div className="mt-16">
+            <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
+              Complete 17-aircraft technical specification index
+            </h3>
+            <p className="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
+              Reference values cover baseline manufacturer and regulatory specifications. Exact cabin seating, luggage weight, and runway or helipad feasibility are confirmed per itinerary by the licensed operating carrier.
+            </p>
+
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Complete 17-aircraft technical comparison matrix"
+              className="jc-responsive-table-wrap mt-5"
+            >
+              <table className="jc-responsive-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Aircraft model</th>
+                    <th scope="col">Class</th>
+                    <th scope="col">Sellable seats</th>
+                    <th scope="col">Cabin height</th>
+                    <th scope="col">Max range</th>
+                    <th scope="col">MTOW</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fleetAircraft.map((ac) => (
+                    <tr key={`matrix-${ac.slug}`}>
+                      <th scope="row">
+                        <Link
+                          href={`/fleet/${ac.slug}`}
+                          className="font-serif text-[17px] text-[var(--jc-ink)] underline decoration-[var(--jc-line-strong)] underline-offset-4 hover:text-[var(--jc-teal)]"
+                        >
+                          {ac.displayTitle}
+                        </Link>
+                      </th>
+                      <td data-label="Class" className="text-[13.5px] text-[var(--jc-muted)]">
+                        {ac.classification}
+                      </td>
+                      <td data-label="Seats" className="tabular-nums">
+                        {ac.seating.sellablePassengerRange}
+                      </td>
+                      <td data-label="Cabin height" className="tabular-nums">
+                        {ac.cabin.heightLabelMetric}
+                      </td>
+                      <td data-label="Max range" className="tabular-nums">
+                        {ac.performance.rangeLabelMetric}
+                      </td>
+                      <td data-label="MTOW" className="tabular-nums">
+                        {ac.weights.mtowLabelMetric}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 

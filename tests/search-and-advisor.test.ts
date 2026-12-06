@@ -38,6 +38,19 @@ describe("Hybrid Vector Search & Sandboxed Charter Advisor", () => {
         (r) => r.href === "/options" || r.href === "/services/helicopters" || r.href === "/fleet"
       )
     ).toBe(true);
+
+    const fleetQueries = [
+      { q: "Falcon 2000LX", expectedSlug: "/fleet/dassault-falcon-2000lx" },
+      { q: "Leonardo AW139", expectedSlug: "/fleet/leonardo-aw139" },
+      { q: "Bell 407", expectedSlug: "/fleet/bell-407" },
+      { q: "37 seat jet", expectedSlug: "/fleet/embraer-erj-135lr" },
+      { q: "Pilatus PC-12", expectedSlug: "/fleet/pilatus-pc-12-47e" },
+    ];
+    for (const { q, expectedSlug } of fleetQueries) {
+      const res = searchCharterIndex({ query: q });
+      expect(res.results.length).toBeGreaterThan(0);
+      expect(res.results.some((r) => r.href === expectedSlug)).toBe(true);
+    }
   });
 
   it("flags air taxi / vayu queries with explicit non-air-taxi clarification", async () => {

@@ -46,7 +46,7 @@ export function MobileNavSheet({
         </SheetHeader>
 
         <nav
-          aria-label="Mobile navigation"
+          aria-label="Mobile"
           className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 sm:py-5"
         >
           <button

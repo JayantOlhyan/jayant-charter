@@ -5,10 +5,10 @@ import { Suspense } from "react";
 import "./globals.css";
 import {
   getMediaAsset,
-  getPublishedAircraft,
   getPublishedServices,
   getPublicNavigationVisibility,
   getSiteSettings,
+  getUnifiedAircraftPreferenceOptions,
 } from "@/content/repository";
 import { buildOrganizationAndWebsiteJsonLd, getSiteUrl } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -107,6 +107,7 @@ export const viewport: Viewport = {
   themeColor: "#101C2C",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -115,7 +116,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const navVisibility = getPublicNavigationVisibility();
-  const aircraftList = getPublishedAircraft();
+  const aircraftList = getUnifiedAircraftPreferenceOptions();
   const servicesList = getPublishedServices();
 
   const organizationLd = buildOrganizationAndWebsiteJsonLd(settings, servicesList);
@@ -155,7 +156,11 @@ export default function RootLayout({
               showCaseStudies={navVisibility.showCaseStudies}
               showInsights={navVisibility.showInsights}
             />
-            <main id="main-content" className="flex flex-1 flex-col">
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex flex-1 flex-col outline-none"
+            >
               <PageTransition>{children}</PageTransition>
             </main>
             <SiteFooter

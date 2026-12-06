@@ -679,6 +679,214 @@ Disclaimer: Illustrative Falcon 2000 Classic display model. Seating, range, payl
 
 ---
 
+## 4B. Charter Aircraft & Helicopter Dossiers (17 Models)
+
+### Dassault Falcon 2000LX (/fleet/dassault-falcon-2000lx)
+Dassault Aviation | Large-cabin twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
+Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
+- Seating: 8 to 10 passengers (Double-club executive seating and dining conference group across a flat-floor wide cabin; enclosed aft lavatory.)
+- Cabin dimensions: 1.88 m (stand-up) (6 ft 2 in (stand-up)) H x 2.34 m W x 9.45 m approx. L | Volume: 35.1 m3
+- Baggage: 3.7 m3 approx., Confirmed per mission payload
+- Weights: MTOW 19,414 kg (42,800 lbs)
+- Performance: Range 7,410 km (4,000 nm), Cruise Mach 0.80 (approx. 850 km/h), Ceiling 47,000 ft (14,326 m)
+- Q: Can tall passengers stand comfortably inside the Dassault Falcon 2000LX? A: Yes. The Dassault Falcon 2000LX features a 1.88 meter or 6 feet 2 inch stand-up cabin height and a wide 2.34 meter flat-floor cross-section, allowing most adults to walk upright between club seating zones, the forward galley, and the enclosed aft lavatory.
+- Q: What international routes can the Falcon 2000LX fly non-stop from India? A: With a published 4,000 nautical mile or 7,410 kilometer range at Mach 0.80 carrying six passengers under NBAA IFR reserves, the Falcon 2000LX routinely handles non-stop flights from Delhi or Mumbai to London, Zurich, Dubai, Singapore, Bangkok, and Tokyo depending on winds.
+- Q: What onboard amenities and luggage capacity are included on the Falcon 2000LX? A: Standard equipment includes a forward refreshment galley, an enclosed aft lavatory, cabin entertainment systems, and approximately 3.7 cubic meters or 130 cubic feet of pressurized rear baggage space accessible during flight. Exact Wi-Fi and berth layouts are confirmed per itinerary.
+
+### Embraer Legacy EMB-135BJ (/fleet/embraer-legacy-emb-135bj)
+Embraer | Three-zone twin-engine heavy business jet | Category: business-jet | Verification: dgca-permit-listed
+A 13-seat three-zone executive jet offering six convertible sleeping beds, full galley, enclosed lavatory, and a class-leading 8.1 m3 total baggage hold.
+- Seating: 13 passengers (Three-zone executive layout: forward club seating, mid conference dining suite, and aft private lounge with divans converting into 6 beds.)
+- Cabin dimensions: 1.82 m (stand-up) (6 ft 0 in (stand-up)) H x 2.10 m W x 12.9 m ref (confirm tail) L | Volume: 46.9 m3 approx.
+- Baggage: 8.1 m3 total, Confirmed per tail MTOW
+- Weights: MTOW 24,300 kg (650 ref) (53,572 lbs (650 ref))
+- Performance: Range 6,297 km (600 ref) (3,400 nm (600 ref)), Cruise Mach 0.78 (approx. 830 km/h), Ceiling 41,000 ft (12,497 m)
+- Q: How many passengers and sleeping beds fit inside the Embraer Legacy EMB-135BJ? A: The Embraer Legacy EMB-135BJ seats up to 13 passengers across three distinct cabin zones and converts into six flat beds for overnight travel. Partitioned forward club seating, mid conference dining, and an aft lounge give larger families or executive teams dedicated privacy.
+- Q: Why does the Embraer Legacy EMB-135BJ stand out for baggage capacity? A: Unlike most super-midsize jets, the Legacy EMB-135BJ offers 8.1 cubic meters or 286 cubic feet of total luggage capacity based on Embraer reference data, with 240 cubic feet accessible inside the pressurized cabin during flight for large suitcases, sports gear, or wedding trunks.
+- Q: What cabin standing height does the Legacy EMB-135BJ provide? A: The Legacy EMB-135BJ provides a 1.82 meter or 6 feet 0 inch aisle ceiling height and 2.10 meter cabin width, giving standing headroom throughout the passenger aisle alongside a full forward galley, enclosed aft lavatory, and modular club seating for long-haul comfort.
+
+### Bombardier Challenger 350 (/fleet/bombardier-challenger-350)
+Bombardier | Super-midsize twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
+Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 nm range with 8 passengers, 1,542 kg max payload, and 1,474 m takeoff performance.
+- Seating: 8 to 9 passengers (Flat-floor double-club executive seating for 8 to 9 passengers with fold-out conference tables and aft enclosed lavatory.)
+- Cabin dimensions: 1.83 m (stand-up) (6 ft 0 in (stand-up)) H x 2.19 m W x 7.68 m L | Volume: 26.3 m3
+- Baggage: 3.0 m3, Included in 1,542 kg max payload
+- Weights: MTOW 18,416 kg (40,600 lbs)
+- Performance: Range 5,926 km (3,200 nm), Cruise Mach 0.80 typical (max Mach 0.83), Ceiling 45,000 ft (13,716 m)
+- Q: What is the cabin standing height and length of the Bombardier Challenger 350? A: The Bombardier Challenger 350 offers a flat-floor 1.83 meter or 6 feet 0 inch cabin height, 2.19 meter width, and 7.68 meter passenger length excluding its rear baggage compartment, giving nine passengers comfortable stand-up movement and wide shoulder clearance throughout the flight.
+- Q: How far can the Challenger 350 fly and how much runway does it need? A: The Challenger 350 delivers up to 3,200 nautical miles or 5,926 kilometers of theoretical range with eight passengers under NBAA IFR fuel reserves, while requiring just 1,474 meters of takeoff distance at maximum takeoff weight under sea-level standard atmospheric conditions.
+- Q: Does the Challenger 350 have in-flight baggage access and a lavatory? A: Yes. The Challenger 350 includes a private enclosed aft lavatory and approximately 3.0 cubic meters or 106 cubic feet of pressurized rear baggage storage accessible in flight, along with an available forward refreshment galley and optional berthable club seating layouts.
+
+### Embraer ERJ-135LR (/fleet/embraer-erj-135lr)
+Embraer | Twin-engine 37-seat regional group charter jet | Category: group-jet | Verification: dgca-permit-listed
+A 37-seat twin-engine regional jet tailored to wedding parties, corporate delegations, and sports groups with zero middle seats (1+2 layout) and 4,499 kg max payload.
+- Seating: Up to 37 passengers (Single-class 37-seat regional jet layout in 1+2 abreast rows (one window seat left, two right, zero middle seats), ~31-inch seat pitch reference.)
+- Cabin dimensions: 1.82 m (stand-up) (6 ft 0 in (stand-up)) H x 2.10 m W x 12.95 m (operator ref) L | Volume: 39.4 m3 approx.
+- Baggage: 9.2 m3 approx., ~1,000 kg type ref (confirm per tail)
+- Weights: MTOW 20,000 kg (44,092 lbs)
+- Performance: Range 3,243 km (1,750 nm), Cruise Mach 0.78 max (approx. 828 km/h), Ceiling 37,000 ft (11,278 m)
+- Q: How are the 37 seats arranged inside the Embraer ERJ-135LR? A: The Embraer ERJ-135LR uses a 1+2 abreast seating configuration with one single seat on the left side and two seats on the right side of a 1.82 meter standing aisle, eliminating middle seats across all rows for wedding groups, corporate teams, and delegations.
+- Q: What luggage capacity does the ERJ-135LR offer for 37 passengers? A: Type specifications provide roughly 9.2 cubic meters or 325 cubic feet of rear external baggage space plus overhead cabin bins, backed by a 4,499 kilogram maximum payload. Exact suitcase limits per guest are confirmed with the operating carrier for each itinerary.
+- Q: How far can the Embraer ERJ-135LR fly non-stop across India? A: In Long Range configuration, the Embraer ERJ-135LR reaches up to 1,750 nautical miles or 3,243 kilometers at speeds up to Mach 0.78, easily flying non-stop between Delhi, Mumbai, Bengaluru, Hyderabad, Goa, Jaipur, Udaipur, and regional international hubs such as Dubai.
+
+### Pilatus PC-12/47E (/fleet/pilatus-pc-12-47e)
+Pilatus Aircraft | Single-engine pressurized executive turboprop | Category: turboprop | Verification: dgca-permit-listed
+Versatile eight-seat Swiss turboprop featuring a pressurized cabin, enclosed forward lavatory, short-strip capability, and a massive 1.35 m x 1.32 m rear cargo door.
+- Seating: 6 to 8 passengers (Executive 6-seat club arrangement plus optional 2 rear commuter seats, fold-out work tables, and enclosed forward lavatory.)
+- Cabin dimensions: 1.45 m (stoop entry) (4 ft 9 in (stoop entry)) H x 1.52 m W x 5.16 m max (4.68 m floor) L | Volume: 9.3 m3 approx.
+- Baggage: 0.97 m3, 180 kg structural limit
+- Weights: MTOW 4,740 kg (10,450 lbs)
+- Performance: Range 2,426 to 2,778 km (type ref) (1,310 to 1,500 nm (type ref)), Cruise ~280 kt (519 km/h) max cruise ref, Ceiling 30,000 ft (9,144 m)
+- Q: Can passengers stand upright inside the Pilatus PC-12/47E? A: The Pilatus PC-12/47E features a 1.45 meter or 4 feet 9 inch cabin ceiling and 1.52 meter width. Passengers stoop briefly when stepping through the door to their club seats, then enjoy a wide, fully pressurized cabin with a private forward flushing lavatory.
+- Q: How much luggage fits through the Pilatus PC-12/47E cargo door? A: The Pilatus PC-12/47E includes a pressurized 0.97 cubic meter rear baggage zone rated to a 180 kilogram structural limit, loaded either from inside the cabin or through a wide 1.35 meter by 1.32 meter aft cargo door that accepts bulky gear.
+- Q: Why choose a Pilatus PC-12/47E over a light jet? A: While cruising at roughly 519 kilometers per hour up to 30,000 feet above most weather, the Pilatus PC-12/47E can land on short runways around 750 meters long, opening remote industrial airstrips, hill-adjacent airfields, and pilgrimage destinations inaccessible to most business jets.
+
+### Bell 206L-4 LongRanger (/fleet/bell-206l-4-longranger)
+Bell Textron | Single-engine light utility helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
+Proven single-engine light helicopter for short venue hops and aerial transfers, offering a 2.3 m3 aft cabin, 113 kg baggage limit, and 600 km max range.
+- Seating: 5 to 6 passengers (Two front stations (including pilot) plus a five-seat aft cabin arranged as two rear-facing seats and a three-place forward-facing rear bench.)
+- Cabin dimensions: 1.28 m approx. (seated) (4 ft 2 in approx. (seated)) H x 1.28 m forward W x 1.43 m listed aft L | Volume: 2.3 m3 aft cabin
+- Baggage: 0.45 m3, 113 kg structural limit
+- Weights: MTOW 2,018 kg (4,450 lbs)
+- Performance: Range 600 km max (324 nm max), Cruise 112 kt (207 km/h) max cruise, Ceiling 10,000+ ft operating envelope
+- Q: How many passengers actually fit in the Bell 206L-4 LongRanger? A: Although the DGCA permit lists seven total seats on the Bell 206L-4 LongRanger, that count includes the pilot station. Actual sellable passenger capacity is typically five to six guests depending on whether a single pilot operates and on total baggage weight.
+- Q: Can passengers stand up inside the Bell 206L-4 cabin? A: No. Like all light single-engine helicopters, the Bell 206L-4 has a 1.28 meter floor-to-roof height designed for direct seated boarding from the skid step into wrap-around panoramic window club seats rather than standing upright inside the main passenger cabin space.
+- Q: How much luggage can we bring on a Bell 206L-4 LongRanger charter? A: The separate aft baggage compartment holds approximately 0.45 cubic meters or 16 cubic feet and carries a strict 113 kilogram structural limit. Soft-sided duffle bags are recommended over rigid suitcases so guest luggage stows neatly within weight-and-balance and fuel margins.
+
+### Bell 407 (/fleet/bell-407)
+Bell Textron | Single-engine light executive helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
+Fast, smooth four-blade light helicopter cruising at 246 km/h with a 2.4 m3 aft club cabin, 0.45 m3 baggage hold, and 5 to 6 sellable passenger seats.
+- Seating: 5 to 6 passengers (Two front cockpit seats plus a five-seat rear club cabin (two aft-facing and three forward-facing seats).)
+- Cabin dimensions: 1.20 m centre (407GXi ref) (4 ft 0 in centre (407GXi ref)) H x 1.50 m (407GXi ref) W x Confirm tail L L | Volume: 2.4 m3 aft cabin
+- Baggage: 0.45 m3 (407GXi ref), Confirmed with passenger load
+- Weights: MTOW 2,268 kg std (2,381 kg opt) (5,000 lbs std (5,250 lbs opt))
+- Performance: Range ~598 km (confirm fuel system) (~323 nm (confirm fuel system)), Cruise 133 kt (246 km/h) max cruise ref, Ceiling Confirm density altitude limits
+- Q: How many passengers can sit comfortably inside a Bell 407? A: Although DGCA permits list seven seats on the Bell 407, the seven-place interior includes the pilot station. Five passengers travel comfortably in the rear club cabin, with a sixth passenger beside the pilot only when operated single-pilot and within weight limits.
+- Q: How fast does the Bell 407 cruise compared with the Bell 206L-4? A: The Bell 407 delivers a maximum cruise reference of 133 knots or 246 kilometers per hour compared to 112 knots on the LongRanger, supported by a smoother four-blade composite main rotor and FADEC-controlled Rolls-Royce 250-C47 turboshaft engine for quick regional transfers.
+- Q: What luggage fits on a Bell 407 helicopter charter? A: The Bell 407 family specification provides a 0.45 cubic meter or 16 cubic foot external aft luggage compartment suited to three to six soft-sided duffle bags. Exact luggage weight limits depend on passenger count, seating, and fuel required for your route.
+
+### Airbus AS350 B3 Ecureuil (/fleet/airbus-as350-b3-ecureuil)
+Airbus Helicopters (Eurocopter) | Single-engine high-altitude light helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
+Renowned hot-and-high mountain performer seating 5 guests behind dual sliding doors with a 1.65 m wide unobstructed cabin and 2,250 kg max gross weight.
+- Seating: 4 to 5 passengers (Unobstructed 1.65 m wide cabin with forward-facing rear bench and dual side sliding doors.)
+- Cabin dimensions: 1.30 m approx. (4 ft 3 in approx.) H x 1.65 m W x Confirm usable L L | Volume: ~3.0 m3 type ref
+- Baggage: ~0.43 to 0.99 m3 type ref, Confirmed per mountain/altitude load
+- Weights: MTOW 2,250 kg (4,960 lbs)
+- Performance: Range ~630 km type ref (confirm B3 fit) (~340 nm type ref (confirm B3 fit)), Cruise ~240 km/h type ref (confirm tail), Ceiling 23,000 ft density altitude ref
+- Q: Why is the Airbus AS350 B3 chosen for mountain and pilgrimage charters? A: The Airbus AS350 B3 Ecureuil combines a lightweight composite airframe with a high-output Safran Arriel 2 turboshaft engine, giving it exceptional hover and climb margins at elevated helipads and warm ambient temperatures where standard single-engine helicopters face tighter payload limits.
+- Q: How wide is the cabin inside the Airbus AS350 B3? A: According to the Eurocopter drawing, the AS350 B3 cabin measures approximately 1.65 meters wide by 1.30 meters high with dual sliding doors and unobstructed panoramic glazing, allowing up to five listed occupants to board from either side into seated comfort.
+- Q: Should the AS350 B3 be quoted with Airbus H125 performance figures? A: No. Always verify exact cruise speed, fuel range, and payload capacity specifically for the original AS350 B3 configuration on the assigned tail rather than using newer Airbus H125 brochures, as engine variants and gross weight limits differ across production blocks.
+
+### Dauphin 2 / SA365N (/fleet/dauphin-2-sa365n)
+Aerospatiale / Eurocopter | Twin-engine medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Twin-engine IFR-capable medium helicopter with 8 to 13 DGCA seats across 10 permit tails, 5.00 m3 cabin, 2.20 m3 baggage hold, and shrouded Fenestron tail rotor.
+- Seating: 8 to 12 passengers (tail-dependent) (Medium twin-engine cabin configured between 8 and 13 total seats depending on tail deployment (VIP vs offshore/shuttle).)
+- Cabin dimensions: 1.40 m max (stoop entry) (4 ft 7 in max (stoop entry)) H x Confirm tail W W x Confirm tail L L | Volume: 5.00 m3 (historical ref)
+- Baggage: 2.20 m3 (historical ref), Confirmed per tail & route
+- Weights: MTOW 4,000 kg (AAIB ref) (8,818 lbs (AAIB ref))
+- Performance: Range 880 km (historical 3,850 kg ref) (475 nm (historical 3,850 kg ref)), Cruise ~260 km/h class cruise (confirm tail), Ceiling 15,000 ft max IFR altitude
+- Q: Why do seat counts vary from 8 to 13 across Dauphin 2 / SA365N helicopters? A: Different SA365N tails carry different interior layouts ranging from an eight-seat executive arrangement up to 11-seat or 13-seat offshore shuttle configurations. Exact passenger seating, crew allocation, luggage volume, and offshore contract availability are confirmed per registration before issuing a quote.
+- Q: What makes the Dauphin 2 / SA365N suitable for passenger charter? A: The SA365N offers twin-engine Turbomeca Arriel 1C redundancy certified up to 15,000 feet IFR, retractable wheeled landing gear for smooth apron taxiing, and a shrouded Fenestron tail rotor that reduces ramp noise and improves safety around boarding guests and ground crew.
+- Q: How large are the cabin and baggage area on the Dauphin 2 / SA365N? A: Historical specifications show a 5.00 cubic meter passenger cabin with 1.40 meter maximum ceiling height plus a 2.20 cubic meter external baggage hold, offering noticeably more interior room and luggage margin for medium-group hops than smaller light single-engine helicopter models.
+
+### Airbus AS365 N3 Dauphin (/fleet/airbus-as365-n3-dauphin)
+Airbus Helicopters (Eurocopter) | Twin-engine medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Upgraded FADEC-powered twin Dauphin with 4,300 kg MTOW, 1.40 m H x 1.98 m W cabin (5.10 m3), 11 to 13 listed seats, and 791 km no-reserve reference range.
+- Seating: 8 to 12 passengers (tail-dependent) (Medium twin cabin with 4.20 m2 floor area; DGCA permit entries span 11, 12, and 13 total seats depending on tail.)
+- Cabin dimensions: 1.40 m (stoop entry) (4 ft 7 in (stoop entry)) H x 1.98 m (2.00 to 2.20 m span) W x 2.35 m approx. L | Volume: 5.10 m3 (4.20 m2 floor)
+- Baggage: ~1.1 m3 type ref (confirm tail), Confirmed per tail & payload
+- Weights: MTOW 4,300 kg (AAIB ref) (9,480 lbs (AAIB ref))
+- Performance: Range 791 km (no-reserve ref) (427 nm (no-reserve ref)), Cruise ~145 kt (269 km/h) fast cruise ref, Ceiling 15,000 ft max density altitude
+- Q: How does the Airbus AS365 N3 Dauphin differ from the older SA365N? A: The AS365 N3 upgrades the Dauphin airframe to FADEC-equipped Turbomeca Arriel 2C engines and raises maximum takeoff weight to 4,300 kilograms, improving hot-and-high twin-engine climb margins while retaining a 5.10 cubic meter cabin and 1.98 meter width across 4.20 square meters.
+- Q: How many passengers can travel on the Airbus AS365 N3 Dauphin? A: Permit-listed configurations span 11 to 13 total seats depending on the specific tail, with 4.20 square meters of cabin floor space. Executive or offshore charter assignments confirm exact usable passenger seating, air conditioning trim, and luggage capacity for each mission.
+- Q: What verification checks apply before quoting an AS365 N3 Dauphin? A: Before confirming any charter quote, the operating carrier verifies the specific airworthy registration assigned to your itinerary, confirms passenger seating and baggage capacity, and excludes unverified permit entries such as VT-PHY whose return to service after its accident remains unconfirmed.
+
+### Sikorsky S-76D (/fleet/sikorsky-s-76d)
+Sikorsky (Lockheed Martin) | Twin-engine medium executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Executive twin-engine helicopter featuring Active Vibration Control, Silencer acoustic cabin (5.78 m3), 12 listed seats, 1.1 m3 baggage, and 287 km/h max cruise.
+- Seating: 6 to 12 passengers (interior-dependent) (12 listed seats on DGCA permit; executive type brochures typically configure 6 to 8 VIP seats or up to 12 in high-density shuttle layout.)
+- Cabin dimensions: 1.37 m approx. (seated) (4 ft 6 in approx. (seated)) H x 1.92 m W x 2.68 m L | Volume: 5.78 m3
+- Baggage: 1.1 m3, Confirmed per mission fuel
+- Weights: MTOW 5,386 kg (exec ref) (11,875 lbs (exec ref))
+- Performance: Range 737 km (30-min reserve) (398 nm (30-min reserve)), Cruise 152 kt LRC / 155 kt (287 km/h) max, Ceiling 15,000 ft service ceiling ref
+- Q: How quiet and comfortable is the Sikorsky S-76D cabin? A: The Sikorsky S-76D incorporates Active Vibration Control and an acoustic Silencer interior package across its 5.78 cubic meter cabin, delivering one of the quietest, smoothest twin-engine helicopter rides available for corporate executive transfers, luxury hotel arrivals, and multi-city regional flights.
+- Q: What are the cabin dimensions and baggage volume on the Sikorsky S-76D? A: Published executive specifications list a 1.37 meter cabin height, 1.92 meter width, and 2.68 meter length, paired with a separate 1.1 cubic meter or 38 cubic foot rear luggage compartment cleanly partitioned behind the passenger seating area for business suitcases.
+- Q: How far can the Sikorsky S-76D fly on a single charter sector? A: At long-range cruise of 152 knots or 282 kilometers per hour at 4,000 feet, the Sikorsky S-76D achieves 398 nautical miles or 737 kilometers with a 30-minute fuel reserve, with maximum cruise speeds reaching 155 knots or 287 kilometers per hour.
+
+### HAL Dhruv ALH (/fleet/hal-dhruv-alh)
+Hindustan Aeronautics Limited (HAL) | Twin-engine civil medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Indigenous 5,500 kg twin-engine helicopter featuring a 7.33 m3 cabin, 2.16 m3 cargo hold, 9-seat VIP configuration, and 6,000 m high-altitude ceiling.
+- Seating: Up to 9 passengers (VIP ref) (HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; VT-HAU is permit-listed at 9 seats.)
+- Cabin dimensions: ~1.42 m ref (confirm tail) (~4 ft 8 in ref (confirm tail)) H x ~1.95 m ref (confirm tail) W x ~2.68 m ref (confirm tail) L | Volume: 7.33 m3 (HAL civil ref)
+- Baggage: 2.16 m3, Confirmed per tail payload
+- Weights: MTOW 5,500 kg (12,125 lbs)
+- Performance: Range 630 km ferry (20-min reserve) (340 nm ferry (20-min reserve)), Cruise 240 km/h max speed at sea level, Ceiling 6,000 m (19,685 ft) ceiling
+- Q: How large is the cabin on the civil HAL Dhruv ALH? A: HAL's upgraded civil brochure lists a 7.33 cubic meter passenger cabin alongside 2.16 cubic meters of cargo volume, supporting a spacious nine-seat VIP layout or a 14-seat utility arrangement. Exact interior dimensions and VIP trim on VT-HAU are confirmed per booking.
+- Q: What altitude capability does the HAL Dhruv ALH offer? A: Engineered for high-elevation operations across India, the civil HAL Dhruv ALH carries a 6,000 meter or roughly 19,685 foot service ceiling with twin-engine power, making it well suited to mountain helipads, pilgrimage routes, and demanding high-altitude regional corridors across terrains.
+- Q: How far can the HAL Dhruv ALH fly on a charter leg? A: HAL's technical brochure publishes a 630 kilometer or 340 nautical mile ferry range with a 20-minute fuel reserve and 240 kilometer per hour maximum sea-level speed. Actual mission range varies with passenger count, cargo load, ambient temperature, and helipad elevation.
+
+### Mil Mi-172 (/fleet/mil-mi-172)
+Kazan Helicopters (Russian Helicopters) | Twin-engine 26-seat heavy transport helicopter | Category: heavy-helicopter | Verification: dgca-permit-listed
+Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m cabin height, 13,000 kg Cat B MTOW, and up to 1,065 km aux-tank range.
+- Seating: Up to 26 passengers (Kazan 26-seat airline-style passenger layout drawing; VIP conversions seat 9 to 13 guests depending on interior.)
+- Cabin dimensions: ~1.80 m ref (stand-up) (~5 ft 11 in ref (stand-up)) H x ~2.34 m ref W x ~5.34 m ref (confirm tail) L | Volume: ~23.0 m3 ref
+- Baggage: Rear cabin stowage (confirm tail), 4,000 kg total max payload ref
+- Weights: MTOW 12,000 kg Cat A / 13,000 kg Cat B (26,455 lbs Cat A / 28,660 lbs Cat B)
+- Performance: Range 620 km main / 1,065 km aux tanks (335 nm main / 575 nm aux tanks), Cruise 230 km/h (124 kt) cruise ref, Ceiling 6,000 m ceiling ref
+- Q: Can passengers stand upright inside the Mil Mi-172 helicopter? A: Yes. Unlike light or medium helicopters, the heavy Mil Mi-172 cabin offers approximately 1.80 meters or nearly 6 feet of standing headroom alongside a 2.34 meter width, though exact installed cabin trim, seats, and ceiling lining are confirmed on VT-PHG.
+- Q: How many passengers and how much baggage fit on the Mil Mi-172? A: The Mil Mi-172 is DGCA-listed for 26 passenger seats with a published 4,000 kilogram maximum payload. When flying near full 26-passenger density, baggage stowage inside the rear cabin is limited, so per-passenger luggage weight and dimensions are confirmed ahead of dispatch.
+- Q: What landing pad size and range apply to the Mil Mi-172? A: With a 21.29 meter main rotor diameter and up to 13,000 kilogram Category B gross weight, the Mil Mi-172 requires heavy-helicopter-rated airports or certified helipads and covers 620 kilometers on main tanks or 1,065 kilometers when fitted with auxiliary tanks.
+
+### Leonardo AW139 (/fleet/leonardo-aw139)
+Leonardo Helicopters | Twin-engine intermediate executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-floor cabin (2.10 m W x 2.70 m L), 12 listed seats, 306 km/h max cruise, and 1,187 km range.
+- Seating: 8 to 12 passengers (Unobstructed flat-floor cabin supporting 6 to 10 luxury VIP armchairs or up to 12 corporate shuttle seats.)
+- Cabin dimensions: 1.42 m (stoop entry) (4 ft 8 in (stoop entry)) H x 2.10 m W x 2.70 m L | Volume: 8.00 m3
+- Baggage: ~3.4 m3 family ref (confirm tail), Confirmed per weight kit
+- Weights: MTOW 6,400 kg std (6,800 / 7,000 kg kit) (14,110 lbs std (up to 15,432 lbs kit))
+- Performance: Range 1,187 km (aux fuel, no reserve) (641 nm (aux fuel, no reserve)), Cruise 165 kt (306 km/h) max cruise, Ceiling 20,000 ft (6,096 m) ceiling ref
+- Q: Why is the Leonardo AW139 regarded as a flagship VIP twin helicopter? A: The Leonardo AW139 offers the largest unobstructed flat-floor passenger cabin in the intermediate twin class at 8.00 cubic meters, paired with a smooth five-blade main rotor, dual wide sliding doors, and a rapid 165 knot or 306 kilometer per hour maximum cruise speed.
+- Q: How many guests can fly on the Leonardo AW139? A: VT-JSA is DGCA-listed for 12 seats. Depending on the installed executive interior completion, the AW139 typically accommodates six to ten passengers in luxury armchairs or up to 12 travelers in a corporate shuttle seating layout, all verified directly before dispatch.
+- Q: What is the maximum range of the Leonardo AW139? A: Leonardo's civil brochure records up to 641 nautical miles or 1,187 kilometers with auxiliary fuel and no reserves at 5,000 feet. Operational charter range with standard fuel tanks and mandatory IFR fuel reserves is verified per itinerary and passenger load.
+
+### AgustaWestland A109S Grand (/fleet/agustawestland-a109s-grand)
+AgustaWestland (Leonardo) | Twin-engine light executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
+Agile six-seat twin-engine VIP helicopter built for executive transfers and luxury wedding arrivals, reaching 287 km/h max cruise and 800 km range.
+- Seating: 5 to 6 passengers (Lengthened Grand cabin with two opposing rows of leather executive seats (up to 6 passengers behind dual-pilot cockpit).)
+- Cabin dimensions: 1.28 m (example ref) (4 ft 2 in (example ref)) H x ~1.64 m type ref (confirm tail) W x ~2.30 m type ref (confirm tail) L | Volume: ~3.8 m3 type ref
+- Baggage: ~0.95 m3 type ref (confirm tail), Confirmed per tail
+- Weights: MTOW 3,175 kg (7,000 lbs)
+- Performance: Range 800 km (operator ref) (432 nm (operator ref)), Cruise 287 km/h (155 kt) max cruise, Ceiling 16,000+ ft ceiling ref
+- Q: Why is the AgustaWestland A109S Grand popular for weddings and VIP hops? A: The AgustaWestland A109S Grand combines twin-engine safety and retractable wheeled landing gear with a compact 10.83 meter rotor diameter, letting it land at luxury palace hotels and estates while cruising rapidly across regional routes at up to 287 kilometers per hour.
+- Q: How many passengers and bags fit in the A109S Grand? A: VT-JSF is DGCA-listed for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement.
+- Q: What is the range and cabin height of the AgustaWestland A109S Grand? A: Comparable A109S operator references list a 1.28 meter cabin height for comfortable seated headroom and up to 432 nautical miles or 800 kilometers of range powered by twin Pratt & Whitney Canada PW207C turboshaft engines with very smooth cruise handling.
+
+### HAL Dhruv NG (/fleet/hal-dhruv-ng)
+Hindustan Aeronautics Limited (HAL) | Twin-engine civil helicopter (Delivery confirmed) | Category: twin-engine-helicopter | Verification: delivery-confirmed-pending
+Next-generation 5,500 kg twin-engine civil helicopter with four units delivered in September 2026 for passenger, medical, and offshore missions; tail specs pending.
+- Seating: Up to 14 seats (HAL NG ref) (Delivered interior layouts unverified; HAL civil NG technical reference supports up to 14 crashworthy passenger seats or VIP / EMS conversions.)
+- Cabin dimensions: Unverified (NG dims pending) (Unverified (NG dims pending)) H x Unverified (NG dims pending) W x Unverified (NG dims pending) L | Volume: 7.33 m3 (HAL family ref)
+- Baggage: Unverified (~2.16 m3 family ref), Pending delivered configuration verification
+- Weights: MTOW Unverified (5,500 kg NG ref) (Unverified (12,125 lbs NG ref))
+- Performance: Range Unverified (~650 km NG ref) (Unverified (~351 nm NG ref)), Cruise Unverified (~291 km/h Vne ref), Ceiling Unverified (~6,500 m NG ref)
+- Q: Are the HAL Dhruv NG helicopters currently listed on the DGCA charter permit? A: Government announcements confirm four of ten ordered HAL Dhruv NG helicopters were delivered on 18 September 2026 for passenger, medical, and offshore missions, while individual tail registrations, seat counts, and DGCA permit endorsements still require direct carrier verification before quoting.
+- Q: How is the HAL Dhruv NG different from the earlier civil Dhruv ALH? A: The HAL Dhruv NG introduces an updated civil engine configuration, modern TSO-certified glass cockpit avionics, four-axis digital flight control, passenger air conditioning, and active vibration isolation. Specific delivered cabin dimensions, gross weight limits, and cruise performance figures remain pending verification.
+- Q: Can clients inquire about HAL Dhruv NG availability for upcoming missions? A: Yes. Clients may attach the HAL Dhruv NG delivery profile to an inquiry so Jayant can verify directly with the operating carrier whether a delivered unit has completed DGCA permit endorsement and is officially open for commercial passenger charter operations.
+
+### Bell 412 family (/fleet/bell-412-family)
+Bell Textron | Twin-engine medium helicopter (Company mention) | Category: twin-engine-helicopter | Verification: operator-mention-pending
+Twin-engine medium utility helicopter named in operator recruitment notices; kept as a reference profile with Bell 412EP baseline specs pending permit confirmation.
+- Seating: 6 to 13 passengers (412EP ref) (Operator interior unverified; Bell 412EP reference accommodates 6 to 8 VIP seats or up to 13 high-density passenger seats.)
+- Cabin dimensions: ~1.32 m (412EP ref) (~4 ft 4 in (412EP ref)) H x ~2.44 m (412EP ref) W x ~2.62 m (412EP ref) L | Volume: ~6.2 m3 (412EP ref)
+- Baggage: ~0.8 m3 aft hold (412EP ref), Unverified (~181 kg 412EP ref)
+- Weights: MTOW 5,398 kg (412EP model ref) (11,900 lbs (412EP model ref))
+- Performance: Range Unverified (~574 km 412EP ref) (Unverified (~310 nm 412EP ref)), Cruise Unverified (~233 km/h 412EP ref), Ceiling Unverified (~16,500 ft 412EP ref)
+- Q: Is the Bell 412 currently active on the DGCA charter permit list? A: No. While Pawan Hans recruitment notices mention the Bell 412, the 31 October 2026 DGCA permit list does not yet show any registered Bell 412 tail under Pawan Hans. This page serves as a planning reference until registration and commercial availability are established.
+- Q: What capacity and gross weight does a Bell 412EP reference configuration offer? A: Bell's 412EP reference specification lists a 5,398 kilogram internal gross weight, an approximately 6.2 cubic meter cabin supporting six to 13 passenger seats, and wide sliding cabin doors suitable for executive transfers, offshore logistics, or medical evacuation layouts when certified.
+- Q: Can I inquire about Bell 412 availability for a future charter? A: Yes. Submitting an inquiry attaches the Bell 412 family as a preference so Jayant can check directly with licensed twin-engine helicopter operators for either a newly inducted Bell 412 or an equivalent medium twin such as the AW139 or S-76D.
+
+---
+
 ## 5. Private Aviation & Charter Glossary (/glossary)
 
 ### Air Operator Certificate (AOC)

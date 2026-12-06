@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { MediaPicture } from "@/components/media/MediaPicture";
 
 interface NotFoundFlightProps {
   blueprintPath: string;
@@ -96,8 +97,9 @@ export function NotFoundFlight({
           ref={jetRef}
           className="mx-auto flex h-[340px] w-full max-w-[300px] items-center justify-center sm:h-[420px] will-change-transform"
         >
-          <img
+          <MediaPicture
             src={blueprintPath}
+            sizes="(max-width: 639px) 280px, 340px"
             alt="Top-down architectural silhouette of a Hawker 4000 business jet"
             width={blueprintWidth}
             height={blueprintHeight}
@@ -113,6 +115,9 @@ export function NotFoundFlight({
           <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
             <Link href="/" className="jc-btn-teal">
               Go home
+            </Link>
+            <Link href="/services" className="jc-btn-outline-dark">
+              Explore services
             </Link>
             <Link href="/aircraft" className="jc-btn-outline-dark">
               Explore aircraft

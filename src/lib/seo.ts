@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type {
   AircraftRecord,
   CharterCatalog,
+  FleetAircraftRecord,
   GlossaryTerm,
   MediaAsset,
   ServiceRecord,
@@ -627,6 +628,58 @@ export function buildAircraftJsonLd(
         "@type": "PropertyValue",
         name: spec.label,
         value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
+      })),
+    },
+  };
+}
+
+export function buildFleetAircraftJsonLd(
+  aircraft: FleetAircraftRecord,
+  heroImage?: MediaAsset
+) {
+  const siteUrl = getSiteUrl();
+  const imgUrl = aircraft.gallery[0]?.url
+    ? `${siteUrl}${aircraft.gallery[0].url}`
+    : heroImage
+      ? `${siteUrl}${heroImage.path}`
+      : `${siteUrl}/media/v1/og-default.jpg`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${aircraft.displayTitle} Private Charter`,
+    serviceType: aircraft.classification,
+    description: aircraft.summary,
+    inLanguage: "en",
+    dateModified: aircraft.reviewedAt || "2026-12-06",
+    url: `${siteUrl}/fleet/${aircraft.slug}`,
+    image: {
+      "@type": "ImageObject",
+      url: imgUrl,
+      width: aircraft.gallery[0]?.width ?? heroImage?.width ?? 1400,
+      height: aircraft.gallery[0]?.height ?? heroImage?.height ?? 900,
+      caption: aircraft.gallery[0]?.caption ?? aircraft.displayTitle,
+    },
+    provider: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Jayant Charter",
+      url: siteUrl,
+    },
+    about: {
+      "@type": "Vehicle",
+      name: aircraft.displayTitle,
+      manufacturer: {
+        "@type": "Organization",
+        name: aircraft.manufacturer,
+      },
+      model: aircraft.model,
+      vehicleConfiguration: aircraft.classification,
+      seatingCapacity: aircraft.seating.maxSeatsNumeric,
+      additionalProperty: aircraft.specifications.map((spec) => ({
+        "@type": "PropertyValue",
+        name: spec.label,
+        value: spec.metricValue,
       })),
     },
   };

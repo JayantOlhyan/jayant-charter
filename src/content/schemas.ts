@@ -683,3 +683,256 @@ export type ClaimEvidence = z.infer<typeof ClaimEvidenceSchema>;
 export type SceneRecord = z.infer<typeof SceneSchema>;
 export type LightingMode = z.infer<typeof LightingModeSchema>;
 export type CharterCatalog = z.infer<typeof CharterCatalogSchema>;
+
+// ============================================================================
+// Fleet Aircraft Catalogue & Admin CMS Schemas (/fleet & /fleet/[slug])
+// ============================================================================
+
+export const FleetAircraftCategorySchema = z.enum([
+  "business-jet",
+  "group-jet",
+  "turboprop",
+  "single-engine-helicopter",
+  "twin-engine-helicopter",
+  "heavy-helicopter",
+]);
+
+export const FleetVerificationStatusSchema = z.enum([
+  "dgca-permit-listed",
+  "delivery-confirmed-pending",
+  "operator-mention-pending",
+]);
+
+export const OperatorDisclosureModeSchema = z.enum(["hidden", "drawer", "open"]);
+
+export const FleetTailRegistrationSchema = z.object({
+  registration: z.string().min(2).max(30),
+  seatsListed: z.number().int().positive().nullable(),
+  note: z.string().max(180).optional().default(""),
+  activeForQuote: z.boolean().optional().default(true),
+});
+
+export const FleetAmenityItemSchema = z.object({
+  key: z.string().min(2).max(40),
+  label: z.string().min(2).max(80),
+  status: z.enum(["included", "optional", "not-fitted"]),
+  detail: z.string().min(5).max(220),
+});
+
+export const FleetRouteExampleSchema = z.object({
+  destination: z.string().min(2).max(80),
+  iata: z.string().min(2).max(6),
+  distanceKm: z.number().int().positive(),
+  distanceNm: z.number().int().positive(),
+  flightTimeLabel: z.string().min(3).max(40),
+  feasibility: z.enum(["nonstop", "reserve-dependent"]),
+});
+
+export const FleetHubRoutesSchema = z.object({
+  hubCode: z.enum(["VIDP", "VABB", "VOBL", "VOHS"]),
+  hubCity: z.string().min(2).max(60),
+  routes: z.array(FleetRouteExampleSchema).min(3),
+});
+
+export const FleetSpecRowSchema = z.object({
+  group: z.enum([
+    "cabin",
+    "seating-baggage",
+    "weights",
+    "performance",
+    "airframe-powerplant",
+  ]),
+  label: z.string().min(2).max(80),
+  metricValue: z.string().min(1).max(120),
+  imperialValue: z.string().min(1).max(120),
+  qualification: z.string().min(3).max(220),
+  sourceLabel: z.string().min(2).max(120),
+  sourceUrl: z.string().url(),
+});
+
+export const FleetModel3DSlotSchema = z.object({
+  enabled: z.boolean().default(false),
+  desktopGlbUrl: z.string().default(""),
+  mobileGlbUrl: z.string().default(""),
+  posterUrl: z.string().default(""),
+  environmentUrl: z.string().default("/models/v1/studio-env.hdr"),
+  notes: z.string().default(""),
+});
+
+export const FleetGalleryItemSchema = z.object({
+  mediaId: z.string().optional(),
+  url: z.string().min(1),
+  alt: z.string().min(8).max(240),
+  caption: z.string().min(4).max(260),
+  role: z.enum(["exterior", "cabin", "flight", "cockpit", "detail"]),
+  credit: z.string().max(160).optional().default(""),
+  license: z.string().max(80).optional().default(""),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+});
+
+export const FleetOperatorDisclosureSchema = z.object({
+  mode: OperatorDisclosureModeSchema.default("drawer"),
+  operatorName: z.string().min(2).max(120),
+  permitNumber: z.string().max(80),
+  permitReferenceDate: z.string().min(4).max(80),
+  totalListedTails: z.number().int().nonnegative(),
+  tails: z.array(FleetTailRegistrationSchema),
+  confirmBeforeQuoting: z.array(z.string().min(8).max(320)).min(1),
+  publicFleetRecordNote: z.string().max(320).optional().default(""),
+});
+
+export const FleetAircraftSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  catalogNumber: z.string().min(2).max(4),
+  displayTitle: z.string().min(2).max(100),
+  manufacturer: z.string().min(2).max(80),
+  model: z.string().min(2).max(80),
+  classification: z.string().min(4).max(100),
+  category: FleetAircraftCategorySchema,
+  inquiryServiceKey: z.enum(["private-jet", "group-charter", "helicopter"]),
+  engineCategory: z.enum(["single-engine", "twin-engine"]),
+  verificationStatus: FleetVerificationStatusSchema,
+  statusBannerText: z.string().max(260).optional().default(""),
+  featuredOrder: z.number().int().nonnegative(),
+  summary: z.string().min(20).max(320),
+  overview: z.array(z.string().min(20).max(560)).min(1),
+  idealMissions: z
+    .array(
+      z.object({
+        title: z.string().min(4).max(100),
+        detail: z.string().min(12).max(260),
+      })
+    )
+    .min(3),
+  seating: z.object({
+    dgcaListedRange: z.string().min(2).max(60),
+    sellablePassengerRange: z.string().min(2).max(60),
+    maxSeatsNumeric: z.number().int().positive(),
+    crewNote: z.string().min(4).max(120),
+    layoutSummary: z.string().min(10).max(280),
+    seatPitchNote: z.string().max(160).optional().default(""),
+    pilotSeatCaveat: z.string().max(240).optional().default(""),
+  }),
+  cabin: z.object({
+    heightM: z.number().positive().nullable(),
+    widthM: z.number().positive().nullable(),
+    lengthM: z.number().positive().nullable(),
+    floorLengthM: z.number().positive().nullable().optional(),
+    volumeM3: z.number().positive().nullable(),
+    heightLabelMetric: z.string().min(2).max(60),
+    heightLabelImperial: z.string().min(2).max(60),
+    widthLabelMetric: z.string().min(2).max(60),
+    widthLabelImperial: z.string().min(2).max(60),
+    lengthLabelMetric: z.string().min(2).max(60),
+    lengthLabelImperial: z.string().min(2).max(60),
+    volumeLabelMetric: z.string().min(2).max(60),
+    volumeLabelImperial: z.string().min(2).max(60),
+    standUpFitCategory: z.enum([
+      "full-stand-up",
+      "aisle-stand-up",
+      "stoop-entry",
+      "seated-boarding",
+    ]),
+    maxStandingHeightCm: z.number().int().nonnegative(),
+    floorplanArchetype: z.enum([
+      "wide-jet-club",
+      "three-zone-legacy",
+      "super-midsize-jet",
+      "regional-37-seat",
+      "turboprop-cargo",
+      "light-single-heli",
+      "medium-twin-heli",
+      "heavy-26-heli",
+    ]),
+    dimensionNote: z.string().min(8).max(280),
+  }),
+  baggage: z.object({
+    volumeM3: z.number().positive().nullable(),
+    volumeLabelMetric: z.string().min(2).max(80),
+    volumeLabelImperial: z.string().min(2).max(80),
+    weightLimitKg: z.number().positive().nullable(),
+    weightLimitLabel: z.string().min(2).max(100),
+    inFlightAccessible: z.boolean(),
+    practicalGuide: z.string().min(10).max(260),
+    doorDimensions: z.string().max(100).optional().default(""),
+  }),
+  amenities: z.array(FleetAmenityItemSchema).min(5),
+  weights: z.object({
+    mtowKg: z.number().positive().nullable(),
+    mtowLabelMetric: z.string().min(2).max(80),
+    mtowLabelImperial: z.string().min(2).max(80),
+    mlwKg: z.number().positive().nullable().optional(),
+    mlwLabel: z.string().max(80).optional().default(""),
+    emptyWeightKg: z.number().positive().nullable(),
+    emptyWeightLabel: z.string().max(80).optional().default(""),
+    maxPayloadKg: z.number().positive().nullable().optional(),
+    maxPayloadLabel: z.string().max(80).optional().default(""),
+    weightNote: z.string().min(8).max(260),
+  }),
+  performance: z.object({
+    maxRangeNm: z.number().positive().nullable(),
+    maxRangeKm: z.number().positive().nullable(),
+    rangeLabelMetric: z.string().min(2).max(80),
+    rangeLabelImperial: z.string().min(2).max(80),
+    operationalRangeNote: z.string().min(8).max(280),
+    cruiseSpeedKt: z.number().positive().nullable(),
+    cruiseSpeedKmh: z.number().positive().nullable(),
+    cruiseSpeedLabel: z.string().min(2).max(80),
+    ceilingFt: z.number().positive().nullable(),
+    ceilingLabel: z.string().min(2).max(80),
+    takeoffDistanceM: z.number().positive().nullable().optional(),
+    takeoffLabel: z.string().max(100).optional().default(""),
+    rotorDiameterM: z.number().positive().nullable().optional(),
+    overallLengthM: z.number().positive().nullable().optional(),
+    powerplant: z.string().min(4).max(140),
+    fieldRequirementNote: z.string().min(8).max(280),
+  }),
+  hubRoutes: z.array(FleetHubRoutesSchema).min(4),
+  specifications: z.array(FleetSpecRowSchema).min(6),
+  operatorDisclosure: FleetOperatorDisclosureSchema,
+  sources: z
+    .array(
+      z.object({
+        label: z.string().min(2).max(120),
+        url: z.string().url(),
+      })
+    )
+    .min(2),
+  heroMediaId: z.string().min(1),
+  gallery: z.array(FleetGalleryItemSchema).min(1),
+  model3d: FleetModel3DSlotSchema,
+  related3dShowroomSlug: z.string().optional(),
+  related3dShowroomNote: z.string().max(260).optional(),
+  relatedFleetSlugs: z.array(z.string().min(2)).min(2),
+  faqs: z.array(InlineFaqSchema).min(3),
+  reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  seo: SeoMetadataSchema,
+  status: PublicationStatusSchema,
+});
+
+export const FleetAircraftCmsOverrideSchema = z.object({
+  operatorDisclosure: FleetOperatorDisclosureSchema,
+  verificationStatus: FleetVerificationStatusSchema,
+  statusBannerText: z.string().max(260).optional().default(""),
+  status: PublicationStatusSchema,
+  gallery: z.array(FleetGalleryItemSchema).min(1),
+  model3d: FleetModel3DSlotSchema,
+  updatedAt: z.string().optional(),
+  updatedBy: z.string().optional(),
+});
+
+export type FleetAircraftRecord = z.infer<typeof FleetAircraftSchema>;
+export type FleetAircraftCmsOverride = z.infer<typeof FleetAircraftCmsOverrideSchema>;
+export type OperatorDisclosureMode = z.infer<typeof OperatorDisclosureModeSchema>;
+export type FleetGalleryItem = z.infer<typeof FleetGalleryItemSchema>;
+export type FleetTailRegistration = z.infer<typeof FleetTailRegistrationSchema>;
+export type FleetModel3DSlot = z.infer<typeof FleetModel3DSlotSchema>;
+
+export interface AircraftPreferenceOption {
+  id: string;
+  slug: string;
+  displayTitle: string;
+  category: string;
+}

@@ -4,6 +4,7 @@ import {
   getPublishedAircraft,
   getPublishedCampaigns,
   getPublishedCaseStudies,
+  getPublishedFleetAircraftBaseline,
   getPublishedGlobalDestinations,
   getPublishedGlobalRoutes,
   getPublishedInsights,
@@ -152,6 +153,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   );
 
+  const fleetEntries: MetadataRoute.Sitemap =
+    getPublishedFleetAircraftBaseline().map((a) => {
+      const heroPath = a.gallery[0]?.url || getMediaAsset(a.heroMediaId).path;
+      return {
+        url: `${baseUrl}/fleet/${a.slug}`,
+        lastModified: new Date(`${a.reviewedAt}T00:00:00Z`),
+        images: [
+          heroPath.startsWith("http") ? heroPath : `${baseUrl}${heroPath}`,
+        ],
+      };
+    });
+
   const caseStudies = getPublishedCaseStudies();
   const caseEntries: MetadataRoute.Sitemap =
     caseStudies.length > 0
@@ -195,6 +208,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...destinationEntries,
     ...routeEntries,
     ...aircraftEntries,
+    ...fleetEntries,
     ...caseEntries,
     ...insightEntries,
     ...campaignEntries,

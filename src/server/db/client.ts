@@ -78,6 +78,13 @@ function ensureTables(sqlite: Database.Database) {
     );
     CREATE INDEX IF NOT EXISTS idx_delivery_inquiry ON delivery_jobs (inquiry_id);
     CREATE INDEX IF NOT EXISTS idx_delivery_state ON delivery_jobs (state);
+
+    CREATE TABLE IF NOT EXISTS fleet_aircraft_overrides (
+      slug TEXT PRIMARY KEY,
+      override_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      updated_by TEXT NOT NULL
+    );
   `);
 }
 

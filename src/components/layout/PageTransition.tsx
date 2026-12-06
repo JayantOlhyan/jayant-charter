@@ -30,6 +30,13 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         .catch(() => {});
     };
 
+    if (!window.location.hash) {
+      const mainEl = document.getElementById("main-content");
+      if (mainEl) {
+        mainEl.focus({ preventScroll: true });
+      }
+    }
+
     if (el && !prefersReduced && typeof el.animate === "function") {
       const anim = el.animate([{ opacity: 0.01 }, { opacity: 1 }], {
         duration: 420,

@@ -10,6 +10,7 @@ import testimonialsRaw from "@content/testimonials.json";
 import editorialRaw from "@content/editorial.json";
 import campaignsRaw from "@content/campaigns.json";
 import scenesRaw from "@content/scenes.json";
+import fleetAircraftRaw from "@content/fleet-aircraft.json";
 import destinationsRaw from "@content/destinations.json";
 import routesRaw from "@content/routes.json";
 import glossaryRaw from "@content/glossary.json";
@@ -24,6 +25,7 @@ import {
   EditorialEntrySchema,
   ExampleScenarioSchema,
   FaqItemSchema,
+  FleetAircraftSchema,
   GlobalDestinationSchema,
   GlobalRouteSchema,
   GlossaryTermSchema,
@@ -32,6 +34,7 @@ import {
   ServiceSchema,
   SiteSettingsSchema,
   TestimonialSchema,
+  type AircraftPreferenceOption,
   type AircraftRecord,
   type CampaignPage,
   type CaseStudyRecord,
@@ -39,6 +42,7 @@ import {
   type EditorialEntry,
   type ExampleScenario,
   type FaqItem,
+  type FleetAircraftRecord,
   type GlobalDestination,
   type GlobalRoute,
   type GlossaryTerm,
@@ -54,6 +58,9 @@ const siteSettings: SiteSettings = SiteSettingsSchema.parse(siteSettingsRaw);
 const mediaList: MediaAsset[] = z.array(MediaAssetSchema).parse(mediaRaw);
 const servicesList: ServiceRecord[] = z.array(ServiceSchema).parse(servicesRaw);
 const aircraftList: AircraftRecord[] = z.array(AircraftSchema).parse(aircraftRaw);
+const fleetAircraftList: FleetAircraftRecord[] = z
+  .array(FleetAircraftSchema)
+  .parse(fleetAircraftRaw);
 const scenariosList: ExampleScenario[] = z.array(ExampleScenarioSchema).parse(scenariosRaw);
 const faqsList: FaqItem[] = z.array(FaqItemSchema).parse(faqsRaw);
 const claimEvidenceList = z.array(ClaimEvidenceSchema).parse(claimEvidenceRaw);
@@ -115,6 +122,49 @@ export function getAircraftBySlug(slug: string): AircraftRecord | undefined {
 
 export function getAircraftById(id: string): AircraftRecord | undefined {
   return aircraftList.find((a) => a.id === id && a.status === "published");
+}
+
+export function getAllFleetAircraftBaseline(): FleetAircraftRecord[] {
+  return [...fleetAircraftList].sort((a, b) => a.featuredOrder - b.featuredOrder);
+}
+
+export function getPublishedFleetAircraftBaseline(): FleetAircraftRecord[] {
+  return fleetAircraftList
+    .filter((a) => a.status === "published")
+    .sort((a, b) => a.featuredOrder - b.featuredOrder);
+}
+
+export function getFleetAircraftBaselineBySlug(
+  slug: string
+): FleetAircraftRecord | undefined {
+  return fleetAircraftList.find((a) => a.slug === slug);
+}
+
+/**
+ * Unified lightweight list of all published 3D showcase + 17-aircraft fleet options
+ * for inquiry pre-selection badges without inflating serialized Client Component props.
+ */
+export function getUnifiedAircraftPreferenceOptions(): AircraftPreferenceOption[] {
+  const map = new Map<string, AircraftPreferenceOption>();
+  for (const a of getPublishedAircraft()) {
+    map.set(a.id, {
+      id: a.id,
+      slug: a.slug,
+      displayTitle: a.displayTitle,
+      category: a.category,
+    });
+  }
+  for (const f of getPublishedFleetAircraftBaseline()) {
+    if (!map.has(f.id)) {
+      map.set(f.id, {
+        id: f.id,
+        slug: f.slug,
+        displayTitle: f.displayTitle,
+        category: f.category,
+      });
+    }
+  }
+  return Array.from(map.values());
 }
 
 export function getPublishedScenarios(): ExampleScenario[] {

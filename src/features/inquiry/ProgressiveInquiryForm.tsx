@@ -25,11 +25,11 @@ import {
 import { readAttributionContext } from "./attribution";
 import { trackSafeEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import type { AircraftRecord, SiteSettings } from "@/content/schemas";
+import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 
 interface ProgressiveInquiryFormProps {
   settings: SiteSettings;
-  aircraftOptions: AircraftRecord[];
+  aircraftOptions: AircraftPreferenceOption[];
   defaultService?: "private-jet" | "group-charter" | "helicopter" | "decide";
   defaultAircraftId?: string | null;
   defaultTopic?: string | null;
@@ -58,6 +58,8 @@ async function submitToNetlifyForms(
   payload: CreateInquiryInput,
   inquiryId: string
 ): Promise<boolean> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
   try {
     const routeSummary = payload.trip.legs
       .map((leg) =>
@@ -101,10 +103,13 @@ async function submitToNetlifyForms(
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: body.toString(),
+      signal: controller.signal,
     });
     return res.ok;
   } catch {
     return false;
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 
@@ -188,6 +193,13 @@ export function ProgressiveInquiryForm({
   const [submitState, setSubmitState] = useState<SubmissionState>({ kind: "idle" });
   const hasStartedRef = useRef<boolean>(false);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  const focusErrorSummary = () => {
+    window.requestAnimationFrame(() => {
+      errorSummaryRef.current?.focus();
+    });
+  };
 
   const aircraftMap = useMemo(
     () => new Map(aircraftOptions.map((a) => [a.id, a])),
@@ -339,6 +351,16 @@ export function ProgressiveInquiryForm({
   };
 
   const onSubmit = async (values: CreateInquiryInput) => {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setSubmitState({
+        kind: "error",
+        message:
+          "You appear to be offline. Your trip details remain on screen—reconnect and press Request a callback to submit safely.",
+      });
+      focusErrorSummary();
+      return;
+    }
+
     setSubmitState({ kind: "submitting" });
 
     // Strip orphaned multi-stop legs when user switches back to one-way or return
@@ -371,11 +393,19 @@ export function ProgressiveInquiryForm({
       },
     };
 
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 15000);
+
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const data = (await response.json().catch(() => ({}))) as {
@@ -413,6 +443,7 @@ export function ProgressiveInquiryForm({
           kind: "error",
           message: data.message || "Please review the highlighted fields.",
         });
+        focusErrorSummary();
         return;
       }
 
@@ -424,6 +455,7 @@ export function ProgressiveInquiryForm({
           message:
             "Your trip details were updated after a prior attempt. Please press Request a callback once more to record this new request.",
         });
+        focusErrorSummary();
         return;
       }
 
@@ -435,6 +467,7 @@ export function ProgressiveInquiryForm({
             "Too many requests were sent in a short window. Your details remain on screen so you can retry shortly.",
           retryAfterSeconds: data.retryAfterSeconds,
         });
+        focusErrorSummary();
         return;
       }
 
@@ -460,13 +493,18 @@ export function ProgressiveInquiryForm({
           "We could not record your inquiry right now. Your entered details have been kept so you can retry.",
         unavailable: response.status === 503,
       });
+      focusErrorSummary();
     } catch {
-      // Network interruption: keep identical submissionKey so retry is safely idempotent (AC12)
+      // Network interruption or timeout: keep identical submissionKey so retry is safely idempotent (AC12)
       setSubmitState({
         kind: "error",
-        message:
-          "Connection interrupted before confirmation arrived. Press Request a callback again to safely retry without creating a duplicate inquiry.",
+        message: timedOut
+          ? "The inquiry request timed out before confirmation arrived. Your trip details remain on screen—press Request a callback to retry safely without creating a duplicate."
+          : "Connection interrupted before confirmation arrived. Press Request a callback again to safely retry without creating a duplicate inquiry.",
       });
+      focusErrorSummary();
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -625,7 +663,7 @@ export function ProgressiveInquiryForm({
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, () => focusErrorSummary())}
       onFocusCapture={markStarted}
       noValidate
       className={cn(embedded ? "" : "jc-editorial-card p-5 sm:p-10")}
@@ -645,8 +683,10 @@ export function ProgressiveInquiryForm({
       {/* Accessible error summary when validation or submission fails */}
       {(errorEntries.length > 0 || submitState.kind === "error") && (
         <div
+          ref={errorSummaryRef}
+          tabIndex={-1}
           role="alert"
-          className="mb-7 rounded-[12px] border border-[var(--jc-danger-border)] bg-[var(--jc-danger-bg)] p-4 text-[14px] text-[var(--jc-danger)]"
+          className="mb-7 rounded-[12px] border border-[var(--jc-danger-border)] bg-[var(--jc-danger-bg)] p-4 text-[14px] text-[var(--jc-danger)] outline-none"
         >
           <div className="flex items-start gap-2.5">
             <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -985,11 +1025,17 @@ export function ProgressiveInquiryForm({
                     id={`${formId}-return-date`}
                     type="date"
                     aria-invalid={Boolean(errors.trip?.returnDate)}
+                    aria-describedby={
+                      errors.trip?.returnDate ? `${formId}-return-date-err` : undefined
+                    }
                     className="jc-field mt-1.5 tabular-nums"
                     {...register("trip.returnDate")}
                   />
                   {errors.trip?.returnDate?.message && (
-                    <p className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]">
+                    <p
+                      id={`${formId}-return-date-err`}
+                      className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]"
+                    >
                       {errors.trip.returnDate.message}
                     </p>
                   )}
@@ -1010,6 +1056,9 @@ export function ProgressiveInquiryForm({
                   inputMode="numeric"
                   placeholder="e.g. 4, 22, or larger group"
                   aria-invalid={Boolean(errors.trip?.passengers)}
+                  aria-describedby={
+                    errors.trip?.passengers ? `${formId}-passengers-err` : undefined
+                  }
                   className="jc-field mt-1.5 tabular-nums"
                   {...register("trip.passengers", {
                     setValueAs: (v: string) => {
@@ -1020,7 +1069,10 @@ export function ProgressiveInquiryForm({
                   })}
                 />
                 {errors.trip?.passengers?.message && (
-                  <p className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]">
+                  <p
+                    id={`${formId}-passengers-err`}
+                    className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]"
+                  >
                     {errors.trip.passengers.message}
                   </p>
                 )}
@@ -1039,11 +1091,17 @@ export function ProgressiveInquiryForm({
                   autoComplete="email"
                   placeholder="you@company.com"
                   aria-invalid={Boolean(errors.contact?.email)}
+                  aria-describedby={
+                    errors.contact?.email ? `${formId}-email-err` : undefined
+                  }
                   className="jc-field mt-1.5"
                   {...register("contact.email")}
                 />
                 {errors.contact?.email?.message && (
-                  <p className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]">
+                  <p
+                    id={`${formId}-email-err`}
+                    className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]"
+                  >
                     {errors.contact.email.message}
                   </p>
                 )}
@@ -1200,10 +1258,22 @@ export function ProgressiveInquiryForm({
                 id={`${formId}-notes`}
                 maxLength={1200}
                 rows={3}
+                aria-invalid={Boolean(errors.trip?.notes)}
+                aria-describedby={
+                  errors.trip?.notes ? `${formId}-notes-err` : undefined
+                }
                 placeholder="Luggage details, schedule constraints, or questions for Jayant. Please do not include passport numbers or payment card details."
                 className="jc-field mt-1.5 min-h-24 py-3"
                 {...register("trip.notes")}
               />
+              {errors.trip?.notes?.message && (
+                <p
+                  id={`${formId}-notes-err`}
+                  className="mt-1.5 text-[12.5px] text-[var(--jc-danger)]"
+                >
+                  {errors.trip.notes.message}
+                </p>
+              )}
             </div>
           </div>
         )}
