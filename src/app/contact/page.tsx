@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   getCharterCatalog,
+  getFaqsByScope,
   getMediaAsset,
   getPublishedAircraft,
   getSiteSettings,
 } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProgressiveInquiryForm } from "@/features/inquiry/ProgressiveInquiryForm";
+import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 
@@ -25,6 +28,7 @@ export default function ContactPage() {
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const aircraftList = getPublishedAircraft();
+  const contactFaqs = getFaqsByScope("contact");
 
   const pageLd = buildWebPageJsonLd({
     type: "ContactPage",
@@ -32,6 +36,7 @@ export default function ContactPage() {
     description:
       "Reach our 24/7 private charter desk, membership advisors, and safety compliance team in New Delhi for bespoke jet, helicopter, and airliner quotes.",
     path: "/contact",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });
@@ -199,7 +204,7 @@ export default function ContactPage() {
         id="send-message"
         data-nav-theme="light"
         data-surface="light"
-        className="surface-stone py-16 md:py-24"
+        className="surface-stone border-b border-[var(--jc-line-light)] py-16 md:py-24"
       >
         <div className="jc-container max-w-[920px]">
           <div className="mb-8">
@@ -218,6 +223,26 @@ export default function ContactPage() {
             settings={settings}
             aircraftOptions={aircraftList}
             entryPage="/contact"
+          />
+        </div>
+      </section>
+
+      {/* Pre-Call Questions & E-E-A-T Attribution */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory py-16 md:py-24"
+      >
+        <div className="jc-container space-y-12">
+          <FaqBlock
+            items={contactFaqs}
+            heading="Before you contact the charter desk."
+            intro="How direct founder contact works, staged privacy permission, same-day flight assessments, and passenger ID rules."
+          />
+          <EditorialByline
+            settings={settings}
+            reviewedAt="2026-12-06"
+            sourceNote="Founder desk contact flow, permissioned operator handoff, and 24/7 dispatch coverage reviewed for 2026-27."
           />
         </div>
       </section>

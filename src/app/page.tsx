@@ -64,7 +64,7 @@ export default function HomePage() {
     name: settings.defaultSeo.title,
     description: settings.defaultSeo.description,
     path: "/",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     imagePath: og.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });

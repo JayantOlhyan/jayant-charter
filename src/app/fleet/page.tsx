@@ -5,14 +5,20 @@ import {
   getCharterCatalog,
   getFaqsByScope,
   getMediaAsset,
+  getSiteSettings,
 } from "@/content/repository";
 import type { MediaAsset } from "@/content/schemas";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { FleetCategoryExplorer } from "@/features/charter/FleetCategoryExplorer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildCollectionJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -25,6 +31,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FleetPage() {
+  const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const fleetFaqs = getFaqsByScope("fleet");
 
@@ -32,6 +39,17 @@ export default function FleetPage() {
   for (const item of catalog.fleetCategories) {
     mediaById[item.mediaId] = getMediaAsset(item.mediaId);
   }
+
+  const pageLd = buildWebPageJsonLd({
+    type: "WebPage",
+    name: "Charter Fleet Categories & DGCA Safety",
+    description:
+      "Compare twin-engine helicopters, light to large-cabin jets, and chartered airliners across 500+ Indian cities with DGCA MRO safety and insurance.",
+    path: "/fleet",
+    dateModified: "2026-12-06",
+    imagePath: ogImage.path,
+    speakableSelectors: ["h1", "[data-speakable='true']"],
+  });
 
   const collectionLd = buildCollectionJsonLd({
     name: "Charter Aircraft Categories & Safety Standards",
@@ -46,6 +64,7 @@ export default function FleetPage() {
 
   return (
     <div>
+      <JsonLd data={pageLd} />
       <JsonLd data={collectionLd} />
 
       {/* Dark Hero */}
@@ -67,7 +86,10 @@ export default function FleetPage() {
               <h1 className="jc-display-hero mt-2 m-0 text-[var(--jc-ivory)]">
                 Six ways up, one standard.
               </h1>
-              <p className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
+              <p
+                data-speakable="true"
+                className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]"
+              >
                 Every journey balances speed, cabin comfort, and absolute operational discipline. Through NSOP-licensed carriers across 500+ Indian cities and international hubs, every flight meets strict Directorate General of Civil Aviation (DGCA) and international MRO benchmarks.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -133,6 +155,55 @@ export default function FleetPage() {
             categories={catalog.fleetCategories}
             mediaById={mediaById}
           />
+
+          {/* Side-by-side Semantic Comparison Matrix (SSR readable for SEO/GEO/AEO) */}
+          <div className="mt-14">
+            <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
+              Side-by-side category comparison matrix
+            </h3>
+            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-[var(--jc-muted)]">
+              All categories below are arranged through verified NSOP and international AOC operators; aircraft shown across this website remain illustrative rather than an owned fleet claim.
+            </p>
+            <div className="jc-editorial-card mt-5 overflow-x-auto border border-[var(--jc-line-light)]">
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                    <th className="px-5 py-4">Category</th>
+                    <th className="px-5 py-4">Classification</th>
+                    <th className="px-5 py-4">Typical seats</th>
+                    <th className="px-5 py-4">Range</th>
+                    <th className="px-5 py-4">Primary missions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--jc-line-light)]">
+                  {catalog.fleetCategories.map((cat) => (
+                    <tr key={`row-${cat.id}`}>
+                      <td className="px-5 py-4 font-semibold text-[var(--jc-ink)]">
+                        <Link
+                          href={`/services/${cat.serviceSlug}`}
+                          className="underline decoration-[var(--jc-line-strong)] underline-offset-4 hover:decoration-[var(--jc-teal)]"
+                        >
+                          {cat.name}
+                        </Link>
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-teal)] font-medium whitespace-nowrap">
+                        {cat.tag}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
+                        {cat.seats}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
+                        {cat.range}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-muted)]">
+                        {cat.blurb}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -203,11 +274,16 @@ export default function FleetPage() {
         data-surface="light"
         className="surface-ivory py-16 md:py-24"
       >
-        <div className="jc-container">
+        <div className="jc-container space-y-12">
           <FaqBlock
             items={fleetFaqs}
             heading="Fleet, helipads & safety questions."
-            intro="Clear answers on DGCA-approved landing sites, MRO inspections, and passenger coverage."
+            intro="Clear answers on DGCA-approved landing sites, MRO inspections, cabin amenities, luggage capacity, and passenger coverage."
+          />
+          <EditorialByline
+            settings={settings}
+            reviewedAt="2026-12-06"
+            sourceNote="Aircraft class ranges, single vs. twin-engine helicopter mandates, and MRO oversight reviewed against DGCA NSOP and ICAO standards."
           />
         </div>
       </section>

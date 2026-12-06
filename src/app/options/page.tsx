@@ -4,14 +4,20 @@ import {
   getCharterCatalog,
   getFaqsByScope,
   getMediaAsset,
+  getSiteSettings,
 } from "@/content/repository";
 import type { MediaAsset } from "@/content/schemas";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { WhoWeFlyTabs } from "@/features/charter/WhoWeFlyTabs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  getSiteUrl,
+} from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -23,9 +29,42 @@ export const metadata: Metadata = buildPageMetadata({
   ogImage,
 });
 
+const ARRANGEMENT_MATRIX = [
+  {
+    model: "On-demand / daily charter",
+    commitment: "Single trip or daily block",
+    ferryHandling: "Itemized per itinerary quote",
+    bestFor: "Weddings, urgent meetings, site visits, and short hops",
+    leadTime: "Same-day to 4 weeks (helipads)",
+  },
+  {
+    model: "Seasonal / monthly contract",
+    commitment: "30 to 90+ days",
+    ferryHandling: "Pre-agreed basing & minimum hours",
+    bestFor: "Election campaigns, regional projects, and tours",
+    leadTime: "2 to 6 weeks ahead",
+  },
+  {
+    model: "Annual SLA program",
+    commitment: "12-month bespoke agreement",
+    ferryHandling: "Contracted rates & standby guarantees",
+    bestFor: "Corporate flight desks & multi-aircraft deployments",
+    leadTime: "Fixed notice SLA (hours)",
+  },
+  {
+    model: "Jayant Privé membership",
+    commitment: "50 / 100 / 200 hrs per year",
+    ferryHandling: "Ferry, landing, parking & transfers included",
+    bestFor: "Frequent flyers paying only for occupied hours",
+    leadTime: "By invitation; priority slots",
+  },
+] as const;
+
 export default function OptionsPage() {
+  const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const optionsFaqs = getFaqsByScope("options");
+  const siteUrl = getSiteUrl();
 
   const mediaById: Record<string, MediaAsset> = {};
   for (const item of catalog.whoWeFly) {
@@ -38,8 +77,21 @@ export default function OptionsPage() {
     description:
       "Structure daily leases, monthly contracts, annual charter programs, on-demand scale-up, and discreet operations for political, corporate, and VIP trips.",
     path: "/options",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Five Charter Access Structures",
+      numberOfItems: catalog.travelOptions.length,
+      itemListElement: catalog.travelOptions.map((opt, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: opt.title,
+        description: opt.detail,
+        url: `${siteUrl}/options`,
+      })),
+    },
   });
 
   return (
@@ -125,6 +177,47 @@ export default function OptionsPage() {
               </div>
             ))}
           </div>
+
+          {/* Charter Structure Comparison Matrix */}
+          <div className="mt-14">
+            <h3 className="font-serif text-[26px] text-[var(--jc-ink)]">
+              Comparing charter models by commitment &amp; mission
+            </h3>
+            <div className="jc-editorial-card mt-5 overflow-x-auto border border-[var(--jc-line-light)]">
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                    <th className="px-5 py-4">Structure</th>
+                    <th className="px-5 py-4">Typical commitment</th>
+                    <th className="px-5 py-4">Ferry &amp; airport fees</th>
+                    <th className="px-5 py-4">Ideal flyer profile</th>
+                    <th className="px-5 py-4">Planning horizon</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--jc-line-light)]">
+                  {ARRANGEMENT_MATRIX.map((row) => (
+                    <tr key={row.model}>
+                      <td className="px-5 py-4 font-semibold text-[var(--jc-ink)]">
+                        {row.model}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-ink)]">
+                        {row.commitment}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-teal)] font-medium">
+                        {row.ferryHandling}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-muted)]">
+                        {row.bestFor}
+                      </td>
+                      <td className="px-5 py-4 text-[var(--jc-muted)]">
+                        {row.leadTime}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -173,11 +266,16 @@ export default function OptionsPage() {
         data-surface="light"
         className="surface-ivory py-16 md:py-24"
       >
-        <div className="jc-container">
+        <div className="jc-container space-y-12">
           <FaqBlock
             items={optionsFaqs}
             heading="Charter options & onboarding answers."
-            intro="How contracts, onboard customization, and multi-sector requirements are coordinated."
+            intro="How daily leases, election campaign retainers, diplomatic confidentiality, onboard customization, and multi-sector requirements work."
+          />
+          <EditorialByline
+            settings={settings}
+            reviewedAt="2026-12-06"
+            sourceNote="Leasing models, VVIP twin-engine helicopter mandates, and multi-sector roadshow onboarding reviewed for 2026-27."
           />
         </div>
       </section>

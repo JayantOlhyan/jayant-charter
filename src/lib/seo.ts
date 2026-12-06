@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type {
   AircraftRecord,
+  CharterCatalog,
   GlossaryTerm,
   MediaAsset,
   ServiceRecord,
@@ -113,6 +114,7 @@ export function buildOrganizationAndWebsiteJsonLd(
     "@type": ["Organization", "LocalBusiness"],
     "@id": `${siteUrl}/#organization`,
     name: settings.brandName,
+    alternateName: ["Jayant Charter Desk", "Jayant Prive"],
     url: siteUrl,
     logo: {
       "@type": "ImageObject",
@@ -122,6 +124,9 @@ export function buildOrganizationAndWebsiteJsonLd(
     },
     image: og,
     description: settings.descriptor,
+    disambiguatingDescription:
+      "Founder-led private jet, helicopter, and group airliner charter inquiry desk based in New Delhi, India, founded by Jayant Olhyan. Flights are contracted and operated worldwide by DGCA NSOP and international AOC licensed air carriers.",
+    slogan: "Worldwide private aviation arranged around your itinerary.",
     ...(settings.founder
       ? {
           founder: {
@@ -129,7 +134,17 @@ export function buildOrganizationAndWebsiteJsonLd(
             "@id": `${siteUrl}/#founder`,
             name: settings.founder.name,
             jobTitle: settings.founder.role,
+            description: settings.founder.credentials,
             url: `${siteUrl}/about`,
+            worksFor: {
+              "@id": `${siteUrl}/#organization`,
+            },
+            knowsAbout: [
+              "Private Jet Charter",
+              "Helicopter Charter Operations",
+              "DGCA NSOP Compliance",
+              "Air Ambulance & Group Airliner Charters",
+            ],
           },
         }
       : {}),
@@ -190,6 +205,9 @@ export function buildOrganizationAndWebsiteJsonLd(
       "Private Jet Charter",
       "Group Airliner Charter",
       "Helicopter Charter",
+      "DGCA NSOP Aviation Compliance",
+      "Private Aviation Membership Programs",
+      "Helicopter Helipad and Election Charter Operations",
       "Air Ambulance and Medical Evacuation",
       "Air Cargo and AOG Freight Charter",
       "Diplomatic and Government Aviation",
@@ -283,7 +301,7 @@ export function buildWebPageJsonLd(params: WebPageJsonLdInput) {
     about: {
       "@id": `${siteUrl}/#organization`,
     },
-    dateModified: params.dateModified || "2026-11-29",
+    dateModified: params.dateModified || "2026-12-06",
     ...(params.imagePath
       ? {
           primaryImageOfPage: {
@@ -321,7 +339,7 @@ export function buildProcessPageJsonLd(params: {
     description: params.description,
     url: pageUrl,
     inLanguage: "en",
-    dateModified: params.dateModified || "2026-11-29",
+    dateModified: params.dateModified || "2026-12-06",
     isPartOf: {
       "@id": `${siteUrl}/#website`,
     },
@@ -393,7 +411,7 @@ export function buildGlossaryJsonLd(terms: GlossaryTerm[]) {
       "Authoritative definitions of private jet charter, AOC licensing, FBO terminals, cabotage, permits, and flight operations terms.",
     url: `${siteUrl}/glossary`,
     inLanguage: "en",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     hasDefinedTerm: terms.map((term) => ({
       "@type": "DefinedTerm",
       name: term.term,
@@ -415,7 +433,7 @@ export function buildServiceJsonLd(service: ServiceRecord, heroImage?: MediaAsse
     url: `${siteUrl}/services/${service.slug}`,
     category: service.categoryLabel,
     inLanguage: "en",
-    dateModified: service.reviewedAt || "2026-11-29",
+    dateModified: service.reviewedAt || "2026-12-06",
     ...(heroImage
       ? {
           image: {
@@ -464,7 +482,7 @@ export function buildDestinationJsonLd(
     description: destination.summary,
     url: `${siteUrl}/destinations/${destination.slug}`,
     inLanguage: "en",
-    dateModified: destination.reviewedAt || "2026-11-29",
+    dateModified: destination.reviewedAt || "2026-12-06",
     ...(heroImage
       ? {
           image: {
@@ -519,7 +537,7 @@ export function buildRouteJsonLd(
     description: route.summary,
     url: `${siteUrl}/routes/${route.slug}`,
     inLanguage: "en",
-    dateModified: route.reviewedAt || "2026-11-29",
+    dateModified: route.reviewedAt || "2026-12-06",
     ...(heroImage
       ? {
           image: {
@@ -581,7 +599,7 @@ export function buildAircraftJsonLd(
     serviceType: aircraft.category,
     description: aircraft.summary,
     inLanguage: "en",
-    dateModified: "2026-11-29",
+    dateModified: "2026-12-06",
     image: {
       "@type": "ImageObject",
       url: `${siteUrl}${poster.path}`,
@@ -611,5 +629,87 @@ export function buildAircraftJsonLd(
         value: spec.unit ? `${spec.value} ${spec.unit}` : spec.value,
       })),
     },
+  };
+}
+
+export function buildPricingCatalogJsonLd(
+  cards: CharterCatalog["pricing"]["cards"]
+) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Jayant Charter Hourly & Bespoke Charter Rates",
+    url: `${siteUrl}/pricing`,
+    provider: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    itemListElement: cards.map((card) => {
+      const hasNumericBaseline = /1\.7\s*Lac/i.test(card.startingPrice);
+      return {
+        "@type": "Offer",
+        name: card.title,
+        description: card.summary,
+        url: `${siteUrl}/pricing`,
+        itemOffered: {
+          "@type": "Service",
+          name: card.title,
+          description: card.summary,
+          provider: {
+            "@id": `${siteUrl}/#organization`,
+          },
+        },
+        ...(hasNumericBaseline
+          ? {
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price: "170000",
+                priceCurrency: "INR",
+                unitText: "HOUR",
+                valueAddedTaxIncluded: false,
+              },
+            }
+          : {}),
+      };
+    }),
+  };
+}
+
+export function buildMembershipProductJsonLd(
+  tiers: CharterCatalog["membership"]["tiers"],
+  imagePath: string
+) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "Jayant Prive Private Flying Membership",
+    category: "Private Aviation Annual Flying Membership",
+    image: `${siteUrl}${imagePath}`,
+    brand: {
+      "@id": `${siteUrl}/#organization`,
+    },
+    description:
+      "Annual private aviation membership. Choose 50, 100, or 200 passenger flying hours per year; ferry/repositioning hours, landing and parking charges, and home-to-airport transfers are included.",
+    url: `${siteUrl}/membership`,
+    offers: tiers.map((tier) => ({
+      "@type": "Offer",
+      name: `${tier.id} - ${tier.hours} hours per year`,
+      description: `${tier.blurb} Includes ferry/repositioning hours, landing charges, parking charges, and complimentary home-to-airport transfers.`,
+      price: String(tier.priceNumericInr),
+      priceCurrency: "INR",
+      availability: "https://schema.org/LimitedAvailability",
+      url: `${siteUrl}/membership#tiers`,
+      seller: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: String(tier.priceNumericInr),
+        priceCurrency: "INR",
+        unitText: "YEAR",
+        valueAddedTaxIncluded: false,
+      },
+    })),
   };
 }

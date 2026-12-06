@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
-import { getCharterCatalog, getMediaAsset } from "@/content/repository";
+import {
+  getCharterCatalog,
+  getFaqsByScope,
+  getMediaAsset,
+  getSiteSettings,
+} from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
+import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
+  buildMembershipProductJsonLd,
   buildPageMetadata,
   buildWebPageJsonLd,
-  getSiteUrl,
 } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -23,37 +30,23 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function MembershipPage() {
+  const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const m = catalog.membership;
-  const siteUrl = getSiteUrl();
+  const membershipFaqs = getFaqsByScope("membership");
 
   const pageLd = buildWebPageJsonLd({
     type: "WebPage",
     name: "Jayant Prive Private Flying Membership",
     description:
-      "Annual private aviation membership with 50, 100, or 200 passenger flying hours per year. Ferry, landing, parking, and airport transfers included.",
+      "Annual private aviation membership with 50, 100, or 200 passenger flying hours per year. Ferry/repositioning hours, landing, parking, and airport transfers included.",
     path: "/membership",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });
 
-  const productLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "Jayant Prive Private Flying Membership",
-    brand: { "@id": `${siteUrl}/#organization` },
-    description:
-      "Annual private aviation membership. Choose 50, 100, or 200 passenger flying hours per year; ferry/repositioning hours, landing and parking charges, and home-to-airport transfers are included.",
-    url: `${siteUrl}/membership`,
-    offers: m.tiers.map((tier) => ({
-      "@type": "Offer",
-      name: `${tier.id} - ${tier.hours} hours per year`,
-      price: String(tier.priceNumericInr),
-      priceCurrency: "INR",
-      availability: "https://schema.org/LimitedAvailability",
-      url: `${siteUrl}/membership#tiers`,
-    })),
-  };
+  const productLd = buildMembershipProductJsonLd(m.tiers, ogImage.path);
 
   return (
     <div>
@@ -548,6 +541,26 @@ export default function MembershipPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Membership FAQs & E-E-A-T Attribution */}
+      <section
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-ivory py-16 md:py-24"
+      >
+        <div className="jc-container space-y-12">
+          <FaqBlock
+            items={membershipFaqs}
+            heading="Jayant Privé membership questions."
+            intro="How occupied-hour accounting, GST, international hour allowances, home helipad transfers, and complimentary air ambulance work."
+          />
+          <EditorialByline
+            settings={settings}
+            reviewedAt="2026-12-06"
+            sourceNote="Annual membership entitlements, occupied-hour rules, and international extension terms reviewed against current program documentation."
+          />
         </div>
       </section>
     </div>

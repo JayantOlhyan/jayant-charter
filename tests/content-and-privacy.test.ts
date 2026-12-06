@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   getAircraftBySlug,
-  getFaqsByScope,
+  getAllFaqs,
   getPublishedAircraft,
   getPublishedCaseStudies,
   getPublishedGlossaryTerms,
@@ -112,15 +112,16 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     const routes = getPublishedGlobalRoutes();
     const aircraft = getPublishedAircraft();
     const glossary = getPublishedGlossaryTerms();
-    const homeFaqs = getFaqsByScope("home");
+    const allFaqs = getAllFaqs();
 
-    expect(glossary.length).toBeGreaterThanOrEqual(10);
+    expect(glossary.length).toBeGreaterThanOrEqual(24);
     for (const term of glossary) {
       const wc = term.shortDefinition.trim().split(/\s+/).length;
       expect(wc).toBeGreaterThanOrEqual(40);
       expect(wc).toBeLessThanOrEqual(60);
     }
-    for (const faq of homeFaqs) {
+    expect(allFaqs.length).toBeGreaterThanOrEqual(60);
+    for (const faq of allFaqs) {
       const wc = faq.answer.trim().split(/\s+/).length;
       expect(wc).toBeGreaterThanOrEqual(40);
       expect(wc).toBeLessThanOrEqual(60);

@@ -5,12 +5,18 @@ import {
   getCharterCatalog,
   getFaqsByScope,
   getMediaAsset,
+  getSiteSettings,
 } from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  buildPricingCatalogJsonLd,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
 const ogImage = getMediaAsset("hawker-hero-og");
 
@@ -22,7 +28,41 @@ export const metadata: Metadata = buildPageMetadata({
   ogImage,
 });
 
+const SIX_FACTOR_COSTS = [
+  {
+    factor: "Airborne flight hours & daily minimum",
+    detail:
+      "Billed on estimated sector block/flight time starting from ₹1.7 Lac/hr, with standard operators typically applying a 2-hour daily flying minimum on return or multi-day trips.",
+  },
+  {
+    factor: "Base-to-departure ferry & positioning",
+    detail:
+      "When the matched aircraft positions empty from its home base to your departure airport or returns empty afterward, those positioning hours are priced transparently upfront.",
+  },
+  {
+    factor: "Landing, parking & airport handling",
+    detail:
+      "Airport authority landing charges, apron parking fees, and private GA / FBO ground handling are itemized per airfield rather than added after landing.",
+  },
+  {
+    factor: "Crew overnights & waiting detention",
+    detail:
+      "Multi-day schedules away from home base include crew accommodation, daily per diems, and any agreed ground waiting or night-halt charges.",
+  },
+  {
+    factor: "Goods & Services Tax (18% GST)",
+    detail:
+      "Non-scheduled domestic charters in India attract 18% GST as mandated by the Government of India, invoiced cleanly against your personal or corporate GSTIN.",
+  },
+  {
+    factor: "Value-added onboard & ground services",
+    detail:
+      "Bespoke in-flight catering, Wi-Fi connectivity, dedicated destination vehicles, airport escort, or ceremonial requests are quoted explicitly on approval.",
+  },
+] as const;
+
 export default function PricingPage() {
+  const settings = getSiteSettings();
   const catalog = getCharterCatalog();
   const pricingFaqs = getFaqsByScope("pricing");
 
@@ -32,13 +72,17 @@ export default function PricingPage() {
     description:
       "Transparent helicopter and private jet charter pricing from INR 1.7 Lac per hour with ferry, handling, 18% GST details, and clear cancellation terms.",
     path: "/pricing",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });
 
+  const offerCatalogLd = buildPricingCatalogJsonLd(catalog.pricing.cards);
+
   return (
     <div>
       <JsonLd data={pageLd} />
+      <JsonLd data={offerCatalogLd} />
 
       {/* Dark Hero */}
       <section
@@ -249,8 +293,88 @@ export default function PricingPage() {
           <FaqBlock
             items={pricingFaqs}
             heading="Charter pricing & booking FAQs."
-            intro="How quotes are structured, same-day requests, and what happens after you submit an inquiry."
+            intro="How quotes are structured, minimum daily hours, ferry fees, 18% GST, same-day requests, and what happens after you submit an inquiry."
           />
+
+          {/* Aircraft Category Billing Matrix & Cost Drivers */}
+          <div className="border-t border-[var(--jc-line-light)] pt-14">
+            <p className="m-0 text-[13px] font-medium text-[var(--jc-muted)]">
+              How quotes are built
+            </p>
+            <h2 className="jc-display-section mt-2 m-0 text-[var(--jc-ink)]">
+              Aircraft class comparison &amp; six cost drivers.
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
+              Compare how pricing scales across helicopters, light-to-large jets, and group airliners before reviewing every factor included in your written charter quotation.
+            </p>
+
+            <div className="jc-editorial-card mt-8 overflow-x-auto border border-[var(--jc-line-light)]">
+              <table className="w-full border-collapse text-left text-[15px]">
+                <thead>
+                  <tr className="border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)] text-[13px] font-semibold text-[var(--jc-ink)]">
+                    <th className="px-6 py-4">Aircraft class</th>
+                    <th className="px-6 py-4">Seats</th>
+                    <th className="px-6 py-4">Indicative range</th>
+                    <th className="px-6 py-4">Pricing basis</th>
+                    <th className="px-6 py-4">Primary use case</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--jc-line-light)]">
+                  {catalog.fleetCategories.map((cat) => (
+                    <tr key={cat.id}>
+                      <td className="px-6 py-4 font-semibold text-[var(--jc-ink)]">
+                        <Link
+                          href={`/services/${cat.serviceSlug}`}
+                          className="underline decoration-[var(--jc-line-strong)] underline-offset-4 hover:decoration-[var(--jc-teal)]"
+                        >
+                          {cat.name}
+                        </Link>
+                      </td>
+                      <td className="px-6 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
+                        {cat.seats}
+                      </td>
+                      <td className="px-6 py-4 text-[var(--jc-ink)] tabular-nums whitespace-nowrap">
+                        {cat.range}
+                      </td>
+                      <td className="px-6 py-4 font-medium text-[var(--jc-teal)]">
+                        {cat.category === "Airliners"
+                          ? "Bespoke group contract + handling"
+                          : "From ₹1.7 Lac / hr + 18% GST"}
+                      </td>
+                      <td className="px-6 py-4 text-[var(--jc-muted)]">
+                        {cat.blurb}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {SIX_FACTOR_COSTS.map((item, idx) => (
+                <article
+                  key={item.factor}
+                  className="rounded-[16px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-6"
+                >
+                  <span className="text-[12.5px] font-semibold text-[var(--jc-gold-muted)] tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-2 font-serif text-[20px] text-[var(--jc-ink)]">
+                    {item.factor}
+                  </h3>
+                  <p className="mt-2 m-0 text-[14.5px] leading-relaxed text-[var(--jc-muted)]">
+                    {item.detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <EditorialByline
+              settings={settings}
+              reviewedAt="2026-12-06"
+              sourceNote="Hourly baselines, GST disclosures, and billing structures reviewed against Indian DGCA NSOP and international charter contracting practices."
+            />
+          </div>
         </div>
       </section>
     </div>

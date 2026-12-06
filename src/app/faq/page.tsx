@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllFaqs, getMediaAsset } from "@/content/repository";
+import {
+  getAllFaqs,
+  getMediaAsset,
+  getSiteSettings,
+} from "@/content/repository";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
+import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { FaqDirectoryClient } from "@/features/charter/FaqDirectoryClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -16,20 +21,22 @@ const ogImage = getMediaAsset("hawker-hero-og");
 export const metadata: Metadata = buildPageMetadata({
   title: "Private Jet & Helicopter Charter FAQs",
   description:
-    "Answers to every private jet, helicopter, and airliner charter question covering pricing, same-day flights, helipads, pets, insurance, and safety.",
+    "Answers to 75 private jet, helicopter, airliner, Jayant Prive membership, GST, helipad, FBO, permit, cancellation, and DGCA safety questions.",
   canonicalPath: "/faq",
   ogImage,
 });
 
 export default function FaqPage() {
+  const settings = getSiteSettings();
   const allFaqs = getAllFaqs();
 
   const pageLd = buildWebPageJsonLd({
     type: "WebPage",
     name: "Private Jet & Helicopter Charter FAQs",
     description:
-      "Answers to every private jet, helicopter, and airliner charter question covering pricing, same-day flights, helipads, pets, insurance, and safety.",
+      "Answers to 75 private jet, helicopter, airliner, Jayant Prive membership, GST, helipad, FBO, permit, cancellation, and DGCA safety questions.",
     path: "/faq",
+    dateModified: "2026-12-06",
     imagePath: ogImage.path,
     speakableSelectors: ["h1", "[data-speakable='true']"],
   });
@@ -108,6 +115,12 @@ export default function FaqPage() {
             >
               Refund &amp; cancellation policy
             </Link>
+            <Link
+              href="/glossary"
+              className="rounded-full border border-[var(--jc-line-dark-strong)] px-4 py-1.5 text-[var(--jc-ivory-soft)] hover:text-[var(--jc-ivory)]"
+            >
+              Aviation glossary
+            </Link>
           </div>
         </div>
       </section>
@@ -118,17 +131,23 @@ export default function FaqPage() {
         data-surface="light"
         className="surface-ivory border-b border-[var(--jc-line-light)] py-16 md:py-24"
       >
-        <div className="jc-container">
-          <div className="mb-8 max-w-[60ch]">
+        <div className="jc-container space-y-12">
+          <div className="max-w-[60ch]">
             <h2 className="jc-display-section m-0 text-[var(--jc-ink)]">
               Helicopters, private jets &amp; airliners ({allFaqs.length} questions)
             </h2>
             <p className="mt-3 m-0 text-[16px] leading-relaxed text-[var(--jc-muted)]">
-              Filter by topic or search directly for route feasibility, lead times, catering, medical evacuations, or regulatory compliance.
+              Filter across all eight buyer topics or search directly for ferry pricing, 18% GST, Jayant Privé memberships, DM helipad NOCs, winter fog, FDTL crew duty limits, or cancellation tiers.
             </p>
           </div>
 
           <FaqDirectoryClient faqs={allFaqs} />
+
+          <EditorialByline
+            settings={settings}
+            reviewedAt="2026-12-06"
+            sourceNote="All 75 charter answers reviewed against DGCA NSOP rules, ICAO standards, FBO practices, and published Jayant Charter commercial terms."
+          />
         </div>
       </section>
 

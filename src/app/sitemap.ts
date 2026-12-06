@@ -16,9 +16,14 @@ export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const siteUpdatedAt = new Date("2026-11-29T00:00:00Z");
+  const siteUpdatedAt = new Date("2026-12-06T00:00:00Z");
   const settings = getSiteSettings();
   const defaultOg = getMediaAsset(settings.defaultSeo.ogImageId);
+  const hawkerHero = getMediaAsset("hawker-hero");
+  const falconHero = getMediaAsset("falcon-hero");
+  const heliMedia = getMediaAsset("helicopter-editorial");
+  const cabinMedia = getMediaAsset("cabin-editorial");
+  const groupMedia = getMediaAsset("group-charter-editorial");
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
@@ -29,39 +34,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/services`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${hawkerHero.path}`],
     },
     {
       url: `${baseUrl}/fleet`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${heliMedia.path}`, `${baseUrl}${hawkerHero.path}`, `${baseUrl}${groupMedia.path}`],
     },
     {
       url: `${baseUrl}/options`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${cabinMedia.path}`, `${baseUrl}${heliMedia.path}`],
     },
     {
       url: `${baseUrl}/pricing`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${defaultOg.path}`],
     },
     {
       url: `${baseUrl}/membership`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${cabinMedia.path}`, `${baseUrl}${defaultOg.path}`],
     },
     {
       url: `${baseUrl}/faq`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${defaultOg.path}`],
     },
     {
       url: `${baseUrl}/destinations`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${falconHero.path}`],
     },
     {
       url: `${baseUrl}/routes`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${hawkerHero.path}`],
     },
     {
       url: `${baseUrl}/aircraft`,
       lastModified: siteUpdatedAt,
-      images: [`${baseUrl}/media/v1/hawker-4000-hero.webp`, `${baseUrl}/media/v1/falcon-2000-hero.webp`],
+      images: [`${baseUrl}${hawkerHero.path}`, `${baseUrl}${falconHero.path}`],
     },
     {
       url: `${baseUrl}/inquire`,
@@ -70,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/contact`,
       lastModified: siteUpdatedAt,
+      images: [`${baseUrl}${defaultOg.path}`],
     },
     {
       url: `${baseUrl}/how-it-works`,

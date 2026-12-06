@@ -8,8 +8,10 @@ const AI_BOTS = [
   "OAI-SearchBot",
   "ChatGPT-User",
   "ClaudeBot",
-  "anthropic-ai",
+  "Claude-SearchBot",
+  "Claude-User",
   "PerplexityBot",
+  "Perplexity-User",
   "Google-Extended",
   "Applebot-Extended",
   "CCBot",
@@ -137,6 +139,9 @@ async function main() {
     if (!robotsText.includes(bot)) {
       warnings.push(`robots.txt does not mention ${bot} (likely preview mode SITE_INDEXABLE!=true)`);
     }
+  }
+  if (!robotsText.includes("Disallow: /\n") && !robotsText.includes("Content-Signal:")) {
+    failures.push(`robots.txt in indexable mode is missing Content-Signal directives`);
   }
 
   // 3. Check AI crawler User-Agents receive 200 on /
@@ -374,6 +379,27 @@ async function main() {
     }
     if (p === "/glossary" && (!ldTypes.has("DefinedTermSet") || !ldTypes.has("FAQPage"))) {
       failures.push(`/glossary: missing DefinedTermSet or FAQPage schema`);
+    }
+    if (p === "/fleet" && (!ldTypes.has("CollectionPage") || !ldTypes.has("WebPage") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/fleet: missing CollectionPage, WebPage, or FAQPage schema`);
+    }
+    if (p === "/options" && (!ldTypes.has("WebPage") || !ldTypes.has("ItemList") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/options: missing WebPage, ItemList, or FAQPage schema`);
+    }
+    if (p === "/pricing" && (!ldTypes.has("WebPage") || !ldTypes.has("OfferCatalog") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/pricing: missing WebPage, OfferCatalog, or FAQPage schema`);
+    }
+    if (p === "/membership" && (!ldTypes.has("WebPage") || !ldTypes.has("Product") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/membership: missing WebPage, Product, or FAQPage schema`);
+    }
+    if (p === "/faq" && (!ldTypes.has("WebPage") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/faq: missing WebPage or FAQPage schema`);
+    }
+    if (p === "/cancellation" && (!ldTypes.has("WebPage") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/cancellation: missing WebPage or FAQPage schema`);
+    }
+    if (p === "/contact" && (!ldTypes.has("ContactPage") || !ldTypes.has("FAQPage"))) {
+      failures.push(`/contact: missing ContactPage or FAQPage schema`);
     }
 
     // Visible main word count
