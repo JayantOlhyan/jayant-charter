@@ -67,6 +67,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     sanitizeFleetAircraftForPublic
   );
   const matchingFleetDossiers = (() => {
+    if (service.slug === "ultra-long-range") {
+      return allFleetDossiers.filter((f) =>
+        [
+          "bombardier-global-6000",
+          "dassault-falcon-2000lx",
+          "embraer-legacy-emb-135bj",
+          "hawker-4000",
+        ].includes(f.slug)
+      );
+    }
     if (service.inquiryServiceKey === "helicopter") {
       return allFleetDossiers.filter((f) => f.inquiryServiceKey === "helicopter");
     }
@@ -83,9 +93,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     }
     return allFleetDossiers.filter((f) =>
       [
-        "pilatus-pc-12-47e",
+        "cessna-citation-cj2-plus",
+        "hawker-850xp",
+        "hawker-4000",
         "dassault-falcon-2000lx",
-        "embraer-erj-135lr",
+        "bombardier-global-6000",
+        "pilatus-pc-12-47e",
+        "atr-72-600",
+        "airbus-a320-charter",
         "leonardo-aw139",
         "mil-mi-172",
       ].includes(f.slug)
