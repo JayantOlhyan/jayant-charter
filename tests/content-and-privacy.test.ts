@@ -125,8 +125,8 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
     const glossary = getPublishedGlossaryTerms();
     const allFaqs = getAllFaqs();
 
-    expect(getAllFleetAircraftBaseline()).toHaveLength(17);
-    expect(fleetAircraft).toHaveLength(15);
+    expect(getAllFleetAircraftBaseline()).toHaveLength(23);
+    expect(fleetAircraft).toHaveLength(21);
 
     expect(glossary.length).toBeGreaterThanOrEqual(24);
     for (const term of glossary) {
@@ -150,6 +150,7 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
         expect(wc).toBeLessThanOrEqual(60);
       }
       expect(ac.gallery.length).toBeGreaterThanOrEqual(3);
+      expect(ac.bookingPdf?.highlights.length ?? 0).toBeGreaterThanOrEqual(3);
     }
 
     for (const item of [
