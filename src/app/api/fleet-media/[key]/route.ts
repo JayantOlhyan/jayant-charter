@@ -6,13 +6,14 @@ import {
   getNetlifyMediaStore,
 } from "@/server/fleet-cms-store";
 
-const SAFE_KEY_REGEX = /^[a-z0-9-]+\.(webp|png|jpg|glb)$/;
+const SAFE_KEY_REGEX = /^[a-z0-9-]+\.(webp|png|jpg|glb|pdf)$/;
 
 const ALLOWED_MIME_TYPES = new Set([
   "image/webp",
   "image/png",
   "image/jpeg",
   "model/gltf-binary",
+  "application/pdf",
 ]);
 
 export async function GET(
@@ -24,13 +25,15 @@ export async function GET(
     return NextResponse.json({ error: "Invalid media key" }, { status: 400 });
   }
 
-  const fallbackType = key.endsWith(".glb")
-    ? "model/gltf-binary"
-    : key.endsWith(".png")
-      ? "image/png"
-      : key.endsWith(".jpg")
-        ? "image/jpeg"
-        : "image/webp";
+  const fallbackType = key.endsWith(".pdf")
+    ? "application/pdf"
+    : key.endsWith(".glb")
+      ? "model/gltf-binary"
+      : key.endsWith(".png")
+        ? "image/png"
+        : key.endsWith(".jpg")
+          ? "image/jpeg"
+          : "image/webp";
 
   if (getCmsStorageBackend() === "netlify-blobs") {
     try {
@@ -51,6 +54,9 @@ export async function GET(
         status: 200,
         headers: {
           "Content-Type": metaType,
+          ...(metaType === "application/pdf"
+            ? { "Content-Disposition": `inline; filename="${key}"` }
+            : {}),
           "X-Content-Type-Options": "nosniff",
           "Cache-Control": "public, max-age=31536000, immutable",
         },
@@ -60,15 +66,17 @@ export async function GET(
     }
   }
 
-  const localPath = path.join(
-    process.cwd(),
-    "public",
-    "media",
-    "v1",
-    "fleet",
-    "uploads",
-    key
-  );
+  const localPath = key.endsWith(".pdf")
+    ? path.join(process.cwd(), "public", "pdfs", "fleet", "uploads", key)
+    : path.join(
+        process.cwd(),
+        "public",
+        "media",
+        "v1",
+        "fleet",
+        "uploads",
+        key
+      );
   if (!fs.existsSync(localPath)) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
@@ -77,6 +85,9 @@ export async function GET(
     status: 200,
     headers: {
       "Content-Type": fallbackType,
+      ...(fallbackType === "application/pdf"
+        ? { "Content-Disposition": `inline; filename="${key}"` }
+        : {}),
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=31536000, immutable",
     },
