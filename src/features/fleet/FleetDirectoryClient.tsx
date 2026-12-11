@@ -23,12 +23,13 @@ interface FleetDirectoryClientProps {
 
 const CATEGORY_TABS = [
   { id: "all", label: "All models" },
-  { id: "business-jet", label: "Business jets" },
-  { id: "group-jet", label: "Group jet" },
+  { id: "light-midsize", label: "Light & Midsize jets" },
+  { id: "business-jet", label: "Super-Midsize & Large jets" },
+  { id: "ultra-long-range", label: "Ultra-Long-Range" },
+  { id: "group-airliner", label: "Group jets & Airliners" },
   { id: "turboprop", label: "Turboprop" },
   { id: "single-engine-helicopter", label: "Single-engine heli" },
-  { id: "twin-engine-helicopter", label: "Twin-engine heli" },
-  { id: "pending", label: "Pending profiles" },
+  { id: "twin-engine-helicopter", label: "Twin & Heavy heli" },
 ] as const;
 
 type CategoryTabId = (typeof CATEGORY_TABS)[number]["id"];
@@ -47,8 +48,17 @@ export function FleetDirectoryClient({
   const filteredAircraft = useMemo(() => {
     const q = query.trim().toLowerCase();
     return aircraftList.filter((ac) => {
-      if (activeTab === "pending") {
-        if (ac.verificationStatus === "dgca-permit-listed") return false;
+      if (activeTab === "light-midsize") {
+        if (ac.category !== "light-jet" && ac.category !== "midsize-jet") {
+          return false;
+        }
+      } else if (activeTab === "group-airliner") {
+        if (
+          ac.category !== "group-jet" &&
+          ac.category !== "chartered-airliner"
+        ) {
+          return false;
+        }
       } else if (activeTab === "twin-engine-helicopter") {
         if (
           ac.category !== "twin-engine-helicopter" &&
@@ -142,7 +152,7 @@ export function FleetDirectoryClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by model, seats, engine, or helicopter type..."
-            aria-label="Search all 17 aircraft profiles"
+            aria-label={`Search all ${aircraftList.length} aircraft profiles`}
             className="jc-field min-h-11 pl-10"
           />
         </div>
