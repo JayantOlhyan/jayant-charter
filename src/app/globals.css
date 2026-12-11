@@ -852,14 +852,35 @@ model-viewer {
   }
 }
 
+/* Modern Web Guidance: Native CSS Scrollspy + accessible fallback */
+.jc-scrollspy-nav {
+  scroll-target-group: auto;
+}
+
+.jc-scrollspy-link:is(:target-current, .target-current) {
+  color: var(--jc-teal);
+  border-bottom-color: var(--jc-teal);
+  background-color: var(--jc-stone);
+  font-weight: 600;
+}
+
 /* Printable Dossier PDF layout for /fleet/[slug] */
 @media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
   header,
   footer,
   nav[aria-label="Flight altitude section progress"],
   [data-floating-pill="true"],
   .jc-no-print {
     display: none !important;
+  }
+
+  .jc-print-brief {
+    display: block !important;
   }
 
   body {
