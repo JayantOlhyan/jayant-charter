@@ -11,7 +11,16 @@ import {
   Printer,
   ShieldAlert,
 } from "lucide-react";
-import type { FleetAircraftRecord } from "@/content/schemas";
+import type { CharterCatalog, FleetAircraftRecord } from "@/content/schemas";
+import { AircraftSectionNav } from "./AircraftSectionNav";
+import {
+  AircraftRouteBookingStudio,
+  type PlannedRouteState,
+} from "./AircraftRouteBookingStudio";
+import {
+  AircraftPrintBookingBrief,
+  BookingPdfDossierCard,
+} from "./BookingPdfDossierCard";
 import { CabinFitVisualizer } from "./CabinFitVisualizer";
 import { CabinFloorplanDiagram } from "./CabinFloorplanDiagram";
 import { RangeRouteVisualizer } from "./RangeRouteVisualizer";
@@ -20,6 +29,8 @@ import { cn } from "@/lib/utils";
 
 interface AircraftDossierInteractiveProps {
   aircraft: FleetAircraftRecord;
+  pricingCard?: CharterCatalog["pricing"]["cards"][number];
+  cancellationTiers: CharterCatalog["cancellationPolicy"]["charterTiers"];
 }
 
 export function AircraftShareAndPrintButtons({
@@ -89,17 +100,67 @@ export function AircraftShareAndPrintButtons({
 
 export function AircraftDossierInteractive({
   aircraft,
+  pricingCard,
+  cancellationTiers,
 }: AircraftDossierInteractiveProps) {
   const [unitSystem, setUnitSystem] = useState<"metric" | "imperial">("metric");
 
+  const defaultRoute = (() => {
+    const hub = aircraft.hubRoutes[0];
+    const firstDest = hub?.routes[0];
+    const hubIata =
+      hub?.hubCode === "VIDP"
+        ? "DEL"
+        : hub?.hubCode === "VABB"
+          ? "BOM"
+          : hub?.hubCode === "VOBL"
+            ? "BLR"
+            : "HYD";
+    return {
+      origin: hub ? `${hub.hubCity} (${hubIata})` : "New Delhi (DEL)",
+      destination: firstDest
+        ? `${firstDest.destination} (${firstDest.iata})`
+        : "Mumbai (BOM)",
+    };
+  })();
+
+  const [plannedRoute, setPlannedRoute] = useState<PlannedRouteState>({
+    origin: defaultRoute.origin,
+    destination: defaultRoute.destination,
+    tripType: "one-way",
+    departureDate: "",
+    returnDate: "",
+    passengers: Math.min(4, aircraft.seating.maxSeatsNumeric),
+    notes: "",
+  });
+
+  const handleSelectHubRoute = (route: { from: string; to: string }) => {
+    setPlannedRoute((prev) => ({
+      ...prev,
+      origin: route.from,
+      destination: route.to,
+    }));
+    const target = document.getElementById("book-route");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
+      <AircraftSectionNav />
+      <div className="jc-container pt-4">
+        <AircraftPrintBookingBrief
+          aircraft={aircraft}
+          plannedRoute={plannedRoute}
+        />
+      </div>
+
       {/* Section 2: Cabin Height Fit Studio & Architectural Floorplan */}
       <section
         id="cabin-fit"
+        tabIndex={-1}
         data-nav-theme="light"
         data-surface="light"
-        className="surface-ivory border-b border-[var(--jc-line-light)] py-14 md:py-22"
+        className="surface-ivory scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
       >
         <div className="jc-container space-y-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -158,9 +219,10 @@ export function AircraftDossierInteractive({
       {/* Section 3: Amenities, Baggage & Ideal Missions */}
       <section
         id="amenities-baggage"
+        tabIndex={-1}
         data-nav-theme="light"
         data-surface="light"
-        className="surface-stone border-b border-[var(--jc-line-light)] py-14 md:py-22"
+        className="surface-stone scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
       >
         <div className="jc-container space-y-10">
           <div className="max-w-[64ch]">
@@ -296,12 +358,36 @@ export function AircraftDossierInteractive({
         </div>
       </section>
 
-      {/* Section 4: Range, Speed, Runway/Helipad Requirements & Real Hub Routes */}
+      {/* Section 4: Route Planner & Direct Charter Booking Studio */}
       <section
-        id="range-routes"
+        id="book-route"
+        tabIndex={-1}
         data-nav-theme="light"
         data-surface="light"
-        className="surface-ivory border-b border-[var(--jc-line-light)] py-14 md:py-22"
+        className="surface-ivory scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
+      >
+        <div className="jc-container space-y-8">
+          <AircraftRouteBookingStudio
+            aircraft={aircraft}
+            unitSystem={unitSystem}
+            plannedRoute={plannedRoute}
+            onChangeRoute={setPlannedRoute}
+            pricingCard={pricingCard}
+            onOpenBookingPdf={() => {
+              const el = document.getElementById("booking-pdf");
+              el?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
+        </div>
+      </section>
+
+      {/* Section 5: Range, Speed, Runway/Helipad Requirements & Real Hub Routes */}
+      <section
+        id="range-routes"
+        tabIndex={-1}
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
       >
         <div className="jc-container space-y-8">
           <div className="max-w-[64ch]">
@@ -313,7 +399,11 @@ export function AircraftDossierInteractive({
             </h2>
           </div>
 
-          <RangeRouteVisualizer aircraft={aircraft} unitSystem={unitSystem} />
+          <RangeRouteVisualizer
+            aircraft={aircraft}
+            unitSystem={unitSystem}
+            onSelectRoute={handleSelectHubRoute}
+          />
 
           {/* Performance & Field Requirements Card */}
           <div className="@container rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-5 sm:p-7">
@@ -364,12 +454,13 @@ export function AircraftDossierInteractive({
         </div>
       </section>
 
-      {/* Section 5: Weight Envelope & Complete Verified Specification Table */}
+      {/* Section 6: Weight Envelope & Complete Verified Specification Table */}
       <section
         id="specifications"
+        tabIndex={-1}
         data-nav-theme="light"
         data-surface="light"
-        className="surface-stone border-b border-[var(--jc-line-light)] py-14 md:py-22"
+        className="surface-ivory scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
       >
         <div className="jc-container space-y-8">
           <div className="max-w-[66ch]">
@@ -438,6 +529,23 @@ export function AircraftDossierInteractive({
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      {/* Section 7: Booking PDF Dossier & Route Brief */}
+      <section
+        id="booking-pdf"
+        tabIndex={-1}
+        data-nav-theme="light"
+        data-surface="light"
+        className="surface-stone scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
+      >
+        <div className="jc-container">
+          <BookingPdfDossierCard
+            aircraft={aircraft}
+            plannedRoute={plannedRoute}
+            cancellationTiers={cancellationTiers}
+          />
         </div>
       </section>
     </>
