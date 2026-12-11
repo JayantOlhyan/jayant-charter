@@ -36,6 +36,13 @@ const UPLOAD_LOCAL_DIR = path.join(
   "fleet",
   "uploads"
 );
+const UPLOAD_PDF_LOCAL_DIR = path.join(
+  process.cwd(),
+  "public",
+  "pdfs",
+  "fleet",
+  "uploads"
+);
 
 export function getCmsStorageBackend(): CmsStorageBackend {
   return process.env.NETLIFY_BLOBS_CONTEXT ||
@@ -78,6 +85,7 @@ function mergeAircraftWithOverride(
     status: override.status,
     gallery: override.gallery.length > 0 ? override.gallery : baseline.gallery,
     model3d: override.model3d,
+    bookingPdf: override.bookingPdf ?? baseline.bookingPdf,
   };
 }
 
@@ -122,6 +130,7 @@ export function extractBaselineOverride(
     status: aircraft.status,
     gallery: aircraft.gallery,
     model3d: aircraft.model3d,
+    bookingPdf: aircraft.bookingPdf,
   };
 }
 
@@ -293,9 +302,10 @@ function collectUploadedKeys(override: FleetAircraftCmsOverride | null): Set<str
     override.model3d.desktopGlbUrl,
     override.model3d.mobileGlbUrl,
     override.model3d.posterUrl,
+    override.bookingPdf?.url ?? "",
   ];
   for (const url of urls) {
-    const match = url.match(/^\/(?:api\/fleet-media|media\/v1\/fleet\/uploads)\/([a-z0-9-]+\.[a-z0-9]+)$/);
+    const match = url.match(/^\/(?:api\/fleet-media|media\/v1\/fleet\/uploads|pdfs\/fleet\/uploads)\/([a-z0-9-]+\.[a-z0-9]+)$/);
     if (match?.[1]) keys.add(match[1]);
   }
   return keys;
@@ -309,12 +319,17 @@ async function deleteUploadedMediaKeys(keys: string[]) {
     return;
   }
   for (const key of keys) {
-    const target = path.join(UPLOAD_LOCAL_DIR, path.basename(key));
-    if (fs.existsSync(target)) {
-      try {
-        fs.unlinkSync(target);
-      } catch {
-        // Best-effort cleanup
+    const targets = [
+      path.join(UPLOAD_LOCAL_DIR, path.basename(key)),
+      path.join(UPLOAD_PDF_LOCAL_DIR, path.basename(key)),
+    ];
+    for (const target of targets) {
+      if (fs.existsSync(target)) {
+        try {
+          fs.unlinkSync(target);
+        } catch {
+          // Best-effort cleanup
+        }
       }
     }
   }
@@ -404,10 +419,17 @@ export async function saveUploadedFleetMedia(params: {
   url: string;
   width?: number;
   height?: number;
-  kind: "image" | "glb";
+  kind: "image" | "glb" | "pdf";
 }> {
   const cleanSlug = params.slug.replace(/[^a-z0-9-]/g, "").slice(0, 48) || "fleet";
   const token = crypto.randomBytes(5).toString("hex");
+  const hasPdfMagic =
+    params.buffer.byteLength >= 5 &&
+    params.buffer.subarray(0, 5).toString("ascii") === "%PDF-";
+  const isPdf =
+    params.originalName.toLowerCase().endsWith(".pdf") ||
+    params.mimeType === "application/pdf" ||
+    hasPdfMagic;
   const hasGlbMagic =
     params.buffer.byteLength >= 12 &&
     params.buffer.subarray(0, 4).toString("ascii") === "glTF";
@@ -418,6 +440,23 @@ export async function saveUploadedFleetMedia(params: {
 
   if (params.buffer.byteLength > MAX_UPLOAD_BYTES) {
     throw new Error("Uploaded file exceeds the 5 MB serverless payload limit.");
+  }
+
+  if (isPdf) {
+    if (!hasPdfMagic) {
+      throw new Error("Uploaded file is not a valid PDF document.");
+    }
+    const fileKey = `${cleanSlug}-${token}.pdf`;
+    if (getCmsStorageBackend() === "netlify-blobs") {
+      const mediaStore = getNetlifyMediaStore();
+      await mediaStore.set(fileKey, Uint8Array.from(params.buffer).buffer, {
+        metadata: { contentType: "application/pdf" },
+      });
+      return { url: `/api/fleet-media/${fileKey}`, kind: "pdf" };
+    }
+    fs.mkdirSync(UPLOAD_PDF_LOCAL_DIR, { recursive: true });
+    fs.writeFileSync(path.join(UPLOAD_PDF_LOCAL_DIR, fileKey), params.buffer);
+    return { url: `/pdfs/fleet/uploads/${fileKey}`, kind: "pdf" };
   }
 
   if (isGlb) {
