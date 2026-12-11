@@ -679,7 +679,7 @@ Disclaimer: Illustrative Falcon 2000 Classic display model. Seating, range, payl
 
 ---
 
-## 4B. Charter Aircraft & Helicopter Dossiers (15 Models)
+## 4B. Charter Aircraft & Helicopter Dossiers (21 Models)
 
 ### Dassault Falcon 2000LX (/fleet/dassault-falcon-2000lx)
 Dassault Aviation | Large-cabin twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
@@ -717,6 +717,18 @@ Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 
 - Q: How far can the Challenger 350 fly and how much runway does it need? A: The Challenger 350 delivers up to 3,200 nautical miles or 5,926 kilometers of theoretical range with eight passengers under NBAA IFR fuel reserves, while requiring just 1,474 meters of takeoff distance at maximum takeoff weight under sea-level standard atmospheric conditions.
 - Q: Does the Challenger 350 have in-flight baggage access and a lavatory? A: Yes. The Challenger 350 includes a private enclosed aft lavatory and approximately 3.0 cubic meters or 106 cubic feet of pressurized rear baggage storage accessible in flight, along with an available forward refreshment galley and optional berthable club seating layouts.
 
+### Hawker 4000 (/fleet/hawker-4000)
+Hawker Beechcraft | Super-midsize composite business jet | Category: business-jet | Verification: dgca-permit-listed
+Composite-fuselage super-midsize jet seating 8 to 10 passengers with a 1.83 m flat-floor stand-up cabin, 6,075 km range, full galley, and 3.31 m3 baggage hold.
+- Seating: 8 to 10 passengers (Double-club eight-seat executive arrangement (or club plus three-place divan), full forward galley, and enclosed aft lavatory.)
+- Cabin dimensions: 1.83 m (stand-up) (6 ft 0 in (stand-up)) H x 1.97 m W x 7.62 m L | Volume: 20.6 m3
+- Baggage: 3.31 m3 total, Confirmed per tail payload
+- Weights: MTOW 17,917 kg (39,500 lbs)
+- Performance: Range 6,075 km (3,280 nm), Cruise Mach 0.82 (approx. 870 km/h), Ceiling 45,000 ft (13,716 m)
+- Q: What makes the Hawker 4000 different from standard midsize jets? A: The Hawker 4000 uses a carbon-composite fuselage with a 1.83 meter flat-floor stand-up aisle, 6,075 kilometer non-stop range, and Mach 0.82 cruise speed, delivering transcontinental reach, low cabin altitude, and quiet executive acoustics far beyond conventional aluminum midsize business jets.
+- Q: How many passengers and suitcases can the Hawker 4000 carry? A: Typical executive cabins seat eight to ten passengers across double-club seating or a club-plus-divan layout, supported by 3.31 cubic meters or 117 cubic feet of combined in-flight accessible and external tail baggage space holding 10 to 12 standard suitcases comfortably.
+- Q: Can I inspect the Hawker 4000 exterior in 3D before inquiring? A: Yes. You can open the interactive 3D Hawker 4000 exterior study directly from this page to orbit the airframe, compare parked versus boarding airstair configurations, and test multiple studio lighting modes before submitting your custom route charter inquiry to Jayant.
+
 ### Embraer ERJ-135LR (/fleet/embraer-erj-135lr)
 Embraer | Twin-engine 37-seat regional group charter jet | Category: group-jet | Verification: dgca-permit-listed
 A 37-seat twin-engine regional jet tailored to wedding parties, corporate delegations, and sports groups with zero middle seats (1+2 layout) and 4,499 kg max payload.
@@ -728,6 +740,18 @@ A 37-seat twin-engine regional jet tailored to wedding parties, corporate delega
 - Q: How are the 37 seats arranged inside the Embraer ERJ-135LR? A: The Embraer ERJ-135LR uses a 1+2 abreast seating configuration with one single seat on the left side and two seats on the right side of a 1.82 meter standing aisle, eliminating middle seats across all rows for wedding groups, corporate teams, and delegations.
 - Q: What luggage capacity does the ERJ-135LR offer for 37 passengers? A: Type specifications provide roughly 9.2 cubic meters or 325 cubic feet of rear external baggage space plus overhead cabin bins, backed by a 4,499 kilogram maximum payload. Exact suitcase limits per guest are confirmed with the operating carrier for each itinerary.
 - Q: How far can the Embraer ERJ-135LR fly non-stop across India? A: In Long Range configuration, the Embraer ERJ-135LR reaches up to 1,750 nautical miles or 3,243 kilometers at speeds up to Mach 0.78, easily flying non-stop between Delhi, Mumbai, Bengaluru, Hyderabad, Goa, Jaipur, Udaipur, and regional international hubs such as Dubai.
+
+### Bombardier Global 6000 (/fleet/bombardier-global-6000)
+Bombardier | Ultra-long-range intercontinental jet | Category: ultra-long-range | Verification: dgca-permit-listed
+Flagship intercontinental three-zone jet seating 13 to 14 passengers with a 1.88 m stand-up cabin, private aft stateroom, full galley, and 11,112 km non-stop range.
+- Seating: 13 to 14 passengers (Three-zone executive cabin: forward 4-club suite, mid 4-place conference/dining group, and private aft stateroom with dual divans; dual lavatories.)
+- Cabin dimensions: 1.88 m (stand-up) (6 ft 2 in (stand-up)) H x 2.41 m W x 13.18 m L | Volume: 57.3 m3
+- Baggage: 5.52 m3 walk-in, 794 kg approx.
+- Weights: MTOW 45,132 kg (99,500 lbs)
+- Performance: Range 11,112 km (6,000 nm), Cruise Mach 0.85 (approx. 904 km/h), Ceiling 51,000 ft (15,545 m)
+- Q: Which intercontinental routes can the Bombardier Global 6000 fly non-stop? A: With an 11,112 kilometer or 6,000 nautical mile range at Mach 0.85, the Bombardier Global 6000 connects Delhi, Mumbai, Bengaluru, and Hyderabad non-stop to London, Geneva, Zurich, Frankfurt, Paris, Tokyo, and Singapore, and reaches New York with a single fuel stop.
+- Q: How is the Bombardier Global 6000 cabin arranged for overnight flights? A: The 13.18 meter three-zone cabin features a forward four-club suite, a mid conference dining area, and an enclosed aft stateroom with dual divans, converting into up to six flat sleeping beds alongside a full hot galley and two enclosed lavatories.
+- Q: How much luggage can a delegation carry on the Global 6000? A: The Bombardier Global 6000 includes a 5.52 cubic meter or 195 cubic foot pressurized walk-in baggage compartment accessible during flight, accommodating approximately 16 to 20 standard suitcases plus garment bags up to 794 kilograms for extended multi-city international executive and family delegations.
 
 ### Pilatus PC-12/47E (/fleet/pilatus-pc-12-47e)
 Pilatus Aircraft | Single-engine pressurized executive turboprop | Category: turboprop | Verification: dgca-permit-listed
@@ -860,6 +884,54 @@ Agile six-seat twin-engine VIP helicopter built for executive transfers and luxu
 - Q: Why is the AgustaWestland A109S Grand popular for weddings and VIP hops? A: The AgustaWestland A109S Grand combines twin-engine safety and retractable wheeled landing gear with a compact 10.83 meter rotor diameter, letting it land at luxury palace hotels and estates while cruising rapidly across regional routes at up to 287 kilometers per hour.
 - Q: How many passengers and bags fit in the A109S Grand? A: Permit-listed aircraft are certified for six seats in an executive twin cabin with facing leather seating rows and a separate external aft baggage bay. Exact usable passenger capacity, luggage dimensions, and weight margins are confirmed per itinerary depending on crew complement.
 - Q: What is the range and cabin height of the AgustaWestland A109S Grand? A: Comparable A109S operator references list a 1.28 meter cabin height for comfortable seated headroom and up to 432 nautical miles or 800 kilometers of range powered by twin Pratt & Whitney Canada PW207C turboshaft engines with very smooth cruise handling.
+
+### Cessna Citation CJ2+ (/fleet/cessna-citation-cj2-plus)
+Cessna (Textron Aviation) | Light twin-engine business jet | Category: light-jet | Verification: dgca-permit-listed
+Agile 6 to 7 passenger light jet combining short-runway regional access, 2,987 km non-stop range, an enclosed aft lavatory, and 1.81 m3 external luggage capacity.
+- Seating: 6 to 7 passengers (Four-place forward club seating, two forward-facing aft seats, forward refreshment center, and enclosed rear lavatory.)
+- Cabin dimensions: 1.45 m (stoop entry) (4 ft 9 in (stoop entry)) H x 1.47 m W x 4.14 m L | Volume: 6.9 m3
+- Baggage: 1.81 m3 total, 499 kg combined nose & tail
+- Weights: MTOW 5,670 kg (12,500 lbs)
+- Performance: Range 2,987 km (1,613 nm), Cruise 418 kt (approx. 774 km/h), Ceiling 45,000 ft (13,716 m)
+- Q: How many passengers and bags fit comfortably in a Cessna Citation CJ2+? A: The Cessna Citation CJ2+ seats six to seven passengers in a four-place club arrangement plus two forward-facing aft seats and an enclosed rear lavatory. Its external nose and tail baggage holds accommodate roughly six to eight medium soft-sided suitcases up to 499 kilograms combined payload.
+- Q: Which routes work best for a light jet like the Citation CJ2+? A: With a 2,987 kilometer or 1,613 nautical mile range and 1,024 meter takeoff performance, the Citation CJ2+ excels on domestic Indian city pairs such as Delhi to Mumbai, Bengaluru, Goa, or Udaipur, plus regional international sectors to Kathmandu, Colombo, Male, and Dubai.
+- Q: Does the Cessna Citation CJ2+ have an enclosed lavatory onboard? A: Yes. Despite its nimble light-jet footprint, the Citation CJ2+ includes a private aft lavatory behind sliding doors alongside a forward refreshment center for chilled drinks, hot coffee, and light catering, making two-to-three-hour executive sectors comfortable without fuel or comfort stops.
+
+### Hawker 850XP (/fleet/hawker-850xp)
+Hawker Beechcraft | Midsize twin-engine business jet | Category: midsize-jet | Verification: dgca-permit-listed
+Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,893 km range, forward galley, enclosed aft lavatory, and non-stop India-to-Middle East reach.
+- Seating: 8 passengers (Four-place forward club, three-place aft divan opposite a single executive chair, forward galley, and enclosed aft lavatory.)
+- Cabin dimensions: 1.75 m (aisle fit) (5 ft 9 in (aisle fit)) H x 1.83 m W x 6.50 m L | Volume: 17.1 m3
+- Baggage: 1.41 m3 in-flight, Confirmed per sector payload
+- Weights: MTOW 12,701 kg (28,000 lbs)
+- Performance: Range 4,893 km (2,642 nm), Cruise 448 kt (approx. 830 km/h), Ceiling 41,000 ft (12,497 m)
+- Q: Can the Hawker 850XP fly non-stop between India and Dubai or Singapore? A: Yes. With a published 4,893 kilometer or 2,642 nautical mile range under NBAA IFR reserves and a fast 830 kilometer per hour cruise speed, the Hawker 850XP operates non-stop between Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Doha, Bangkok, and Singapore, subject to seasonal winds and payload.
+- Q: How spacious is the Hawker 850XP cabin for eight passengers? A: The Hawker 850XP offers a 1.83 meter wide cabin with 1.75 meter aisle height and 6.50 meter interior length, pairing a four-place club group with a three-place divan and single executive chair, plus a forward refreshment galley and an enclosed rear lavatory.
+- Q: Is luggage accessible during flight on the Hawker 850XP? A: Yes. Unlike many light jets that rely strictly on external nose or tail holds, the Hawker 850XP provides 1.41 cubic meters of pressurized internal baggage storage accessible throughout the flight, holding roughly eight standard suitcases plus garment bags and executive briefcases.
+
+### ATR 72-600 (/fleet/atr-72-600)
+ATR | Regional twin-turboprop group airliner | Category: chartered-airliner | Verification: dgca-permit-listed
+Short-runway 68 to 72 seat regional group charter turboprop ideal for destination weddings, corporate offsites, and tier-2/tier-3 Indian airports with 10.6 m3 cargo hold.
+- Seating: 68 to 72 passengers (17 to 18 rows in 2+2 abreast commercial charter seating with overhead luggage bins, rear lavatory, and forward/aft galley service.)
+- Cabin dimensions: 1.91 m (stand-up) (6 ft 3 in (stand-up)) H x 2.57 m W x 19.21 m L | Volume: 76.0 m3
+- Baggage: 10.6 m3 cargo hold, Confirmed per sector load
+- Weights: MTOW 23,000 kg (50,706 lbs)
+- Performance: Range 1,370 km (740 nm), Cruise 275 kt (approx. 510 km/h), Ceiling 25,000 ft (7,620 m)
+- Q: Why choose an ATR 72-600 for destination wedding guest charters? A: The ATR 72-600 seats 68 to 72 guests in one aircraft and operates comfortably from 1,333 meter runways at popular wedding airports like Udaipur, Jodhpur, Dehradun, and Goa, keeping guest arrivals and departures synchronized on a private schedule without needing multiple smaller jets.
+- Q: How much luggage can 70 guests bring on an ATR 72-600 charter? A: With 10.6 cubic meters of dedicated forward and aft cargo holds plus overhead cabin bins, an ATR 72-600 typically supports one standard check-in suitcase and one carry-on bag per guest, with exact group baggage weight limits confirmed per sector distance and temperature.
+- Q: Can catering and custom branding be arranged on an ATR 72-600 group charter? A: Yes. Jayant Charter coordinates dedicated group check-in desks, custom headrest covers or welcome kits where permitted by the operating carrier, and curated chilled meal boxes or celebratory refreshments tailored specifically to your wedding, corporate offsite, sports team, or delegation itinerary.
+
+### Airbus A320 (Group Charter) (/fleet/airbus-a320-charter)
+Airbus | Narrowbody 150-180 seat group airliner | Category: chartered-airliner | Verification: dgca-permit-listed
+Full-size 150 to 180 seat narrowbody airliner for large destination weddings, corporate conventions, sports leagues, and international group airlift with 6,100 km range.
+- Seating: 150 to 180 passengers (3+3 single-aisle narrowbody layout (or two-class business + economy charter fit where available), dual galleys, and 3 lavatories.)
+- Cabin dimensions: 2.22 m (stand-up) (7 ft 3 in (stand-up)) H x 3.70 m W x 27.51 m L | Volume: 139.0 m3
+- Baggage: 37.4 m3 underfloor, Confirmed per sector load
+- Weights: MTOW 78,000 kg (171,961 lbs)
+- Performance: Range 6,100 km (3,300 nm), Cruise Mach 0.78 (approx. 828 km/h), Ceiling 39,800 ft (12,131 m)
+- Q: How far in advance should an Airbus A320 group charter be booked? A: For peak wedding dates or large corporate conventions, booking four to eight weeks ahead secures preferred departure slots, crew pairing, and aircraft positioning. Urgent group charters can still be arranged within days subject to airport slot clearances and licensed carrier availability.
+- Q: What baggage and custom services are available on an Airbus A320 charter? A: An Airbus A320 provides 37.4 cubic meters of underfloor cargo volume, easily carrying 20 to 25 kilograms per passenger plus event or wedding equipment. Jayant Charter also coordinates dedicated group check-in counters, custom hot catering, and welcome boarding announcements onboard.
+- Q: Can the Airbus A320 operate international wedding or incentive charters from India? A: Yes. With a 6,100 kilometer or 3,300 nautical mile range, the Airbus A320 flies non-stop from Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Abu Dhabi, Doha, Bangkok, Phuket, Singapore, and Male under approved international non-scheduled group charter traffic rights and permits.
 
 ---
 
