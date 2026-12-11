@@ -689,8 +689,12 @@ export type CharterCatalog = z.infer<typeof CharterCatalogSchema>;
 // ============================================================================
 
 export const FleetAircraftCategorySchema = z.enum([
+  "light-jet",
+  "midsize-jet",
   "business-jet",
+  "ultra-long-range",
   "group-jet",
+  "chartered-airliner",
   "turboprop",
   "single-engine-helicopter",
   "twin-engine-helicopter",
@@ -751,10 +755,34 @@ export const FleetSpecRowSchema = z.object({
 });
 
 const SAFE_LOCAL_ASSET_URL_REGEX = /^\/(media|models|api\/fleet-media)\/[A-Za-z0-9._/-]+$/;
+const SAFE_LOCAL_PDF_URL_REGEX = /^\/(pdfs|media|api\/fleet-media)\/[A-Za-z0-9._/-]+\.pdf$/;
 
 function isEmptyOrSafeLocalAssetUrl(value: string): boolean {
   return value === "" || SAFE_LOCAL_ASSET_URL_REGEX.test(value);
 }
+
+export const FleetBookingPdfSchema = z.object({
+  url: z
+    .string()
+    .refine(
+      (v) => v === "" || SAFE_LOCAL_PDF_URL_REGEX.test(v),
+      "Booking PDF URL must be a safe self-hosted .pdf path."
+    )
+    .default(""),
+  title: z.string().min(4).max(120).default("Charter Booking & Aircraft Dossier"),
+  version: z.string().max(40).default("2026 Edition"),
+  fileSizeLabel: z.string().max(40).default(""),
+  highlights: z
+    .array(z.string().min(4).max(140))
+    .min(3)
+    .max(6)
+    .default([
+      "Verified cabin dimensions, seating layout & baggage limits",
+      "Route range, runway or helipad feasibility & cruise performance",
+      "DGCA NSOP / AOC safety & operator verification checklist",
+      "Charter booking workflow, GST billing & cancellation schedule",
+    ]),
+});
 
 export const FleetModel3DSlotSchema = z.object({
   enabled: z.boolean().default(false),
@@ -861,10 +889,13 @@ export const FleetAircraftSchema = z.object({
     ]),
     maxStandingHeightCm: z.number().int().nonnegative(),
     floorplanArchetype: z.enum([
+      "light-midsize-jet",
       "wide-jet-club",
       "three-zone-legacy",
       "super-midsize-jet",
+      "ultra-long-range-jet",
       "regional-37-seat",
+      "narrowbody-airliner",
       "turboprop-cargo",
       "light-single-heli",
       "medium-twin-heli",
@@ -927,6 +958,7 @@ export const FleetAircraftSchema = z.object({
   heroMediaId: z.string().min(1),
   gallery: z.array(FleetGalleryItemSchema).min(1),
   model3d: FleetModel3DSlotSchema,
+  bookingPdf: FleetBookingPdfSchema.optional(),
   related3dShowroomSlug: z.string().optional(),
   related3dShowroomNote: z.string().max(260).optional(),
   relatedFleetSlugs: z.array(z.string().min(2)).min(2),
@@ -943,9 +975,12 @@ export const FleetAircraftCmsOverrideSchema = z.object({
   status: PublicationStatusSchema,
   gallery: z.array(FleetGalleryItemSchema).min(1),
   model3d: FleetModel3DSlotSchema,
+  bookingPdf: FleetBookingPdfSchema.optional(),
   updatedAt: z.string().optional(),
   updatedBy: z.string().optional(),
 });
+
+export type FleetBookingPdf = z.infer<typeof FleetBookingPdfSchema>;
 
 export type FleetAircraftRecord = z.infer<typeof FleetAircraftSchema>;
 export type FleetAircraftCmsOverride = z.infer<typeof FleetAircraftCmsOverrideSchema>;
