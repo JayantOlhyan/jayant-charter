@@ -8,7 +8,7 @@
 
 ## Core Hubs, Tools & Documentation
 - [Home](/): Opening cabin-window experience, 3D planform blueprint, charter disciplines, FAQs, and global corridor globe
-- [Fleet, Aircraft Dossiers & Safety Standards (15 Models)](/fleet): Searchable 15-model aircraft and helicopter catalogue with six category comparison specs, cabin height checks, non-stop range reach, and DGCA MRO safety protocols
+- [Fleet, Aircraft Dossiers & Safety Standards (21 Models)](/fleet): Searchable 21-model aircraft and helicopter catalogue with six category comparison specs, cabin height checks, non-stop range reach, and DGCA MRO safety protocols
 - [Flexible Travel Options](/options): Daily leases, seasonal contracts, annual programs, on-demand scale-up, and discreet operations
 - [Transparent Charter Pricing](/pricing): Helicopter and jet hourly rates starting from INR 1.7 Lac/hr, 18% GST notes, and cancellation schedule
 - [Jayant Prive Flying Membership](/membership): 50, 100, and 200-hour annual plans from INR 2.25 Cr with ferry, landing, parking, and transfers included
@@ -22,7 +22,9 @@
 - [Dassault Falcon 2000LX](/fleet/dassault-falcon-2000lx): Large-cabin twin-engine business jet (8 to 9 passengers) - Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
 - [Embraer Legacy EMB-135BJ](/fleet/embraer-legacy-emb-135bj): Three-zone twin-engine heavy business jet (13 passengers) - A 13-seat three-zone executive jet offering six convertible sleeping beds, full galley, enclosed lavatory, and a class-leading 8.1 m3 total baggage hold.
 - [Bombardier Challenger 350](/fleet/bombardier-challenger-350): Super-midsize twin-engine business jet (8 to 9 passengers) - Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 nm range with 8 passengers, 1,542 kg max payload, and 1,474 m takeoff performance.
+- [Hawker 4000](/fleet/hawker-4000): Super-midsize composite business jet (8 to 10 passengers) - Composite-fuselage super-midsize jet seating 8 to 10 passengers with a 1.83 m flat-floor stand-up cabin, 6,075 km range, full galley, and 3.31 m3 baggage hold.
 - [Embraer ERJ-135LR](/fleet/embraer-erj-135lr): Twin-engine 37-seat regional group charter jet (Up to 37 passengers) - A 37-seat twin-engine regional jet tailored to wedding parties, corporate delegations, and sports groups with zero middle seats (1+2 layout) and 4,499 kg max payload.
+- [Bombardier Global 6000](/fleet/bombardier-global-6000): Ultra-long-range intercontinental jet (13 to 14 passengers) - Flagship intercontinental three-zone jet seating 13 to 14 passengers with a 1.88 m stand-up cabin, private aft stateroom, full galley, and 11,112 km non-stop range.
 - [Pilatus PC-12/47E](/fleet/pilatus-pc-12-47e): Single-engine pressurized executive turboprop (6 to 8 passengers) - Versatile eight-seat Swiss turboprop featuring a pressurized cabin, enclosed forward lavatory, short-strip capability, and a massive 1.35 m x 1.32 m rear cargo door.
 - [Bell 206L-4 LongRanger](/fleet/bell-206l-4-longranger): Single-engine light utility helicopter (5 to 6 passengers) - Proven single-engine light helicopter for short venue hops and aerial transfers, offering a 2.3 m3 aft cabin, 113 kg baggage limit, and 600 km max range.
 - [Bell 407](/fleet/bell-407): Single-engine light executive helicopter (5 to 6 passengers) - Fast, smooth four-blade light helicopter cruising at 246 km/h with a 2.4 m3 aft club cabin, 0.45 m3 baggage hold, and 5 to 6 sellable passenger seats.
@@ -34,6 +36,10 @@
 - [Mil Mi-172](/fleet/mil-mi-172): Twin-engine 26-seat heavy transport helicopter (Up to 26 passengers) - Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m cabin height, 13,000 kg Cat B MTOW, and up to 1,065 km aux-tank range.
 - [Leonardo AW139](/fleet/leonardo-aw139): Twin-engine intermediate executive helicopter (8 to 12 passengers) - Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-floor cabin (2.10 m W x 2.70 m L), 12 listed seats, 306 km/h max cruise, and 1,187 km range.
 - [AgustaWestland A109S Grand](/fleet/agustawestland-a109s-grand): Twin-engine light executive helicopter (5 to 6 passengers) - Agile six-seat twin-engine VIP helicopter built for executive transfers and luxury wedding arrivals, reaching 287 km/h max cruise and 800 km range.
+- [Cessna Citation CJ2+](/fleet/cessna-citation-cj2-plus): Light twin-engine business jet (6 to 7 passengers) - Agile 6 to 7 passenger light jet combining short-runway regional access, 2,987 km non-stop range, an enclosed aft lavatory, and 1.81 m3 external luggage capacity.
+- [Hawker 850XP](/fleet/hawker-850xp): Midsize twin-engine business jet (8 passengers) - Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,893 km range, forward galley, enclosed aft lavatory, and non-stop India-to-Middle East reach.
+- [ATR 72-600](/fleet/atr-72-600): Regional twin-turboprop group airliner (68 to 72 passengers) - Short-runway 68 to 72 seat regional group charter turboprop ideal for destination weddings, corporate offsites, and tier-2/tier-3 Indian airports with 10.6 m3 cargo hold.
+- [Airbus A320 (Group Charter)](/fleet/airbus-a320-charter): Narrowbody 150-180 seat group airliner (150 to 180 passengers) - Full-size 150 to 180 seat narrowbody airliner for large destination weddings, corporate conventions, sports leagues, and international group airlift with 6,100 km range.
 - [How It Works](/how-it-works): Five-stage inquiry, permissioned handoff, feasibility check, and carrier confirmation workflow
 - [Private Aviation & Charter Glossary](/glossary): 24 plain-language operational definitions (AOC, FBO, DGCA NSOP, empty legs, cabotage, ACMI, medevac)
 - [About Jayant Olhyan & Desk](/about): Founder-led inquiry accountability, client profiles, and carrier transparency
