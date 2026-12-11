@@ -99,6 +99,11 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
   - **Hallmark Craft, Accessibility & Motion Hardening (`src/styles/tokens.css`, `globals.css`, `@base-ui/react`, 3D viewers)**: Fixed modal focus/scroll lock via `@base-ui/react` `Dialog`/`Sheet` + `SmoothScrollProvider` `lockScroll`, fixed WebGL/script cleanup and context-loss recovery in `model-viewer-loader.ts`, `JeskoPlanformBlueprint.tsx`, and `JeskoGlobalGlobe.tsx`, raised interactive touch targets (`min-h-11`), tokenized spacing/focus rings (`0 FAIL, 0 REFLEX` on `sloplint.mjs`), and verified `0` findings on `@modern-web-guidance/legacy-scan`
   - **2026 Schema.org `@graph`, Consent Mode v2 & Automated Verification (`src/lib/seo.ts`, `ConsentBanner.tsx`, `scripts/*`, `tests/api-routes.test.ts`)**: Upgraded dynamic route JSON-LD to `@graph` (`WebPage` + `Service` + offered `Vehicle` specs) without deprecated properties, added `ConsentBanner` + GA4 Consent Mode v2 denied default gated by `NEXT_PUBLIC_GA_MEASUREMENT_ID`, added `Disallow: /admin` and dynamic fleet counts across `sitemap.ts`/`robots.txt`/`generate-llms.mjs`, removed personal paths from CLI scripts, and expanded Vitest to `5` suites (`28/28` tests) with `87/87` live `audit:seo` & `seo:drift:compare` passing (`0` regressions)
 
+- [x] **Milestone S — Full-Class 21-Aircraft Landing Pages, Route Booking Studio & Booking PDF Dossiers**
+  - **Every Aircraft Class Covered (`content/fleet-aircraft.json`, `src/content/schemas.ts`, `/fleet/[slug]`)**: Expanded the fleet catalogue from 17 to **23 aircraft profiles** (`21` published live `/fleet/<slug>` landing pages + `2` draft profiles) by adding dedicated landing pages for Light Jets (`Cessna Citation CJ2+`), Midsize Jets (`Hawker 850XP`), Super-Midsize Composite Jets (`Hawker 4000` linked to `/aircraft/hawker-4000` 3D study), Ultra-Long-Range Intercontinental Jets (`Bombardier Global 6000`), Regional Group Turboprops (`ATR 72-600`, 68–72 seats), and Narrowbody Group Airliners (`Airbus A320`, 150–180 seats), plus updated `FleetDirectoryClient` category filters and `/services/[slug]` cross-links
+  - **Immersive Route Planner & Direct Booking Studio (`src/lib/route-calculator.ts`, `AircraftRouteBookingStudio.tsx`, `AircraftSectionNav.tsx`, `RangeRouteVisualizer.tsx`)**: Added a sticky scrollspy section navigation bar, great-circle distance and flight-time feasibility engine (`nonstop` | `reserve-dependent` | `fuel-stop` | `custom-verify`) across 36 Indian & global airports/helipads, live passenger-limit checks, 1-click hub route prefill, and direct booking handoff into `CallbackDrawerProvider` and `/inquire`
+  - **Drop-In Booking PDF Slot & Instant Printable Route Brief (`BookingPdfDossierCard.tsx`, `public/pdfs/fleet/`, `/admin/fleet`, `docs/BOOKING-PDF-HANDOFF.md`)**: Added `bookingPdf` schema, `@media print` A4 Route Booking Brief generator on every `/fleet/[slug]` page, `.pdf` upload & URL management in `/admin/fleet` (`fleet-cms-store.ts`, `/api/fleet-media/[key]`), and drop-in `public/pdfs/fleet/<slug>.pdf` support validated by `scripts/validate-content.mjs`
+
 ---
 
 ## Tech Stack
@@ -112,7 +117,7 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
 | Interactive 3D & Globe | Self-hosted pinned Google `model-viewer` v4.1.0 (Apache-2.0) + `meshopt_decoder.js` (MIT) + `globe.gl` + `world-atlas` + `topojson-client` |
 | Forms & Validation | `react-hook-form` + `zod` + `libphonenumber-js` |
 | Durable Storage | Drizzle ORM + SQLite (`better-sqlite3`, WAL mode) locally + `@netlify/blobs` (inquiries, Fleet CMS overrides & uploaded media) + awaited Netlify Forms shadow capture |
-| Testing | Vitest (`28/28` across 5 suites) + Playwright visual/a11y verification + `audit:seo` / `seo:drift` |
+| Testing | Vitest (`31/31` across 6 suites) + Playwright visual/a11y verification + `audit:seo` / `seo:drift` |
 
 ---
 
