@@ -1,6 +1,6 @@
 # Jayant Charter — Complete Site Architecture & Internal Link Map
 
-Visual map of every public page, cross-linking cluster, interactive drawer/modal, dynamic CMS endpoint, and SEO/AI discovery surface across the platform (`89` indexed canonical URLs across `104` App Router routes; maximum click depth `2`; `0` orphan pages).
+Visual map of every public page, cross-linking cluster, interactive drawer/modal, dynamic CMS endpoint, and SEO/AI discovery surface across the platform (`93` indexed canonical URLs across `110` App Router routes; maximum click depth `2`; `0` orphan pages).
 
 ---
 
@@ -57,12 +57,18 @@ flowchart TD
 flowchart LR
     FLEET_HUB["/fleet Directory & 2-3 Aircraft Comparator"]
 
-    subgraph FIXED_WING["Business Jets, Regional Jet & Turboprop (5)"]
-        F1["/fleet/dassault-falcon-2000lx"]
-        F2["/fleet/embraer-legacy-emb-135bj"]
-        F3["/fleet/bombardier-challenger-350"]
-        F4["/fleet/embraer-erj-135lr (37 Seats)"]
-        F5["/fleet/pilatus-pc-12-47e (Turboprop)"]
+    subgraph FIXED_WING["Business Jets, Regional Jets, Airliners & Turboprop (11)"]
+        F1["/fleet/cessna-citation-cj2-plus (Light Jet)"]
+        F2["/fleet/hawker-850xp (Midsize Jet)"]
+        F3["/fleet/hawker-4000 (Super-Midsize)"]
+        F4["/fleet/bombardier-challenger-350"]
+        F5["/fleet/dassault-falcon-2000lx"]
+        F6["/fleet/embraer-legacy-emb-135bj"]
+        F7["/fleet/bombardier-global-6000 (Ultra-Long)"]
+        F8["/fleet/pilatus-pc-12-47e (Turboprop)"]
+        F9["/fleet/embraer-erj-135lr (37 Seats)"]
+        F10["/fleet/atr-72-600 (72 Seats)"]
+        F11["/fleet/airbus-a320-charter (180 Seats)"]
     end
 
     subgraph SINGLE_HELI["Single-Engine Helicopters (3)"]
@@ -141,7 +147,7 @@ flowchart TD
 | **Home Showcase** | `/` | Yes | 0 | Logo links sitewide | `/services/*`, `/fleet`, `/options`, `/pricing`, `/membership`, `/aircraft`, `/inquire` |
 | **Core Hubs (9)** | `/fleet`, `/services`, `/destinations`, `/routes`, `/aircraft`, `/options`, `/pricing`, `/membership`, `/faq` | Yes | 1 | `SiteHeader`, `SiteFooter`, `/` | Detail pages, `/inquire`, Callback Drawer |
 | **Desk & Legal (8)** | `/about`, `/how-it-works`, `/glossary`, `/inquire`, `/contact`, `/privacy`, `/terms`, `/cancellation` | Yes | 1–2 | `SiteHeader` (`/about`), `SiteFooter`, contextual CTAs | `/inquire`, `/pricing`, `/fleet`, `/services` |
-| **Fleet Dossiers (17)** | `/fleet/[slug]` (`5` jets/turboprop, `12` helicopters incl. `hal-dhruv-ng` & `bell-412-family` pending) | Yes | 2 | `/fleet`, `/services/[slug]`, related dossiers (`relatedFleetSlugs`), `⌘K` Search | Related `/fleet/[slug]`, `/aircraft/[slug]` (3D), `/inquire?aircraft=<id>` |
+| **Fleet Dossiers (23)** | `/fleet/[slug]` (`11` fixed-wing jets/turboprop/airliners, `12` helicopters incl. `hal-dhruv-ng` & `bell-412-family` draft) | Yes (`21` published) | 2 | `/fleet`, `/services/[slug]`, related dossiers (`relatedFleetSlugs`), `⌘K` Search | Related `/fleet/[slug]`, `/aircraft/[slug]` (3D), `/inquire?aircraft=<id>`, `#booking-pdf` |
 | **Charter Services (18)** | `/services/[slug]` (Passenger, Mission-Critical, Events/Lifestyle) | Yes | 1–2 | `SiteHeader` Mega-Menu, `/services`, `SiteFooter`, `/routes/[slug]` | Matching `/fleet/[slug]`, `/destinations/[slug]`, `/routes/[slug]`, `/inquire` |
 | **Global Aviation Hubs (18)** | `/destinations/[slug]` (Europe, Middle East, North America, South Asia, APAC) | Yes | 2 | `/destinations`, `/services/[slug]`, `/routes/[slug]` | `/routes/[slug]`, `/services/[slug]`, `/inquire` |
 | **Flagship Corridors (16)** | `/routes/[slug]` | Yes | 2 | `/routes`, `/services/[slug]`, `/destinations/[slug]` | Origin/Dest `/destinations/[slug]`, `/services/[slug]`, `/inquire` |
