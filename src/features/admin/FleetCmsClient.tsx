@@ -9,6 +9,7 @@ import {
   Check,
   Download,
   ExternalLink,
+  FileText,
   ImagePlus,
   Lock,
   LogOut,
@@ -50,6 +51,18 @@ function toOverridePayload(ac: FleetAircraftRecord): FleetAircraftCmsOverride {
     status: ac.status,
     gallery: ac.gallery,
     model3d: ac.model3d,
+    bookingPdf: ac.bookingPdf ?? {
+      url: "",
+      title: `${ac.displayTitle} Charter Booking & Technical Dossier`,
+      version: "2026 Edition",
+      fileSizeLabel: "",
+      highlights: [
+        "Verified cabin dimensions, seating layout & baggage limits",
+        "Route range, runway or helipad feasibility & cruise performance",
+        "DGCA NSOP / AOC safety & operator verification checklist",
+        "Charter booking workflow, GST billing & cancellation schedule",
+      ],
+    },
   };
 }
 
@@ -286,7 +299,7 @@ export function FleetCmsClient({
 
   const handleFileUpload = async (
     file: File,
-    target: "gallery" | "desktopGlb" | "mobileGlb"
+    target: "gallery" | "desktopGlb" | "mobileGlb" | "bookingPdf"
   ) => {
     if (!currentSummary || !draft) return;
     setUploading(true);
@@ -305,7 +318,31 @@ export function FleetCmsClient({
         return;
       }
 
-      if (data.kind === "glb") {
+      if (data.kind === "pdf") {
+        setDraft({
+          ...draft,
+          bookingPdf: {
+            url: data.url,
+            title:
+              draft.bookingPdf?.title ||
+              `${currentSummary.aircraft.displayTitle} Charter Booking & Technical Dossier`,
+            version: draft.bookingPdf?.version || "2026 Edition",
+            fileSizeLabel:
+              draft.bookingPdf?.fileSizeLabel ||
+              `${(file.size / (1024 * 1024)).toFixed(2)} MB`,
+            highlights: draft.bookingPdf?.highlights ?? [
+              "Verified cabin dimensions, seating layout & baggage limits",
+              "Route range, runway or helipad feasibility & cruise performance",
+              "DGCA NSOP / AOC safety & operator verification checklist",
+              "Charter booking workflow, GST billing & cancellation schedule",
+            ],
+          },
+        });
+        setFeedback({
+          kind: "success",
+          text: `Uploaded Booking PDF to ${data.url}. Click Save & Publish.`,
+        });
+      } else if (data.kind === "glb") {
         setDraft({
           ...draft,
           model3d: {
@@ -614,6 +651,9 @@ export function FleetCmsClient({
               </TabsTrigger>
               <TabsTrigger value="model3d" className="min-h-10 px-3.5 text-[13px]">
                 3D Model Slot
+              </TabsTrigger>
+              <TabsTrigger value="bookingPdf" className="min-h-10 px-3.5 text-[13px]">
+                Booking PDF
               </TabsTrigger>
             </TabsList>
 
@@ -1159,6 +1199,153 @@ export function FleetCmsClient({
                   placeholder="Exterior study notes shown under the 3D viewer"
                   className="jc-field mt-1.5 min-h-11"
                 />
+              </div>
+            </TabsContent>
+
+            {/* Tab 5: Booking PDF Dossier */}
+            <TabsContent value="bookingPdf" className="mt-5 space-y-5">
+              <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] p-4">
+                <div className="flex items-start gap-3">
+                  <FileText aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--jc-teal)]" />
+                  <div>
+                    <p className="m-0 text-[14px] font-semibold text-[var(--jc-ink)]">
+                      Aircraft Booking PDF Dossier
+                    </p>
+                    <p className="mt-1 mb-0 text-[13px] leading-relaxed text-[var(--jc-muted)]">
+                      Upload a custom .pdf dossier (&lt;= 5 MB) or set a repository path like{" "}
+                      <code>/pdfs/fleet/{ac.slug}.pdf</code>. Visitors will see a direct download button on{" "}
+                      <code>/fleet/{ac.slug}#booking-pdf</code>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <Label htmlFor="pdf-url">PDF URL</Label>
+                  <Input
+                    id="pdf-url"
+                    value={draft.bookingPdf?.url ?? ""}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        bookingPdf: {
+                          url: e.target.value,
+                          title:
+                            draft.bookingPdf?.title ||
+                            `${ac.displayTitle} Charter Booking & Technical Dossier`,
+                          version: draft.bookingPdf?.version || "2026 Edition",
+                          fileSizeLabel: draft.bookingPdf?.fileSizeLabel || "",
+                          highlights: draft.bookingPdf?.highlights ?? [
+                            "Verified cabin dimensions, seating layout & baggage limits",
+                            "Route range, runway or helipad feasibility & cruise performance",
+                            "DGCA NSOP / AOC safety & operator verification checklist",
+                            "Charter booking workflow, GST billing & cancellation schedule",
+                          ],
+                        },
+                      })
+                    }
+                    placeholder={`/pdfs/fleet/${ac.slug}.pdf`}
+                    className="jc-field mt-1.5 min-h-11 font-mono text-[13px]"
+                  />
+                  <label className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[12.5px] font-semibold text-[var(--jc-teal)] underline underline-offset-4 cursor-pointer">
+                    <span>{uploading ? "Uploading..." : "Upload .pdf file"}</span>
+                    <input
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      className="sr-only"
+                      disabled={uploading}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleFileUpload(f, "bookingPdf");
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                </div>
+
+                <div>
+                  <Label htmlFor="pdf-title">Dossier title</Label>
+                  <Input
+                    id="pdf-title"
+                    value={draft.bookingPdf?.title ?? ""}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        bookingPdf: {
+                          url: draft.bookingPdf?.url ?? "",
+                          title: e.target.value,
+                          version: draft.bookingPdf?.version || "2026 Edition",
+                          fileSizeLabel: draft.bookingPdf?.fileSizeLabel || "",
+                          highlights: draft.bookingPdf?.highlights ?? [
+                            "Verified cabin dimensions, seating layout & baggage limits",
+                            "Route range, runway or helipad feasibility & cruise performance",
+                            "DGCA NSOP / AOC safety & operator verification checklist",
+                            "Charter booking workflow, GST billing & cancellation schedule",
+                          ],
+                        },
+                      })
+                    }
+                    className="jc-field mt-1.5 min-h-11"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="pdf-version">Version / File size label</Label>
+                  <div className="mt-1.5 grid grid-cols-2 gap-2">
+                    <Input
+                      id="pdf-version"
+                      aria-label="PDF version"
+                      value={draft.bookingPdf?.version ?? ""}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          bookingPdf: {
+                            url: draft.bookingPdf?.url ?? "",
+                            title:
+                              draft.bookingPdf?.title ||
+                              `${ac.displayTitle} Charter Booking & Technical Dossier`,
+                            version: e.target.value,
+                            fileSizeLabel: draft.bookingPdf?.fileSizeLabel || "",
+                            highlights: draft.bookingPdf?.highlights ?? [
+                              "Verified cabin dimensions, seating layout & baggage limits",
+                              "Route range, runway or helipad feasibility & cruise performance",
+                              "DGCA NSOP / AOC safety & operator verification checklist",
+                              "Charter booking workflow, GST billing & cancellation schedule",
+                            ],
+                          },
+                        })
+                      }
+                      placeholder="2026 Edition"
+                      className="jc-field min-h-11"
+                    />
+                    <Input
+                      aria-label="PDF file size label"
+                      value={draft.bookingPdf?.fileSizeLabel ?? ""}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          bookingPdf: {
+                            url: draft.bookingPdf?.url ?? "",
+                            title:
+                              draft.bookingPdf?.title ||
+                              `${ac.displayTitle} Charter Booking & Technical Dossier`,
+                            version: draft.bookingPdf?.version || "2026 Edition",
+                            fileSizeLabel: e.target.value,
+                            highlights: draft.bookingPdf?.highlights ?? [
+                              "Verified cabin dimensions, seating layout & baggage limits",
+                              "Route range, runway or helipad feasibility & cruise performance",
+                              "DGCA NSOP / AOC safety & operator verification checklist",
+                              "Charter booking workflow, GST billing & cancellation schedule",
+                            ],
+                          },
+                        })
+                      }
+                      placeholder="1.8 MB"
+                      className="jc-field min-h-11"
+                    />
+                  </div>
+                </div>
               </div>
             </TabsContent>
           </Tabs>
