@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, Box } from "lucide-react";
 import {
   getAircraftBySlug,
+  getCharterCatalog,
   getMediaAsset,
   getPublishedFleetAircraftBaseline,
   getSiteSettings,
@@ -64,6 +65,10 @@ export default async function FleetAircraftDetailPage({
   const aircraft = sanitizeFleetAircraftForPublic(rawAircraft);
 
   const settings = getSiteSettings();
+  const catalog = getCharterCatalog();
+  const pricingCard = catalog.pricing.cards.find(
+    (c) => c.serviceKey === aircraft.inquiryServiceKey
+  );
   const allFleet = (await getEffectiveFleetAircraftList()).map(
     sanitizeFleetAircraftForPublic
   );
@@ -148,7 +153,7 @@ export default async function FleetAircraftDetailPage({
                 </div>
               )}
 
-              {/* Primary CTA + Share / Print Buttons */}
+              {/* Primary CTA + Route Jump + Share / Print Buttons */}
               <div className="flex flex-wrap items-center gap-3">
                 <InquiryTriggerButton
                   label="Request quote for this aircraft"
@@ -159,6 +164,18 @@ export default async function FleetAircraftDetailPage({
                     topic: `${aircraft.displayTitle} Inquiry`,
                   }}
                 />
+                <a
+                  href="#book-route"
+                  className="jc-no-print jc-btn-outline-light !min-h-11 !px-4 !text-[13.5px]"
+                >
+                  Plan &amp; book route
+                </a>
+                <a
+                  href="#booking-pdf"
+                  className="jc-no-print jc-btn-outline-light !min-h-11 !px-4 !text-[13.5px]"
+                >
+                  Booking PDF
+                </a>
                 <AircraftShareAndPrintButtons displayTitle={aircraft.displayTitle} />
               </div>
 
@@ -220,14 +237,20 @@ export default async function FleetAircraftDetailPage({
         </div>
       </section>
 
-      {/* Sections 2-5: Interactive Cabin Fit Studio, Floorplan, Amenities, Range/Hub Routes & Spec Table */}
-      <AircraftDossierInteractive aircraft={aircraft} />
+      {/* Sections 2-7: Interactive Cabin Fit Studio, Floorplan, Route Booking, Range/Hub Routes, Spec Table & Booking PDF */}
+      <AircraftDossierInteractive
+        aircraft={aircraft}
+        pricingCard={pricingCard}
+        cancellationTiers={catalog.cancellationPolicy.charterTiers}
+      />
 
-      {/* Section 6: Overview Narrative & DGCA Permit / Operator Verification */}
+      {/* Section 8: Overview Narrative & DGCA Permit / Operator Verification */}
       <section
+        id="overview"
+        tabIndex={-1}
         data-nav-theme="light"
         data-surface="light"
-        className="surface-ivory border-b border-[var(--jc-line-light)] py-14 md:py-22"
+        className="surface-ivory scroll-mt-32 border-b border-[var(--jc-line-light)] py-14 md:py-22"
       >
         <div className="jc-container space-y-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
