@@ -86,6 +86,153 @@ function buildZones(aircraft: FleetAircraftRecord): FloorZone[] {
         },
       ];
 
+    case "light-midsize-jet":
+      return [
+        {
+          id: "cockpit",
+          label: "2-pilot cockpit",
+          detail: "Two-pilot flight deck with integral forward airstair entry door.",
+          x: 28,
+          y: 34,
+          w: 76,
+          h: 82,
+        },
+        {
+          id: "galley",
+          label: "Refreshment unit",
+          detail: "Forward refreshment center for chilled beverages, espresso/coffee, and executive catering.",
+          x: 108,
+          y: 34,
+          w: 66,
+          h: 82,
+        },
+        {
+          id: "cabin",
+          label: "Club / divan cabin",
+          detail: `${aircraft.seating.layoutSummary}`,
+          x: 178,
+          y: 34,
+          w: 230,
+          h: 82,
+        },
+        {
+          id: "lav",
+          label: "Aft lavatory",
+          detail: "Enclosed private rear lavatory compartment.",
+          x: 412,
+          y: 34,
+          w: 74,
+          h: 82,
+        },
+        {
+          id: "baggage",
+          label: "Baggage hold",
+          detail: `${bagLabel} baggage capacity (${aircraft.baggage.inFlightAccessible ? "in-flight accessible" : "external nose/tail bays"}).`,
+          x: 490,
+          y: 34,
+          w: 74,
+          h: 82,
+        },
+      ];
+
+    case "ultra-long-range-jet":
+      return [
+        {
+          id: "cockpit",
+          label: "Crew & galley",
+          detail: "2-pilot flight deck, dedicated crew rest area, forward crew lavatory, and full intercontinental galley.",
+          x: 24,
+          y: 34,
+          w: 88,
+          h: 82,
+        },
+        {
+          id: "zone1",
+          label: "Fwd 4-club",
+          detail: "Zone 1: Four facing executive club chairs convertible for work or rest.",
+          x: 116,
+          y: 34,
+          w: 98,
+          h: 82,
+        },
+        {
+          id: "zone2",
+          label: "Conference suite",
+          detail: "Zone 2: Four-place dining and conference table opposite credenza.",
+          x: 218,
+          y: 34,
+          w: 98,
+          h: 82,
+        },
+        {
+          id: "zone3",
+          label: "Aft stateroom",
+          detail: "Zone 3: Private aft stateroom with convertible divans for flat-bed overnight sleeping.",
+          x: 320,
+          y: 34,
+          w: 116,
+          h: 82,
+        },
+        {
+          id: "lav-bag",
+          label: "Aft lav + walk-in hold",
+          detail: `Private aft stateroom lavatory plus ${bagLabel} walk-in pressurized baggage compartment.`,
+          x: 440,
+          y: 34,
+          w: 126,
+          h: 82,
+        },
+      ];
+
+    case "narrowbody-airliner":
+      return [
+        {
+          id: "cockpit",
+          label: "Flight deck",
+          detail: "2-pilot commercial flight deck plus forward cabin crew and galley station.",
+          x: 24,
+          y: 34,
+          w: 66,
+          h: 82,
+        },
+        {
+          id: "galley-fwd",
+          label: "Fwd galley & lav",
+          detail: "Forward commercial galley service and crew/passenger lavatory zone.",
+          x: 94,
+          y: 34,
+          w: 66,
+          h: 82,
+        },
+        {
+          id: "main-cabin",
+          label: `${aircraft.seating.sellablePassengerRange}`,
+          detail: `${aircraft.seating.layoutSummary}`,
+          x: 164,
+          y: 34,
+          w: 256,
+          h: 82,
+        },
+        {
+          id: "aft-galley",
+          label: "Aft galley & lavs",
+          detail: "Rear cabin lavatories and aft hospitality galley.",
+          x: 424,
+          y: 34,
+          w: 72,
+          h: 82,
+        },
+        {
+          id: "cargo",
+          label: "Cargo / belly hold",
+          detail: `${bagLabel} group luggage & event cargo capacity.`,
+          x: 500,
+          y: 34,
+          w: 72,
+          h: 82,
+        },
+      ];
+
     case "wide-jet-club":
     case "super-midsize-jet":
       return [
