@@ -8,11 +8,20 @@ import { cn } from "@/lib/utils";
 interface RangeRouteVisualizerProps {
   aircraft: FleetAircraftRecord;
   unitSystem: "metric" | "imperial";
+  onSelectRoute?: (route: { from: string; to: string }) => void;
 }
+
+const HUB_IATA_BY_ICAO: Record<string, string> = {
+  VIDP: "DEL",
+  VABB: "BOM",
+  VOBL: "BLR",
+  VOHS: "HYD",
+};
 
 export function RangeRouteVisualizer({
   aircraft,
   unitSystem,
+  onSelectRoute,
 }: RangeRouteVisualizerProps) {
   const hubs = aircraft.hubRoutes;
   const [selectedHubCode, setSelectedHubCode] = useState<string>(
@@ -159,6 +168,22 @@ export function RangeRouteVisualizer({
                     </dd>
                   </div>
                 </dl>
+
+                {onSelectRoute && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSelectRoute({
+                        from: `${activeHub.hubCity} (${HUB_IATA_BY_ICAO[activeHub.hubCode] ?? activeHub.hubCode})`,
+                        to: `${route.destination} (${route.iata})`,
+                      })
+                    }
+                    className="jc-no-print mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[3px] border border-[var(--jc-line-strong)] bg-[var(--jc-paper)] px-3 text-[12.5px] font-semibold text-[var(--jc-teal)] transition-colors hover:border-[var(--jc-teal)] hover:bg-[var(--jc-teal)] hover:text-[var(--jc-ivory)] cursor-pointer"
+                  >
+                    <span>Plan &amp; book this route</span>
+                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                  </button>
+                )}
               </article>
             );
           })}
