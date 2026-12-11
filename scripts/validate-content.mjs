@@ -269,6 +269,12 @@ if (errors.length === 0) {
     if (fa.related3dShowroomSlug && !aircraftSlugs.has(fa.related3dShowroomSlug)) {
       errors.push(`Fleet aircraft ${fa.id} references missing related3dShowroomSlug: ${fa.related3dShowroomSlug}`);
     }
+    if (fa.bookingPdf?.url && fa.bookingPdf.url.startsWith("/pdfs/")) {
+      const pdfFile = path.join(root, "public", fa.bookingPdf.url.replace(/^\//, ""));
+      if (!fs.existsSync(pdfFile)) {
+        errors.push(`Fleet aircraft ${fa.id} bookingPdf file missing on disk: public/${fa.bookingPdf.url.replace(/^\//, "")}`);
+      }
+    }
   }
 }
 
