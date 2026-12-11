@@ -40,6 +40,8 @@ describe("Admin Auth & Fleet CMS SQLite Override Store", () => {
 
   it("saves CMS overrides (disclosure mode, tails, 3D toggle) and resets cleanly to baseline", async () => {
     const targetSlug = "dassault-falcon-2000lx";
+    const baselineList = await getEffectiveFleetAircraftList();
+    const baselineCount = baselineList.length;
     const baseline = await getEffectiveFleetAircraftBySlug(targetSlug);
     expect(baseline).toBeDefined();
     expect(baseline?.operatorDisclosure.mode).toBe("hidden");
@@ -78,6 +80,17 @@ describe("Admin Auth & Fleet CMS SQLite Override Store", () => {
           environmentUrl: "/models/v1/studio-env.hdr",
           notes: "3D twin-engine preview active",
         },
+        bookingPdf: {
+          url: "/pdfs/fleet/dassault-falcon-2000lx.pdf",
+          title: "Custom Falcon 2000LX Booking Dossier",
+          version: "2026 Custom",
+          fileSizeLabel: "1.4 MB",
+          highlights: [
+            "Verified cabin dimensions, seating layout & baggage limits",
+            "Route range & cruise performance",
+            "DGCA NSOP / AOC safety & operator verification checklist",
+          ],
+        },
       },
       "jayant-tester"
     );
@@ -88,6 +101,7 @@ describe("Admin Auth & Fleet CMS SQLite Override Store", () => {
     );
     expect(updated.operatorDisclosure.tails[0]?.registration).toBe("VT-TEST");
     expect(updated.model3d.enabled).toBe(true);
+    expect(updated.bookingPdf?.url).toBe("/pdfs/fleet/dassault-falcon-2000lx.pdf");
 
     // Reload from DB
     const fetched = await getEffectiveFleetAircraftBySlug(targetSlug);
@@ -108,13 +122,13 @@ describe("Admin Auth & Fleet CMS SQLite Override Store", () => {
     });
     expect(await getEffectiveFleetAircraftBySlug(targetSlug)).toBeUndefined();
     const publishedList = await getEffectiveFleetAircraftList();
-    expect(publishedList).toHaveLength(14);
+    expect(publishedList).toHaveLength(baselineCount - 1);
 
     // Reset restores full baseline and removes override
     const restored = await resetFleetAircraftOverride(targetSlug);
     expect(restored.status).toBe("published");
     expect(restored.operatorDisclosure.mode).toBe("hidden");
     expect(restored.model3d.enabled).toBe(false);
-    expect(await getEffectiveFleetAircraftList()).toHaveLength(15);
+    expect(await getEffectiveFleetAircraftList()).toHaveLength(baselineCount);
   });
 });
