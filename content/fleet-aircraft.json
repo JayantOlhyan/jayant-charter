@@ -534,7 +534,19 @@
       "description": "Explore Dassault Falcon 2000LX cabin height (1.88 m), 9-seat executive layout, 3.7 m3 baggage, galley, lavatory, and 4,000 nm range for private charter.",
       "ogImageId": "fleet-dassault-falcon-2000lx-3"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Dassault Falcon 2000LX Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8 to 9 passengers seating layout, 1.88 m (stand-up) cabin height & 3.7 m3 approx. baggage hold",
+        "Up to 7,410 km (4,000 nm) range & Mach 0.80 (approx. 850 km/h) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "embraer-legacy-emb-135bj",
@@ -1060,7 +1072,19 @@
       "description": "Inspect Embraer Legacy EMB-135BJ 13-seat three-zone cabin specs, 6 convertible beds, 8.1 m3 baggage hold, 1.82 m height, and 3,400 nm range.",
       "ogImageId": "fleet-embraer-legacy-emb-135bj-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Embraer Legacy EMB-135BJ Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "13 passengers seating layout, 1.82 m (stand-up) cabin height & 8.1 m3 total baggage hold",
+        "Up to 6,297 km (600 ref) (3,400 nm (600 ref)) range & Mach 0.78 (approx. 830 km/h) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "bombardier-challenger-350",
@@ -1573,7 +1597,19 @@
       "description": "Review Bombardier Challenger 350 9-seat cabin height (1.83 m), 1,542 kg max payload, 1,474 m takeoff distance, and 3,200 nm non-stop jet range.",
       "ogImageId": "fleet-bombardier-challenger-350-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Bombardier Challenger 350 Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8 to 9 passengers seating layout, 1.83 m (stand-up) cabin height & 3.0 m3 baggage hold",
+        "Up to 5,926 km (3,200 nm) range & Mach 0.80 typical (max Mach 0.83) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "embraer-erj-135lr",
@@ -2089,7 +2125,19 @@
       "description": "Explore Embraer ERJ-135LR 37-seat 1+2 group charter specs, 1.82 m cabin height, 4,499 kg payload, galley, lavatory, and 3,243 km regional range.",
       "ogImageId": "fleet-embraer-erj-135lr-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Embraer ERJ-135LR Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "Up to 37 passengers seating layout, 1.82 m (stand-up) cabin height & 9.2 m3 approx. baggage hold",
+        "Up to 3,243 km (1,750 nm) range & Mach 0.78 max (approx. 828 km/h) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "pilatus-pc-12-47e",
@@ -2612,7 +2660,19 @@
       "description": "Inspect Pilatus PC-12/47E 8-seat turboprop cabin dimensions (1.45 m H), 180 kg aft cargo door baggage, forward lavatory, and short-runway range.",
       "ogImageId": "fleet-pilatus-pc-12-47e-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Pilatus PC-12/47E Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "6 to 8 passengers seating layout, 1.45 m (stoop entry) cabin height & 0.97 m3 baggage hold",
+        "Up to 2,426 to 2,778 km (type ref) (1,310 to 1,500 nm (type ref)) range & ~280 kt (519 km/h) max cruise ref cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "bell-206l-4-longranger",
@@ -3138,7 +3198,19 @@
       "description": "Review Bell 206L-4 LongRanger passenger seats (5-6 pax), 1.28 m cabin height, 113 kg aft baggage hold, and 600 km short-hop helicopter range.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Bell 206L-4 LongRanger Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "5 to 6 passengers seating layout, 1.28 m approx. (seated) cabin height & 0.45 m3 baggage hold",
+        "Up to 600 km max (324 nm max) range & 112 kt (207 km/h) max cruise cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "bell-407",
@@ -3667,7 +3739,19 @@
       "description": "Explore Bell 407 helicopter seating (5-6 pax), 2.4 m3 aft club cabin, 0.45 m3 baggage space, 246 km/h cruise speed, and regional venue reach.",
       "ogImageId": "fleet-bell-407-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Bell 407 Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "5 to 6 passengers seating layout, 1.20 m centre (407GXi ref) cabin height & 0.45 m3 (407GXi ref) baggage hold",
+        "Up to ~598 km (confirm fuel system) (~323 nm (confirm fuel system)) range & 133 kt (246 km/h) max cruise ref cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "airbus-as350-b3-ecureuil",
@@ -4190,7 +4274,19 @@
       "description": "Review Airbus AS350 B3 Ecureuil 5-seat cabin specs (1.30 m H x 1.65 m W), 2,250 kg gross weight, 10.69 m rotor, and high-altitude suitability.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Airbus AS350 B3 Ecureuil Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "4 to 5 passengers seating layout, 1.30 m approx. cabin height & ~0.43 to 0.99 m3 type ref baggage hold",
+        "Up to ~630 km type ref (confirm B3 fit) (~340 nm type ref (confirm B3 fit)) range & ~240 km/h type ref (confirm tail) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "dauphin-2-sa365n",
@@ -4757,7 +4853,19 @@
       "description": "Review Dauphin 2 / SA365N twin-engine helicopter specs: 8-13 listed seats, 5.00 m3 cabin, 2.20 m3 baggage hold, 4,000 kg MTOW, and 15,000 ft IFR.",
       "ogImageId": "fleet-dauphin-2-sa365n-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Dauphin 2 / SA365N Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8 to 12 passengers (tail-dependent) seating layout, 1.40 m max (stoop entry) cabin height & 2.20 m3 (historical ref) baggage hold",
+        "Up to 880 km (historical 3,850 kg ref) (475 nm (historical 3,850 kg ref)) range & ~260 km/h class cruise (confirm tail) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "airbus-as365-n3-dauphin",
@@ -5346,7 +5454,19 @@
       "description": "Inspect Airbus AS365 N3 Dauphin twin-engine specs: 1.40 m H x 1.98 m W cabin, 4,300 kg MTOW, 11-13 listed seats, and 791 km reference range.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Airbus AS365 N3 Dauphin Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8 to 12 passengers (tail-dependent) seating layout, 1.40 m (stoop entry) cabin height & ~1.1 m3 type ref (confirm tail) baggage hold",
+        "Up to 791 km (no-reserve ref) (427 nm (no-reserve ref)) range & ~145 kt (269 km/h) fast cruise ref cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "sikorsky-s-76d",
@@ -5884,7 +6004,19 @@
       "description": "Explore Sikorsky S-76D twin-engine executive helicopter specs: 5.78 m3 cabin, 1.1 m3 baggage, 12 listed seats, 287 km/h cruise, and 737 km range.",
       "ogImageId": "fleet-sikorsky-s-76d-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Sikorsky S-76D Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "6 to 12 passengers (interior-dependent) seating layout, 1.37 m approx. (seated) cabin height & 1.1 m3 baggage hold",
+        "Up to 737 km (30-min reserve) (398 nm (30-min reserve)) range & 152 kt LRC / 155 kt (287 km/h) max cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "hal-dhruv-alh",
@@ -6396,7 +6528,19 @@
       "description": "Explore HAL Dhruv ALH 9-seat civil helicopter specs: 7.33 m3 cabin, 2.16 m3 cargo hold, 5,500 kg MTOW, 6,000 m ceiling, and 630 km ferry range.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "HAL Dhruv ALH Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "Up to 9 passengers (VIP ref) seating layout, ~1.42 m ref (confirm tail) cabin height & 2.16 m3 baggage hold",
+        "Up to 630 km ferry (20-min reserve) (340 nm ferry (20-min reserve)) range & 240 km/h max speed at sea level cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "mil-mi-172",
@@ -6917,7 +7061,19 @@
       "description": "Review Mil Mi-172 26-seat heavy helicopter specs: 4,000 kg payload, 13,000 kg MTOW, ~1.80 m cabin height, 21.29 m rotor, and 620-1,065 km range.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Mil Mi-172 Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "Up to 26 passengers seating layout, ~1.80 m ref (stand-up) cabin height & Rear cabin stowage (confirm tail) baggage hold",
+        "Up to 620 km main / 1,065 km aux tanks (335 nm main / 575 nm aux tanks) range & 230 km/h (124 kt) cruise ref cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "leonardo-aw139",
@@ -7433,7 +7589,19 @@
       "description": "Inspect Leonardo AW139 twin-engine helicopter specs: 8.00 m3 flat-floor cabin, 12 listed seats, 306 km/h max cruise, and 1,187 km aux range.",
       "ogImageId": "fleet-leonardo-aw139-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "Leonardo AW139 Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8 to 12 passengers seating layout, 1.42 m (stoop entry) cabin height & ~3.4 m3 family ref (confirm tail) baggage hold",
+        "Up to 1,187 km (aux fuel, no reserve) (641 nm (aux fuel, no reserve)) range & 165 kt (306 km/h) max cruise cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "agustawestland-a109s-grand",
@@ -7953,7 +8121,19 @@
       "description": "Review AgustaWestland A109S Grand 6-seat VIP twin-engine helicopter specs: 287 km/h max cruise, 800 km range, 10.83 m rotor, and 3,175 kg MTOW.",
       "ogImageId": "fleet-agustawestland-a109s-grand-1"
     },
-    "status": "published"
+    "status": "published",
+    "bookingPdf": {
+      "url": "",
+      "title": "AgustaWestland A109S Grand Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "5 to 6 passengers seating layout, 1.28 m (example ref) cabin height & ~0.95 m3 type ref (confirm tail) baggage hold",
+        "Up to 800 km (operator ref) (432 nm (operator ref)) range & 287 km/h (155 kt) max cruise cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "hal-dhruv-ng",
@@ -8459,7 +8639,19 @@
       "description": "Review HAL Dhruv NG delivery profile: 4 of 10 delivered Sept 2026, updated twin civil engines, reference cabin specs, and pending permit verification.",
       "ogImageId": "helicopter-editorial"
     },
-    "status": "draft"
+    "status": "draft",
+    "bookingPdf": {
+      "url": "",
+      "title": "HAL Dhruv NG Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "Up to 14 seats (HAL NG ref) seating layout, Unverified (NG dims pending) cabin height & Unverified (~2.16 m3 family ref) baggage hold",
+        "Up to Unverified (~650 km NG ref) (Unverified (~351 nm NG ref)) range & Unverified (~291 km/h Vne ref) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
   },
   {
     "id": "bell-412-family",
@@ -8965,6 +9157,3122 @@
       "description": "Review Bell 412 medium twin helicopter reference profile: 5,398 kg gross weight (412EP ref), 6-13 seat class, and pending permit verification.",
       "ogImageId": "fleet-bell-412-family-1"
     },
-    "status": "draft"
+    "status": "draft",
+    "bookingPdf": {
+      "url": "",
+      "title": "Bell 412 family Charter Booking & Technical Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "6 to 13 passengers (412EP ref) seating layout, ~1.32 m (412EP ref) cabin height & ~0.8 m3 aft hold (412EP ref) baggage hold",
+        "Up to Unverified (~574 km 412EP ref) (Unverified (~310 nm 412EP ref)) range & Unverified (~233 km/h 412EP ref) cruise",
+        "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
+        "Route-specific booking brief, GST billing structure & cancellation schedule"
+      ]
+    }
+  },
+  {
+    "id": "cessna-citation-cj2-plus",
+    "slug": "cessna-citation-cj2-plus",
+    "catalogNumber": "18",
+    "displayTitle": "Cessna Citation CJ2+",
+    "manufacturer": "Cessna (Textron Aviation)",
+    "model": "Citation CJ2+",
+    "classification": "Light twin-engine business jet",
+    "category": "light-jet",
+    "inquiryServiceKey": "private-jet",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 18,
+    "summary": "Agile 6 to 7 passenger light jet combining short-runway regional access, 2,987 km non-stop range, an enclosed aft lavatory, and 1.81 m3 external luggage capacity.",
+    "overview": [
+      "The Cessna Citation CJ2+ is built for fast regional business hops across India and neighbouring hubs, connecting Delhi, Mumbai, Bengaluru, Udaipur, Jaipur, and Goa in under two hours with lower hourly operating economics than midsize jets.",
+      "With dual Williams FJ44-3A-24 turbofans, 1,024 m takeoff field performance, a forward refreshment center, and an enclosed rear lavatory, the CJ2+ accesses constrained regional airfields while keeping six executives comfortable."
+    ],
+    "idealMissions": [
+      {
+        "title": "Single-day regional board trips",
+        "detail": "Complete morning and afternoon meetings across two Indian metros and return home the same evening."
+      },
+      {
+        "title": "Weekend leisure & resort escapes",
+        "detail": "Direct access to Udaipur, Jodhpur, Goa, Dehradun, and Shimla-region gateways for 4 to 6 guests."
+      },
+      {
+        "title": "Short-field executive airports",
+        "detail": "Balanced 1,024 m takeoff distance opens smaller regional runways unavailable to heavy jets."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "6 to 7 seats",
+      "sellablePassengerRange": "6 to 7 passengers",
+      "maxSeatsNumeric": 7,
+      "crewNote": "2 pilots",
+      "layoutSummary": "Four-place forward club seating, two forward-facing aft seats, forward refreshment center, and enclosed rear lavatory.",
+      "seatPitchNote": "1.45 m cabin height with recessed aisle and club tables",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 1.45,
+      "widthM": 1.47,
+      "lengthM": 4.14,
+      "volumeM3": 6.9,
+      "heightLabelMetric": "1.45 m (stoop entry)",
+      "heightLabelImperial": "4 ft 9 in (stoop entry)",
+      "widthLabelMetric": "1.47 m",
+      "widthLabelImperial": "4 ft 10 in",
+      "lengthLabelMetric": "4.14 m",
+      "lengthLabelImperial": "13 ft 7 in",
+      "volumeLabelMetric": "6.9 m3",
+      "volumeLabelImperial": "243 cu ft",
+      "standUpFitCategory": "stoop-entry",
+      "maxStandingHeightCm": 145,
+      "floorplanArchetype": "light-midsize-jet",
+      "dimensionNote": "1.45 m H x 1.47 m W x 4.14 m L; passengers bend briefly on entry and enjoy generous seated legroom."
+    },
+    "baggage": {
+      "volumeM3": 1.81,
+      "volumeLabelMetric": "1.81 m3 total",
+      "volumeLabelImperial": "64 cu ft total",
+      "weightLimitKg": 499,
+      "weightLimitLabel": "499 kg combined nose & tail",
+      "inFlightAccessible": false,
+      "practicalGuide": "Separate nose and tail external baggage compartments carrying roughly 6 to 8 medium soft-sided bags plus briefcases.",
+      "doorDimensions": "Forward airstair door"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Forward refreshment center",
+        "status": "included",
+        "detail": "Compact forward galley unit for chilled beverages, hot coffee, and light executive snacks."
+      },
+      {
+        "key": "lavatory",
+        "label": "Enclosed aft lavatory",
+        "status": "included",
+        "detail": "Private rear lavatory separated by sliding privacy doors."
+      },
+      {
+        "key": "berths",
+        "label": "Reclining club seats",
+        "status": "included",
+        "detail": "Swiveling and tracking leather club chairs with fold-out executive tables."
+      },
+      {
+        "key": "climate",
+        "label": "Pressurized cabin",
+        "status": "included",
+        "detail": "8.9 psi pressurization maintaining a low cabin altitude up to 45,000 ft."
+      },
+      {
+        "key": "ife",
+        "label": "Cabin power & connectivity",
+        "status": "optional",
+        "detail": "110V/USB cabin outlets standard; confirm Wi-Fi fit on assigned tail."
+      },
+      {
+        "key": "boarding",
+        "label": "Integral airstair door",
+        "status": "included",
+        "detail": "Built-in entry stairs for quick FBO turnaround."
+      }
+    ],
+    "weights": {
+      "mtowKg": 5670,
+      "mtowLabelMetric": "5,670 kg",
+      "mtowLabelImperial": "12,500 lbs",
+      "mlwKg": 5225,
+      "mlwLabel": "5,225 kg (11,520 lbs)",
+      "emptyWeightKg": 3538,
+      "emptyWeightLabel": "3,538 kg BOW (7,800 lbs)",
+      "maxPayloadKg": 726,
+      "maxPayloadLabel": "726 kg approx.",
+      "weightNote": "Published Citation CJ2+ reference weights: 5,670 kg MTOW and 5,225 kg max landing weight."
+    },
+    "performance": {
+      "maxRangeNm": 1613,
+      "maxRangeKm": 2987,
+      "rangeLabelMetric": "2,987 km",
+      "rangeLabelImperial": "1,613 nm",
+      "operationalRangeNote": "1,613 nm / 2,987 km NBAA IFR range with 4 passengers; ideal for 1 to 3.5 hour domestic and regional legs.",
+      "cruiseSpeedKt": 418,
+      "cruiseSpeedKmh": 774,
+      "cruiseSpeedLabel": "418 kt (approx. 774 km/h)",
+      "ceilingFt": 45000,
+      "ceilingLabel": "45,000 ft (13,716 m)",
+      "takeoffDistanceM": 1024,
+      "takeoffLabel": "1,024 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 14.53,
+      "powerplant": "2 x Williams FJ44-3A-24",
+      "fieldRequirementNote": "1,024 m takeoff field length enables operation into short regional airfields."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2210,
+            "distanceNm": 1193,
+            "flightTimeLabel": "3 hr 15 min",
+            "feasibility": "reserve-dependent"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 1510,
+            "distanceNm": 815,
+            "flightTimeLabel": "2 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Udaipur",
+            "iata": "UDR",
+            "distanceKm": 570,
+            "distanceNm": 308,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Kathmandu",
+            "iata": "KTM",
+            "distanceKm": 815,
+            "distanceNm": 440,
+            "flightTimeLabel": "1 hr 25 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 845,
+            "distanceNm": 456,
+            "flightTimeLabel": "1 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 1940,
+            "distanceNm": 1048,
+            "flightTimeLabel": "2 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1660,
+            "distanceNm": 896,
+            "flightTimeLabel": "2 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 425,
+            "distanceNm": 229,
+            "flightTimeLabel": "55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Udaipur",
+            "iata": "UDR",
+            "distanceKm": 630,
+            "distanceNm": 340,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 845,
+            "distanceNm": 456,
+            "flightTimeLabel": "1 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1090,
+            "distanceNm": 589,
+            "flightTimeLabel": "1 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Colombo",
+            "iata": "CMB",
+            "distanceKm": 630,
+            "distanceNm": 340,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Hyderabad",
+            "iata": "HYD",
+            "distanceKm": 500,
+            "distanceNm": 270,
+            "flightTimeLabel": "1 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 490,
+            "distanceNm": 265,
+            "flightTimeLabel": "1 hr 00 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1260,
+            "distanceNm": 680,
+            "flightTimeLabel": "1 hr 55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 500,
+            "distanceNm": 270,
+            "flightTimeLabel": "1 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Chennai",
+            "iata": "MAA",
+            "distanceKm": 520,
+            "distanceNm": 281,
+            "flightTimeLabel": "1 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 530,
+            "distanceNm": 286,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Kolkata",
+            "iata": "CCU",
+            "distanceKm": 1185,
+            "distanceNm": 640,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "1.45 m x 1.47 m x 4.14 m",
+        "imperialValue": "4 ft 9 in x 4 ft 10 in x 13 ft 7 in",
+        "qualification": "Main passenger seating zone.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Typical executive seating",
+        "metricValue": "6 to 7 seats",
+        "imperialValue": "6 to 7 seats",
+        "qualification": "Confirmed per assigned tail.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Baggage capacity",
+        "metricValue": "1.81 m3 (499 kg)",
+        "imperialValue": "64 cu ft (1,100 lbs)",
+        "qualification": "External nose and tail compartments.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "5,670 kg",
+        "imperialValue": "12,500 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Maximum range (NBAA IFR)",
+        "metricValue": "2,987 km",
+        "imperialValue": "1,613 nm",
+        "qualification": "4 passengers, NBAA reserves.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x Williams FJ44-3A-24",
+        "imperialValue": "2 x Williams FJ44-3A-24",
+        "qualification": "FADEC-equipped twin turbofans.",
+        "sourceLabel": "Textron Aviation",
+        "sourceUrl": "https://cessna.txtav.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed NSOP / AOC Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact tail seating, baggage weight limit, and short-field runway performance with the operating carrier."
+      ],
+      "publicFleetRecordNote": "Light twin-engine business jet class arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "Textron Aviation Citation specifications",
+        "url": "https://cessna.txtav.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "hawker-low-angle",
+    "gallery": [
+      {
+        "mediaId": "hawker-low-angle",
+        "url": "/media/v1/hawker-4000-low-angle.webp",
+        "alt": "Light business jet exterior reference view",
+        "caption": "Illustrative light jet exterior visual for Cessna Citation CJ2+ charter inquiries.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1079,
+        "height": 476
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Executive light jet cabin seating reference",
+        "caption": "Illustrative club cabin interior visual. Exact assigned tail interior is confirmed before dispatch.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "hawker-parked",
+        "url": "/media/v1/hawker-4000-parked.webp",
+        "alt": "Light jet parked on ramp reference",
+        "caption": "Illustrative ramp profile for regional private jet departures.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1025,
+        "height": 528
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "Cessna Citation CJ2+ Charter Booking Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "6 to 7 seat club cabin dimensions (1.45 m height) & 1.81 m3 baggage envelope",
+        "2,987 km (1,613 nm) range reach & 1,024 m short-runway takeoff capability",
+        "DGCA NSOP / AOC safety verification & passenger insurance checklist",
+        "Route-specific booking brief, GST billing & cancellation terms"
+      ]
+    },
+    "relatedFleetSlugs": [
+      "hawker-850xp",
+      "pilatus-pc-12-47e",
+      "hawker-4000"
+    ],
+    "faqs": [
+      {
+        "question": "How many passengers and bags fit comfortably in a Cessna Citation CJ2+?",
+        "answer": "The Cessna Citation CJ2+ seats six to seven passengers in a four-place club arrangement plus two forward-facing aft seats and an enclosed rear lavatory. Its external nose and tail baggage holds accommodate roughly six to eight medium soft-sided suitcases up to 499 kilograms combined payload."
+      },
+      {
+        "question": "Which routes work best for a light jet like the Citation CJ2+?",
+        "answer": "With a 2,987 kilometer or 1,613 nautical mile range and 1,024 meter takeoff performance, the Citation CJ2+ excels on domestic Indian city pairs such as Delhi to Mumbai, Bengaluru, Goa, or Udaipur, plus regional international sectors to Kathmandu, Colombo, Male, and Dubai."
+      },
+      {
+        "question": "Does the Cessna Citation CJ2+ have an enclosed lavatory onboard?",
+        "answer": "Yes. Despite its nimble light-jet footprint, the Citation CJ2+ includes a private aft lavatory behind sliding doors alongside a forward refreshment center for chilled drinks, hot coffee, and light catering, making two-to-three-hour executive sectors comfortable without fuel or comfort stops."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "Cessna Citation CJ2+ Light Jet Charter",
+      "description": "Charter the Cessna Citation CJ2+ light jet: 6 to 7 seats, 2,987 km non-stop range, 1,024 m short-field takeoff, enclosed lavatory, and route booking brief.",
+      "ogImageId": "hawker-low-angle"
+    },
+    "status": "published"
+  },
+  {
+    "id": "hawker-850xp",
+    "slug": "hawker-850xp",
+    "catalogNumber": "19",
+    "displayTitle": "Hawker 850XP",
+    "manufacturer": "Hawker Beechcraft",
+    "model": "Hawker 850XP",
+    "classification": "Midsize twin-engine business jet",
+    "category": "midsize-jet",
+    "inquiryServiceKey": "private-jet",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 19,
+    "summary": "Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,893 km range, forward galley, enclosed aft lavatory, and non-stop India-to-Middle East reach.",
+    "overview": [
+      "The Hawker 850XP is one of the most trusted midsize charter platforms across India and the Middle East, offering a wide 1.83 m cabin cross-section, 1.75 m aisle height, and genuine non-stop capability between Delhi, Mumbai, Bengaluru, Dubai, Singapore, and Bangkok.",
+      "Its 6.50 m main cabin combines a four-seat club section with a three-place divan and forward-facing chair, supported by a forward hot-and-cold galley and an enclosed aft lavatory."
+    ],
+    "idealMissions": [
+      {
+        "title": "Pan-India & Gulf business corridors",
+        "detail": "Non-stop Delhi-Dubai, Mumbai-Doha, and Bengaluru-Singapore flights with 6 to 8 executives."
+      },
+      {
+        "title": "Multi-city corporate roadshows",
+        "detail": "High 830 km/h cruise speed and 41,000 ft ceiling cover three metros in a single day."
+      },
+      {
+        "title": "Extended family holiday charters",
+        "detail": "Three-place divan plus club seating creates comfortable lounging on 4 to 5 hour legs."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "8 seats",
+      "sellablePassengerRange": "8 passengers",
+      "maxSeatsNumeric": 8,
+      "crewNote": "2 pilots (optional cabin attendant)",
+      "layoutSummary": "Four-place forward club, three-place aft divan opposite a single executive chair, forward galley, and enclosed aft lavatory.",
+      "seatPitchNote": "1.83 m wide cabin with full reclining leather chairs and divan",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 1.75,
+      "widthM": 1.83,
+      "lengthM": 6.5,
+      "volumeM3": 17.1,
+      "heightLabelMetric": "1.75 m (aisle fit)",
+      "heightLabelImperial": "5 ft 9 in (aisle fit)",
+      "widthLabelMetric": "1.83 m",
+      "widthLabelImperial": "6 ft 0 in",
+      "lengthLabelMetric": "6.50 m",
+      "lengthLabelImperial": "21 ft 4 in",
+      "volumeLabelMetric": "17.1 m3",
+      "volumeLabelImperial": "604 cu ft",
+      "standUpFitCategory": "aisle-stand-up",
+      "maxStandingHeightCm": 175,
+      "floorplanArchetype": "light-midsize-jet",
+      "dimensionNote": "1.75 m H x 1.83 m W x 6.50 m L; wide midsize cross-section with near-stand-up aisle height."
+    },
+    "baggage": {
+      "volumeM3": 1.41,
+      "volumeLabelMetric": "1.41 m3 in-flight",
+      "volumeLabelImperial": "50 cu ft in-flight",
+      "weightLimitKg": 350,
+      "weightLimitLabel": "Confirmed per sector payload",
+      "inFlightAccessible": true,
+      "practicalGuide": "Pressurized forward and aft internal luggage compartments accessible during flight, suited to 8 standard suitcases plus garment bags.",
+      "doorDimensions": "Forward airstair door"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Forward refreshment galley",
+        "status": "included",
+        "detail": "Equipped forward galley for hot catering, microwave service, and chilled beverages."
+      },
+      {
+        "key": "lavatory",
+        "label": "Enclosed aft lavatory",
+        "status": "included",
+        "detail": "Full-width enclosed rear lavatory with vanity and sink."
+      },
+      {
+        "key": "berths",
+        "label": "Divan & reclining club seats",
+        "status": "included",
+        "detail": "Three-place divan and deep-recline club chairs allow resting on 4+ hour sectors."
+      },
+      {
+        "key": "climate",
+        "label": "Dual-zone cabin climate",
+        "status": "included",
+        "detail": "Independent cockpit and cabin temperature zones up to 41,000 ft."
+      },
+      {
+        "key": "ife",
+        "label": "Entertainment & satcom",
+        "status": "optional",
+        "detail": "Cabin display monitors standard; confirm satcom Wi-Fi package per tail."
+      },
+      {
+        "key": "boarding",
+        "label": "Integral airstair",
+        "status": "included",
+        "detail": "Self-contained forward boarding stairs."
+      }
+    ],
+    "weights": {
+      "mtowKg": 12701,
+      "mtowLabelMetric": "12,701 kg",
+      "mtowLabelImperial": "28,000 lbs",
+      "mlwKg": 10591,
+      "mlwLabel": "10,591 kg (23,350 lbs)",
+      "emptyWeightKg": 7303,
+      "emptyWeightLabel": "7,303 kg BOW (16,100 lbs)",
+      "maxPayloadKg": 930,
+      "maxPayloadLabel": "930 kg approx.",
+      "weightNote": "Published Hawker 850XP reference weights: 12,701 kg MTOW and 10,591 kg max landing weight."
+    },
+    "performance": {
+      "maxRangeNm": 2642,
+      "maxRangeKm": 4893,
+      "rangeLabelMetric": "4,893 km",
+      "rangeLabelImperial": "2,642 nm",
+      "operationalRangeNote": "2,642 nm / 4,893 km NBAA IFR range with 4 passengers; comfortably handles 5 to 6 hour international legs.",
+      "cruiseSpeedKt": 448,
+      "cruiseSpeedKmh": 830,
+      "cruiseSpeedLabel": "448 kt (approx. 830 km/h)",
+      "ceilingFt": 41000,
+      "ceilingLabel": "41,000 ft (12,497 m)",
+      "takeoffDistanceM": 1534,
+      "takeoffLabel": "1,534 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 15.6,
+      "powerplant": "2 x Honeywell TFE731-5BR",
+      "fieldRequirementNote": "1,534 m takeoff distance suits major metro and regional commercial airports."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2210,
+            "distanceNm": 1193,
+            "flightTimeLabel": "3 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 4150,
+            "distanceNm": 2241,
+            "flightTimeLabel": "5 hr 20 min",
+            "feasibility": "reserve-dependent"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2920,
+            "distanceNm": 1577,
+            "flightTimeLabel": "3 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2550,
+            "distanceNm": 1377,
+            "flightTimeLabel": "3 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 25 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 1940,
+            "distanceNm": 1048,
+            "flightTimeLabel": "2 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3920,
+            "distanceNm": 2117,
+            "flightTimeLabel": "5 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 3010,
+            "distanceNm": 1625,
+            "flightTimeLabel": "3 hr 55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1660,
+            "distanceNm": 896,
+            "flightTimeLabel": "2 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Riyadh",
+            "iata": "RUH",
+            "distanceKm": 2770,
+            "distanceNm": 1496,
+            "flightTimeLabel": "3 hr 40 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2690,
+            "distanceNm": 1452,
+            "flightTimeLabel": "3 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3170,
+            "distanceNm": 1712,
+            "flightTimeLabel": "4 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2480,
+            "distanceNm": 1339,
+            "flightTimeLabel": "3 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1090,
+            "distanceNm": 589,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2990,
+            "distanceNm": 1614,
+            "flightTimeLabel": "3 hr 55 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2540,
+            "distanceNm": 1371,
+            "flightTimeLabel": "3 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3310,
+            "distanceNm": 1787,
+            "flightTimeLabel": "4 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2380,
+            "distanceNm": 1285,
+            "flightTimeLabel": "3 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1260,
+            "distanceNm": 680,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2820,
+            "distanceNm": 1523,
+            "flightTimeLabel": "3 hr 45 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "1.75 m x 1.83 m x 6.50 m",
+        "imperialValue": "5 ft 9 in x 6 ft 0 in x 21 ft 4 in",
+        "qualification": "Midsize wide cross-section.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Executive seating",
+        "metricValue": "8 seats",
+        "imperialValue": "8 seats",
+        "qualification": "Club chairs plus 3-place divan.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Baggage capacity",
+        "metricValue": "1.41 m3",
+        "imperialValue": "50 cu ft",
+        "qualification": "In-flight accessible luggage bays.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "12,701 kg",
+        "imperialValue": "28,000 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Maximum range (NBAA IFR)",
+        "metricValue": "4,893 km",
+        "imperialValue": "2,642 nm",
+        "qualification": "4 passengers, NBAA reserves.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x Honeywell TFE731-5BR",
+        "imperialValue": "2 x Honeywell TFE731-5BR",
+        "qualification": "Twin rear-mounted turbofans.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed NSOP / AOC Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact tail interior configuration, divan berthing, and sector payload with the operating carrier."
+      ],
+      "publicFleetRecordNote": "Midsize twin-engine business jet class arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "Textron Aviation Hawker support",
+        "url": "https://cessna.txtav.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "hawker-parked",
+    "gallery": [
+      {
+        "mediaId": "hawker-parked",
+        "url": "/media/v1/hawker-4000-parked.webp",
+        "alt": "Midsize business jet parked on apron",
+        "caption": "Illustrative midsize jet exterior visual for Hawker 850XP charter inquiries.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1025,
+        "height": 528
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Midsize jet cabin interior reference",
+        "caption": "Illustrative executive club cabin visual. Exact assigned tail interior is confirmed before dispatch.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "hawker-low-angle",
+        "url": "/media/v1/hawker-4000-low-angle.webp",
+        "alt": "Midsize jet forward fuselage profile",
+        "caption": "Illustrative ramp profile for regional and Middle East sectors.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1079,
+        "height": 476
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "Hawker 850XP Midsize Jet Charter Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "8-passenger club and divan cabin (1.75 m height, 1.83 m width) & 1.41 m3 baggage",
+        "4,893 km (2,642 nm) range reach for India, Gulf & Southeast Asia sectors",
+        "DGCA NSOP / AOC safety verification & passenger insurance checklist",
+        "Route-specific booking brief, GST billing & cancellation terms"
+      ]
+    },
+    "relatedFleetSlugs": [
+      "hawker-4000",
+      "cessna-citation-cj2-plus",
+      "bombardier-challenger-350"
+    ],
+    "faqs": [
+      {
+        "question": "Can the Hawker 850XP fly non-stop between India and Dubai or Singapore?",
+        "answer": "Yes. With a published 4,893 kilometer or 2,642 nautical mile range under NBAA IFR reserves and a fast 830 kilometer per hour cruise speed, the Hawker 850XP operates non-stop between Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Doha, Bangkok, and Singapore, subject to seasonal winds and payload."
+      },
+      {
+        "question": "How spacious is the Hawker 850XP cabin for eight passengers?",
+        "answer": "The Hawker 850XP offers a 1.83 meter wide cabin with 1.75 meter aisle height and 6.50 meter interior length, pairing a four-place club group with a three-place divan and single executive chair, plus a forward refreshment galley and an enclosed rear lavatory."
+      },
+      {
+        "question": "Is luggage accessible during flight on the Hawker 850XP?",
+        "answer": "Yes. Unlike many light jets that rely strictly on external nose or tail holds, the Hawker 850XP provides 1.41 cubic meters of pressurized internal baggage storage accessible throughout the flight, holding roughly eight standard suitcases plus garment bags and executive briefcases."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "Hawker 850XP Midsize Jet Charter Specs",
+      "description": "Charter the Hawker 850XP midsize jet: 8 seats, 1.83 m wide cabin, 4,893 km range to Dubai and Singapore, enclosed lavatory, and instant route booking PDF.",
+      "ogImageId": "hawker-parked"
+    },
+    "status": "published"
+  },
+  {
+    "id": "hawker-4000",
+    "slug": "hawker-4000",
+    "catalogNumber": "20",
+    "displayTitle": "Hawker 4000",
+    "manufacturer": "Hawker Beechcraft",
+    "model": "Hawker 4000",
+    "classification": "Super-midsize composite business jet",
+    "category": "business-jet",
+    "inquiryServiceKey": "private-jet",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 3,
+    "summary": "Composite-fuselage super-midsize jet seating 8 to 10 passengers with a 1.83 m flat-floor stand-up cabin, 6,075 km range, full galley, and 3.31 m3 baggage hold.",
+    "overview": [
+      "The Hawker 4000 uses an advanced carbon-composite fuselage to deliver a true 1.83 m stand-up flat-floor cabin, quiet acoustic insulation, and 6,075 km transcontinental range at Mach 0.82 cruise speed.",
+      "With dual Pratt & Whitney Canada PW308A turbofans, a full forward galley, an enclosed aft lavatory, and 3.31 m3 of baggage volume, the Hawker 4000 bridges India to Southeast Asia, the Middle East, and Eastern Europe non-stop."
+    ],
+    "idealMissions": [
+      {
+        "title": "Fast transcontinental business flights",
+        "detail": "Mach 0.82 cruise links Mumbai or Delhi to Singapore, Dubai, Riyadh, and Central Asia non-stop."
+      },
+      {
+        "title": "Stand-up executive comfort",
+        "detail": "1.83 m flat-floor aisle height and 1.97 m width let tall passengers move freely throughout the flight."
+      },
+      {
+        "title": "High-altitude hot-and-high airports",
+        "detail": "High thrust-to-weight PW308A engines maintain strong climb and takeoff margins."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "8 to 10 seats",
+      "sellablePassengerRange": "8 to 10 passengers",
+      "maxSeatsNumeric": 10,
+      "crewNote": "2 pilots (plus optional cabin attendant)",
+      "layoutSummary": "Double-club eight-seat executive arrangement (or club plus three-place divan), full forward galley, and enclosed aft lavatory.",
+      "seatPitchNote": "1.83 m flat-floor stand-up aisle with wide club seating",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 1.83,
+      "widthM": 1.97,
+      "lengthM": 7.62,
+      "volumeM3": 20.6,
+      "heightLabelMetric": "1.83 m (stand-up)",
+      "heightLabelImperial": "6 ft 0 in (stand-up)",
+      "widthLabelMetric": "1.97 m",
+      "widthLabelImperial": "6 ft 6 in",
+      "lengthLabelMetric": "7.62 m",
+      "lengthLabelImperial": "25 ft 0 in",
+      "volumeLabelMetric": "20.6 m3",
+      "volumeLabelImperial": "728 cu ft",
+      "standUpFitCategory": "full-stand-up",
+      "maxStandingHeightCm": 183,
+      "floorplanArchetype": "super-midsize-jet",
+      "dimensionNote": "1.83 m H x 1.97 m W x 7.62 m L; flat-floor carbon-composite cabin with full stand-up aisle."
+    },
+    "baggage": {
+      "volumeM3": 3.31,
+      "volumeLabelMetric": "3.31 m3 total",
+      "volumeLabelImperial": "117 cu ft total",
+      "weightLimitKg": 454,
+      "weightLimitLabel": "Confirmed per tail payload",
+      "inFlightAccessible": true,
+      "practicalGuide": "Combined pressurized aft in-flight accessible closet and external tail compartment holding 10 to 12 suitcases.",
+      "doorDimensions": "Forward airstair door"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Full forward galley",
+        "status": "included",
+        "detail": "Forward galley equipped for hot meals, espresso service, and chilled catering."
+      },
+      {
+        "key": "lavatory",
+        "label": "Enclosed aft lavatory",
+        "status": "included",
+        "detail": "Spacious private aft lavatory with vanity and sink."
+      },
+      {
+        "key": "berths",
+        "label": "Reclining / berthable seats",
+        "status": "optional",
+        "detail": "Club chairs recline fully; confirm flat-bed configuration per assigned tail."
+      },
+      {
+        "key": "climate",
+        "label": "Pressurized composite cabin",
+        "status": "included",
+        "detail": "Low cabin altitude and dual-zone climate up to 45,000 ft ceiling."
+      },
+      {
+        "key": "ife",
+        "label": "Entertainment & connectivity",
+        "status": "included",
+        "detail": "Cabin monitors and power outlets; confirm installed Wi-Fi/satcom fit."
+      },
+      {
+        "key": "boarding",
+        "label": "Integral forward airstair",
+        "status": "included",
+        "detail": "Self-contained boarding stairs for private FBO turnarounds."
+      }
+    ],
+    "weights": {
+      "mtowKg": 17917,
+      "mtowLabelMetric": "17,917 kg",
+      "mtowLabelImperial": "39,500 lbs",
+      "mlwKg": 15195,
+      "mlwLabel": "15,195 kg (33,500 lbs)",
+      "emptyWeightKg": 10342,
+      "emptyWeightLabel": "10,342 kg BOW (22,800 lbs)",
+      "maxPayloadKg": 1179,
+      "maxPayloadLabel": "1,179 kg approx.",
+      "weightNote": "Published Hawker 4000 reference weights: 17,917 kg MTOW and 15,195 kg max landing weight."
+    },
+    "performance": {
+      "maxRangeNm": 3280,
+      "maxRangeKm": 6075,
+      "rangeLabelMetric": "6,075 km",
+      "rangeLabelImperial": "3,280 nm",
+      "operationalRangeNote": "3,280 nm / 6,075 km NBAA IFR range at Mach 0.80 with 4 passengers (~3,100 nm with 8 pax).",
+      "cruiseSpeedKt": 470,
+      "cruiseSpeedKmh": 870,
+      "cruiseSpeedLabel": "Mach 0.82 (approx. 870 km/h)",
+      "ceilingFt": 45000,
+      "ceilingLabel": "45,000 ft (13,716 m)",
+      "takeoffDistanceM": 1551,
+      "takeoffLabel": "1,551 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 21.08,
+      "powerplant": "2 x Pratt & Whitney Canada PW308A",
+      "fieldRequirementNote": "1,551 m takeoff field length opens international executive and regional airports."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 4150,
+            "distanceNm": 2241,
+            "flightTimeLabel": "5 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tokyo Haneda",
+            "iata": "HND",
+            "distanceKm": 5840,
+            "distanceNm": 3153,
+            "flightTimeLabel": "7 hr 00 min",
+            "feasibility": "reserve-dependent"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2210,
+            "distanceNm": 1193,
+            "flightTimeLabel": "2 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2920,
+            "distanceNm": 1577,
+            "flightTimeLabel": "3 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Riyadh",
+            "iata": "RUH",
+            "distanceKm": 3040,
+            "distanceNm": 1641,
+            "flightTimeLabel": "3 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3920,
+            "distanceNm": 2117,
+            "flightTimeLabel": "4 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 3010,
+            "distanceNm": 1625,
+            "flightTimeLabel": "3 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 1940,
+            "distanceNm": 1048,
+            "flightTimeLabel": "2 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1660,
+            "distanceNm": 896,
+            "flightTimeLabel": "2 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2290,
+            "distanceNm": 1237,
+            "flightTimeLabel": "2 hr 55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3170,
+            "distanceNm": 1712,
+            "flightTimeLabel": "3 hr 55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2690,
+            "distanceNm": 1452,
+            "flightTimeLabel": "3 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2480,
+            "distanceNm": 1339,
+            "flightTimeLabel": "3 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2990,
+            "distanceNm": 1614,
+            "flightTimeLabel": "3 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1090,
+            "distanceNm": 589,
+            "flightTimeLabel": "1 hr 30 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3310,
+            "distanceNm": 1787,
+            "flightTimeLabel": "4 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2540,
+            "distanceNm": 1371,
+            "flightTimeLabel": "3 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2380,
+            "distanceNm": 1285,
+            "flightTimeLabel": "3 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Abu Dhabi",
+            "iata": "AUH",
+            "distanceKm": 2590,
+            "distanceNm": 1398,
+            "flightTimeLabel": "3 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1260,
+            "distanceNm": 680,
+            "flightTimeLabel": "1 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "1.83 m x 1.97 m x 7.62 m",
+        "imperialValue": "6 ft 0 in x 6 ft 6 in x 25 ft 0 in",
+        "qualification": "Flat-floor composite cabin.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Executive seating",
+        "metricValue": "8 to 10 seats",
+        "imperialValue": "8 to 10 seats",
+        "qualification": "Double-club executive layout.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Baggage capacity",
+        "metricValue": "3.31 m3",
+        "imperialValue": "117 cu ft",
+        "qualification": "In-flight closet plus tail hold.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "17,917 kg",
+        "imperialValue": "39,500 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Maximum range (NBAA IFR)",
+        "metricValue": "6,075 km",
+        "imperialValue": "3,280 nm",
+        "qualification": "4 passengers, Mach 0.80.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x P&WC PW308A",
+        "imperialValue": "2 x P&WC PW308A",
+        "qualification": "Twin FADEC turbofans.",
+        "sourceLabel": "Hawker specifications",
+        "sourceUrl": "https://cessna.txtav.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed NSOP / AOC Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact tail seating, Wi-Fi fit, and transcontinental payload margin with the operating carrier."
+      ],
+      "publicFleetRecordNote": "Super-midsize composite business jet class arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "Textron Aviation Hawker support",
+        "url": "https://cessna.txtav.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "hawker-hero",
+    "gallery": [
+      {
+        "mediaId": "hawker-hero",
+        "url": "/media/v1/hawker-4000-hero.webp",
+        "alt": "Hawker 4000 super-midsize jet exterior visual",
+        "caption": "Illustrative Hawker 4000 exterior visual. Exact assigned tail livery and interior confirmed before dispatch.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1866,
+        "height": 749
+      },
+      {
+        "mediaId": "hawker-boarding",
+        "url": "/media/v1/hawker-4000-boarding.webp",
+        "alt": "Hawker 4000 boarding airstair configuration",
+        "caption": "Illustrative boarding airstair configuration for private FBO turnarounds.",
+        "role": "detail",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1025,
+        "height": 535
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Hawker 4000 illustrative cabin interior",
+        "caption": "Illustrative flat-floor stand-up cabin visual for Hawker 4000 charter inquiries.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "Hawker 4000 Super-Midsize Jet Charter Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "1.83 m stand-up flat-floor composite cabin, 8 to 10 seats & 3.31 m3 baggage",
+        "6,075 km (3,280 nm) range reach & Mach 0.82 transcontinental cruise",
+        "Interactive 3D exterior study link & DGCA/AOC safety verification",
+        "Route-specific booking brief, GST billing & cancellation terms"
+      ]
+    },
+    "related3dShowroomSlug": "hawker-4000",
+    "related3dShowroomNote": "Inspect the interactive 3D exterior, parked vs. boarding ramp slider, and studio lighting of the Hawker 4000 in our 3D showroom.",
+    "relatedFleetSlugs": [
+      "bombardier-challenger-350",
+      "dassault-falcon-2000lx",
+      "hawker-850xp"
+    ],
+    "faqs": [
+      {
+        "question": "What makes the Hawker 4000 different from standard midsize jets?",
+        "answer": "The Hawker 4000 uses a carbon-composite fuselage with a 1.83 meter flat-floor stand-up aisle, 6,075 kilometer non-stop range, and Mach 0.82 cruise speed, delivering transcontinental reach, low cabin altitude, and quiet executive acoustics far beyond conventional aluminum midsize business jets."
+      },
+      {
+        "question": "How many passengers and suitcases can the Hawker 4000 carry?",
+        "answer": "Typical executive cabins seat eight to ten passengers across double-club seating or a club-plus-divan layout, supported by 3.31 cubic meters or 117 cubic feet of combined in-flight accessible and external tail baggage space holding 10 to 12 standard suitcases comfortably."
+      },
+      {
+        "question": "Can I inspect the Hawker 4000 exterior in 3D before inquiring?",
+        "answer": "Yes. You can open the interactive 3D Hawker 4000 exterior study directly from this page to orbit the airframe, compare parked versus boarding airstair configurations, and test multiple studio lighting modes before submitting your custom route charter inquiry to Jayant."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "Hawker 4000 Super-Midsize Jet Charter",
+      "description": "Charter the Hawker 4000 super-midsize jet: 1.83 m stand-up cabin, 8 to 10 seats, 6,075 km range, 3.31 m3 baggage, 3D study, and route booking PDF.",
+      "ogImageId": "hawker-hero"
+    },
+    "status": "published"
+  },
+  {
+    "id": "bombardier-global-6000",
+    "slug": "bombardier-global-6000",
+    "catalogNumber": "21",
+    "displayTitle": "Bombardier Global 6000",
+    "manufacturer": "Bombardier",
+    "model": "Global 6000",
+    "classification": "Ultra-long-range intercontinental jet",
+    "category": "ultra-long-range",
+    "inquiryServiceKey": "private-jet",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 4,
+    "summary": "Flagship intercontinental three-zone jet seating 13 to 14 passengers with a 1.88 m stand-up cabin, private aft stateroom, full galley, and 11,112 km non-stop range.",
+    "overview": [
+      "The Bombardier Global 6000 connects India non-stop to London, Geneva, Frankfurt, Tokyo, Sydney, and (via single-stop or westbound wind routing) North America across a quiet 13.18 m three-zone cabin.",
+      "With a dedicated forward crew rest area, full hot galley, conference dining suite, private aft stateroom with convertible sleeping berths, dual lavatories, and 5.52 m3 walk-in baggage, it is purpose-built for 10 to 13 hour intercontinental flights."
+    ],
+    "idealMissions": [
+      {
+        "title": "Non-stop India-to-Europe & APAC",
+        "detail": "Effortless 8 to 12 hour non-stop sectors from Delhi, Mumbai, or Bengaluru to London, Zurich, or Tokyo."
+      },
+      {
+        "title": "Overnight head-of-state & board travel",
+        "detail": "Three partitioned cabin zones and flat-bed stateroom seating let principals sleep undisturbed."
+      },
+      {
+        "title": "Multi-week global delegations",
+        "detail": "5.52 m3 in-flight accessible baggage hold accommodates extended international wardrobes and equipment."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "13 to 14 seats",
+      "sellablePassengerRange": "13 to 14 passengers",
+      "maxSeatsNumeric": 14,
+      "crewNote": "2 pilots plus 1 to 2 flight attendants",
+      "layoutSummary": "Three-zone executive cabin: forward 4-club suite, mid 4-place conference/dining group, and private aft stateroom with dual divans; dual lavatories.",
+      "seatPitchNote": "1.88 m stand-up height and 2.41 m wide cross-section",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 1.88,
+      "widthM": 2.41,
+      "lengthM": 13.18,
+      "volumeM3": 57.3,
+      "heightLabelMetric": "1.88 m (stand-up)",
+      "heightLabelImperial": "6 ft 2 in (stand-up)",
+      "widthLabelMetric": "2.41 m",
+      "widthLabelImperial": "7 ft 11 in",
+      "lengthLabelMetric": "13.18 m",
+      "lengthLabelImperial": "43 ft 3 in",
+      "volumeLabelMetric": "57.3 m3",
+      "volumeLabelImperial": "2,023 cu ft",
+      "standUpFitCategory": "full-stand-up",
+      "maxStandingHeightCm": 188,
+      "floorplanArchetype": "ultra-long-range-jet",
+      "dimensionNote": "1.88 m H x 2.41 m W x 13.18 m L; expansive three-zone intercontinental cabin."
+    },
+    "baggage": {
+      "volumeM3": 5.52,
+      "volumeLabelMetric": "5.52 m3 walk-in",
+      "volumeLabelImperial": "195 cu ft walk-in",
+      "weightLimitKg": 794,
+      "weightLimitLabel": "794 kg approx.",
+      "inFlightAccessible": true,
+      "practicalGuide": "Pressurized walk-in rear baggage compartment accessible throughout flight, carrying 16 to 20 standard suitcases.",
+      "doorDimensions": "Forward airstair door"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Full intercontinental galley",
+        "status": "included",
+        "detail": "Large forward galley with dual ovens, espresso machine, chiller, and crew rest suite."
+      },
+      {
+        "key": "lavatory",
+        "label": "Dual enclosed lavatories",
+        "status": "included",
+        "detail": "Forward crew/guest lavatory plus spacious private aft stateroom lavatory."
+      },
+      {
+        "key": "berths",
+        "label": "Up to 6 flat-bed berths",
+        "status": "included",
+        "detail": "Club suites and aft divans convert into full flat sleeping beds for overnight sectors."
+      },
+      {
+        "key": "climate",
+        "label": "Low-altitude pressurization",
+        "status": "included",
+        "detail": "4,500 ft cabin altitude at 45,000 ft cruise reduces jet lag on 10+ hour flights."
+      },
+      {
+        "key": "ife",
+        "label": "Ka-band Wi-Fi & entertainment",
+        "status": "included",
+        "detail": "High-speed satcom Wi-Fi and dual-zone HD entertainment (confirm plan per tail)."
+      },
+      {
+        "key": "boarding",
+        "label": "Integral airstair",
+        "status": "included",
+        "detail": "Self-contained boarding stairs for private FBO departures worldwide."
+      }
+    ],
+    "weights": {
+      "mtowKg": 45132,
+      "mtowLabelMetric": "45,132 kg",
+      "mtowLabelImperial": "99,500 lbs",
+      "mlwKg": 35652,
+      "mlwLabel": "35,652 kg (78,600 lbs)",
+      "emptyWeightKg": 23678,
+      "emptyWeightLabel": "23,678 kg BOW (52,200 lbs)",
+      "maxPayloadKg": 2617,
+      "maxPayloadLabel": "2,617 kg approx.",
+      "weightNote": "Published Bombardier Global 6000 reference weights: 45,132 kg MTOW and 35,652 kg max landing weight."
+    },
+    "performance": {
+      "maxRangeNm": 6000,
+      "maxRangeKm": 11112,
+      "rangeLabelMetric": "11,112 km",
+      "rangeLabelImperial": "6,000 nm",
+      "operationalRangeNote": "6,000 nm / 11,112 km at Mach 0.85 with 8 passengers, 4 crew, and NBAA IFR fuel reserves.",
+      "cruiseSpeedKt": 488,
+      "cruiseSpeedKmh": 904,
+      "cruiseSpeedLabel": "Mach 0.85 (approx. 904 km/h)",
+      "ceilingFt": 51000,
+      "ceilingLabel": "51,000 ft (15,545 m)",
+      "takeoffDistanceM": 1974,
+      "takeoffLabel": "1,974 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 30.3,
+      "powerplant": "2 x Rolls-Royce BR710A2-20",
+      "fieldRequirementNote": "1,974 m MTOW takeoff distance; shorter runway capability on 6 to 8 hour regional sectors."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "London Farnborough",
+            "iata": "FAB",
+            "distanceKm": 6720,
+            "distanceNm": 3629,
+            "flightTimeLabel": "7 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Geneva",
+            "iata": "GVA",
+            "distanceKm": 6380,
+            "distanceNm": 3445,
+            "flightTimeLabel": "7 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tokyo Haneda",
+            "iata": "HND",
+            "distanceKm": 5840,
+            "distanceNm": 3153,
+            "flightTimeLabel": "6 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Frankfurt",
+            "iata": "FRA",
+            "distanceKm": 6120,
+            "distanceNm": 3305,
+            "flightTimeLabel": "7 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Paris Le Bourget",
+            "iata": "LBG",
+            "distanceKm": 6580,
+            "distanceNm": 3553,
+            "flightTimeLabel": "7 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 4150,
+            "distanceNm": 2241,
+            "flightTimeLabel": "4 hr 55 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "London Farnborough",
+            "iata": "FAB",
+            "distanceKm": 7210,
+            "distanceNm": 3893,
+            "flightTimeLabel": "8 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Geneva",
+            "iata": "GVA",
+            "distanceKm": 6710,
+            "distanceNm": 3623,
+            "flightTimeLabel": "7 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tokyo Haneda",
+            "iata": "HND",
+            "distanceKm": 6730,
+            "distanceNm": 3634,
+            "flightTimeLabel": "7 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Paris Le Bourget",
+            "iata": "LBG",
+            "distanceKm": 6990,
+            "distanceNm": 3774,
+            "flightTimeLabel": "8 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3920,
+            "distanceNm": 2117,
+            "flightTimeLabel": "4 hr 40 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 1940,
+            "distanceNm": 1048,
+            "flightTimeLabel": "2 hr 25 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "London Farnborough",
+            "iata": "FAB",
+            "distanceKm": 8040,
+            "distanceNm": 4341,
+            "flightTimeLabel": "9 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Frankfurt",
+            "iata": "FRA",
+            "distanceKm": 7400,
+            "distanceNm": 3996,
+            "flightTimeLabel": "8 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tokyo Haneda",
+            "iata": "HND",
+            "distanceKm": 6660,
+            "distanceNm": 3596,
+            "flightTimeLabel": "7 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3170,
+            "distanceNm": 1712,
+            "flightTimeLabel": "3 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2690,
+            "distanceNm": 1452,
+            "flightTimeLabel": "3 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Zurich",
+            "iata": "ZRH",
+            "distanceKm": 7490,
+            "distanceNm": 4044,
+            "flightTimeLabel": "8 hr 40 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "London Farnborough",
+            "iata": "FAB",
+            "distanceKm": 7740,
+            "distanceNm": 4179,
+            "flightTimeLabel": "8 hr 55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Geneva",
+            "iata": "GVA",
+            "distanceKm": 7260,
+            "distanceNm": 3920,
+            "flightTimeLabel": "8 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tokyo Haneda",
+            "iata": "HND",
+            "distanceKm": 6290,
+            "distanceNm": 3396,
+            "flightTimeLabel": "7 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3310,
+            "distanceNm": 1787,
+            "flightTimeLabel": "4 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2540,
+            "distanceNm": 1371,
+            "flightTimeLabel": "3 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Zurich",
+            "iata": "ZRH",
+            "distanceKm": 7110,
+            "distanceNm": 3839,
+            "flightTimeLabel": "8 hr 15 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "1.88 m x 2.41 m x 13.18 m",
+        "imperialValue": "6 ft 2 in x 7 ft 11 in x 43 ft 3 in",
+        "qualification": "Three-zone flat-floor cabin.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Executive seating",
+        "metricValue": "13 to 14 seats",
+        "imperialValue": "13 to 14 seats",
+        "qualification": "Up to 6 flat sleeping berths.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Baggage capacity",
+        "metricValue": "5.52 m3 (794 kg)",
+        "imperialValue": "195 cu ft (1,750 lbs)",
+        "qualification": "Walk-in pressurized aft hold.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "45,132 kg",
+        "imperialValue": "99,500 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Maximum range (NBAA IFR)",
+        "metricValue": "11,112 km",
+        "imperialValue": "6,000 nm",
+        "qualification": "8 passengers, Mach 0.85.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x Rolls-Royce BR710A2-20",
+        "imperialValue": "2 x Rolls-Royce BR710A2-20",
+        "qualification": "Twin high-thrust turbofans.",
+        "sourceLabel": "Bombardier Global",
+        "sourceUrl": "https://businessaircraft.bombardier.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed NSOP / AOC Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact tail stateroom layout, Ka-band Wi-Fi plan, and intercontinental overflight permits."
+      ],
+      "publicFleetRecordNote": "Ultra-long-range intercontinental business jet class arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "Bombardier Business Aircraft",
+        "url": "https://businessaircraft.bombardier.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "falcon-hero",
+    "gallery": [
+      {
+        "mediaId": "falcon-hero",
+        "url": "/media/v1/falcon-2000-hero.webp",
+        "alt": "Ultra-long-range business jet exterior reference",
+        "caption": "Illustrative ultra-long-range jet exterior visual for Bombardier Global 6000 inquiries.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1237,
+        "height": 557
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Three-zone intercontinental jet cabin visual",
+        "caption": "Illustrative three-zone executive cabin visual. Exact assigned tail layout confirmed before dispatch.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "cabin-window-photo",
+        "url": "/media/v1/cabin-window-photo.webp",
+        "alt": "High-altitude private jet cabin window view",
+        "caption": "High-altitude cabin perspective above FL450 for intercontinental missions.",
+        "role": "detail",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "Bombardier Global 6000 Ultra-Long-Range Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "Three-zone 13.18 m cabin, 13 to 14 seats, private stateroom & 5.52 m3 walk-in hold",
+        "11,112 km (6,000 nm) non-stop intercontinental range & 51,000 ft ceiling",
+        "Crew rest, dual lavatories & global AOC safety verification checklist",
+        "Route-specific booking brief, international FBO & cancellation terms"
+      ]
+    },
+    "relatedFleetSlugs": [
+      "dassault-falcon-2000lx",
+      "embraer-legacy-emb-135bj",
+      "hawker-4000"
+    ],
+    "faqs": [
+      {
+        "question": "Which intercontinental routes can the Bombardier Global 6000 fly non-stop?",
+        "answer": "With an 11,112 kilometer or 6,000 nautical mile range at Mach 0.85, the Bombardier Global 6000 connects Delhi, Mumbai, Bengaluru, and Hyderabad non-stop to London, Geneva, Zurich, Frankfurt, Paris, Tokyo, and Singapore, and reaches New York with a single fuel stop."
+      },
+      {
+        "question": "How is the Bombardier Global 6000 cabin arranged for overnight flights?",
+        "answer": "The 13.18 meter three-zone cabin features a forward four-club suite, a mid conference dining area, and an enclosed aft stateroom with dual divans, converting into up to six flat sleeping beds alongside a full hot galley and two enclosed lavatories."
+      },
+      {
+        "question": "How much luggage can a delegation carry on the Global 6000?",
+        "answer": "The Bombardier Global 6000 includes a 5.52 cubic meter or 195 cubic foot pressurized walk-in baggage compartment accessible during flight, accommodating approximately 16 to 20 standard suitcases plus garment bags up to 794 kilograms for extended multi-city international executive and family delegations."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "Bombardier Global 6000 Ultra-Long Jet",
+      "description": "Charter the Bombardier Global 6000 ultra-long-range jet: 13 to 14 seats, three-zone cabin, 11,112 km non-stop reach, stateroom, and booking PDF.",
+      "ogImageId": "falcon-hero"
+    },
+    "status": "published"
+  },
+  {
+    "id": "atr-72-600",
+    "slug": "atr-72-600",
+    "catalogNumber": "22",
+    "displayTitle": "ATR 72-600",
+    "manufacturer": "ATR",
+    "model": "ATR 72-600",
+    "classification": "Regional twin-turboprop group airliner",
+    "category": "chartered-airliner",
+    "inquiryServiceKey": "group-charter",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 22,
+    "summary": "Short-runway 68 to 72 seat regional group charter turboprop ideal for destination weddings, corporate offsites, and tier-2/tier-3 Indian airports with 10.6 m3 cargo hold.",
+    "overview": [
+      "The ATR 72-600 is the backbone of regional group airlift across India, able to operate from 1,333 m runways into wedding and leisure destinations such as Udaipur, Jodhpur, Dehradun, Jaisalmer, Diu, and Bagdogra where larger narrowbody jets face weight or parking limits.",
+      "Its high-wing 1.91 m stand-up cabin seats 68 to 72 guests in a 2+2 configuration with overhead bins, forward galley, rear lavatory, and 10.6 m3 of dedicated baggage capacity."
+    ],
+    "idealMissions": [
+      {
+        "title": "Destination wedding guest shuttles",
+        "detail": "Move 68 to 72 guests directly into Udaipur, Jodhpur, Goa, or Jaipur on private charter schedules."
+      },
+      {
+        "title": "Corporate offsites & dealer conventions",
+        "detail": "Cost-effective regional group airlift between metros and industrial or resort airfields."
+      },
+      {
+        "title": "Sports & university delegations",
+        "detail": "Generous 10.6 m3 forward and rear cargo holds carry team kits alongside full passenger loads."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "68 to 72 seats",
+      "sellablePassengerRange": "68 to 72 passengers",
+      "maxSeatsNumeric": 72,
+      "crewNote": "2 pilots plus 2 cabin crew",
+      "layoutSummary": "17 to 18 rows in 2+2 abreast commercial charter seating with overhead luggage bins, rear lavatory, and forward/aft galley service.",
+      "seatPitchNote": "1.91 m stand-up aisle with 2+2 seating",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 1.91,
+      "widthM": 2.57,
+      "lengthM": 19.21,
+      "volumeM3": 76,
+      "heightLabelMetric": "1.91 m (stand-up)",
+      "heightLabelImperial": "6 ft 3 in (stand-up)",
+      "widthLabelMetric": "2.57 m",
+      "widthLabelImperial": "8 ft 5 in",
+      "lengthLabelMetric": "19.21 m",
+      "lengthLabelImperial": "63 ft 0 in",
+      "volumeLabelMetric": "76.0 m3",
+      "volumeLabelImperial": "2,684 cu ft",
+      "standUpFitCategory": "full-stand-up",
+      "maxStandingHeightCm": 191,
+      "floorplanArchetype": "narrowbody-airliner",
+      "dimensionNote": "1.91 m H x 2.57 m W x 19.21 m L; full stand-up regional airliner cabin."
+    },
+    "baggage": {
+      "volumeM3": 10.6,
+      "volumeLabelMetric": "10.6 m3 cargo hold",
+      "volumeLabelImperial": "374 cu ft cargo hold",
+      "weightLimitKg": 1700,
+      "weightLimitLabel": "Confirmed per sector load",
+      "inFlightAccessible": false,
+      "practicalGuide": "Dedicated forward and aft cargo holds plus overhead cabin bins carrying one check-in suitcase and carry-on per guest.",
+      "doorDimensions": "Forward cargo & aft passenger airstair"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Charter catering galley",
+        "status": "included",
+        "detail": "Galley stowage for chilled meal boxes, beverages, and welcome hospitality."
+      },
+      {
+        "key": "lavatory",
+        "label": "Aft cabin lavatory",
+        "status": "included",
+        "detail": "Full-height enclosed rear lavatory."
+      },
+      {
+        "key": "berths",
+        "label": "2+2 airline seating",
+        "status": "included",
+        "detail": "Ergonomic Armonia cabin seats with generous overhead bin volume."
+      },
+      {
+        "key": "climate",
+        "label": "Pressurized regional cabin",
+        "status": "included",
+        "detail": "Pressurized and air-conditioned cabin up to 25,000 ft."
+      },
+      {
+        "key": "ife",
+        "label": "Cabin PA & lighting",
+        "status": "included",
+        "detail": "LED mood lighting and cabin announcement system for group coordination."
+      },
+      {
+        "key": "boarding",
+        "label": "Integral rear airstair",
+        "status": "included",
+        "detail": "Self-contained rear boarding stairs for remote or tier-2 aprons."
+      }
+    ],
+    "weights": {
+      "mtowKg": 23000,
+      "mtowLabelMetric": "23,000 kg",
+      "mtowLabelImperial": "50,706 lbs",
+      "mlwKg": 22350,
+      "mlwLabel": "22,350 kg (49,273 lbs)",
+      "emptyWeightKg": 13500,
+      "emptyWeightLabel": "13,500 kg BOW approx.",
+      "maxPayloadKg": 7500,
+      "maxPayloadLabel": "7,500 kg max structural",
+      "weightNote": "Published ATR 72-600 reference weights: 23,000 kg MTOW and 7,500 kg max structural payload."
+    },
+    "performance": {
+      "maxRangeNm": 740,
+      "maxRangeKm": 1370,
+      "rangeLabelMetric": "1,370 km",
+      "rangeLabelImperial": "740 nm",
+      "operationalRangeNote": "740 nm / 1,370 km range with 70 passengers and reserves; ideal for 1 to 2.5 hour regional group shuttles.",
+      "cruiseSpeedKt": 275,
+      "cruiseSpeedKmh": 510,
+      "cruiseSpeedLabel": "275 kt (approx. 510 km/h)",
+      "ceilingFt": 25000,
+      "ceilingLabel": "25,000 ft (7,620 m)",
+      "takeoffDistanceM": 1333,
+      "takeoffLabel": "1,333 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 27.17,
+      "powerplant": "2 x Pratt & Whitney Canada PW127M",
+      "fieldRequirementNote": "1,333 m takeoff field length accesses short regional runways across India."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "Udaipur",
+            "iata": "UDR",
+            "distanceKm": 570,
+            "distanceNm": 308,
+            "flightTimeLabel": "1 hr 25 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Jodhpur",
+            "iata": "JDH",
+            "distanceKm": 490,
+            "distanceNm": 265,
+            "flightTimeLabel": "1 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dehradun",
+            "iata": "DED",
+            "distanceKm": 205,
+            "distanceNm": 111,
+            "flightTimeLabel": "50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "2 hr 35 min",
+            "feasibility": "reserve-dependent"
+          },
+          {
+            "destination": "Jaipur",
+            "iata": "JAI",
+            "distanceKm": 240,
+            "distanceNm": 130,
+            "flightTimeLabel": "55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Kathmandu",
+            "iata": "KTM",
+            "distanceKm": 815,
+            "distanceNm": 440,
+            "flightTimeLabel": "1 hr 55 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 425,
+            "distanceNm": 229,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Udaipur",
+            "iata": "UDR",
+            "distanceKm": 630,
+            "distanceNm": 340,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 845,
+            "distanceNm": 456,
+            "flightTimeLabel": "2 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Hyderabad",
+            "iata": "HYD",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Ahmedabad",
+            "iata": "AMD",
+            "distanceKm": 440,
+            "distanceNm": 238,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Jaipur",
+            "iata": "JAI",
+            "distanceKm": 920,
+            "distanceNm": 497,
+            "flightTimeLabel": "2 hr 10 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 490,
+            "distanceNm": 265,
+            "flightTimeLabel": "1 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Hyderabad",
+            "iata": "HYD",
+            "distanceKm": 500,
+            "distanceNm": 270,
+            "flightTimeLabel": "1 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Chennai",
+            "iata": "MAA",
+            "distanceKm": 290,
+            "distanceNm": 157,
+            "flightTimeLabel": "55 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Kochi",
+            "iata": "COK",
+            "distanceKm": 370,
+            "distanceNm": 200,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 845,
+            "distanceNm": 456,
+            "flightTimeLabel": "2 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Colombo",
+            "iata": "CMB",
+            "distanceKm": 630,
+            "distanceNm": 340,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 530,
+            "distanceNm": 286,
+            "flightTimeLabel": "1 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bengaluru",
+            "iata": "BLR",
+            "distanceKm": 500,
+            "distanceNm": 270,
+            "flightTimeLabel": "1 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Chennai",
+            "iata": "MAA",
+            "distanceKm": 520,
+            "distanceNm": 281,
+            "flightTimeLabel": "1 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Tirupati",
+            "iata": "TIR",
+            "distanceKm": 425,
+            "distanceNm": 229,
+            "flightTimeLabel": "1 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Kolkata",
+            "iata": "CCU",
+            "distanceKm": 1185,
+            "distanceNm": 640,
+            "flightTimeLabel": "2 hr 35 min",
+            "feasibility": "reserve-dependent"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "1.91 m x 2.57 m x 19.21 m",
+        "imperialValue": "6 ft 3 in x 8 ft 5 in x 63 ft 0 in",
+        "qualification": "2+2 regional airliner layout.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Group seating",
+        "metricValue": "68 to 72 seats",
+        "imperialValue": "68 to 72 seats",
+        "qualification": "Confirmed per assigned operator.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Cargo & baggage hold",
+        "metricValue": "10.6 m3",
+        "imperialValue": "374 cu ft",
+        "qualification": "Plus overhead cabin bins.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "23,000 kg",
+        "imperialValue": "50,706 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Full-load range",
+        "metricValue": "1,370 km",
+        "imperialValue": "740 nm",
+        "qualification": "70 passengers with reserves.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x P&WC PW127M",
+        "imperialValue": "2 x P&WC PW127M",
+        "qualification": "Twin regional turboprops.",
+        "sourceLabel": "ATR Aircraft",
+        "sourceUrl": "https://www.atr-aircraft.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed NSOP / Scheduled Charter Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact 68-to-72 seat layout, airport slot approvals, and group baggage allowance per leg."
+      ],
+      "publicFleetRecordNote": "Regional 70-seat group charter turboprop arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "ATR 72-600 official aircraft data",
+        "url": "https://www.atr-aircraft.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "gallery": [
+      {
+        "mediaId": "group-charter-editorial",
+        "url": "/media/v1/group-charter-apron.webp",
+        "alt": "Group charter airliner on private apron",
+        "caption": "Illustrative regional group airliner apron visual for ATR 72-600 wedding and corporate charters.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Charter aircraft passenger cabin reference",
+        "caption": "Illustrative passenger cabin visual. Exact 68 to 72 seat layout confirmed per operator.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "falcon-parked",
+        "url": "/media/v1/falcon-2000-parked.webp",
+        "alt": "Regional charter ramp turnaround visual",
+        "caption": "Illustrative ramp turnaround visual for private group departures.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1231,
+        "height": 613
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "ATR 72-600 Regional Group Charter Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "68 to 72 seat 2+2 cabin, 1.91 m stand-up aisle & 10.6 m3 cargo hold",
+        "1,333 m short-runway access for Udaipur, Jodhpur, Dehradun & Goa charters",
+        "Wedding guest logistics, airport slot coordination & safety checklist",
+        "Route-specific booking brief, GST billing & cancellation terms"
+      ]
+    },
+    "relatedFleetSlugs": [
+      "airbus-a320-charter",
+      "embraer-erj-135lr",
+      "pilatus-pc-12-47e"
+    ],
+    "faqs": [
+      {
+        "question": "Why choose an ATR 72-600 for destination wedding guest charters?",
+        "answer": "The ATR 72-600 seats 68 to 72 guests in one aircraft and operates comfortably from 1,333 meter runways at popular wedding airports like Udaipur, Jodhpur, Dehradun, and Goa, keeping guest arrivals and departures synchronized on a private schedule without needing multiple smaller jets."
+      },
+      {
+        "question": "How much luggage can 70 guests bring on an ATR 72-600 charter?",
+        "answer": "With 10.6 cubic meters of dedicated forward and aft cargo holds plus overhead cabin bins, an ATR 72-600 typically supports one standard check-in suitcase and one carry-on bag per guest, with exact group baggage weight limits confirmed per sector distance and temperature."
+      },
+      {
+        "question": "Can catering and custom branding be arranged on an ATR 72-600 group charter?",
+        "answer": "Yes. Jayant Charter coordinates dedicated group check-in desks, custom headrest covers or welcome kits where permitted by the operating carrier, and curated chilled meal boxes or celebratory refreshments tailored specifically to your wedding, corporate offsite, sports team, or delegation itinerary."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "ATR 72-600 70-Seat Group Charter Specs",
+      "description": "Charter the ATR 72-600 regional airliner: 68 to 72 seats, 1,333 m short-runway access for weddings and corporate offsites, 10.6 m3 hold, and booking PDF.",
+      "ogImageId": "group-charter-editorial"
+    },
+    "status": "published"
+  },
+  {
+    "id": "airbus-a320-charter",
+    "slug": "airbus-a320-charter",
+    "catalogNumber": "23",
+    "displayTitle": "Airbus A320 (Group Charter)",
+    "manufacturer": "Airbus",
+    "model": "A320-200 / A320neo",
+    "classification": "Narrowbody 150-180 seat group airliner",
+    "category": "chartered-airliner",
+    "inquiryServiceKey": "group-charter",
+    "engineCategory": "twin-engine",
+    "verificationStatus": "dgca-permit-listed",
+    "statusBannerText": "",
+    "featuredOrder": 23,
+    "summary": "Full-size 150 to 180 seat narrowbody airliner for large destination weddings, corporate conventions, sports leagues, and international group airlift with 6,100 km range.",
+    "overview": [
+      "When a movement exceeds regional jet capacity, chartering a dedicated Airbus A320 places 150 to 180 guests on one private schedule with full baggage belly space (37.4 m3), custom catering, and dedicated airport terminal coordination.",
+      "Operating across domestic Indian hubs and international corridors up to 6,100 km (Dubai, Doha, Bangkok, Singapore, Male, Tashkent), the A320 unifies entire wedding parties, incentive groups, or diplomatic delegations."
+    ],
+    "idealMissions": [
+      {
+        "title": "Large destination weddings",
+        "detail": "Fly 150 to 180 guests together from Delhi or Mumbai to Jaipur, Goa, Udaipur, Dubai, or Thailand."
+      },
+      {
+        "title": "Global corporate incentive trips",
+        "detail": "Synchronized departures, custom onboard welcome announcements, and generous underfloor luggage."
+      },
+      {
+        "title": "Emergency & humanitarian airlift",
+        "detail": "Rapid single-aircraft group evacuation or crew rotation on international routes."
+      }
+    ],
+    "seating": {
+      "dgcaListedRange": "150 to 180 seats",
+      "sellablePassengerRange": "150 to 180 passengers",
+      "maxSeatsNumeric": 180,
+      "crewNote": "2 pilots plus 4 to 5 cabin crew",
+      "layoutSummary": "3+3 single-aisle narrowbody layout (or two-class business + economy charter fit where available), dual galleys, and 3 lavatories.",
+      "seatPitchNote": "2.22 m stand-up aisle and 3.70 m wide cabin",
+      "pilotSeatCaveat": ""
+    },
+    "cabin": {
+      "heightM": 2.22,
+      "widthM": 3.7,
+      "lengthM": 27.51,
+      "volumeM3": 139,
+      "heightLabelMetric": "2.22 m (stand-up)",
+      "heightLabelImperial": "7 ft 3 in (stand-up)",
+      "widthLabelMetric": "3.70 m",
+      "widthLabelImperial": "12 ft 2 in",
+      "lengthLabelMetric": "27.51 m",
+      "lengthLabelImperial": "90 ft 3 in",
+      "volumeLabelMetric": "139.0 m3",
+      "volumeLabelImperial": "4,909 cu ft",
+      "standUpFitCategory": "full-stand-up",
+      "maxStandingHeightCm": 222,
+      "floorplanArchetype": "narrowbody-airliner",
+      "dimensionNote": "2.22 m H x 3.70 m W x 27.51 m L; full commercial narrowbody cabin."
+    },
+    "baggage": {
+      "volumeM3": 37.4,
+      "volumeLabelMetric": "37.4 m3 underfloor",
+      "volumeLabelImperial": "1,321 cu ft underfloor",
+      "weightLimitKg": 9400,
+      "weightLimitLabel": "Confirmed per sector load",
+      "inFlightAccessible": false,
+      "practicalGuide": "Massive underfloor belly cargo compartments supporting 20 to 25 kg check-in luggage per passenger plus event or wedding trunks.",
+      "doorDimensions": "Airstair or jetbridge compatible"
+    },
+    "amenities": [
+      {
+        "key": "galley",
+        "label": "Forward & aft galleys",
+        "status": "included",
+        "detail": "Dual commercial galleys supporting hot meal service for up to 180 guests."
+      },
+      {
+        "key": "lavatory",
+        "label": "3 enclosed lavatories",
+        "status": "included",
+        "detail": "One forward and two aft lavatories."
+      },
+      {
+        "key": "berths",
+        "label": "3+3 or two-class seating",
+        "status": "included",
+        "detail": "Wide 3.70 m fuselage with overhead bins and generous aisle width."
+      },
+      {
+        "key": "climate",
+        "label": "Pressurized dual-pack cabin",
+        "status": "included",
+        "detail": "Commercial airliner environmental control up to 39,800 ft."
+      },
+      {
+        "key": "ife",
+        "label": "PA & cabin entertainment",
+        "status": "optional",
+        "detail": "Cabin PA standard; wireless IFE/seatback screens vary by assigned operator."
+      },
+      {
+        "key": "boarding",
+        "label": "Jetbridge or ramp stairs",
+        "status": "included",
+        "detail": "Supports both terminal jetbridges and private remote apron stairs."
+      }
+    ],
+    "weights": {
+      "mtowKg": 78000,
+      "mtowLabelMetric": "78,000 kg",
+      "mtowLabelImperial": "171,961 lbs",
+      "mlwKg": 66000,
+      "mlwLabel": "66,000 kg (145,505 lbs)",
+      "emptyWeightKg": 42600,
+      "emptyWeightLabel": "42,600 kg OEW approx.",
+      "maxPayloadKg": 19900,
+      "maxPayloadLabel": "19,900 kg max structural",
+      "weightNote": "Published Airbus A320 reference weights: 78,000 kg MTOW and 66,000 kg max landing weight."
+    },
+    "performance": {
+      "maxRangeNm": 3300,
+      "maxRangeKm": 6100,
+      "rangeLabelMetric": "6,100 km",
+      "rangeLabelImperial": "3,300 nm",
+      "operationalRangeNote": "3,300 nm / 6,100 km typical range with full passenger load; handles domestic and international group charters.",
+      "cruiseSpeedKt": 447,
+      "cruiseSpeedKmh": 828,
+      "cruiseSpeedLabel": "Mach 0.78 (approx. 828 km/h)",
+      "ceilingFt": 39800,
+      "ceilingLabel": "39,800 ft (12,131 m)",
+      "takeoffDistanceM": 2100,
+      "takeoffLabel": "2,100 m at MTOW, sea level, ISA",
+      "rotorDiameterM": null,
+      "overallLengthM": 37.57,
+      "powerplant": "2 x CFM56-5B / V2500 / LEAP-1A family",
+      "fieldRequirementNote": "Requires commercial narrowbody runways (~2,000 m+) and airport slot coordination."
+    },
+    "hubRoutes": [
+      {
+        "hubCode": "VIDP",
+        "hubCity": "New Delhi",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2210,
+            "distanceNm": 1193,
+            "flightTimeLabel": "3 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2920,
+            "distanceNm": 1577,
+            "flightTimeLabel": "4 hr 05 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 4150,
+            "distanceNm": 2241,
+            "flightTimeLabel": "5 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 1510,
+            "distanceNm": 815,
+            "flightTimeLabel": "2 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Doha",
+            "iata": "DOH",
+            "distanceKm": 2550,
+            "distanceNm": 1377,
+            "flightTimeLabel": "3 hr 35 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VABB",
+        "hubCity": "Mumbai",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 1940,
+            "distanceNm": 1048,
+            "flightTimeLabel": "2 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 3010,
+            "distanceNm": 1625,
+            "flightTimeLabel": "4 hr 10 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3920,
+            "distanceNm": 2117,
+            "flightTimeLabel": "5 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1660,
+            "distanceNm": 896,
+            "flightTimeLabel": "2 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1150,
+            "distanceNm": 621,
+            "flightTimeLabel": "1 hr 50 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 425,
+            "distanceNm": 229,
+            "flightTimeLabel": "1 hr 00 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOBL",
+        "hubCity": "Bengaluru",
+        "routes": [
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3170,
+            "distanceNm": 1712,
+            "flightTimeLabel": "4 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2690,
+            "distanceNm": 1452,
+            "flightTimeLabel": "3 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2480,
+            "distanceNm": 1339,
+            "flightTimeLabel": "3 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1740,
+            "distanceNm": 940,
+            "flightTimeLabel": "2 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Male",
+            "iata": "MLE",
+            "distanceKm": 1090,
+            "distanceNm": 589,
+            "flightTimeLabel": "1 hr 45 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 845,
+            "distanceNm": 456,
+            "flightTimeLabel": "1 hr 30 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      },
+      {
+        "hubCode": "VOHS",
+        "hubCity": "Hyderabad",
+        "routes": [
+          {
+            "destination": "Dubai Al Maktoum",
+            "iata": "DWC",
+            "distanceKm": 2540,
+            "distanceNm": 1371,
+            "flightTimeLabel": "3 hr 35 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Singapore Seletar",
+            "iata": "XSP",
+            "distanceKm": 3310,
+            "distanceNm": 1787,
+            "flightTimeLabel": "4 hr 30 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Bangkok",
+            "iata": "BKK",
+            "distanceKm": 2380,
+            "distanceNm": 1285,
+            "flightTimeLabel": "3 hr 20 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "New Delhi",
+            "iata": "DEL",
+            "distanceKm": 1260,
+            "distanceNm": 680,
+            "flightTimeLabel": "2 hr 00 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Mumbai",
+            "iata": "BOM",
+            "distanceKm": 625,
+            "distanceNm": 337,
+            "flightTimeLabel": "1 hr 15 min",
+            "feasibility": "nonstop"
+          },
+          {
+            "destination": "Goa",
+            "iata": "GOI",
+            "distanceKm": 530,
+            "distanceNm": 286,
+            "flightTimeLabel": "1 hr 05 min",
+            "feasibility": "nonstop"
+          }
+        ]
+      }
+    ],
+    "specifications": [
+      {
+        "group": "cabin",
+        "label": "Cabin dimensions (H x W x L)",
+        "metricValue": "2.22 m x 3.70 m x 27.51 m",
+        "imperialValue": "7 ft 3 in x 12 ft 2 in x 90 ft 3 in",
+        "qualification": "Full narrowbody commercial cabin.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Group seating",
+        "metricValue": "150 to 180 seats",
+        "imperialValue": "150 to 180 seats",
+        "qualification": "All-economy or two-class charter.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      },
+      {
+        "group": "seating-baggage",
+        "label": "Underfloor baggage hold",
+        "metricValue": "37.4 m3",
+        "imperialValue": "1,321 cu ft",
+        "qualification": "Full group check-in & event cargo.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      },
+      {
+        "group": "weights",
+        "label": "Maximum takeoff weight (MTOW)",
+        "metricValue": "78,000 kg",
+        "imperialValue": "171,961 lbs",
+        "qualification": "Certified baseline MTOW.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      },
+      {
+        "group": "performance",
+        "label": "Maximum range",
+        "metricValue": "6,100 km",
+        "imperialValue": "3,300 nm",
+        "qualification": "Typical full-passenger range.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      },
+      {
+        "group": "airframe-powerplant",
+        "label": "Engines",
+        "metricValue": "2 x CFM56 / V2500 / LEAP-1A",
+        "imperialValue": "2 x CFM56 / V2500 / LEAP-1A",
+        "qualification": "Variant depends on assigned tail.",
+        "sourceLabel": "Airbus A320",
+        "sourceUrl": "https://aircraft.airbus.com/"
+      }
+    ],
+    "operatorDisclosure": {
+      "mode": "hidden",
+      "operatorName": "Licensed Commercial Charter Carrier",
+      "permitNumber": "Confirmed before booking",
+      "permitReferenceDate": "Verified per itinerary",
+      "totalListedTails": 0,
+      "tails": [],
+      "confirmBeforeQuoting": [
+        "Confirm exact 150-to-180 seat configuration, airport slots, and group catering plan with the operating carrier."
+      ],
+      "publicFleetRecordNote": "Narrowbody commercial group charter airliner arranged via licensed carriers."
+    },
+    "sources": [
+      {
+        "label": "Airbus A320 family specifications",
+        "url": "https://aircraft.airbus.com/"
+      },
+      {
+        "label": "DGCA non-scheduled operator reference",
+        "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      }
+    ],
+    "heroMediaId": "group-charter-editorial",
+    "gallery": [
+      {
+        "mediaId": "group-charter-editorial",
+        "url": "/media/v1/group-charter-apron.webp",
+        "alt": "Airbus A320 group charter airliner visual",
+        "caption": "Illustrative narrowbody group charter visual for Airbus A320 wedding and corporate airlift.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1376,
+        "height": 768
+      },
+      {
+        "mediaId": "cabin-editorial",
+        "url": "/media/v1/cabin-editorial.webp",
+        "alt": "Group charter passenger seating visual",
+        "caption": "Illustrative cabin visual. Exact 150 to 180 seat configuration confirmed per operator.",
+        "role": "cabin",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1200,
+        "height": 896
+      },
+      {
+        "mediaId": "falcon-hero",
+        "url": "/media/v1/falcon-2000-hero.webp",
+        "alt": "International charter corridor aircraft visual",
+        "caption": "Illustrative airframe profile for domestic and international group charters.",
+        "role": "exterior",
+        "credit": "Jayant Charter illustrative visual",
+        "license": "Proprietary illustrative asset",
+        "width": 1237,
+        "height": 557
+      }
+    ],
+    "model3d": {
+      "enabled": false,
+      "desktopGlbUrl": "",
+      "mobileGlbUrl": "",
+      "posterUrl": "",
+      "environmentUrl": "/models/v1/studio-env.hdr",
+      "notes": ""
+    },
+    "bookingPdf": {
+      "url": "",
+      "title": "Airbus A320 Group Charter Booking Dossier",
+      "version": "2026 Edition",
+      "fileSizeLabel": "",
+      "highlights": [
+        "150 to 180 seat narrowbody cabin, 2.22 m aisle & 37.4 m3 belly hold",
+        "6,100 km (3,300 nm) range across India, Gulf & Southeast Asia",
+        "Dedicated group check-in, custom catering & slot coordination",
+        "Route-specific booking brief, GST billing & cancellation terms"
+      ]
+    },
+    "relatedFleetSlugs": [
+      "atr-72-600",
+      "embraer-erj-135lr",
+      "embraer-legacy-emb-135bj"
+    ],
+    "faqs": [
+      {
+        "question": "How far in advance should an Airbus A320 group charter be booked?",
+        "answer": "For peak wedding dates or large corporate conventions, booking four to eight weeks ahead secures preferred departure slots, crew pairing, and aircraft positioning. Urgent group charters can still be arranged within days subject to airport slot clearances and licensed carrier availability."
+      },
+      {
+        "question": "What baggage and custom services are available on an Airbus A320 charter?",
+        "answer": "An Airbus A320 provides 37.4 cubic meters of underfloor cargo volume, easily carrying 20 to 25 kilograms per passenger plus event or wedding equipment. Jayant Charter also coordinates dedicated group check-in counters, custom hot catering, and welcome boarding announcements onboard."
+      },
+      {
+        "question": "Can the Airbus A320 operate international wedding or incentive charters from India?",
+        "answer": "Yes. With a 6,100 kilometer or 3,300 nautical mile range, the Airbus A320 flies non-stop from Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Abu Dhabi, Doha, Bangkok, Phuket, Singapore, and Male under approved international non-scheduled group charter traffic rights and permits."
+      }
+    ],
+    "reviewedAt": "2026-12-11",
+    "seo": {
+      "title": "Airbus A320 180-Seat Group Charter",
+      "description": "Charter the Airbus A320 narrowbody airliner: 150 to 180 seats, 6,100 km range, 37.4 m3 baggage hold for weddings and corporate groups, and booking PDF.",
+      "ogImageId": "group-charter-editorial"
+    },
+    "status": "published"
   }
 ]
