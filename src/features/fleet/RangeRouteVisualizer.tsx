@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRight, MapPin, Navigation } from "lucide-react";
 import type { FleetAircraftRecord } from "@/content/schemas";
+import { reconcileHubRouteMetrics } from "@/lib/route-calculator";
 import { cn } from "@/lib/utils";
 
 interface RangeRouteVisualizerProps {
@@ -45,7 +46,7 @@ export function RangeRouteVisualizer({
             <span>Range reach &amp; sector planner</span>
           </div>
           <h3 className="jc-display-title mt-1.5 m-0 text-[var(--jc-ink)]">
-            Non-stop routes from Indian hubs
+            Indicative sectors from Indian hubs
           </h3>
         </div>
 
@@ -103,8 +104,13 @@ export function RangeRouteVisualizer({
           className="mt-6 grid grid-cols-1 gap-3.5 @[480px]:grid-cols-2 @[820px]:grid-cols-3"
         >
           {activeHub.routes.map((route) => {
+            const metrics = reconcileHubRouteMetrics(
+              activeHub.hubCode,
+              route,
+              aircraft
+            );
             const dist =
-              unitSystem === "metric" ? route.distanceKm : route.distanceNm;
+              unitSystem === "metric" ? metrics.distanceKm : metrics.distanceNm;
             const pct =
               maxRangeVal && maxRangeVal > 0
                 ? Math.min(100, Math.round((dist / maxRangeVal) * 100))
@@ -133,12 +139,12 @@ export function RangeRouteVisualizer({
                     <span
                       className={cn(
                         "shrink-0 rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold",
-                        route.feasibility === "nonstop"
+                        metrics.feasibility === "nonstop"
                           ? "border-[var(--jc-success-border)] bg-[var(--jc-success-bg)] text-[var(--jc-success)]"
                           : "border-[var(--jc-line-strong)] bg-[var(--jc-stone)] text-[var(--jc-ink)]"
                       )}
                     >
-                      {route.feasibility === "nonstop" ? "Non-stop" : "Verify payload"}
+                      {metrics.feasibility === "nonstop" ? "Indicative non-stop" : "Verify payload"}
                     </span>
                   </div>
 
@@ -164,7 +170,7 @@ export function RangeRouteVisualizer({
                   <div>
                     <dt className="sr-only">Estimated flight time</dt>
                     <dd className="m-0 font-medium text-[var(--jc-muted)]">
-                      {route.flightTimeLabel}
+                      {metrics.flightTimeLabel}
                     </dd>
                   </div>
                 </dl>

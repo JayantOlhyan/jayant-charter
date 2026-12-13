@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import "./globals.css";
 import {
   getMediaAsset,
+  getPublicAircraftCatalogue,
   getPublishedServices,
   getSiteSettings,
   getUnifiedAircraftPreferenceOptions,
@@ -19,6 +20,8 @@ import { SmoothScrollProvider } from "@/features/scroll/SmoothScrollProvider";
 import { AttributionTracker } from "@/features/inquiry/attribution";
 import { CallbackDrawerProvider } from "@/components/layout/CallbackDrawerProvider";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { FleetShortlistProvider } from "@/features/fleet/FleetShortlistProvider";
+import { ConciergeProvider } from "@/features/concierge/ConciergeProvider";
 
 const archivo = localFont({
   src: "./fonts/archivo-expanded-500.woff2",
@@ -107,6 +110,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const aircraftList = getUnifiedAircraftPreferenceOptions();
+  const publicCatalogue = getPublicAircraftCatalogue();
   const servicesList = getPublishedServices();
 
   const organizationLd = buildOrganizationAndWebsiteJsonLd(settings, servicesList);
@@ -142,15 +146,19 @@ export default function RootLayout({
             settings={settings}
             aircraftOptions={aircraftList}
           >
-            <SiteHeader settings={settings} />
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className="flex flex-1 flex-col outline-none"
-            >
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <SiteFooter settings={settings} />
+            <FleetShortlistProvider catalogue={publicCatalogue}>
+              <ConciergeProvider catalogue={publicCatalogue}>
+                <SiteHeader settings={settings} />
+                <main
+                  id="main-content"
+                  tabIndex={-1}
+                  className="flex flex-1 flex-col outline-none"
+                >
+                  <PageTransition>{children}</PageTransition>
+                </main>
+                <SiteFooter settings={settings} />
+              </ConciergeProvider>
+            </FleetShortlistProvider>
           </CallbackDrawerProvider>
         </SmoothScrollProvider>
       </body>

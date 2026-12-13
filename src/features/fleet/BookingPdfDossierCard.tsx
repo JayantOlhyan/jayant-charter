@@ -15,18 +15,22 @@ interface BookingPdfDossierCardProps {
 export function BookingPdfDossierCard({
   aircraft,
   plannedRoute,
-  cancellationTiers,
 }: BookingPdfDossierCardProps) {
   const pdf = aircraft.bookingPdf;
   const hasOfficialPdf = Boolean(pdf?.url);
   const title =
     pdf?.title || `${aircraft.displayTitle} Charter Booking & Technical Dossier`;
-  const highlights = pdf?.highlights ?? [
+  const rawHighlights = pdf?.highlights ?? [
     `${aircraft.seating.sellablePassengerRange} seating layout, ${aircraft.cabin.heightLabelMetric} cabin height & ${aircraft.baggage.volumeLabelMetric} baggage hold`,
     `Up to ${aircraft.performance.rangeLabelMetric} (${aircraft.performance.rangeLabelImperial}) range & ${aircraft.performance.cruiseSpeedLabel} cruise`,
     "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
-    "Route-specific booking brief, GST billing structure & cancellation schedule",
+    "Route-specific charter brief; written pricing, taxes & terms confirmed per operator",
   ];
+  const highlights = rawHighlights.map((h) =>
+    /gst|cancellation schedule/i.test(h)
+      ? "Route-specific charter brief; written pricing, taxes & terms confirmed per operator"
+      : h
+  );
 
   const routeLabel =
     plannedRoute.origin.trim() && plannedRoute.destination.trim()
@@ -47,9 +51,7 @@ export function BookingPdfDossierCard({
               {title}
             </h2>
             <p className="mt-3 mb-0 max-w-[58ch] text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
-              {hasOfficialPdf
-                ? "Download the official aircraft charter booking dossier PDF, or print a custom route brief reflecting your selected itinerary above."
-                : "Generate an instant printable Route Booking Brief PDF below with your selected itinerary and technical dossier. When the custom official booking PDF is uploaded for this airframe, its direct download replaces this slot automatically."}
+              Download the generated aircraft reference PDF reflecting your selected itinerary, or print a custom route brief. Live availability, tail assignment, and pricing are confirmed by the licensed operator.
             </p>
           </div>
 
@@ -68,72 +70,71 @@ export function BookingPdfDossierCard({
             ))}
           </ul>
 
-          {/* Compact Charter Cancellation Terms */}
           <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] p-4">
             <p className="m-0 text-[12.5px] font-semibold text-[var(--jc-ink)]">
-              Standard charter cancellation schedule
+              Commercial terms &amp; operator confirmation
             </p>
-            <dl className="mt-2.5 grid grid-cols-1 gap-2 text-[12.5px] sm:grid-cols-3">
-              {cancellationTiers.slice(0, 3).map((tier) => (
-                <div key={tier.window}>
-                  <dt className="text-[var(--jc-muted)]">{tier.window}</dt>
-                  <dd className="mt-0.5 m-0 font-semibold text-[var(--jc-ink)]">
-                    {tier.refund}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <p className="mt-1.5 m-0 text-[12.5px] leading-relaxed text-[var(--jc-muted)]">
+              Charter pricing, applicable taxes, and cancellation terms depend on the assigned licensed air carrier and itinerary and are provided in writing before any commitment.
+            </p>
           </div>
 
           <div className="jc-no-print flex flex-wrap items-center gap-3">
-            {hasOfficialPdf && pdf?.url ? (
-              <>
-                <a
-                  href={pdf.url}
-                  download
-                  target="_blank"
-                  rel="noreferrer"
-                  className="jc-btn-gold"
-                >
-                  <FileDown aria-hidden="true" className="size-4" />
-                  <span>
-                    Download booking PDF
-                    {pdf.fileSizeLabel ? ` (${pdf.fileSizeLabel})` : ""}
-                  </span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="jc-btn-outline-dark"
-                >
-                  <Printer aria-hidden="true" className="size-4" />
-                  <span>Print custom route brief</span>
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="jc-btn-gold"
-                >
-                  <Printer aria-hidden="true" className="size-4" />
-                  <span>Generate &amp; save route booking PDF</span>
-                </button>
-                <InquiryTriggerButton
-                  label="Request booking PDF from desk"
-                  variant="outline-dark"
-                  prefill={{
-                    service: aircraft.inquiryServiceKey,
-                    aircraftId: aircraft.id,
-                    topic: `${aircraft.displayTitle} Booking PDF Request`,
-                    from: plannedRoute.origin.trim() || undefined,
-                    to: plannedRoute.destination.trim() || undefined,
-                    passengers: plannedRoute.passengers,
-                  }}
-                />
-              </>
-            )}
+            {(() => {
+              const dynamicParams = new URLSearchParams();
+              if (plannedRoute.origin.trim()) {
+                dynamicParams.set("from", plannedRoute.origin.trim());
+              }
+              if (plannedRoute.destination.trim()) {
+                dynamicParams.set("to", plannedRoute.destination.trim());
+              }
+              if (plannedRoute.passengers > 0) {
+                dynamicParams.set("pax", String(plannedRoute.passengers));
+              }
+              const qs = dynamicParams.toString();
+              const downloadHref =
+                hasOfficialPdf && pdf?.url
+                  ? pdf.url
+                  : `/api/fleet/${aircraft.slug}/pdf${qs ? `?${qs}` : ""}`;
+
+              return (
+                <>
+                  <a
+                    href={downloadHref}
+                    download={`jayant-charter-${aircraft.slug}-dossier.pdf`}
+                    className="jc-btn-teal"
+                  >
+                    <FileDown aria-hidden="true" className="size-4" />
+                    <span>
+                      Download aircraft PDF
+                      {hasOfficialPdf && pdf?.fileSizeLabel
+                        ? ` (${pdf.fileSizeLabel})`
+                        : ""}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="jc-btn-outline-dark"
+                  >
+                    <Printer aria-hidden="true" className="size-4" />
+                    <span>Print custom route brief</span>
+                  </button>
+                  <InquiryTriggerButton
+                    label="Request booking brief from desk"
+                    variant="outline-dark"
+                    prefill={{
+                      service: aircraft.inquiryServiceKey,
+                      aircraftId: aircraft.id,
+                      topic: `${aircraft.displayTitle} Booking PDF Request`,
+                      from: plannedRoute.origin.trim() || undefined,
+                      to: plannedRoute.destination.trim() || undefined,
+                      passengers: plannedRoute.passengers,
+                    }}
+                  />
+                </>
+              );
+            })()}
           </div>
         </div>
 
@@ -185,9 +186,7 @@ export function BookingPdfDossierCard({
           </dl>
 
           <p className="mt-5 mb-0 border-t border-[var(--jc-line-dark)] pt-3 text-[12px] leading-relaxed text-[var(--jc-ivory-muted)]">
-            {hasOfficialPdf
-              ? `Official PDF file: ${pdf?.url}`
-              : `Drop-in PDF slot ready: /pdfs/fleet/${aircraft.slug}.pdf (or upload via /admin/fleet).`}
+            Illustrative reference dossier generated from published specifications. Final tail assignment and terms are confirmed by the licensed carrier.
           </p>
         </aside>
       </div>
@@ -240,7 +239,7 @@ export function AircraftPrintBookingBrief({
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">Feasibility &amp; distance</dt>
+          <dt className="font-semibold">Indicative estimate &amp; distance</dt>
           <dd className="m-0">
             {evaluation.headline}
             {evaluation.distanceKm ? ` (${evaluation.distanceKm} km / ${evaluation.flightTimeLabel})` : ""}

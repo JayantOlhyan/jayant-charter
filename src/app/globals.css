@@ -50,6 +50,8 @@
   --color-jc-line-strong: var(--jc-line-strong);
   --color-jc-line-dark: var(--jc-line-dark);
   --color-jc-line-dark-strong: var(--jc-line-dark-strong);
+  --color-jc-studio-navy: var(--jc-studio-navy);
+  --color-jc-studio-champagne: var(--jc-studio-champagne);
 
   --font-serif: var(--font-display);
   --font-sans: var(--font-sans);

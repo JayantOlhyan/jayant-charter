@@ -51,7 +51,6 @@ export function AircraftRouteBookingStudio({
   unitSystem,
   plannedRoute,
   onChangeRoute,
-  pricingCard,
   onOpenBookingPdf,
 }: AircraftRouteBookingStudioProps) {
   const { openDrawer } = useCallbackDrawer();
@@ -119,26 +118,12 @@ export function AircraftRouteBookingStudio({
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--jc-teal)]">
             <PlaneTakeoff aria-hidden="true" className="size-4 shrink-0" />
-            <span>Route planner &amp; direct charter booking</span>
+            <span>Route planner &amp; direct charter inquiry</span>
           </div>
           <h3 className="jc-display-title mt-1.5 m-0 text-[var(--jc-ink)]">
-            Plan your {aircraft.model} flight &amp; request booking
+            Plan your {aircraft.model} flight &amp; request availability
           </h3>
         </div>
-
-        {pricingCard && (
-          <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] px-4 py-2.5 text-left @[720px]:text-right">
-            <p className="m-0 text-[12px] text-[var(--jc-muted)]">
-              {pricingCard.title} indicative baseline
-            </p>
-            <p className="mt-0.5 m-0 font-serif text-[20px] text-[var(--jc-teal)] tabular-nums">
-              {pricingCard.displayPrice}{" "}
-              <span className="font-sans text-[12.5px] font-medium text-[var(--jc-muted)]">
-                {pricingCard.unit} + 18% GST
-              </span>
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Quick Route Presets */}
@@ -509,7 +494,7 @@ export function AircraftRouteBookingStudio({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--jc-line-light)] pb-3.5">
               <span className="text-[13px] font-semibold text-[var(--jc-teal)]">
-                Live route feasibility
+                Indicative route estimate (operator verified)
               </span>
               <span
                 className={cn(
@@ -587,10 +572,10 @@ export function AircraftRouteBookingStudio({
             </p>
 
             <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-3.5 text-[13px] leading-relaxed text-[var(--jc-muted)]">
-              <strong className="text-[var(--jc-ink)]">Runway &amp; billing:</strong>{" "}
-              {aircraft.performance.fieldRequirementNote} Quotes itemize ferry
-              positioning, airport handling, and 18% GST separately before any
-              commitment.
+              <strong className="text-[var(--jc-ink)]">Runway &amp; written terms:</strong>{" "}
+              {aircraft.performance.fieldRequirementNote} Written charter pricing,
+              applicable taxes, and carrier terms are confirmed per itinerary before
+              any commitment.
             </div>
           </div>
 
@@ -598,9 +583,9 @@ export function AircraftRouteBookingStudio({
             <button
               type="button"
               onClick={handleBookClick}
-              className="jc-btn-gold w-full justify-center"
+              className="jc-btn-teal w-full justify-center"
             >
-              <span>Book / request quote on this route</span>
+              <span>Check availability on this route</span>
               <ArrowRight aria-hidden="true" className="size-4" />
             </button>
 

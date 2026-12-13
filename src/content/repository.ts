@@ -36,6 +36,10 @@ import {
   type SiteSettings,
 } from "./schemas";
 import { z } from "zod";
+import {
+  toPublicCatalogueAircraft,
+  type PublicCatalogueAircraft,
+} from "@/lib/aircraft-catalogue";
 
 const siteSettings: SiteSettings = SiteSettingsSchema.parse(siteSettingsRaw);
 const mediaList: MediaAsset[] = z.array(MediaAssetSchema).parse(mediaRaw);
@@ -178,4 +182,17 @@ export function getPublishedGlossaryTerms(): GlossaryTerm[] {
 
 export function getGlobalRouteBySlug(slug: string): GlobalRoute | undefined {
   return getPublishedGlobalRoutes().find((r) => r.slug === slug);
+}
+
+const publicAircraftCatalogue: PublicCatalogueAircraft[] =
+  getPublishedFleetAircraftBaseline().map(toPublicCatalogueAircraft);
+
+export function getPublicAircraftCatalogue(): PublicCatalogueAircraft[] {
+  return publicAircraftCatalogue;
+}
+
+export function getPublicCatalogueAircraftBySlug(
+  slug: string
+): PublicCatalogueAircraft | undefined {
+  return publicAircraftCatalogue.find((item) => item.slug === slug);
 }

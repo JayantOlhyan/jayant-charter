@@ -1,20 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Scale, Search, X } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { ArrowRight, Check, Scale, Search, Share2, X } from "lucide-react";
 import type { FleetAircraftRecord } from "@/content/schemas";
 import { MediaPicture } from "@/components/media/MediaPicture";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { useFleetShortlist } from "./FleetShortlistProvider";
 import { cn } from "@/lib/utils";
 
 interface FleetDirectoryClientProps {
@@ -42,8 +37,32 @@ export function FleetDirectoryClient({
   const [minSeats, setMinSeats] = useState<number>(0);
   const [standUpOnly, setStandUpOnly] = useState(false);
   const [lavatoryOnly, setLavatoryOnly] = useState(false);
-  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
-  const [compareOpen, setCompareOpen] = useState(false);
+  const [copiedCompare, setCopiedCompare] = useState(false);
+  const searchParams = useSearchParams();
+  const {
+    shortlistSlugs,
+    shortlistedItems,
+    toggleShortlist,
+    setShortlistFromSlugs,
+    clearShortlist,
+    setCompareOpen,
+    compareShareUrl,
+  } = useFleetShortlist();
+
+  useEffect(() => {
+    const raw = searchParams.get("compare");
+    if (!raw) return;
+    const slugs = raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (slugs.length > 0) {
+      setShortlistFromSlugs(slugs);
+      if (slugs.length >= 2) {
+        setCompareOpen(true);
+      }
+    }
+  }, [searchParams, setCompareOpen, setShortlistFromSlugs]);
 
   const filteredAircraft = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -94,21 +113,8 @@ export function FleetDirectoryClient({
     });
   }, [aircraftList, activeTab, minSeats, standUpOnly, lavatoryOnly, query]);
 
-  const comparedItems = useMemo(
-    () =>
-      compareSlugs
-        .map((slug) => aircraftList.find((a) => a.slug === slug))
-        .filter((a): a is FleetAircraftRecord => Boolean(a)),
-    [aircraftList, compareSlugs]
-  );
-
-  const toggleCompare = (slug: string) => {
-    setCompareSlugs((prev) => {
-      if (prev.includes(slug)) return prev.filter((s) => s !== slug);
-      if (prev.length >= 3) return [...prev.slice(1), slug];
-      return [...prev, slug];
-    });
-  };
+  const comparedItems = shortlistedItems;
+  const toggleCompare = toggleShortlist;
 
   return (
     <div className="@container space-y-6">
@@ -229,7 +235,7 @@ export function FleetDirectoryClient({
         <div className="grid grid-cols-1 gap-6 @[540px]:grid-cols-2 @[980px]:grid-cols-3">
           {filteredAircraft.map((ac) => {
             const heroPhoto = ac.gallery[0];
-            const isSelected = compareSlugs.includes(ac.slug);
+            const isSelected = shortlistSlugs.includes(ac.slug);
             const isPending = ac.verificationStatus !== "dgca-permit-listed";
 
             return (
@@ -378,10 +384,27 @@ export function FleetDirectoryClient({
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setCompareSlugs([])}
+                onClick={async () => {
+                  const full = `${window.location.origin}${compareShareUrl}`;
+                  try {
+                    await navigator.clipboard.writeText(full);
+                    setCopiedCompare(true);
+                    window.setTimeout(() => setCopiedCompare(false), 2000);
+                  } catch {
+                    setCompareOpen(true);
+                  }
+                }}
+                className="jc-btn-outline-light !min-h-11 !px-3.5 !text-[13px]"
+              >
+                <Share2 aria-hidden="true" className="size-3.5" />
+                <span>{copiedCompare ? "Link copied" : "Share"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={clearShortlist}
                 className="jc-btn-outline-light !min-h-11 !px-3.5 !text-[13px]"
               >
                 Clear
@@ -400,103 +423,6 @@ export function FleetDirectoryClient({
           </div>
         </div>
       )}
-
-      {/* Side-by-Side Comparison Dialog */}
-      <Dialog open={compareOpen} onOpenChange={setCompareOpen}>
-        <DialogContent className="max-h-[88dvh] max-w-5xl overflow-y-auto border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-5 text-[var(--jc-ink)] sm:max-w-5xl sm:p-7">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-[26px] text-[var(--jc-ink)]">
-              Side-by-side aircraft comparison
-            </DialogTitle>
-            <DialogDescription className="text-[14px] text-[var(--jc-muted)]">
-              Compare cabin headroom, passenger seats, baggage hold, range, speed, and onboard amenities.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div
-            tabIndex={0}
-            role="region"
-            aria-label="Side-by-side aircraft comparison table"
-            className="jc-responsive-table-wrap mt-4"
-          >
-            <table className="jc-responsive-table">
-              <thead>
-                <tr>
-                  <th scope="col">Specification</th>
-                  {comparedItems.map((item) => (
-                    <th key={`th-${item.slug}`} scope="col">
-                      <Link
-                        href={`/fleet/${item.slug}`}
-                        className="underline underline-offset-4 hover:text-[var(--jc-teal)]"
-                      >
-                        {item.displayTitle}
-                      </Link>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  {
-                    label: "Classification",
-                    get: (a: FleetAircraftRecord) => a.classification,
-                  },
-                  {
-                    label: "Sellable seats (DGCA)",
-                    get: (a: FleetAircraftRecord) =>
-                      `${a.seating.sellablePassengerRange} (${a.seating.dgcaListedRange})`,
-                  },
-                  {
-                    label: "Cabin height & fit",
-                    get: (a: FleetAircraftRecord) =>
-                      `${a.cabin.heightLabelMetric} (${a.cabin.heightLabelImperial})`,
-                  },
-                  {
-                    label: "Cabin width x length",
-                    get: (a: FleetAircraftRecord) =>
-                      `${a.cabin.widthLabelMetric} x ${a.cabin.lengthLabelMetric}`,
-                  },
-                  {
-                    label: "Baggage volume",
-                    get: (a: FleetAircraftRecord) => a.baggage.volumeLabelMetric,
-                  },
-                  {
-                    label: "Max range",
-                    get: (a: FleetAircraftRecord) => a.performance.rangeLabelMetric,
-                  },
-                  {
-                    label: "Cruise speed",
-                    get: (a: FleetAircraftRecord) => a.performance.cruiseSpeedLabel,
-                  },
-                  {
-                    label: "MTOW",
-                    get: (a: FleetAircraftRecord) => a.weights.mtowLabelMetric,
-                  },
-                  {
-                    label: "Powerplant",
-                    get: (a: FleetAircraftRecord) => a.performance.powerplant,
-                  },
-                  {
-                    label: "Lavatory",
-                    get: (a: FleetAircraftRecord) =>
-                      a.amenities.find((x) => x.key === "lavatory")?.detail ||
-                      "Confirm per tail",
-                  },
-                ].map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    {comparedItems.map((item) => (
-                      <td key={`${row.label}-${item.slug}`} data-label={item.displayTitle}>
-                        {row.get(item)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

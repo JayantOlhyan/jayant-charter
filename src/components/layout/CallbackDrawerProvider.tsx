@@ -78,6 +78,10 @@ export function CallbackDrawerProvider({
   const [defaultTo, setDefaultTo] = useState<string | null>(null);
   const [defaultVenue, setDefaultVenue] = useState<string | null>(null);
   const [defaultPassengers, setDefaultPassengers] = useState<number | null>(null);
+  const [defaultNotes, setDefaultNotes] = useState<string | null>(null);
+  const [defaultDepartureDate, setDefaultDepartureDate] = useState<string | null>(null);
+  const [defaultReturnDate, setDefaultReturnDate] = useState<string | null>(null);
+  const [defaultTripType, setDefaultTripType] = useState<"one-way" | "return" | "multi-stop" | null>(null);
   const [formKey, setFormKey] = useState(0);
   const [hiddenBySection, setHiddenBySection] = useState(false);
   const [hoverTick, setHoverTick] = useState(0);
@@ -100,6 +104,10 @@ export function CallbackDrawerProvider({
     setDefaultPassengers(
       typeof opts?.passengers === "number" ? opts.passengers : null
     );
+    setDefaultNotes(opts?.notes ?? null);
+    setDefaultDepartureDate(opts?.departureDate ?? null);
+    setDefaultReturnDate(opts?.returnDate ?? null);
+    setDefaultTripType(opts?.tripType ?? null);
     setFormKey((k) => k + 1);
     setIsOpen(true);
   }, []);
@@ -450,6 +458,10 @@ export function CallbackDrawerProvider({
             defaultTo={defaultTo}
             defaultVenue={defaultVenue}
             defaultPassengers={defaultPassengers}
+            defaultNotes={defaultNotes}
+            defaultDepartureDate={defaultDepartureDate}
+            defaultReturnDate={defaultReturnDate}
+            defaultTripType={defaultTripType}
             entryPage={pathname || "/"}
             embedded
           />

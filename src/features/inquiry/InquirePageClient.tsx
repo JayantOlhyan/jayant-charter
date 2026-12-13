@@ -47,6 +47,14 @@ export function InquirePageClient({
         ? parsedPax
         : null;
 
+    const rawTripType = searchParams.get("tripType");
+    const defaultTripType: "one-way" | "return" | "multi-stop" | null =
+      rawTripType === "one-way" ||
+      rawTripType === "return" ||
+      rawTripType === "multi-stop"
+        ? rawTripType
+        : null;
+
     return {
       key: `qp-${searchParams.toString()}`,
       defaultService,
@@ -56,6 +64,10 @@ export function InquirePageClient({
       defaultTo: sanitizeQueryText(searchParams.get("to"), 100),
       defaultVenue: sanitizeQueryText(searchParams.get("venue"), 120),
       defaultPassengers,
+      defaultNotes: sanitizeQueryText(searchParams.get("notes"), 400),
+      defaultDepartureDate: sanitizeQueryText(searchParams.get("date"), 40),
+      defaultReturnDate: sanitizeQueryText(searchParams.get("returnDate"), 40),
+      defaultTripType,
     };
   }, [searchParams, aircraftList]);
 
@@ -71,6 +83,10 @@ export function InquirePageClient({
       defaultTo={prefill.defaultTo}
       defaultVenue={prefill.defaultVenue}
       defaultPassengers={prefill.defaultPassengers}
+      defaultNotes={prefill.defaultNotes}
+      defaultDepartureDate={prefill.defaultDepartureDate}
+      defaultReturnDate={prefill.defaultReturnDate}
+      defaultTripType={prefill.defaultTripType}
       entryPage="/inquire"
     />
   );

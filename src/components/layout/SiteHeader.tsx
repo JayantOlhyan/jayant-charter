@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Search } from "lucide-react";
+import { ChevronDown, Compass, Menu, Search } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { useCallbackDrawer } from "@/components/layout/CallbackDrawerProvider";
+import { useConcierge } from "@/features/concierge/ConciergeProvider";
 import { useLocalClock } from "@/lib/use-local-clock";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/content/schemas";
@@ -135,6 +136,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const { openDrawer } = useCallbackDrawer();
+  const { openConcierge } = useConcierge();
   const localClock = useLocalClock();
 
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -516,6 +518,21 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
               {localClock.headerText}
             </span>
           )}
+
+          <button
+            type="button"
+            onClick={() => openConcierge()}
+            aria-label="Open Jayant Concierge"
+            className={cn(
+              "inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-200 cursor-pointer lg:size-auto lg:min-h-11 lg:gap-1.5 lg:px-3.5 lg:text-[13.5px] lg:font-medium lg:whitespace-nowrap",
+              lightTheme
+                ? "border-[var(--jc-line-strong)] bg-[var(--jc-paper)]/85 text-[var(--jc-ink)] hover:border-[var(--jc-studio-navy)]"
+                : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/65 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
+            )}
+          >
+            <Compass aria-hidden="true" className="size-4 shrink-0 text-[var(--jc-studio-champagne)]" />
+            <span className="hidden lg:inline">Concierge</span>
+          </button>
 
           <button
             type="button"

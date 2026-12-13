@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
@@ -16,6 +17,7 @@ import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { EditorialByline } from "@/components/blocks/EditorialByline";
 import { FleetDirectoryClient } from "@/features/fleet/FleetDirectoryClient";
+import { ConciergeTriggerButton } from "@/features/concierge/ConciergeTriggerButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   buildCollectionJsonLd,
@@ -115,6 +117,10 @@ export default async function FleetPage() {
             </div>
 
             <div className="flex flex-wrap gap-3 lg:justify-end">
+              <ConciergeTriggerButton
+                label="Ask Jayant Concierge"
+                variant="outline-light"
+              />
               <InquiryTriggerButton
                 label="Request a quote"
                 prefill={{ service: "decide", topic: "Fleet Category Inquiry" }}
@@ -161,7 +167,9 @@ export default async function FleetPage() {
             </p>
           </div>
 
-          <FleetDirectoryClient aircraftList={fleetAircraft} />
+          <Suspense fallback={null}>
+            <FleetDirectoryClient aircraftList={fleetAircraft} />
+          </Suspense>
 
           {/* SSR Semantic HTML Full 17-Aircraft Specification Matrix (zero-JS & SEO/GEO crawlable) */}
           <div className="mt-16">

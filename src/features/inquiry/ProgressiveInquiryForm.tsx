@@ -37,6 +37,10 @@ interface ProgressiveInquiryFormProps {
   defaultTo?: string | null;
   defaultVenue?: string | null;
   defaultPassengers?: number | null;
+  defaultNotes?: string | null;
+  defaultDepartureDate?: string | null;
+  defaultReturnDate?: string | null;
+  defaultTripType?: "one-way" | "return" | "multi-stop" | null;
   entryPage: string;
   embedded?: boolean;
 }
@@ -176,6 +180,10 @@ export function ProgressiveInquiryForm({
   defaultTo = null,
   defaultVenue = null,
   defaultPassengers = null,
+  defaultNotes = null,
+  defaultDepartureDate = null,
+  defaultReturnDate = null,
+  defaultTripType = null,
   entryPage,
   embedded = false,
 }: ProgressiveInquiryFormProps) {
@@ -190,7 +198,9 @@ export function ProgressiveInquiryForm({
         defaultFrom ||
         defaultTo ||
         defaultVenue ||
-        defaultPassengers
+        defaultPassengers ||
+        defaultNotes ||
+        defaultDepartureDate
     )
   );
   const [submissionKey, setSubmissionKey] = useState<string>(() => createSubmissionKey());
@@ -223,23 +233,23 @@ export function ProgressiveInquiryForm({
       },
       trip: {
         service: defaultService,
-        type: "one-way",
+        type: defaultTripType ?? "one-way",
         legs: [
           {
             from: defaultFrom ?? "",
             to: defaultTo ?? "",
-            localDate: "",
+            localDate: defaultDepartureDate ?? "",
             localTimeWindow: "",
           },
         ],
-        returnDate: "",
+        returnDate: defaultReturnDate ?? "",
         flexibleDates: false,
         timezone: settings.timezone,
         passengers: defaultPassengers ?? null,
         venue: defaultVenue ?? "",
         enginePreference: "no-preference",
         aircraftPreferenceId: defaultAircraftId,
-        notes: "",
+        notes: defaultNotes ?? "",
       },
       consents: {
         inquiryContact: false,

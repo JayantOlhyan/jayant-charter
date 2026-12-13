@@ -12,6 +12,10 @@ export interface InquiryPrefillOptions {
   to?: string | null;
   venue?: string | null;
   passengers?: number | null;
+  notes?: string | null;
+  departureDate?: string | null;
+  returnDate?: string | null;
+  tripType?: "one-way" | "return" | "multi-stop" | null;
 }
 
 /**
@@ -30,6 +34,10 @@ export function buildInquireHref(prefill?: InquiryPrefillOptions): string {
   if (typeof prefill.passengers === "number") {
     params.set("passengers", String(prefill.passengers));
   }
+  if (prefill.notes) params.set("notes", prefill.notes);
+  if (prefill.departureDate) params.set("date", prefill.departureDate);
+  if (prefill.returnDate) params.set("returnDate", prefill.returnDate);
+  if (prefill.tripType) params.set("tripType", prefill.tripType);
   const qs = params.toString();
   return qs ? `/inquire?${qs}` : "/inquire";
 }

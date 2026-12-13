@@ -18,6 +18,7 @@ import { FlightAltimeterRail } from "@/components/layout/FlightAltimeterRail";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { MediaPicture } from "@/components/media/MediaPicture";
+import { ConciergeTriggerButton } from "@/features/concierge/ConciergeTriggerButton";
 
 interface HomeExperienceProps {
   settings: SiteSettings;
@@ -308,6 +309,10 @@ export function HomeExperience({
                 </h3>
               </div>
               <div className="flex flex-wrap gap-3">
+                <ConciergeTriggerButton
+                  label="Ask Jayant Concierge"
+                  variant="gold"
+                />
                 <Link href="/services" className="jc-btn-teal">
                   Explore all 18 services
                 </Link>

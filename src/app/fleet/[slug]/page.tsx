@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Box } from "lucide-react";
+import { Box } from "lucide-react";
 import {
   getAircraftBySlug,
   getCharterCatalog,
@@ -15,7 +16,6 @@ import {
   sanitizeFleetAircraftForPublic,
 } from "@/server/fleet-cms-store";
 import type { FleetAircraftRecord } from "@/content/schemas";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { FaqBlock } from "@/components/blocks/FaqBlock";
 import { EditorialByline } from "@/components/blocks/EditorialByline";
@@ -23,12 +23,11 @@ import { MediaPicture } from "@/components/media/MediaPicture";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildFleetAircraftJsonLd, buildPageMetadata } from "@/lib/seo";
 import { AircraftMediaGallery } from "@/features/fleet/AircraftMediaGallery";
-import {
-  AircraftDossierInteractive,
-  AircraftShareAndPrintButtons,
-} from "@/features/fleet/AircraftDossierInteractive";
+import { AircraftDossierInteractive } from "@/features/fleet/AircraftDossierInteractive";
 import { DgcaVerificationDrawer } from "@/features/fleet/DgcaVerificationDrawer";
-import { Badge } from "@/components/ui/badge";
+import { AircraftStudioExperience } from "@/features/fleet/AircraftStudioExperience";
+import { HelicopterOperationsCard } from "@/features/fleet/HelicopterOperationsCard";
+import { toPublicCatalogueAircraft } from "@/lib/aircraft-catalogue";
 
 export const revalidate = 60;
 
@@ -63,6 +62,7 @@ export default async function FleetAircraftDetailPage({
   const rawAircraft = await getEffectiveFleetAircraftBySlug(slug);
   if (!rawAircraft) notFound();
   const aircraft = sanitizeFleetAircraftForPublic(rawAircraft);
+  const publicAircraft = toPublicCatalogueAircraft(aircraft);
 
   const settings = getSiteSettings();
   const catalog = getCharterCatalog();
@@ -83,159 +83,20 @@ export default async function FleetAircraftDetailPage({
     .filter((item): item is FleetAircraftRecord => Boolean(item))
     .slice(0, 3);
 
-  const isPending = aircraft.verificationStatus !== "dgca-permit-listed";
-
   return (
     <div>
       <JsonLd data={aircraftLd} />
 
-      {/* Section 1: Dark Espresso Hero, KPIs & Multi-Photo / 3D Gallery */}
-      <section
-        data-nav-theme="dark"
-        data-surface="dark"
-        className="jc-dark-espresso py-12 text-[var(--jc-ivory)] md:py-16"
-      >
-        <div className="jc-container space-y-8">
-          <Breadcrumbs
-            surface="dark"
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Fleet & safety", href: "/fleet" },
-              { label: aircraft.displayTitle },
-            ]}
-          />
+      {/* Section 1: Mobile-First Ivory Studio 3D Showcase & Reversible Scroll Choreography */}
+      <Suspense fallback={null}>
+        <AircraftStudioExperience
+          aircraft={publicAircraft}
+          settings={settings}
+        />
+      </Suspense>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12">
-            {/* Left Column: Title, Summary, Status, CTAs, KPIs */}
-            <div className="min-w-0 space-y-6">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge
-                    variant="outline"
-                    className="border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] text-[12.5px] font-medium text-[var(--jc-gold)]"
-                  >
-                    {aircraft.classification}
-                  </Badge>
-                  {isPending && (
-                    <Badge
-                      variant="outline"
-                      className="border-[var(--jc-gold)] bg-[var(--jc-teal)] text-[12px] font-semibold text-[var(--jc-ivory)]"
-                    >
-                      Verification pending
-                    </Badge>
-                  )}
-                </div>
-
-                <h1 className="jc-display-hero mt-3 m-0 text-[var(--jc-ivory)]">
-                  {aircraft.displayTitle}
-                </h1>
-                <p className="mt-2 m-0 text-[14.5px] font-medium text-[var(--jc-ivory-muted)]">
-                  {aircraft.manufacturer}
-                </p>
-                <p
-                  data-speakable="true"
-                  className="mt-4 mb-0 max-w-[56ch] text-[17px] leading-relaxed text-[var(--jc-ivory-soft)]"
-                >
-                  {aircraft.summary}
-                </p>
-              </div>
-
-              {aircraft.statusBannerText && (
-                <div
-                  role="note"
-                  className="flex items-start gap-3 rounded-[4px] border border-[var(--jc-gold)]/55 bg-[var(--jc-teal-elevated)] p-4 text-[13.5px] leading-relaxed text-[var(--jc-ivory-soft)]"
-                >
-                  <AlertTriangle
-                    aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-[var(--jc-gold)]"
-                  />
-                  <span>{aircraft.statusBannerText}</span>
-                </div>
-              )}
-
-              {/* Primary CTA + Route Jump + Share / Print Buttons */}
-              <div className="flex flex-wrap items-center gap-3">
-                <InquiryTriggerButton
-                  label="Request quote for this aircraft"
-                  variant="gold"
-                  prefill={{
-                    service: aircraft.inquiryServiceKey,
-                    aircraftId: aircraft.id,
-                    topic: `${aircraft.displayTitle} Inquiry`,
-                  }}
-                />
-                <a
-                  href="#book-route"
-                  className="jc-no-print jc-btn-outline-light !min-h-11 !px-4 !text-[13.5px]"
-                >
-                  Plan &amp; book route
-                </a>
-                <a
-                  href="#booking-pdf"
-                  className="jc-no-print jc-btn-outline-light !min-h-11 !px-4 !text-[13.5px]"
-                >
-                  Booking PDF
-                </a>
-                <AircraftShareAndPrintButtons displayTitle={aircraft.displayTitle} />
-              </div>
-
-              {/* Container-aware 5-KPI Strip (1 col <310px cover -> 2 col phone -> 3 col foldable -> 5 col desktop) */}
-              <div className="jc-fleet-kpi-container border-t border-[var(--jc-line-dark)] pt-6">
-                <dl className="jc-fleet-kpi-grid m-0">
-                  <div>
-                    <dt className="text-[12px] text-[var(--jc-ivory-muted)]">
-                      Sellable seats
-                    </dt>
-                    <dd className="mt-1 m-0 font-serif text-[20px] leading-tight text-[var(--jc-ivory)] tabular-nums">
-                      {aircraft.seating.sellablePassengerRange}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12px] text-[var(--jc-ivory-muted)]">
-                      Cabin height
-                    </dt>
-                    <dd className="mt-1 m-0 font-serif text-[20px] leading-tight text-[var(--jc-ivory)] tabular-nums">
-                      {aircraft.cabin.heightLabelMetric}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12px] text-[var(--jc-ivory-muted)]">
-                      Max range
-                    </dt>
-                    <dd className="mt-1 m-0 font-serif text-[20px] leading-tight text-[var(--jc-ivory)] tabular-nums">
-                      {aircraft.performance.rangeLabelMetric}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12px] text-[var(--jc-ivory-muted)]">
-                      Cruise speed
-                    </dt>
-                    <dd className="mt-1 m-0 font-serif text-[20px] leading-tight text-[var(--jc-ivory)] tabular-nums">
-                      {aircraft.performance.cruiseSpeedLabel}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[12px] text-[var(--jc-ivory-muted)]">
-                      Max takeoff weight
-                    </dt>
-                    <dd className="mt-1 m-0 font-serif text-[20px] leading-tight text-[var(--jc-ivory)] tabular-nums">
-                      {aircraft.weights.mtowLabelMetric}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-
-            {/* Right Column: Multi-Photo Gallery (or Live 3D Viewer if enabled via CMS) */}
-            <div className="min-w-0">
-              <AircraftMediaGallery
-                aircraft={aircraft}
-                enableLive3D={settings.featureFlags.enableLive3D}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Helicopter Transfers, Access & Landing Considerations (rotary-wing only) */}
+      <HelicopterOperationsCard aircraft={publicAircraft} />
 
       {/* Sections 2-7: Interactive Cabin Fit Studio, Floorplan, Route Booking, Range/Hub Routes, Spec Table & Booking PDF */}
       <AircraftDossierInteractive
@@ -291,6 +152,16 @@ export default async function FleetAircraftDetailPage({
                 </div>
               </aside>
             )}
+          </div>
+
+          <div className="space-y-4">
+            <h3 className="font-serif text-[23px] text-[var(--jc-ink)]">
+              Reference photography &amp; interior views
+            </h3>
+            <AircraftMediaGallery
+              aircraft={aircraft}
+              enableLive3D={settings.featureFlags.enableLive3D}
+            />
           </div>
 
           <DgcaVerificationDrawer aircraft={aircraft} />

@@ -246,4 +246,24 @@
   /* Easing and timing */
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
   --duration-fast: 180ms;
+
+  /* Ivory Aircraft Studio tokens */
+  --jc-studio-bg: var(--jc-ivory);
+  --jc-studio-surface: var(--jc-paper);
+  --jc-studio-navy: var(--jc-brand-navy);
+  --jc-studio-navy-backdrop: rgba(16, 28, 44, 0.11);
+  --jc-studio-champagne: #b29564;
+  --jc-studio-champagne-soft: rgba(178, 149, 100, 0.16);
+  --jc-studio-shadow: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(16, 28, 44, 0.24) 0%,
+    rgba(16, 28, 44, 0.08) 48%,
+    transparent 74%
+  );
+  --jc-studio-floor-grad: radial-gradient(
+    ellipse at 50% 62%,
+    #fffcf7 0%,
+    #fff8ed 54%,
+    #f3ece0 100%
+  );
 }

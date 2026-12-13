@@ -221,8 +221,8 @@ export function evaluateAircraftRoute(params: {
       flightTimeLabel,
       rangeUtilizationPct,
       feasibility: "nonstop",
-      headline: "Non-stop capable with reserves",
-      detail: `${origin.city} to ${destination.city} uses ${rangeUtilizationPct}% of the ${params.aircraft.displayTitle}'s published range (${params.aircraft.performance.rangeLabelMetric}), leaving comfortable IFR fuel and payload margin.`,
+      headline: "Within reference range (indicative)",
+      detail: `${origin.city} to ${destination.city} is approx. ${rangeUtilizationPct}% of the ${params.aircraft.displayTitle}'s published reference range (${params.aircraft.performance.rangeLabelMetric}). Great-circle estimate only; the licensed operator confirms actual non-stop feasibility, IFR reserves, winds, runway length, and payload.`,
       suggestedStops: 0,
     };
   }
@@ -236,8 +236,8 @@ export function evaluateAircraftRoute(params: {
       flightTimeLabel,
       rangeUtilizationPct,
       feasibility: "reserve-dependent",
-      headline: "Feasible non-stop (payload & wind check)",
-      detail: `${origin.city} to ${destination.city} uses ${rangeUtilizationPct}% of published maximum range. Seasonal headwinds, alternate airport fuel, and passenger baggage weight are verified before confirmation.`,
+      headline: "Near reference range limit (operator check)",
+      detail: `${origin.city} to ${destination.city} is approx. ${rangeUtilizationPct}% of published reference range. Great-circle estimate only; seasonal headwinds, alternate airport fuel, and passenger baggage weight must be verified by the licensed operator.`,
       suggestedStops: 0,
     };
   }
@@ -251,8 +251,70 @@ export function evaluateAircraftRoute(params: {
     flightTimeLabel,
     rangeUtilizationPct,
     feasibility: "fuel-stop",
-    headline: `Requires ${suggestedStops} technical fuel stop${suggestedStops > 1 ? "s" : ""}`,
-    detail: `At ${distanceKm.toLocaleString("en-US")} km, this sector exceeds the ${params.aircraft.displayTitle}'s ${params.aircraft.performance.rangeLabelMetric} non-stop reach. Plan a quick en-route refuel or request a longer-range aircraft.`,
+    headline: `Exceeds reference range (est. ${suggestedStops} fuel stop${suggestedStops > 1 ? "s" : ""})`,
+    detail: `At approx. ${distanceKm.toLocaleString("en-US")} km great-circle, this sector exceeds the ${params.aircraft.displayTitle}'s ${params.aircraft.performance.rangeLabelMetric} published reference range. An en-route refuel or longer-range aircraft is required; the operator confirms routing.`,
     suggestedStops,
+  };
+}
+
+export function reconcileHubRouteMetrics(
+  hubCode: string,
+  route: {
+    destination: string;
+    iata: string;
+    distanceKm: number;
+    distanceNm: number;
+    flightTimeLabel: string;
+    feasibility: "nonstop" | "reserve-dependent";
+  },
+  aircraft: {
+    inquiryServiceKey: FleetAircraftRecord["inquiryServiceKey"];
+    performance: Pick<
+      FleetAircraftRecord["performance"],
+      "maxRangeKm" | "cruiseSpeedKmh"
+    >;
+  }
+): {
+  distanceKm: number;
+  distanceNm: number;
+  flightTimeLabel: string;
+  feasibility: "nonstop" | "reserve-dependent";
+} {
+  const origin = CHARTER_AIRPORTS.find((a) => a.icao === hubCode);
+  const destination = CHARTER_AIRPORTS.find((a) => a.iata === route.iata);
+  if (!origin || !destination) {
+    return {
+      distanceKm: route.distanceKm,
+      distanceNm: route.distanceNm,
+      flightTimeLabel: route.flightTimeLabel,
+      feasibility: route.feasibility,
+    };
+  }
+
+  const distanceKm = calculateGreatCircleKm(
+    origin.lat,
+    origin.lng,
+    destination.lat,
+    destination.lng
+  );
+  const distanceNm = Math.round(distanceKm * KM_TO_NM);
+  const climbBufferHours =
+    aircraft.inquiryServiceKey === "helicopter" ? 10 / 60 : 18 / 60;
+  const cruiseKmh = aircraft.performance.cruiseSpeedKmh;
+  const flightTimeLabel =
+    cruiseKmh && cruiseKmh > 0
+      ? formatDurationFromHours(distanceKm / cruiseKmh + climbBufferHours)
+      : route.flightTimeLabel;
+  const maxRangeKm = aircraft.performance.maxRangeKm;
+  const feasibility: "nonstop" | "reserve-dependent" =
+    maxRangeKm && distanceKm <= maxRangeKm * 0.82
+      ? "nonstop"
+      : "reserve-dependent";
+
+  return {
+    distanceKm,
+    distanceNm,
+    flightTimeLabel,
+    feasibility,
   };
 }
