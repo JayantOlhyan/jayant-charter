@@ -16,7 +16,7 @@
     "summary": "Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.",
     "overview": [
       "The Dassault Falcon 2000LX pairs a genuinely wide 2.34 m cross-section and 1.88 m stand-up aisle height with transcontinental 7,410 km reach, making it a primary choice for Delhi to London, Dubai, Zurich, or Singapore missions.",
-      "With 130 cu ft of in-flight accessible baggage, a full refreshment galley, and an enclosed aft lavatory, passengers can work, dine, or rest across multi-hour legs without stopping for fuel."
+      "With 130 cu ft of in-flight accessible baggage, a full refreshment galley, and an enclosed aft lavatory, passengers can work, dine, or rest across multi-hour legs across multi-hour sectors subject to payload, winds, and IFR reserves."
     ],
     "idealMissions": [
       {
@@ -45,14 +45,14 @@
       "heightM": 1.88,
       "widthM": 2.34,
       "lengthM": 9.45,
-      "volumeM3": 35.1,
+      "volumeM3": 29.1,
       "heightLabelMetric": "1.88 m (stand-up)",
       "heightLabelImperial": "6 ft 2 in (stand-up)",
       "widthLabelMetric": "2.34 m",
       "widthLabelImperial": "7 ft 8 in",
       "lengthLabelMetric": "9.45 m approx.",
       "lengthLabelImperial": "31 ft approx.",
-      "volumeLabelMetric": "35.1 m3",
+      "volumeLabelMetric": "29.1 m3",
       "volumeLabelImperial": "1,028 cu ft",
       "standUpFitCategory": "full-stand-up",
       "maxStandingHeightCm": 188,
@@ -125,9 +125,9 @@
       "rangeLabelMetric": "7,410 km",
       "rangeLabelImperial": "4,000 nm",
       "operationalRangeNote": "4,000 nm / 7,410 km at Mach 0.80 with 6 passengers, 2 crew, and NBAA IFR fuel reserves.",
-      "cruiseSpeedKt": 482,
+      "cruiseSpeedKt": 459,
       "cruiseSpeedKmh": 850,
-      "cruiseSpeedLabel": "Mach 0.80 (approx. 850 km/h)",
+      "cruiseSpeedLabel": "Mach 0.80 typical (~459 kt / 850 km/h; high-speed ref 482 kt / 893 km/h)",
       "ceilingFt": 47000,
       "ceilingLabel": "47,000 ft (14,326 m)",
       "takeoffDistanceM": 1750,
@@ -461,6 +461,10 @@
       {
         "label": "Falcon 2000LX cabin brochure",
         "url": "https://resources.globalair.com/specs/aircraftbrochures/1798_Dassault%20Falcon%202000LX%20brochure%2C%20performance%2C%20market%2C%20operating%20costs.pdf#page=3"
+      },
+      {
+        "label": "Dassault Aviation",
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2013/05/CP_220312_GB.pdf#page=17"
       }
     ],
     "heroMediaId": "fleet-dassault-falcon-2000lx-3",
@@ -474,7 +478,9 @@
         "credit": "James from Cheltenham, Gloucestershire",
         "license": "CC BY-SA 2.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:N542AP_Dassault_Falcon_2000LX_(25598666155).jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "falcon-hero",
@@ -521,7 +527,7 @@
       },
       {
         "question": "What international routes can the Falcon 2000LX fly non-stop from India?",
-        "answer": "With a published 4,000 nautical mile or 7,410 kilometer range at Mach 0.80 carrying six passengers under NBAA IFR reserves, the Falcon 2000LX routinely handles non-stop flights from Delhi or Mumbai to London, Zurich, Dubai, Singapore, Bangkok, and Tokyo depending on winds."
+        "answer": "With a published 4,000 nautical mile or 7,410 kilometer range carrying eight passengers under reference conditions, the Falcon 2000LX may serve long-range sectors between India, Europe, and Asia depending on winds, payload, baggage, and written confirmation from the licensed operating carrier."
       },
       {
         "question": "What onboard amenities and luggage capacity are included on the Falcon 2000LX?",
@@ -546,6 +552,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Dassault Aviation",
+      "sourceUrl": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2013/05/CP_220312_GB.pdf#page=17",
+      "referenceFacts": "Published 4,000 nm (7,410 km) reference range carrying eight passengers under Dassault LX conditions.",
+      "missionFit": "Long sectors for executive teams requiring stand-up cabin comfort and intercontinental reach.",
+      "variantCaveats": "Figures apply to the Falcon 2000LX variant; exact baggage allowance, headwinds, and payload reserves are confirmed for the chosen sector."
     }
   },
   {
@@ -675,8 +688,8 @@
       "rangeLabelImperial": "3,400 nm (600 ref)",
       "operationalRangeNote": "Legacy 600 brochure lists 3,400 nm / 6,297 km with 4 passengers and NBAA IFR reserves (~3,250 nm with 8 pax).",
       "cruiseSpeedKt": 450,
-      "cruiseSpeedKmh": 830,
-      "cruiseSpeedLabel": "Mach 0.78 (approx. 830 km/h)",
+      "cruiseSpeedKmh": 833,
+      "cruiseSpeedLabel": "Mach 0.78 (~450 kt / 833 km/h ref)",
       "ceilingFt": 41000,
       "ceilingLabel": "41,000 ft (12,497 m)",
       "takeoffDistanceM": 1711,
@@ -1001,6 +1014,10 @@
       {
         "label": "Embraer Legacy 650 technical spec",
         "url": "https://www.aso.com/seller/404/154780/Technical_Description.pdf#page=8"
+      },
+      {
+        "label": "Embraer Legacy 600 brochure via Global Aircraft",
+        "url": "https://globalaircraft.us/wp-content/uploads/2024/09/Legacy600_Brochure.pdf#page=12"
       }
     ],
     "heroMediaId": "fleet-embraer-legacy-emb-135bj-1",
@@ -1014,7 +1031,9 @@
         "credit": "Wikimedia Commons contributor",
         "license": "CC BY-SA 3.0",
         "width": 1252,
-        "height": 597
+        "height": 597,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embraer_Legacy_600_vr.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-embraer-legacy-emb-135bj-2",
@@ -1025,7 +1044,8 @@
         "credit": "Martin Rottler",
         "license": "CC BY-SA 2.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embraer_Legacy_cockpit.jpg"
       },
       {
         "mediaId": "fleet-embraer-legacy-emb-135bj-3",
@@ -1036,7 +1056,21 @@
         "credit": "Adrian Pingstone ( Arpingstone )",
         "license": "Public domain",
         "width": 1400,
-        "height": 903
+        "height": 903,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embraer_legacy_600_g-irsh_arp.jpg"
+      },
+      {
+        "mediaId": "embraer-legacy-emb-135bj-ref",
+        "url": "/media/v1/fleet/embraer-legacy-emb-135bj-ref.webp",
+        "alt": "Embraer Legacy 600 reference executive jet parked on apron",
+        "caption": "Embraer Legacy 600 reference exterior of the EMB-135BJ family.",
+        "role": "exterior",
+        "credit": "My another account",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEmbraer_Legacy_600.JPG",
+        "referenceLabel": "Reference Legacy 600 exterior; exact tail, livery, and cabin completion vary by assigned operator.",
+        "width": 1400,
+        "height": 804
       }
     ],
     "model3d": {
@@ -1080,10 +1114,17 @@
       "fileSizeLabel": "",
       "highlights": [
         "13 passengers seating layout, 1.82 m (stand-up) cabin height & 8.1 m3 total baggage hold",
-        "Up to 6,297 km (600 ref) (3,400 nm (600 ref)) range & Mach 0.78 (approx. 830 km/h) cruise",
+        "Up to 6,297 km (600 ref) (3,400 nm (600 ref)) range & Mach 0.78 (approx. 833 km/h) cruise",
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Embraer Legacy 600 brochure via Global Aircraft",
+      "sourceUrl": "https://globalaircraft.us/wp-content/uploads/2024/09/Legacy600_Brochure.pdf#page=12",
+      "referenceFacts": "Long-range cruise with NBAA IFR reserves is listed at 3,250 nm with eight passengers or 3,400 nm with four.",
+      "missionFit": "Long business trips where group size varies across three separate cabin zones.",
+      "variantCaveats": "Brochure figures apply to the Legacy 600 reference; the assigned EMB-135BJ configuration and fuel capacity are confirmed before quoting."
     }
   },
   {
@@ -1526,6 +1567,10 @@
       {
         "label": "Bombardier Challenger 350 brochure",
         "url": "https://www.businessaircraft.co.in/products/bombardier/documents/Brochures2017_Challenger350.pdf#page=29"
+      },
+      {
+        "label": "Silver Air fleet example",
+        "url": "https://www.silverair.com/fleet/challenger-350/"
       }
     ],
     "heroMediaId": "fleet-bombardier-challenger-350-1",
@@ -1539,7 +1584,9 @@
         "credit": "Anna Zvereva from Tallinn, Estonia",
         "license": "CC BY-SA 2.0",
         "width": 1200,
-        "height": 800
+        "height": 800,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jetflite,_OH-ADM,_Bombardier_Challenger_350_(29037845314).jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-bombardier-challenger-350-2",
@@ -1550,7 +1597,9 @@
         "credit": "Acroterion",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 703
+        "height": 703,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bombardier_Challenger_350_N1980Z.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-bombardier-challenger-350-3",
@@ -1560,6 +1609,21 @@
         "role": "exterior",
         "credit": "ZLEA",
         "license": "CC BY-SA 4.0",
+        "width": 1400,
+        "height": 933,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_350_(N90LG,_cn_20917)_(10-20-2022).jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
+      },
+      {
+        "mediaId": "bombardier-challenger-350-ref",
+        "url": "/media/v1/fleet/bombardier-challenger-350-ref.webp",
+        "alt": "Bombardier Challenger 350 super-midsize business jet taxiing on runway",
+        "caption": "Bombardier Challenger 350 civil charter reference exterior.",
+        "role": "exterior",
+        "credit": "Sg1959",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A9H-VCB_AIRCRAFT_Bombardier_Challenger_350.jpg",
+        "referenceLabel": "Reference Challenger 350 exterior; exact registration and cabin layout vary by assigned operator.",
         "width": 1400,
         "height": 933
       }
@@ -1609,6 +1673,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Silver Air fleet example",
+      "sourceUrl": "https://www.silverair.com/fleet/challenger-350/",
+      "referenceFacts": "Example operator specification lists nine cabin seats and 3,200 nm published range separately.",
+      "missionFit": "Corporate teams on medium or longer sectors needing a wide flat-floor stand-up cabin.",
+      "variantCaveats": "Seat count and maximum published range are separate reference values rather than a combined nine-passenger non-stop guarantee."
     }
   },
   {
@@ -2054,6 +2125,10 @@
       {
         "label": "ERJ-135 cabin layout spec",
         "url": "https://www.aircharterseurope.com/files/Specs%202024/ERJ_PH-DWC_ACE_%20ASL%20Group_Specs2024.pdf#page=3"
+      },
+      {
+        "label": "Embraer - ERJ 135",
+        "url": "https://www.embraer.com/erjs/erj135/en/"
       }
     ],
     "heroMediaId": "fleet-embraer-erj-135lr-1",
@@ -2067,7 +2142,9 @@
         "credit": "Adrian Pingstone ( Arpingstone )",
         "license": "Public domain",
         "width": 1400,
-        "height": 848
+        "height": 848,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_airline_embraer_erj135_se-raa_arp.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-embraer-erj-135lr-2",
@@ -2078,7 +2155,8 @@
         "credit": "Ktr101",
         "license": "CC BY-SA 3.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-135_interior.jpg"
       },
       {
         "mediaId": "fleet-embraer-erj-135lr-3",
@@ -2089,7 +2167,8 @@
         "credit": "Ian Kirk from Broadstone, Dorset, UK",
         "license": "CC BY 2.0",
         "width": 1400,
-        "height": 787
+        "height": 787,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ_135_Yeovilton_July_12th_2013_(9269675401).jpg"
       }
     ],
     "model3d": {
@@ -2137,6 +2216,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Embraer - ERJ 135",
+      "sourceUrl": "https://www.embraer.com/erjs/erj135/en/",
+      "referenceFacts": "ERJ 135LR full-passenger range up to 1,750 nm (3,243 km) in standard single-class layout under still-air ISA conditions; three seats per row with no middle seat.",
+      "missionFit": "Regional delegations around 22 passengers travelling together between commercial airports.",
+      "variantCaveats": "Figures apply to the ERJ 135LR variant; installed seat map, baggage capacity, airfield suitability, and block flight times are confirmed by the operator."
     }
   },
   {
@@ -2589,6 +2675,10 @@
       {
         "label": "PC-12/47E Pilot Information Manual",
         "url": "https://pmt.flycompliant.com/uploads/pmtool/attachments_ptt/400/PC-12-47E-Pilot-Information-Manual-Doc-02406-%28Issue-03---Revision-3%29.pdf#page=48"
+      },
+      {
+        "label": "CFS Jets comparison, PC-12 NG column",
+        "url": "https://cfsjets.com/wp-content/uploads/2022/11/Pilatus-PC-12-Pilatus-PC-24-Pilatus-PC-12-NGX-operating-costs.pdf#page=12"
       }
     ],
     "heroMediaId": "fleet-pilatus-pc-12-47e-1",
@@ -2602,7 +2692,9 @@
         "credit": "Don Ramey Logan",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 788
+        "height": 788,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Pilatus_pc_12_N188PC_by_Don_Ramey_Logan.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-pilatus-pc-12-47e-2",
@@ -2613,7 +2705,9 @@
         "credit": "Sbscottw ( talk )",
         "license": "CC BY-SA 3.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-12_NG_with_PC-12_in_background.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-pilatus-pc-12-47e-3",
@@ -2624,7 +2718,9 @@
         "credit": "ZLEA",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 933
+        "height": 933,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-12-47E_NG_(N58CA,_1815)_(8-21-2022).jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       }
     ],
     "model3d": {
@@ -2651,7 +2747,7 @@
       },
       {
         "question": "Why choose a Pilatus PC-12/47E over a light jet?",
-        "answer": "While cruising at roughly 519 kilometers per hour up to 30,000 feet above most weather, the Pilatus PC-12/47E can land on short runways around 750 meters long, opening remote industrial airstrips, hill-adjacent airfields, and pilgrimage destinations inaccessible to most business jets."
+        "answer": "Cruising around 519 kilometers per hour up to 30,000 feet, the Pilatus PC-12/47E is designed for short-field capability under manufacturer reference conditions, though exact runway length, surface suitability, and airfield admission for regional or industrial strips are confirmed per sector by the operating carrier."
       }
     ],
     "reviewedAt": "2026-12-06",
@@ -2672,6 +2768,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "CFS Jets comparison, PC-12 NG column",
+      "sourceUrl": "https://cfsjets.com/wp-content/uploads/2022/11/Pilatus-PC-12-Pilatus-PC-24-Pilatus-PC-12-NGX-operating-costs.pdf#page=12",
+      "referenceFacts": "PC-12 NG long-range cruise comparison lists 1,638 nm under reference conditions.",
+      "missionFit": "Regional trips where access to smaller licensed airfields matters.",
+      "variantCaveats": "Exact variant (NG vs NGX) and specific airfield approval are confirmed per sector by the operating carrier; brochure figures do not imply runway clearance."
     }
   },
   {
@@ -2799,10 +2902,10 @@
       "maxRangeKm": 600,
       "rangeLabelMetric": "600 km max",
       "rangeLabelImperial": "324 nm max",
-      "operationalRangeNote": "324 nm / 600 km maximum Textron reference range; practical payload and reserve margin reduces operational leg radius.",
-      "cruiseSpeedKt": 112,
-      "cruiseSpeedKmh": 207,
-      "cruiseSpeedLabel": "112 kt (207 km/h) max cruise",
+      "operationalRangeNote": "Reference 260 nm / 482 km to 324 nm / 600 km depending on reserve assumptions (unspecified in source); confirm seats (5 pax + 1 pilot) and baggage per tail.",
+      "cruiseSpeedKt": 110,
+      "cruiseSpeedKmh": 204,
+      "cruiseSpeedLabel": "110 kt (204 km/h) normal cruise ref",
       "ceilingFt": 10000,
       "ceilingLabel": "10,000+ ft operating envelope",
       "takeoffDistanceM": null,
@@ -3070,8 +3173,8 @@
       {
         "group": "performance",
         "label": "Range & max cruise",
-        "metricValue": "600 km / 207 km/h",
-        "imperialValue": "324 nm / 112 kt",
+        "metricValue": "600 km / 204 km/h",
+        "imperialValue": "324 nm / 110 kt",
         "qualification": "Textron reference performance.",
         "sourceLabel": "Textron Fact Book",
         "sourceUrl": "https://s206.q4cdn.com/111183019/files/doc_financials/2016/sr/Fact-Book-2016-Final.pdf#page=7"
@@ -3127,6 +3230,10 @@
       {
         "label": "Cabin dimensions audit reference",
         "url": "https://www.auditor.illinois.gov/audit-reports/Performance-Special-Multi/Performance-Audits/FY94-Toll-Highway-Helicopter-Special-Inquiry.pdf#page=25"
+      },
+      {
+        "label": "West Virginia Aviation - Bell 206 Series, p. 1",
+        "url": "https://aviation.wv.gov/media/266/download#page=1"
       }
     ],
     "heroMediaId": "helicopter-editorial",
@@ -3206,10 +3313,17 @@
       "fileSizeLabel": "",
       "highlights": [
         "5 to 6 passengers seating layout, 1.28 m approx. (seated) cabin height & 0.45 m3 baggage hold",
-        "Up to 600 km max (324 nm max) range & 112 kt (207 km/h) max cruise cruise",
+        "Up to 600 km max (324 nm max) range & 110 kt (204 km/h) normal cruise ref",
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "West Virginia Aviation - Bell 206 Series, p. 1",
+      "sourceUrl": "https://aviation.wv.gov/media/266/download#page=1",
+      "referenceFacts": "Reference 206L-4 configuration seats five passengers with one pilot, 110 kt (204 km/h) normal cruise, and 260 nm stated range.",
+      "missionFit": "Small-party transfers and short venue hops with light soft-sided luggage.",
+      "variantCaveats": "Range reserve assumptions vary by operator; exact passenger seats and baggage weight are confirmed per assigned tail."
     }
   },
   {
@@ -3668,6 +3782,10 @@
       {
         "label": "Bell 407GXi cabin diagram",
         "url": "https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/407-gxi/bell-407gxi-product-specifications.pdf#page=13"
+      },
+      {
+        "label": "Superior Air - charter brochure, p. 7",
+        "url": "https://www.superior-air.gr/wp-content/uploads/2026/01/charter-brochure.pdf#page=7"
       }
     ],
     "heroMediaId": "fleet-bell-407-1",
@@ -3681,7 +3799,9 @@
         "credit": "Łukasz Golowanow & Maciek Hypś, Konflikty.pl",
         "license": "Attribution",
         "width": 1400,
-        "height": 728
+        "height": 728,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_407_G%C3%B3raszka.JPG",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-bell-407-2",
@@ -3692,7 +3812,9 @@
         "credit": "Łukasz Golowanow & Maciek Hypś, Konflikty.pl",
         "license": "Attribution",
         "width": 1400,
-        "height": 805
+        "height": 805,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_407_G%C3%B3raszka_2.JPG",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-bell-407-3",
@@ -3703,7 +3825,22 @@
         "credit": "Łukasz Golowanow & Maciek Hypś, Konflikty.pl",
         "license": "Attribution",
         "width": 1400,
-        "height": 721
+        "height": 721,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_407_G%C3%B3raszka_3.JPG",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
+      },
+      {
+        "mediaId": "bell-407-ref",
+        "url": "/media/v1/fleet/bell-407-ref.webp",
+        "alt": "Bell 407 single-engine civil turbine helicopter parked on helipad apron",
+        "caption": "Bell 407 civil helicopter reference exterior.",
+        "role": "exterior",
+        "credit": "OriginalR",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABell-407.jpg",
+        "referenceLabel": "Reference Bell 407 exterior; assigned tail, livery, and skid/float gear vary by operator.",
+        "width": 1400,
+        "height": 933
       }
     ],
     "model3d": {
@@ -3751,6 +3888,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Superior Air - charter brochure, p. 7",
+      "sourceUrl": "https://www.superior-air.gr/wp-content/uploads/2026/01/charter-brochure.pdf#page=7",
+      "referenceFacts": "Reference operator specification lists up to six passengers, one or two crew, and a 240 km/h cruise reference.",
+      "missionFit": "Short transfers for families, weddings, or executive travellers.",
+      "variantCaveats": "Available passenger seats depend on single-pilot vs two-pilot crew requirements and luggage load; confirmed per tail."
     }
   },
   {
@@ -4203,6 +4347,10 @@
       {
         "label": "Airbus H125 family reference",
         "url": "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3"
+      },
+      {
+        "label": "HeliPortugal - AS350 B3",
+        "url": "https://heliportugal.pt/en/as350-b3/"
       }
     ],
     "heroMediaId": "helicopter-editorial",
@@ -4286,6 +4434,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "HeliPortugal - AS350 B3",
+      "sourceUrl": "https://heliportugal.pt/en/as350-b3/",
+      "referenceFacts": "Reference passenger configuration lists one pilot, five passengers, and 240 km/h economy cruise.",
+      "missionFit": "Small-group regional hops and mountain-adjacent transfers subject to density altitude.",
+      "variantCaveats": "Published range and full-fuel payload figures vary across editions and are confirmed per tail by the licensed operator."
     }
   },
   {
@@ -4413,7 +4568,7 @@
       "maxRangeKm": 880,
       "rangeLabelMetric": "880 km (historical 3,850 kg ref)",
       "rangeLabelImperial": "475 nm (historical 3,850 kg ref)",
-      "operationalRangeNote": "Historical 475 nm / 880 km figure applies to a 3,850 kg configuration; confirm actual sector range on assigned 4,000 kg tail.",
+      "operationalRangeNote": "Historical fleet reports should not be read as current bookable quantity; no current bookable inventory, speed, or seating is verified for SA365N. Keep N3 data separate.",
       "cruiseSpeedKt": 140,
       "cruiseSpeedKmh": 260,
       "cruiseSpeedLabel": "~260 km/h class cruise (confirm tail)",
@@ -4782,6 +4937,10 @@
       {
         "label": "Historical SA365N cabin & performance",
         "url": "https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1981_08.pdf#page=70"
+      },
+      {
+        "label": "Pawan Hans - FY 2023-24 report, p. 12",
+        "url": "https://pawanhans.co.in/english/upload/Bilingual-Annual-Report-FY-2023-24.pdf#page=12"
       }
     ],
     "heroMediaId": "fleet-dauphin-2-sa365n-1",
@@ -4795,7 +4954,9 @@
         "credit": "Garry Knight",
         "license": "CC BY-SA 2.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerospatiale_SA-365_N_Dauphin_2.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-dauphin-2-sa365n-3",
@@ -4806,7 +4967,9 @@
         "credit": "Mariiwakura",
         "license": "CC0",
         "width": 958,
-        "height": 616
+        "height": 616,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:FHUGO_03.JPG",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "helicopter-editorial",
@@ -4865,6 +5028,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Pawan Hans - FY 2023-24 report, p. 12",
+      "sourceUrl": "https://pawanhans.co.in/english/upload/Bilingual-Annual-Report-FY-2023-24.pdf#page=12",
+      "referenceFacts": "Public annual reports document civil SA365N operations in India, though current bookable inventory, airspeed, and cabin seating are not standardized publicly.",
+      "missionFit": "Regional or coastal transfer enquiries, subject to live operator availability and review.",
+      "variantCaveats": "SA365N data is distinct from the AS365 N3 variant; assigned seating, speed, and helipad suitability are confirmed in writing by the operator."
     }
   },
   {
@@ -5383,6 +5553,10 @@
       {
         "label": "Eurocopter AS365 N3 performance",
         "url": "https://aviapages.com/media/2022/03/22/TD_AS365_N3.pdf#page=37"
+      },
+      {
+        "label": "Western Australia DFES - AS365-N3 fact sheet",
+        "url": "https://uploads-ssl.webflow.com/61ad53c6fcc4032e0c4d7e1b/61ad53c6fcc4030c5a4d7f4e_Quick-Fact-Sheet-AS365-Firebird-661.pdf#page=1"
       }
     ],
     "heroMediaId": "helicopter-editorial",
@@ -5466,6 +5640,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Western Australia DFES - AS365-N3 fact sheet",
+      "sourceUrl": "https://uploads-ssl.webflow.com/61ad53c6fcc4032e0c4d7e1b/61ad53c6fcc4030c5a4d7f4e_Quick-Fact-Sheet-AS365-Firebird-661.pdf#page=1",
+      "referenceFacts": "Reference N3 airframe dimensions measure 13.7 m overall length with an 11.9 m main rotor diameter.",
+      "missionFit": "Regional team transfers in a confirmed civil passenger configuration.",
+      "variantCaveats": "Airframe dimensions alone cannot qualify a helipad, and civil charter seating and range are confirmed separately from special-mission examples."
     }
   },
   {
@@ -5933,6 +6114,10 @@
       {
         "label": "Executive cabin dimensions reference",
         "url": "https://bjtonline.com/sites/default/files/full-issues/bjtbg2022_compressed_new.pdf#page=80"
+      },
+      {
+        "label": "Sikorsky - S-76D VIP brochure, p. 19",
+        "url": "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-76/Sikorsky-S76D-VIP-Brochure.pdf#page=19"
       }
     ],
     "heroMediaId": "fleet-sikorsky-s-76d-1",
@@ -5946,7 +6131,9 @@
         "credit": "MarekW via Wikimedia Commons",
         "license": "CC BY-SA 3.0",
         "width": 1024,
-        "height": 681
+        "height": 681,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:HeliJet_S76_landing_at_Vancouver_Harbour.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-sikorsky-s-76d-2",
@@ -5957,7 +6144,9 @@
         "credit": "Acroterion",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 708
+        "height": 708,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikorsky_S-76_N155RR_FDK_MD1.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-sikorsky-s-76d-3",
@@ -5968,7 +6157,22 @@
         "credit": "Acroterion",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 755
+        "height": 755,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sikorsky_S-76_N155RR_FDK_MD2.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
+      },
+      {
+        "mediaId": "sikorsky-s-76d-ref",
+        "url": "/media/v1/fleet/sikorsky-s-76d-ref.webp",
+        "alt": "Sikorsky S-76D twin-engine executive helicopter taxiing on apron",
+        "caption": "Sikorsky S-76D twin-engine executive helicopter reference exterior.",
+        "role": "exterior",
+        "credit": "Dave Montiverdi",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AN780P_-_KHPN.jpg",
+        "referenceLabel": "Reference Sikorsky S-76D exterior; assigned registration and executive interior vary by operator.",
+        "width": 1400,
+        "height": 875
       }
     ],
     "model3d": {
@@ -6016,6 +6220,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Sikorsky - S-76D VIP brochure, p. 19",
+      "sourceUrl": "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-76/Sikorsky-S76D-VIP-Brochure.pdf#page=19",
+      "referenceFacts": "Executive reference lists 282 km/h long-range cruise and 737 km range at 4,000 ft with a 30-minute reserve.",
+      "missionFit": "Executive twin-engine transfers between approved airports and helipads.",
+      "variantCaveats": "Higher 874 km brochure range excludes fuel reserves; assigned passenger layout and sector reserves are confirmed by the operator."
     }
   },
   {
@@ -6540,6 +6751,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "HAL - upgraded civil Dhruv, p. 2",
+      "sourceUrl": "https://hal-india.co.in/backend/wp-content/uploads/2023/03/310_Download_ALH-DHRUV-UPGRADED-CIVIL.pdf#page=2",
+      "referenceFacts": "Upgraded civil Dhruv reference lists two crew and nine or fourteen passenger seats, with 630 km ferry range including a 20-minute reserve.",
+      "missionFit": "Group regional connections when a certified civil passenger aircraft is confirmed available.",
+      "variantCaveats": "Ferry range does not establish loaded passenger reach; specific civil variant, seating, and payload are verified by the operator."
     }
   },
   {
@@ -6668,9 +6886,9 @@
       "rangeLabelMetric": "620 km main / 1,065 km aux tanks",
       "rangeLabelImperial": "335 nm main / 575 nm aux tanks",
       "operationalRangeNote": "620 km / 335 nm on main tanks, or 1,065 km / 575 nm with auxiliary fuel tanks (reduces cabin/payload capacity).",
-      "cruiseSpeedKt": 124,
-      "cruiseSpeedKmh": 230,
-      "cruiseSpeedLabel": "230 km/h (124 kt) cruise ref",
+      "cruiseSpeedKt": 119,
+      "cruiseSpeedKmh": 220,
+      "cruiseSpeedLabel": "220 km/h (119 kt) IAS <=11,100 kg / 205 km/h above (not groundspeed)",
       "ceilingFt": 19685,
       "ceilingLabel": "6,000 m ceiling ref",
       "takeoffDistanceM": null,
@@ -6931,7 +7149,7 @@
         "label": "Range (main vs aux tanks)",
         "metricValue": "620 km main / 1,065 km aux",
         "imperialValue": "335 nm main / 575 nm aux",
-        "qualification": "230 km/h (124 kt) Kazan cruise reference.",
+        "qualification": "220 km/h (119 kt) IAS <=11,100 kg (not groundspeed) Kazan cruise reference.",
         "sourceLabel": "Kazan technical brochure",
         "sourceUrl": "https://rhc.ru/upload/iblock/c50/stgy3xh7csu24pxg366kai5rg150ifto.pdf#page=8"
       },
@@ -6990,6 +7208,10 @@
       {
         "label": "Type certificate weight limits",
         "url": "https://favt.gov.ru/public/sat/karte16.pdf#page=3"
+      },
+      {
+        "label": "Russian Helicopters - Mi-172 passenger manual, p. 9",
+        "url": "https://www.rhc.ru/upload/iblock/3f1/sn1vrmlubiu8h43rcbwkjivikeuv12yb.pdf#page=9"
       }
     ],
     "heroMediaId": "helicopter-editorial",
@@ -7069,10 +7291,17 @@
       "fileSizeLabel": "",
       "highlights": [
         "Up to 26 passengers seating layout, ~1.80 m ref (stand-up) cabin height & Rear cabin stowage (confirm tail) baggage hold",
-        "Up to 620 km main / 1,065 km aux tanks (335 nm main / 575 nm aux tanks) range & 230 km/h (124 kt) cruise ref cruise",
+        "Up to 620 km main / 1,065 km aux tanks (335 nm main / 575 nm aux tanks) range & 220 km/h (119 kt) IAS <=11,100 kg cruise",
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Russian Helicopters - Mi-172 passenger manual, p. 9",
+      "sourceUrl": "https://www.rhc.ru/upload/iblock/3f1/sn1vrmlubiu8h43rcbwkjivikeuv12yb.pdf#page=9",
+      "referenceFacts": "At 1,000 m pressure altitude, the passenger manual lists 220 km/h indicated airspeed up to 11,100 kg and 205 km/h above that weight.",
+      "missionFit": "Larger party transfers requiring a confirmed high-capacity passenger layout.",
+      "variantCaveats": "Indicated airspeeds are not groundspeeds for block-time estimates; actual seats, baggage volume, and loading limits are confirmed per tail."
     }
   },
   {
@@ -7518,6 +7747,10 @@
       {
         "label": "Leonardo AW139 cabin geometry",
         "url": "https://helicopters.leonardo.com/documents/16114711/0/Brochure_AW139M.pdf/e8f93bcf-cc4f-29be-5bc7-d82c6659e785#page=4"
+      },
+      {
+        "label": "Leonardo - AW139 Energy brochure, p. 5",
+        "url": "https://helicopters.leonardo.com/documents/16114711/0/Brochure%20Energy%20AW139.pdf?t=1742373720091#page=5"
       }
     ],
     "heroMediaId": "fleet-leonardo-aw139-1",
@@ -7531,7 +7764,9 @@
         "credit": "kallerna",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 933
+        "height": 933,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlantic_Airways_AgustaWestland_AW139.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-leonardo-aw139-2",
@@ -7542,7 +7777,9 @@
         "credit": "DeltaSquad833",
         "license": "CC BY-SA 4.0",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSP_AgustaWestland_AW139.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "helicopter-editorial",
@@ -7601,6 +7838,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Leonardo - AW139 Energy brochure, p. 5",
+      "sourceUrl": "https://helicopters.leonardo.com/documents/16114711/0/Brochure%20Energy%20AW139.pdf?t=1742373720091#page=5",
+      "referenceFacts": "Typical offshore configuration seats twelve, with 306 km/h maximum cruise at 5,000 ft under manufacturer reference conditions.",
+      "missionFit": "Team transfers or VIP executive journeys in a verified twin-engine cabin.",
+      "variantCaveats": "The 1,187 km maximum figure assumes auxiliary fuel and zero reserves; VIP executive seating and payload range differ per tail."
     }
   },
   {
@@ -8050,6 +8294,10 @@
       {
         "label": "A109S training type data",
         "url": "https://www.helitransair.com/files/heli-transair/downloads/broschuere-ausbildung-stand-5-9-2013.pdf#page=19"
+      },
+      {
+        "label": "Volare Aviation - Agusta 109S Grand",
+        "url": "https://volareaviation.co.uk/wp-content/uploads/2026/01/LUGS-1-PAGER-1.pdf#page=1"
       }
     ],
     "heroMediaId": "fleet-agustawestland-a109s-grand-1",
@@ -8063,7 +8311,9 @@
         "credit": "Tvabutzku1234",
         "license": "Public domain",
         "width": 1400,
-        "height": 1050
+        "height": 1050,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:AgustaWestland_A109S_Grand.jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "fleet-agustawestland-a109s-grand-2",
@@ -8074,7 +8324,9 @@
         "credit": "Mark Harkin",
         "license": "CC BY 2.0",
         "width": 1024,
-        "height": 682
+        "height": 682,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:G-FRZN_(8512083613).jpg",
+        "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
       },
       {
         "mediaId": "helicopter-editorial",
@@ -8133,6 +8385,13 @@
         "DGCA NSOP / AOC safety standards, MRO tracking & passenger insurance checklist",
         "Route-specific booking brief, GST billing structure & cancellation schedule"
       ]
+    },
+    "researchNote": {
+      "sourceLabel": "Volare Aviation - Agusta 109S Grand",
+      "sourceUrl": "https://volareaviation.co.uk/wp-content/uploads/2026/01/LUGS-1-PAGER-1.pdf#page=1",
+      "referenceFacts": "Reference operator sheet lists five passenger seats (six in alternate layouts), 168 mph cruise, and up to 300 nm range.",
+      "missionFit": "Small executive parties and airport-to-venue transfers.",
+      "variantCaveats": "Seating varies between five and six passengers depending on cabin completion; exact seats and baggage fit are confirmed per tail."
     }
   },
   {
@@ -9603,20 +9862,26 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "AOPA Pilot",
+        "url": "https://www.aopa.org/news-and-media/all-news/2018/august/pilot/turbine-sweet-spot-cj2"
       }
     ],
     "heroMediaId": "hawker-low-angle",
     "gallery": [
       {
-        "mediaId": "hawker-low-angle",
-        "url": "/media/v1/hawker-4000-low-angle.webp",
-        "alt": "Light business jet exterior reference view",
-        "caption": "Illustrative light jet exterior visual for Cessna Citation CJ2+ charter inquiries.",
+        "mediaId": "cessna-citation-cj2-plus-ref",
+        "url": "/media/v1/fleet/cessna-citation-cj2-plus-ref.webp",
+        "alt": "Cessna Citation CJ2+ light twin-engine business jet parked outside hangar",
+        "caption": "Cessna Citation CJ2+ light jet civil reference exterior.",
         "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1079,
-        "height": 476
+        "credit": "LG1991",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACessna_Citation_CJ2%2B.jpg",
+        "referenceLabel": "Reference Cessna Citation CJ2+ exterior; livery and interior configuration vary by assigned operator.",
+        "width": 1400,
+        "height": 930
       },
       {
         "mediaId": "cabin-editorial",
@@ -9686,7 +9951,14 @@
       "description": "Charter the Cessna Citation CJ2+ light jet: 6 to 7 seats, 2,987 km non-stop range, 1,024 m short-field takeoff, enclosed lavatory, and route booking brief.",
       "ogImageId": "hawker-low-angle"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "AOPA Pilot",
+      "sourceUrl": "https://www.aopa.org/news-and-media/all-news/2018/august/pilot/turbine-sweet-spot-cj2",
+      "referenceFacts": "Published 1,613 nm range under NBAA IFR assumptions at maximum takeoff weight with full fuel.",
+      "missionFit": "Small executive groups on domestic and short regional sectors.",
+      "variantCaveats": "Full fuel load can constrain passenger and luggage payload; sector payload balance is verified by the operator."
+    }
   },
   {
     "id": "hawker-850xp",
@@ -9702,7 +9974,7 @@
     "verificationStatus": "dgca-permit-listed",
     "statusBannerText": "",
     "featuredOrder": 19,
-    "summary": "Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,893 km range, forward galley, enclosed aft lavatory, and non-stop India-to-Middle East reach.",
+    "summary": "Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,843 km reference range, forward galley, enclosed aft lavatory, and indicative India-to-Middle East reach.",
     "overview": [
       "The Hawker 850XP is one of the most trusted midsize charter platforms across India and the Middle East, offering a wide 1.83 m cabin cross-section, 1.75 m aisle height, and genuine non-stop capability between Delhi, Mumbai, Bengaluru, Dubai, Singapore, and Bangkok.",
       "Its 6.50 m main cabin combines a four-seat club section with a three-place divan and forward-facing chair, supported by a forward hot-and-cold galley and an enclosed aft lavatory."
@@ -9714,7 +9986,7 @@
       },
       {
         "title": "Multi-city corporate roadshows",
-        "detail": "High 830 km/h cruise speed and 41,000 ft ceiling cover three metros in a single day."
+        "detail": "High 796 km/h cruise speed and 41,000 ft ceiling cover three metros in a single day."
       },
       {
         "title": "Extended family holiday charters",
@@ -9809,14 +10081,14 @@
       "weightNote": "Published Hawker 850XP reference weights: 12,701 kg MTOW and 10,591 kg max landing weight."
     },
     "performance": {
-      "maxRangeNm": 2642,
-      "maxRangeKm": 4893,
-      "rangeLabelMetric": "4,893 km",
-      "rangeLabelImperial": "2,642 nm",
-      "operationalRangeNote": "2,642 nm / 4,893 km NBAA IFR range with 4 passengers; comfortably handles 5 to 6 hour international legs.",
-      "cruiseSpeedKt": 448,
-      "cruiseSpeedKmh": 830,
-      "cruiseSpeedLabel": "448 kt (approx. 830 km/h)",
+      "maxRangeNm": 2615,
+      "maxRangeKm": 4843,
+      "rangeLabelMetric": "4,843 km",
+      "rangeLabelImperial": "2,615 nm",
+      "operationalRangeNote": "2,615 nm / 4,843 km NBAA IFR reference with 4 passengers (200 lb each incl. bags); max cruise 430 kt is unsuitable as an average journey speed.",
+      "cruiseSpeedKt": 430,
+      "cruiseSpeedKmh": 796,
+      "cruiseSpeedLabel": "430 kt (796 km/h) max cruise ref (not average block speed)",
       "ceilingFt": 41000,
       "ceilingLabel": "41,000 ft (12,497 m)",
       "takeoffDistanceM": 1534,
@@ -10084,8 +10356,8 @@
       {
         "group": "performance",
         "label": "Maximum range (NBAA IFR)",
-        "metricValue": "4,893 km",
-        "imperialValue": "2,642 nm",
+        "metricValue": "4,843 km",
+        "imperialValue": "2,615 nm",
         "qualification": "4 passengers, NBAA reserves.",
         "sourceLabel": "Hawker specifications",
         "sourceUrl": "https://cessna.txtav.com/"
@@ -10120,20 +10392,26 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "Business Jet Traveler comparison",
+        "url": "https://www.bjtonline.com/sites/bjtonline.com/files/pdfs/specification_charts_hawker_850xp.pdf#page=1"
       }
     ],
     "heroMediaId": "hawker-parked",
     "gallery": [
       {
-        "mediaId": "hawker-parked",
-        "url": "/media/v1/hawker-4000-parked.webp",
-        "alt": "Midsize business jet parked on apron",
-        "caption": "Illustrative midsize jet exterior visual for Hawker 850XP charter inquiries.",
+        "mediaId": "hawker-850xp-ref",
+        "url": "/media/v1/fleet/hawker-850xp-ref.webp",
+        "alt": "Hawker 850XP midsize business jet with blended winglets climbing after takeoff",
+        "caption": "Hawker 850XP midsize jet civil reference exterior.",
         "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1025,
-        "height": 528
+        "credit": "Adrian Pingstone",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ARaytheon_hawker_850xp_ei-kjc_arp.jpg",
+        "referenceLabel": "Reference Hawker 850XP exterior; assigned registration and cabin layout vary by operator.",
+        "width": 1400,
+        "height": 930
       },
       {
         "mediaId": "cabin-editorial",
@@ -10173,7 +10451,7 @@
       "fileSizeLabel": "",
       "highlights": [
         "8-passenger club and divan cabin (1.75 m height, 1.83 m width) & 1.41 m3 baggage",
-        "4,893 km (2,642 nm) range reach for India, Gulf & Southeast Asia sectors",
+        "4,843 km (2,615 nm) range reach for India, Gulf & Southeast Asia sectors",
         "DGCA NSOP / AOC safety verification & passenger insurance checklist",
         "Route-specific booking brief, GST billing & cancellation terms"
       ]
@@ -10186,7 +10464,7 @@
     "faqs": [
       {
         "question": "Can the Hawker 850XP fly non-stop between India and Dubai or Singapore?",
-        "answer": "Yes. With a published 4,893 kilometer or 2,642 nautical mile range under NBAA IFR reserves and a fast 830 kilometer per hour cruise speed, the Hawker 850XP operates non-stop between Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Doha, Bangkok, and Singapore, subject to seasonal winds and payload."
+        "answer": "With a published 4,843 kilometer or 2,615 nautical mile range with four passengers under NBAA IFR reserves and 430 knot maximum cruise reference, the Hawker 850XP may serve indicative sectors between Indian hubs and Dubai, Doha, Bangkok, or Singapore, subject to winds, payload, and operator confirmation."
       },
       {
         "question": "How spacious is the Hawker 850XP cabin for eight passengers?",
@@ -10200,10 +10478,17 @@
     "reviewedAt": "2026-12-11",
     "seo": {
       "title": "Hawker 850XP Midsize Jet Charter Specs",
-      "description": "Charter the Hawker 850XP midsize jet: 8 seats, 1.83 m wide cabin, 4,893 km range to Dubai and Singapore, enclosed lavatory, and instant route booking PDF.",
+      "description": "Charter the Hawker 850XP midsize jet: 8 seats, 1.83 m wide cabin, 4,843 km reference range, enclosed aft lavatory, and instant route booking PDF.",
       "ogImageId": "hawker-parked"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "Business Jet Traveler comparison",
+      "sourceUrl": "https://www.bjtonline.com/sites/bjtonline.com/files/pdfs/specification_charts_hawker_850xp.pdf#page=1",
+      "referenceFacts": "Published 2,615 nm (4,843 km) range with four passengers at 200 lb each including bags under NBAA IFR assumptions; 430 kt (796 km/h) maximum cruise reference.",
+      "missionFit": "Mid-length domestic and regional international sectors for small executive teams.",
+      "variantCaveats": "Maximum cruise speed is a reference ceiling rather than an average journey speed; payload and winds adjust sector time."
+    }
   },
   {
     "id": "hawker-4000",
@@ -10637,6 +10922,10 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "ATSJETS model reference",
+        "url": "https://www.atsjetsgroup.com/sales/models/hawker-4000"
       }
     ],
     "heroMediaId": "hawker-hero",
@@ -10673,6 +10962,19 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
+      },
+      {
+        "mediaId": "hawker-4000-ref",
+        "url": "/media/v1/fleet/hawker-4000-ref.webp",
+        "alt": "Hawker 4000 super-midsize jet on ramp with airstair door open",
+        "caption": "Hawker 4000 civil ramp reference exterior.",
+        "role": "exterior",
+        "credit": "Scottst",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AHawker_4000.jpg",
+        "referenceLabel": "Reference Hawker 4000 exterior; exact livery and interior fit vary by assigned operator.",
+        "width": 1271,
+        "height": 953
       }
     ],
     "model3d": {
@@ -10705,7 +11007,7 @@
     "faqs": [
       {
         "question": "What makes the Hawker 4000 different from standard midsize jets?",
-        "answer": "The Hawker 4000 uses a carbon-composite fuselage with a 1.83 meter flat-floor stand-up aisle, 6,075 kilometer non-stop range, and Mach 0.82 cruise speed, delivering transcontinental reach, low cabin altitude, and quiet executive acoustics far beyond conventional aluminum midsize business jets."
+        "answer": "The Hawker 4000 uses a carbon-composite fuselage with a 1.83 meter flat-floor stand-up aisle, 6,075 kilometer published reference range (subject to payload, winds, and reserves), and Mach 0.82 cruise speed, delivering long-range capability, low cabin altitude, and quiet executive acoustics."
       },
       {
         "question": "How many passengers and suitcases can the Hawker 4000 carry?",
@@ -10722,7 +11024,14 @@
       "description": "Charter the Hawker 4000 super-midsize jet: 1.83 m stand-up cabin, 8 to 10 seats, 6,075 km range, 3.31 m3 baggage, 3D study, and route booking PDF.",
       "ogImageId": "hawker-hero"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "ATSJETS model reference",
+      "sourceUrl": "https://www.atsjetsgroup.com/sales/models/hawker-4000",
+      "referenceFacts": "Planning reference cites 3,100 nm seats-full at long-range cruise with NBAA IFR reserves and a 200 nm alternate (up to 3,280 nm max published).",
+      "missionFit": "Longer regional and international trips with a larger executive group.",
+      "variantCaveats": "Seats-full range differs from four-passenger figures; actual tail weight-and-balance and reserves are confirmed per itinerary."
+    }
   },
   {
     "id": "bombardier-global-6000",
@@ -11156,20 +11465,26 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "Bombardier Global 6000",
+        "url": "https://bombardier.com/en/media/2516/download#page=2"
       }
     ],
     "heroMediaId": "falcon-hero",
     "gallery": [
       {
-        "mediaId": "falcon-hero",
-        "url": "/media/v1/falcon-2000-hero.webp",
-        "alt": "Ultra-long-range business jet exterior reference",
-        "caption": "Illustrative ultra-long-range jet exterior visual for Bombardier Global 6000 inquiries.",
+        "mediaId": "bombardier-global-6000-ref",
+        "url": "/media/v1/fleet/bombardier-global-6000-ref.webp",
+        "alt": "Bombardier Global 6000 ultra-long-range business jet taxiing on airport apron",
+        "caption": "Bombardier Global 6000 ultra-long-range jet reference exterior.",
         "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1237,
-        "height": 557
+        "credit": "Simon butler",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABOMBARDIER_GLOBAL_6000.jpg",
+        "referenceLabel": "Reference Global 6000 exterior; assigned tail, livery, and cabin zones vary by operator.",
+        "width": 1400,
+        "height": 867
       },
       {
         "mediaId": "cabin-editorial",
@@ -11239,7 +11554,14 @@
       "description": "Charter the Bombardier Global 6000 ultra-long-range jet: 13 to 14 seats, three-zone cabin, 11,112 km non-stop reach, stateroom, and booking PDF.",
       "ogImageId": "falcon-hero"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "Bombardier Global 6000",
+      "sourceUrl": "https://bombardier.com/en/media/2516/download#page=2",
+      "referenceFacts": "Published 6,000 nm maximum range and typical Mach 0.85 cruise under reference conditions.",
+      "missionFit": "Non-stop intercontinental journeys requiring full stand-up cabin zones.",
+      "variantCaveats": "Maximum range assumes manufacturer reference conditions; seasonal winds and full passenger/baggage payload are reviewed per flight."
+    }
   },
   {
     "id": "atr-72-600",
@@ -11255,9 +11577,9 @@
     "verificationStatus": "dgca-permit-listed",
     "statusBannerText": "",
     "featuredOrder": 22,
-    "summary": "Short-runway 68 to 72 seat regional group charter turboprop ideal for destination weddings, corporate offsites, and tier-2/tier-3 Indian airports with 10.6 m3 cargo hold.",
+    "summary": "Short-runway 68 to 72 seat regional group charter turboprop suited for destination weddings, corporate offsites, and regional airports with 1,341 km reference range.",
     "overview": [
-      "The ATR 72-600 is the backbone of regional group airlift across India, able to operate from 1,333 m runways into wedding and leisure destinations such as Udaipur, Jodhpur, Dehradun, Jaisalmer, Diu, and Bagdogra where larger narrowbody jets face weight or parking limits.",
+      "The ATR 72-600 is the backbone of regional group airlift across India, able to operate from 1,304 m runways into wedding and leisure destinations such as Udaipur, Jodhpur, Dehradun, Jaisalmer, Diu, and Bagdogra where larger narrowbody jets face weight or parking limits.",
       "Its high-wing 1.91 m stand-up cabin seats 68 to 72 guests in a 2+2 configuration with overhead bins, forward galley, rear lavatory, and 10.6 m3 of dedicated baggage capacity."
     ],
     "idealMissions": [
@@ -11357,27 +11679,27 @@
       "mlwLabel": "22,350 kg (49,273 lbs)",
       "emptyWeightKg": 13500,
       "emptyWeightLabel": "13,500 kg BOW approx.",
-      "maxPayloadKg": 7500,
-      "maxPayloadLabel": "7,500 kg max structural",
+      "maxPayloadKg": 7250,
+      "maxPayloadLabel": "7,250 kg",
       "weightNote": "Published ATR 72-600 reference weights: 23,000 kg MTOW and 7,500 kg max structural payload."
     },
     "performance": {
-      "maxRangeNm": 740,
-      "maxRangeKm": 1370,
-      "rangeLabelMetric": "1,370 km",
-      "rangeLabelImperial": "740 nm",
-      "operationalRangeNote": "740 nm / 1,370 km range with 70 passengers and reserves; ideal for 1 to 2.5 hour regional group shuttles.",
+      "maxRangeNm": 724,
+      "maxRangeKm": 1341,
+      "rangeLabelMetric": "1,341 km",
+      "rangeLabelImperial": "724 nm",
+      "operationalRangeNote": "724 nm / 1,341 km max-passenger reference range; 72 seats at 29 in pitch (78 at 28 in). Confirm assigned seat count, baggage, and combi payload limits separately.",
       "cruiseSpeedKt": 275,
       "cruiseSpeedKmh": 510,
       "cruiseSpeedLabel": "275 kt (approx. 510 km/h)",
       "ceilingFt": 25000,
       "ceilingLabel": "25,000 ft (7,620 m)",
-      "takeoffDistanceM": 1333,
-      "takeoffLabel": "1,333 m at MTOW, sea level, ISA",
+      "takeoffDistanceM": 1304,
+      "takeoffLabel": "1,304 m ref at MTOW, ISA, sea level (example only)",
       "rotorDiameterM": null,
       "overallLengthM": 27.17,
       "powerplant": "2 x Pratt & Whitney Canada PW127M",
-      "fieldRequirementNote": "1,333 m takeoff field length accesses short regional runways across India."
+      "fieldRequirementNote": "1,304 m takeoff (MTOW, ISA, SL) and 915 m landing (MLW, SL) are reference examples, not airport admission rules; the operator confirms runway, weather, payload, and baggage."
     },
     "hubRoutes": [
       {
@@ -11637,8 +11959,8 @@
       {
         "group": "performance",
         "label": "Full-load range",
-        "metricValue": "1,370 km",
-        "imperialValue": "740 nm",
+        "metricValue": "1,341 km",
+        "imperialValue": "724 nm",
         "qualification": "70 passengers with reserves.",
         "sourceLabel": "ATR Aircraft",
         "sourceUrl": "https://www.atr-aircraft.com/"
@@ -11673,20 +11995,26 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "ATR - ATR 72-600 specifications",
+        "url": "https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-72-600/"
       }
     ],
     "heroMediaId": "group-charter-editorial",
     "gallery": [
       {
-        "mediaId": "group-charter-editorial",
-        "url": "/media/v1/group-charter-apron.webp",
-        "alt": "Group charter airliner on private apron",
-        "caption": "Illustrative regional group airliner apron visual for ATR 72-600 wedding and corporate charters.",
+        "mediaId": "atr-72-600-ref",
+        "url": "/media/v1/fleet/atr-72-600-ref.webp",
+        "alt": "ATR 72-600 twin-turboprop regional airliner parked on airport ramp",
+        "caption": "ATR 72-600 commercial regional turboprop reference exterior.",
         "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
+        "credit": "9k32Strela",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAn_ATR_72-600.jpg",
+        "referenceLabel": "Reference ATR 72-600 commercial exterior; charter livery and 68-78 seat layout vary by operating carrier.",
+        "width": 1400,
+        "height": 780
       },
       {
         "mediaId": "cabin-editorial",
@@ -11726,7 +12054,7 @@
       "fileSizeLabel": "",
       "highlights": [
         "68 to 72 seat 2+2 cabin, 1.91 m stand-up aisle & 10.6 m3 cargo hold",
-        "1,333 m short-runway access for Udaipur, Jodhpur, Dehradun & Goa charters",
+        "1,304 m short-runway access for Udaipur, Jodhpur, Dehradun & Goa charters",
         "Wedding guest logistics, airport slot coordination & safety checklist",
         "Route-specific booking brief, GST billing & cancellation terms"
       ]
@@ -11739,7 +12067,7 @@
     "faqs": [
       {
         "question": "Why choose an ATR 72-600 for destination wedding guest charters?",
-        "answer": "The ATR 72-600 seats 68 to 72 guests in one aircraft and operates comfortably from 1,333 meter runways at popular wedding airports like Udaipur, Jodhpur, Dehradun, and Goa, keeping guest arrivals and departures synchronized on a private schedule without needing multiple smaller jets."
+        "answer": "The ATR 72-600 seats 68 to 72 guests in a typical layout and lists a 1,304 meter reference takeoff distance at sea-level ISA conditions. Actual runway admission at regional airports such as Udaipur, Jodhpur, Dehradun, and Goa is confirmed per flight by the operating carrier."
       },
       {
         "question": "How much luggage can 70 guests bring on an ATR 72-600 charter?",
@@ -11753,10 +12081,17 @@
     "reviewedAt": "2026-12-11",
     "seo": {
       "title": "ATR 72-600 70-Seat Group Charter Specs",
-      "description": "Charter the ATR 72-600 regional airliner: 68 to 72 seats, 1,333 m short-runway access for weddings and corporate offsites, 10.6 m3 hold, and booking PDF.",
+      "description": "Charter the ATR 72-600 regional turboprop: 68 to 72 seats, 1,304 m takeoff reference, 1,341 km range for weddings and corporate groups, and booking PDF.",
       "ogImageId": "group-charter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "ATR - ATR 72-600 specifications",
+      "sourceUrl": "https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-72-600/",
+      "referenceFacts": "72 seats at 29 in pitch (or 78 at 28 in), 724 nm (1,341 km) max-passenger range, 7,250 kg max payload, 1,304 m takeoff ref (MTOW, ISA, SL), and 915 m landing ref (MLW, SL).",
+      "missionFit": "Short regional wedding shuttles and corporate group transfers where a 68-72+ seat cabin is confirmed.",
+      "variantCaveats": "Reference field lengths are not airport admission rules, and maximum passenger seating cannot be combined with combi cargo allowances; carrier confirms all limits."
+    }
   },
   {
     "id": "airbus-a320-charter",
@@ -11772,10 +12107,10 @@
     "verificationStatus": "dgca-permit-listed",
     "statusBannerText": "",
     "featuredOrder": 23,
-    "summary": "Full-size 150 to 180 seat narrowbody airliner for large destination weddings, corporate conventions, sports leagues, and international group airlift with 6,100 km range.",
+    "summary": "Full-size 150 to 180 seat narrowbody airliner for destination weddings, corporate conventions, sports leagues, and group airlift (6,200 km A320ceo / 6,400 km A320neo).",
     "overview": [
       "When a movement exceeds regional jet capacity, chartering a dedicated Airbus A320 places 150 to 180 guests on one private schedule with full baggage belly space (37.4 m3), custom catering, and dedicated airport terminal coordination.",
-      "Operating across domestic Indian hubs and international corridors up to 6,100 km (Dubai, Doha, Bangkok, Singapore, Male, Tashkent), the A320 unifies entire wedding parties, incentive groups, or diplomatic delegations."
+      "Operating across domestic Indian hubs and international corridors (6,200 km A320ceo / 6,400 km A320neo reference range), the A320 family unifies entire wedding parties, incentive groups, or diplomatic delegations."
     ],
     "idealMissions": [
       {
@@ -11879,11 +12214,11 @@
       "weightNote": "Published Airbus A320 reference weights: 78,000 kg MTOW and 66,000 kg max landing weight."
     },
     "performance": {
-      "maxRangeNm": 3300,
-      "maxRangeKm": 6100,
-      "rangeLabelMetric": "6,100 km",
-      "rangeLabelImperial": "3,300 nm",
-      "operationalRangeNote": "3,300 nm / 6,100 km typical range with full passenger load; handles domestic and international group charters.",
+      "maxRangeNm": 3348,
+      "maxRangeKm": 6200,
+      "rangeLabelMetric": "6,200 km (A320ceo) / 6,400 km (A320neo)",
+      "rangeLabelImperial": "3,348 nm (A320ceo) / 3,456 nm (A320neo)",
+      "operationalRangeNote": "A320ceo brochure range 6,200 km (150 two-class / 180 max) and A320neo 6,400 km (150-180 two-class / 194 max); keep ceo and neo variants separate and verify seat map, slots, stands, and payload with the operator.",
       "cruiseSpeedKt": 447,
       "cruiseSpeedKmh": 828,
       "cruiseSpeedLabel": "Mach 0.78 (approx. 828 km/h)",
@@ -12154,9 +12489,9 @@
       {
         "group": "performance",
         "label": "Maximum range",
-        "metricValue": "6,100 km",
-        "imperialValue": "3,300 nm",
-        "qualification": "Typical full-passenger range.",
+        "metricValue": "6,200 km (ceo) / 6,400 km (neo)",
+        "imperialValue": "3,348 nm (ceo) / 3,456 nm (neo)",
+        "qualification": "Published Airbus brochure range by variant (keep ceo and neo separate); confirm seat map, slots, stands, and payload with operator.",
         "sourceLabel": "Airbus A320",
         "sourceUrl": "https://aircraft.airbus.com/"
       },
@@ -12190,20 +12525,26 @@
       {
         "label": "DGCA non-scheduled operator reference",
         "url": "https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/airOperation/certification/nonscheduled/ns-oper.pdf"
+      },
+      {
+        "label": "Airbus - A320 Family facts and figures, November 2025, page 5",
+        "url": "https://www.airbus.com/sites/default/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf#page=5"
       }
     ],
     "heroMediaId": "group-charter-editorial",
     "gallery": [
       {
-        "mediaId": "group-charter-editorial",
-        "url": "/media/v1/group-charter-apron.webp",
-        "alt": "Airbus A320 group charter airliner visual",
-        "caption": "Illustrative narrowbody group charter visual for Airbus A320 wedding and corporate airlift.",
+        "mediaId": "airbus-a320-charter-ref",
+        "url": "/media/v1/fleet/airbus-a320-charter-ref.webp",
+        "alt": "Commercial Airbus A320 narrowbody airliner on runway takeoff roll",
+        "caption": "Airbus A320 narrowbody airliner reference exterior (airline livery example).",
         "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
+        "credit": "RubenVanKuik",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AEasyJet_Airbus_A320.jpg",
+        "referenceLabel": "Reference commercial Airbus A320 exterior (airline livery example); actual charter livery and cabin layout vary by assigned operator.",
+        "width": 1400,
+        "height": 788
       },
       {
         "mediaId": "cabin-editorial",
@@ -12243,7 +12584,7 @@
       "fileSizeLabel": "",
       "highlights": [
         "150 to 180 seat narrowbody cabin, 2.22 m aisle & 37.4 m3 belly hold",
-        "6,100 km (3,300 nm) range across India, Gulf & Southeast Asia",
+        "6,200 km (A320ceo) / 6,400 km (A320neo) range across India, Gulf & Southeast Asia",
         "Dedicated group check-in, custom catering & slot coordination",
         "Route-specific booking brief, GST billing & cancellation terms"
       ]
@@ -12264,15 +12605,22 @@
       },
       {
         "question": "Can the Airbus A320 operate international wedding or incentive charters from India?",
-        "answer": "Yes. With a 6,100 kilometer or 3,300 nautical mile range, the Airbus A320 flies non-stop from Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Abu Dhabi, Doha, Bangkok, Phuket, Singapore, and Male under approved international non-scheduled group charter traffic rights and permits."
+        "answer": "With a 6,200 kilometer A320ceo or 6,400 kilometer A320neo brochure range, the Airbus A320 family may serve indicative sectors from Delhi, Mumbai, Bengaluru, and Hyderabad to Dubai, Doha, Bangkok, and Singapore, subject to assigned variant, payload, traffic rights, and written operator confirmation."
       }
     ],
     "reviewedAt": "2026-12-11",
     "seo": {
       "title": "Airbus A320 180-Seat Group Charter",
-      "description": "Charter the Airbus A320 narrowbody airliner: 150 to 180 seats, 6,100 km range, 37.4 m3 baggage hold for weddings and corporate groups, and booking PDF.",
+      "description": "Charter the Airbus A320 narrowbody airliner: 150 to 180 two-class seats, 6,200 km ceo / 6,400 km neo range, 37.4 m3 hold, and reference PDF.",
       "ogImageId": "group-charter-editorial"
     },
-    "status": "published"
+    "status": "published",
+    "researchNote": {
+      "sourceLabel": "Airbus - A320 Family facts and figures, November 2025, page 5",
+      "sourceUrl": "https://www.airbus.com/sites/default/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf#page=5",
+      "referenceFacts": "A320ceo lists 150 two-class (180 max) seats and 6,200 km brochure range; A320neo lists 150-180 two-class (194 max) seats and 6,400 km brochure range; both 35.8 m span.",
+      "missionFit": "Large delegations, sports teams, and wedding parties between airports with commercial airliner handling.",
+      "variantCaveats": "A320ceo and A320neo performance differ and are tracked separately; actual seat map, slots, stands, handling, and payload are verified with the carrier."
+    }
   }
 ]

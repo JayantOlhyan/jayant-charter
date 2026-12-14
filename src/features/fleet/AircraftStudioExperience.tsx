@@ -705,10 +705,13 @@ export function AircraftStudioExperience({
           {/* Readable Specs Strip */}
           <dl className="grid grid-cols-2 gap-3 rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-4 sm:grid-cols-5 sm:gap-4 sm:p-5 tabular-nums">
             <div>
-              <dt className="text-[12px] text-[var(--jc-muted)]">Sellable seats</dt>
+              <dt className="text-[12px] text-[var(--jc-muted)]">Typical seats (per aircraft)</dt>
               <dd className="mt-1 m-0 font-serif text-[18px] text-[var(--jc-ink)]">
                 {aircraft.seating.sellablePassengerRange}
               </dd>
+              <p className="mt-0.5 mb-0 text-[11px] text-[var(--jc-muted)]">
+                Operator fleet inventory unconfirmed
+              </p>
             </div>
             <div>
               <dt className="text-[12px] text-[var(--jc-muted)]">Cabin height</dt>

@@ -819,6 +819,8 @@ export const FleetGalleryItemSchema = z.object({
   role: z.enum(["exterior", "cabin", "flight", "cockpit", "detail"]),
   credit: z.string().max(160).optional().default(""),
   license: z.string().max(80).optional().default(""),
+  sourceUrl: z.string().url().optional(),
+  referenceLabel: z.string().max(180).optional(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
 });
@@ -955,6 +957,15 @@ export const FleetAircraftSchema = z.object({
       })
     )
     .min(2),
+  researchNote: z
+    .object({
+      sourceLabel: z.string().min(2).max(160),
+      sourceUrl: z.string().url(),
+      referenceFacts: z.string().min(10).max(420),
+      missionFit: z.string().min(10).max(320),
+      variantCaveats: z.string().min(10).max(400),
+    })
+    .optional(),
   heroMediaId: z.string().min(1),
   gallery: z.array(FleetGalleryItemSchema).min(1),
   model3d: FleetModel3DSlotSchema,

@@ -100,7 +100,7 @@ export function RangeRouteVisualizer({
       {activeHub && (
         <div
           role="tabpanel"
-          aria-label={`Non-stop charter sectors from ${activeHub.hubCity}`}
+          aria-label={`Indicative charter sectors from ${activeHub.hubCity}`}
           className="mt-6 grid grid-cols-1 gap-3.5 @[480px]:grid-cols-2 @[820px]:grid-cols-3"
         >
           {activeHub.routes.map((route) => {
@@ -141,10 +141,16 @@ export function RangeRouteVisualizer({
                         "shrink-0 rounded-full border px-2.5 py-0.5 text-[11.5px] font-semibold",
                         metrics.feasibility === "nonstop"
                           ? "border-[var(--jc-success-border)] bg-[var(--jc-success-bg)] text-[var(--jc-success)]"
-                          : "border-[var(--jc-line-strong)] bg-[var(--jc-stone)] text-[var(--jc-ink)]"
+                          : metrics.feasibility === "fuel-stop"
+                            ? "border-[var(--jc-danger-border)] bg-[var(--jc-danger-bg)] text-[var(--jc-danger)]"
+                            : "border-[var(--jc-line-strong)] bg-[var(--jc-stone)] text-[var(--jc-ink)]"
                       )}
                     >
-                      {metrics.feasibility === "nonstop" ? "Indicative non-stop" : "Verify payload"}
+                      {metrics.feasibility === "nonstop"
+                        ? "Indicative non-stop"
+                        : metrics.feasibility === "fuel-stop"
+                          ? `Exceeds range (est. ${metrics.suggestedStops} stop)`
+                          : "Verify payload"}
                     </span>
                   </div>
 
@@ -195,6 +201,10 @@ export function RangeRouteVisualizer({
           })}
         </div>
       )}
+
+      <p className="mt-4 mb-0 text-[12.5px] leading-relaxed text-[var(--jc-muted)]">
+        Sector times use great-circle distance and ~88% of published cruise as an indicative block speed plus climb/approach allowance (max or indicated cruise is not average groundspeed). Actual duration, payload, stops, and airport/helipad clearance are confirmed by the licensed operator.
+      </p>
     </div>
   );
 }

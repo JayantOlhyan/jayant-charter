@@ -93,6 +93,7 @@ export interface PublicCatalogueAircraft {
   seats: IllustrativeSeatNode[];
   helicopterOps: HelicopterOpsProfile | null;
   unknownFields: string[];
+  researchNote?: FleetAircraftRecord["researchNote"];
   pdfDownloadUrl: string;
   relatedFleetSlugs: string[];
   reviewedAt: string;
@@ -450,7 +451,7 @@ function detectUnknownFields(record: FleetAircraftRecord): string[] {
   if (/confirm/i.test(record.performance.rangeLabelMetric)) {
     unknowns.push("Published range depends on installed fuel system and reserve policy.");
   }
-  unknowns.push("Live aircraft availability, tail assignment, and exact charter pricing are confirmed per itinerary.");
+  unknowns.push("Typical seat count describes one reference aircraft cabin; live operator fleet count, inventory, and tail availability are unconfirmed until quoted.");
   return unknowns;
 }
 
@@ -495,6 +496,7 @@ export function toPublicCatalogueAircraft(
     seats: buildIllustrativeSeats(record),
     helicopterOps: buildHelicopterOps(record),
     unknownFields: detectUnknownFields(record),
+    researchNote: record.researchNote,
     pdfDownloadUrl: `/api/fleet/${record.slug}/pdf`,
     relatedFleetSlugs: record.relatedFleetSlugs,
     reviewedAt: record.reviewedAt,

@@ -90,6 +90,9 @@ export function findCharterAirport(query: string): CharterAirport | undefined {
 const EARTH_RADIUS_KM = 6371;
 const KM_TO_NM = 0.539957;
 
+export const INDICATIVE_BLOCK_SPEED_FACTOR = 0.88;
+export const INDICATIVE_NONSTOP_RANGE_RATIO = 0.85;
+
 export function calculateGreatCircleKm(
   lat1: number,
   lng1: number,
@@ -115,6 +118,17 @@ export type RouteFeasibilityTier =
   | "fuel-stop"
   | "custom-verify";
 
+export interface IndicativeSectorEstimate {
+  distanceKm: number;
+  distanceNm: number;
+  effectiveBlockKmh: number | null;
+  flightTimeLabel: string | null;
+  rangeUtilizationPct: number | null;
+  feasibility: RouteFeasibilityTier;
+  suggestedStops: number;
+  assumptionsNote: string;
+}
+
 export interface RouteEvaluationResult {
   origin: CharterAirport | null;
   destination: CharterAirport | null;
@@ -125,6 +139,8 @@ export interface RouteEvaluationResult {
   feasibility: RouteFeasibilityTier;
   headline: string;
   detail: string;
+  assumptionsNote: string;
+  airportGuidanceNote: string;
   suggestedStops: number;
 }
 
@@ -137,6 +153,98 @@ export function formatDurationFromHours(hours: number): string {
   return `${hrs} hr ${String(mins).padStart(2, "0")} min`;
 }
 
+export function estimateIndicativeSector(params: {
+  distanceKm: number;
+  maxRangeKm: number | null;
+  cruiseSpeedKmh: number | null;
+  isHelicopter: boolean;
+}): IndicativeSectorEstimate {
+  const { distanceKm, maxRangeKm, cruiseSpeedKmh, isHelicopter } = params;
+  const distanceNm = Math.round(distanceKm * KM_TO_NM);
+  const climbBufferHours = isHelicopter ? 10 / 60 : 18 / 60;
+  const effectiveBlockKmh =
+    cruiseSpeedKmh && cruiseSpeedKmh > 0
+      ? Math.round(cruiseSpeedKmh * INDICATIVE_BLOCK_SPEED_FACTOR)
+      : null;
+
+  const flightTimeLabel =
+    effectiveBlockKmh && effectiveBlockKmh > 0
+      ? formatDurationFromHours(distanceKm / effectiveBlockKmh + climbBufferHours)
+      : null;
+
+  const assumptionsNote =
+    "Great-circle estimate using ~88% of published cruise as an indicative block speed plus climb/approach allowance (max or indicated cruise is not average groundspeed); actual time, payload, winds, ATC routing, and fuel stops are confirmed by the licensed operator.";
+
+  if (!maxRangeKm || maxRangeKm <= 0) {
+    return {
+      distanceKm,
+      distanceNm,
+      effectiveBlockKmh,
+      flightTimeLabel,
+      rangeUtilizationPct: null,
+      feasibility: "custom-verify",
+      suggestedStops: 0,
+      assumptionsNote,
+    };
+  }
+
+  const rangeUtilizationPct = Math.round((distanceKm / maxRangeKm) * 100);
+  if (distanceKm <= maxRangeKm * INDICATIVE_NONSTOP_RANGE_RATIO) {
+    return {
+      distanceKm,
+      distanceNm,
+      effectiveBlockKmh,
+      flightTimeLabel,
+      rangeUtilizationPct,
+      feasibility: "nonstop",
+      suggestedStops: 0,
+      assumptionsNote,
+    };
+  }
+  if (distanceKm <= maxRangeKm) {
+    return {
+      distanceKm,
+      distanceNm,
+      effectiveBlockKmh,
+      flightTimeLabel,
+      rangeUtilizationPct,
+      feasibility: "reserve-dependent",
+      suggestedStops: 0,
+      assumptionsNote,
+    };
+  }
+
+  const suggestedStops = Math.max(
+    1,
+    Math.ceil(distanceKm / (maxRangeKm * INDICATIVE_NONSTOP_RANGE_RATIO)) - 1
+  );
+  return {
+    distanceKm,
+    distanceNm,
+    effectiveBlockKmh,
+    flightTimeLabel,
+    rangeUtilizationPct,
+    feasibility: "fuel-stop",
+    suggestedStops,
+    assumptionsNote,
+  };
+}
+
+function buildAirportGuidanceNote(
+  isHelicopter: boolean,
+  origin: CharterAirport | null,
+  destination: CharterAirport | null
+): string {
+  if (!isHelicopter) {
+    return "Fixed-wing aircraft operate only from licensed runways with suitable length, pavement, customs, and parking; final airfield admission is confirmed by the operating carrier.";
+  }
+  const touchesHelipad =
+    origin?.kind === "helipad" || destination?.kind === "helipad";
+  return touchesHelipad
+    ? "Helipad operations require DGCA/local district NOC, obstacle survey, fire-tender standby, and daylight/weather clearance confirmed by the licensed NSOP operator."
+    : "Helicopter airport and helipad transfers remain subject to ATC slots, rotor clearance, density-altitude payload limits, and written operator confirmation.";
+}
+
 export function evaluateAircraftRoute(params: {
   originQuery: string;
   destinationQuery: string;
@@ -144,8 +252,16 @@ export function evaluateAircraftRoute(params: {
 }): RouteEvaluationResult {
   const origin = findCharterAirport(params.originQuery) ?? null;
   const destination = findCharterAirport(params.destinationQuery) ?? null;
+  const isHelicopter = params.aircraft.inquiryServiceKey === "helicopter";
   const maxRangeKm = params.aircraft.performance.maxRangeKm;
   const cruiseKmh = params.aircraft.performance.cruiseSpeedKmh;
+  const airportGuidanceNote = buildAirportGuidanceNote(
+    isHelicopter,
+    origin,
+    destination
+  );
+  const baseAssumptions =
+    "Great-circle estimate only; actual block time, payload, winds, and fuel stops depend on assigned tail and operator flight planning.";
 
   if (!origin || !destination) {
     return {
@@ -158,7 +274,9 @@ export function evaluateAircraftRoute(params: {
       feasibility: "custom-verify",
       headline: "Custom airfield or helipad verification",
       detail:
-        "One or both points are custom cities, airstrips, or private helipads. Submit your itinerary so Jayant can compute exact track distance, runway/helipad clearance, and fuel margins.",
+        "One or both points are custom cities, airstrips, or private helipads. Submit your itinerary so Jayant can verify track distance, runway/helipad clearance, and fuel margins with the operator.",
+      assumptionsNote: baseAssumptions,
+      airportGuidanceNote,
       suggestedStops: 0,
     };
   }
@@ -175,6 +293,26 @@ export function evaluateAircraftRoute(params: {
       headline: "Select a different destination",
       detail:
         "Origin and destination match. Choose a distinct destination city or enter a custom helipad/site name for local aerial or shuttle operations.",
+      assumptionsNote: baseAssumptions,
+      airportGuidanceNote,
+      suggestedStops: 0,
+    };
+  }
+
+  if (!isHelicopter && (origin.kind === "helipad" || destination.kind === "helipad")) {
+    return {
+      origin,
+      destination,
+      distanceKm: null,
+      distanceNm: null,
+      flightTimeLabel: null,
+      rangeUtilizationPct: null,
+      feasibility: "custom-verify",
+      headline: "Helipad incompatible with fixed-wing aircraft",
+      detail:
+        "Fixed-wing aircraft cannot land at a helipad. Select a nearby airport or switch to a twin/single-engine helicopter option subject to operator confirmation.",
+      assumptionsNote: baseAssumptions,
+      airportGuidanceNote,
       suggestedStops: 0,
     };
   }
@@ -185,75 +323,78 @@ export function evaluateAircraftRoute(params: {
     destination.lat,
     destination.lng
   );
-  const distanceNm = Math.round(distanceKm * KM_TO_NM);
+  const estimate = estimateIndicativeSector({
+    distanceKm,
+    maxRangeKm,
+    cruiseSpeedKmh: cruiseKmh,
+    isHelicopter,
+  });
 
-  const climbBufferHours =
-    params.aircraft.inquiryServiceKey === "helicopter" ? 10 / 60 : 18 / 60;
-  const flightTimeLabel =
-    cruiseKmh && cruiseKmh > 0
-      ? formatDurationFromHours(distanceKm / cruiseKmh + climbBufferHours)
-      : null;
-
-  if (!maxRangeKm || maxRangeKm <= 0) {
+  if (estimate.feasibility === "custom-verify") {
     return {
       origin,
       destination,
-      distanceKm,
-      distanceNm,
-      flightTimeLabel,
+      distanceKm: estimate.distanceKm,
+      distanceNm: estimate.distanceNm,
+      flightTimeLabel: estimate.flightTimeLabel,
       rangeUtilizationPct: null,
       feasibility: "custom-verify",
       headline: "Range verified per assigned tail",
       detail:
         "Great-circle distance calculated. Exact range and fuel reserves are verified against the assigned tail configuration.",
+      assumptionsNote: estimate.assumptionsNote,
+      airportGuidanceNote,
       suggestedStops: 0,
     };
   }
 
-  const rangeUtilizationPct = Math.round((distanceKm / maxRangeKm) * 100);
-
-  if (distanceKm <= maxRangeKm * 0.82) {
+  if (estimate.feasibility === "nonstop") {
     return {
       origin,
       destination,
-      distanceKm,
-      distanceNm,
-      flightTimeLabel,
-      rangeUtilizationPct,
+      distanceKm: estimate.distanceKm,
+      distanceNm: estimate.distanceNm,
+      flightTimeLabel: estimate.flightTimeLabel,
+      rangeUtilizationPct: estimate.rangeUtilizationPct,
       feasibility: "nonstop",
       headline: "Within reference range (indicative)",
-      detail: `${origin.city} to ${destination.city} is approx. ${rangeUtilizationPct}% of the ${params.aircraft.displayTitle}'s published reference range (${params.aircraft.performance.rangeLabelMetric}). Great-circle estimate only; the licensed operator confirms actual non-stop feasibility, IFR reserves, winds, runway length, and payload.`,
+      detail: `${origin.city} to ${destination.city} is approx. ${estimate.rangeUtilizationPct}% of the ${params.aircraft.displayTitle}'s published reference range (${params.aircraft.performance.rangeLabelMetric}). Great-circle estimate only; the licensed operator confirms actual non-stop feasibility, IFR reserves, winds, runway/helipad suitability, and payload.`,
+      assumptionsNote: estimate.assumptionsNote,
+      airportGuidanceNote,
       suggestedStops: 0,
     };
   }
 
-  if (distanceKm <= maxRangeKm) {
+  if (estimate.feasibility === "reserve-dependent") {
     return {
       origin,
       destination,
-      distanceKm,
-      distanceNm,
-      flightTimeLabel,
-      rangeUtilizationPct,
+      distanceKm: estimate.distanceKm,
+      distanceNm: estimate.distanceNm,
+      flightTimeLabel: estimate.flightTimeLabel,
+      rangeUtilizationPct: estimate.rangeUtilizationPct,
       feasibility: "reserve-dependent",
       headline: "Near reference range limit (operator check)",
-      detail: `${origin.city} to ${destination.city} is approx. ${rangeUtilizationPct}% of published reference range. Great-circle estimate only; seasonal headwinds, alternate airport fuel, and passenger baggage weight must be verified by the licensed operator.`,
+      detail: `${origin.city} to ${destination.city} is approx. ${estimate.rangeUtilizationPct}% of published reference range. Great-circle estimate only; seasonal headwinds, alternate airport fuel, and passenger baggage weight must be verified by the licensed operator.`,
+      assumptionsNote: estimate.assumptionsNote,
+      airportGuidanceNote,
       suggestedStops: 0,
     };
   }
 
-  const suggestedStops = Math.max(1, Math.ceil(distanceKm / (maxRangeKm * 0.8)) - 1);
   return {
     origin,
     destination,
-    distanceKm,
-    distanceNm,
-    flightTimeLabel,
-    rangeUtilizationPct,
+    distanceKm: estimate.distanceKm,
+    distanceNm: estimate.distanceNm,
+    flightTimeLabel: estimate.flightTimeLabel,
+    rangeUtilizationPct: estimate.rangeUtilizationPct,
     feasibility: "fuel-stop",
-    headline: `Exceeds reference range (est. ${suggestedStops} fuel stop${suggestedStops > 1 ? "s" : ""})`,
-    detail: `At approx. ${distanceKm.toLocaleString("en-US")} km great-circle, this sector exceeds the ${params.aircraft.displayTitle}'s ${params.aircraft.performance.rangeLabelMetric} published reference range. An en-route refuel or longer-range aircraft is required; the operator confirms routing.`,
-    suggestedStops,
+    headline: `Exceeds reference range (est. ${estimate.suggestedStops} fuel stop${estimate.suggestedStops > 1 ? "s" : ""})`,
+    detail: `At approx. ${estimate.distanceKm.toLocaleString("en-US")} km great-circle, this sector exceeds the ${params.aircraft.displayTitle}'s ${params.aircraft.performance.rangeLabelMetric} published reference range. An en-route refuel or longer-range aircraft is required; the operator confirms routing.`,
+    assumptionsNote: estimate.assumptionsNote,
+    airportGuidanceNote,
+    suggestedStops: estimate.suggestedStops,
   };
 }
 
@@ -278,43 +419,36 @@ export function reconcileHubRouteMetrics(
   distanceKm: number;
   distanceNm: number;
   flightTimeLabel: string;
-  feasibility: "nonstop" | "reserve-dependent";
+  feasibility: "nonstop" | "reserve-dependent" | "fuel-stop";
+  suggestedStops: number;
 } {
   const origin = CHARTER_AIRPORTS.find((a) => a.icao === hubCode);
   const destination = CHARTER_AIRPORTS.find((a) => a.iata === route.iata);
-  if (!origin || !destination) {
-    return {
-      distanceKm: route.distanceKm,
-      distanceNm: route.distanceNm,
-      flightTimeLabel: route.flightTimeLabel,
-      feasibility: route.feasibility,
-    };
-  }
+  const distanceKm =
+    origin && destination
+      ? calculateGreatCircleKm(
+          origin.lat,
+          origin.lng,
+          destination.lat,
+          destination.lng
+        )
+      : route.distanceKm;
 
-  const distanceKm = calculateGreatCircleKm(
-    origin.lat,
-    origin.lng,
-    destination.lat,
-    destination.lng
-  );
-  const distanceNm = Math.round(distanceKm * KM_TO_NM);
-  const climbBufferHours =
-    aircraft.inquiryServiceKey === "helicopter" ? 10 / 60 : 18 / 60;
-  const cruiseKmh = aircraft.performance.cruiseSpeedKmh;
-  const flightTimeLabel =
-    cruiseKmh && cruiseKmh > 0
-      ? formatDurationFromHours(distanceKm / cruiseKmh + climbBufferHours)
-      : route.flightTimeLabel;
-  const maxRangeKm = aircraft.performance.maxRangeKm;
-  const feasibility: "nonstop" | "reserve-dependent" =
-    maxRangeKm && distanceKm <= maxRangeKm * 0.82
-      ? "nonstop"
-      : "reserve-dependent";
+  const estimate = estimateIndicativeSector({
+    distanceKm,
+    maxRangeKm: aircraft.performance.maxRangeKm,
+    cruiseSpeedKmh: aircraft.performance.cruiseSpeedKmh,
+    isHelicopter: aircraft.inquiryServiceKey === "helicopter",
+  });
 
   return {
-    distanceKm,
-    distanceNm,
-    flightTimeLabel,
-    feasibility,
+    distanceKm: estimate.distanceKm,
+    distanceNm: estimate.distanceNm,
+    flightTimeLabel: estimate.flightTimeLabel ?? route.flightTimeLabel,
+    feasibility:
+      estimate.feasibility === "custom-verify"
+        ? route.feasibility
+        : estimate.feasibility,
+    suggestedStops: estimate.suggestedStops,
   };
 }

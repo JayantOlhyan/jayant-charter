@@ -47,3 +47,35 @@ All 27 civil aircraft reference photographs below were sourced from Wikimedia Co
 | AgustaWestland A109S Grand (#2) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:G-FRZN_(8512083613).jpg) | CC BY 2.0 (Mark Harkin) | `/media/v1/fleet/agustawestland-a109s-grand-2.webp` | 1024x682 optimized WebP + AVIF |
 | Bell 412 family (#1) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Agusta_Bell_412EP_OH-HVK_Malmi_3.JPG) | Public domain (MKFI) | `/media/v1/fleet/bell-412-family-1.webp` | 1400x933 optimized WebP + AVIF |
 | Bell 412 family (#2) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bell_412EP_(EC-KMU)_INAER.jpg) | CC BY 2.0 (José A. Montes) | `/media/v1/fleet/bell-412-family-2.webp` | 1024x683 optimized WebP + AVIF |
+| Embraer Legacy 600 (EMB-135BJ ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AEmbraer_Legacy_600.JPG) | CC0 (My another account) | `/media/v1/fleet/embraer-legacy-emb-135bj-ref.webp` | 1400x804 optimized WebP + AVIF |
+| Bombardier Challenger 350 (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3A9H-VCB_AIRCRAFT_Bombardier_Challenger_350.jpg) | CC BY-SA 4.0 (Sg1959) | `/media/v1/fleet/bombardier-challenger-350-ref.webp` | 1400x933 optimized WebP + AVIF |
+| Bell 407 (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3ABell-407.jpg) | CC BY-SA 4.0 (OriginalR) | `/media/v1/fleet/bell-407-ref.webp` | 1400x933 optimized WebP + AVIF |
+| Sikorsky S-76D (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AN780P_-_KHPN.jpg) | CC BY 4.0 (Dave Montiverdi) | `/media/v1/fleet/sikorsky-s-76d-ref.webp` | 1400x875 optimized WebP + AVIF |
+| Cessna Citation CJ2+ (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3ACessna_Citation_CJ2%2B.jpg) | CC BY-SA 3.0 (LG1991) | `/media/v1/fleet/cessna-citation-cj2-plus-ref.webp` | 1400x930 optimized WebP + AVIF |
+| Hawker 850XP (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3ARaytheon_hawker_850xp_ei-kjc_arp.jpg) | Public domain (Adrian Pingstone) | `/media/v1/fleet/hawker-850xp-ref.webp` | 1400x930 optimized WebP + AVIF |
+| Hawker 4000 (ramp ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AHawker_4000.jpg) | CC BY 4.0 (Scottst) | `/media/v1/fleet/hawker-4000-ref.webp` | 1271x953 optimized WebP + AVIF |
+| Bombardier Global 6000 (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3ABOMBARDIER_GLOBAL_6000.jpg) | CC BY-SA 4.0 (Simon butler) | `/media/v1/fleet/bombardier-global-6000-ref.webp` | 1400x867 optimized WebP + AVIF |
+| ATR 72-600 (ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AAn_ATR_72-600.jpg) | CC0 (9k32Strela) | `/media/v1/fleet/atr-72-600-ref.webp` | 1400x780 optimized WebP + AVIF |
+| Airbus A320 (airline livery ref) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File%3AEasyJet_Airbus_A320.jpg) | CC BY 4.0 (RubenVanKuik) | `/media/v1/fleet/airbus-a320-charter-ref.webp` | 1400x788 optimized WebP + AVIF |
+
+## Pass 5 Photo Audit - Record of Exclusions
+
+All remaining files from `/tmp/Jayant_Charter_Photos/` were excluded from integration for the following reasons:
+
+- **Military / State-Insignia Exteriors (5 excluded):**
+  - `01-dassault-falcon-2000lx/exterior.jpg` (`F-RAFD`, French Air Force military registration + letterbox bars; existing civil Falcon 2000LX photo retained)
+  - `04-embraer-erj-135lr/exterior.jpg` (`145-209`, Hellenic Air Force military roundel/markings; existing civil ERJ-135LR photos retained)
+  - `12-hal-dhruv-alh/exterior.jpg` (Indian Air Force military example + GODL India license flagged for review)
+  - `13-mil-mi-172/exterior.jpg` (Malawi Defence Force military roundel, civil registration unconfirmed)
+  - `14-leonardo-aw139/exterior.jpg` (`G-XXEE`, UK Royal Household state/royal crest; existing 2 civil AW139 photos retained)
+- **Uncertain / GFDL / Restricted Rights or Emergency / Public-Service Agency (6 excluded):**
+  - `05-pilatus-pc-12-47e/exterior.jpg` (GFDL 1.2; existing 3 CC/BY-SA civil PC-12 photos retained)
+  - `06-bell-206l-4-longranger/exterior.jpg` (GFDL 1.2)
+  - `08-airbus-as350-b3-ecureuil/exterior.jpg` (GFDL / restricted CC flagged for review)
+  - `09-dauphin-2-sa365n/exterior.jpg` (CC BY-SA 3.0 flagged for review, public-service helicopter; existing 2 civil Dauphin photos retained)
+  - `10-airbus-as365-n3-dauphin/exterior.jpg` (Indonesia public domain flagged for review, BNPB disaster/emergency agency at Air Force Base)
+  - `15-agustawestland-a109s-grand/exterior.jpg` (GFDL 1.2; existing 2 civil A109S photos retained)
+- **Interior / Cockpit / Baggage Images Excluded (No Interior Changes, 5 excluded):**
+  - `07-bell-407/Cockpit.jpg`, `18-hawker-4000/Cockpit.jpg`, `19-bombardier-global-6000/Cockpit.jpg`, `20-atr-72-600/Cabin.jpg`, `21-airbus-a320-charter/Baggage.jpg`
+- **Duplicates Already Self-Hosted (25 excluded):**
+  - All 25 existing `*.webp` reference files in `/tmp/Jayant_Charter_Photos/` folders already present under `public/media/v1/fleet/`.

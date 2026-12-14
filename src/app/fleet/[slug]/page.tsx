@@ -231,7 +231,7 @@ export default async function FleetAircraftDetailPage({
           <div className="jc-no-print flex flex-col justify-between gap-6 rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-teal)] p-7 text-[var(--jc-ivory)] md:flex-row md:items-center md:p-11">
             <div className="max-w-[56ch]">
               <h2 className="font-serif text-[30px] leading-tight text-[var(--jc-ivory)]">
-                Check live availability for {aircraft.displayTitle}
+                Request availability &amp; operator verification for {aircraft.displayTitle}
               </h2>
               <p className="mt-3 mb-0 text-[15px] leading-relaxed text-[var(--jc-ivory-soft)]">
                 Share your departure city, destination, preferred date, and passenger count. Jayant will verify runway or helipad feasibility, baggage margin, and written pricing directly with licensed operating carriers.

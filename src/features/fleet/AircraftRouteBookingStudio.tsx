@@ -344,7 +344,7 @@ export function AircraftRouteBookingStudio({
                   htmlFor={`${baseId}-pax`}
                   className="text-[13px] font-semibold text-[var(--jc-ink)]"
                 >
-                  Passengers (max {aircraft.seating.maxSeatsNumeric})
+                  Passengers (typical max {aircraft.seating.maxSeatsNumeric} per aircraft)
                 </Label>
                 <div className="mt-1.5 flex items-center gap-2">
                   <button
@@ -404,7 +404,7 @@ export function AircraftRouteBookingStudio({
                 htmlFor={`${baseId}-pax-return`}
                 className="text-[13px] font-semibold text-[var(--jc-ink)]"
               >
-                Passengers (max {aircraft.seating.maxSeatsNumeric})
+                Passengers (typical max {aircraft.seating.maxSeatsNumeric} per aircraft)
               </Label>
               <div className="mt-1.5 flex max-w-[260px] items-center gap-2">
                 <button
@@ -571,11 +571,13 @@ export function AircraftRouteBookingStudio({
               {evaluation.detail}
             </p>
 
+            <p className="m-0 text-[12.5px] leading-relaxed text-[var(--jc-muted)]">
+              {evaluation.assumptionsNote}
+            </p>
+
             <div className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] p-3.5 text-[13px] leading-relaxed text-[var(--jc-muted)]">
-              <strong className="text-[var(--jc-ink)]">Runway &amp; written terms:</strong>{" "}
-              {aircraft.performance.fieldRequirementNote} Written charter pricing,
-              applicable taxes, and carrier terms are confirmed per itinerary before
-              any commitment.
+              <strong className="text-[var(--jc-ink)]">Airport, helipad &amp; written terms:</strong>{" "}
+              {evaluation.airportGuidanceNote} {aircraft.performance.fieldRequirementNote} Typical seat count describes one reference cabin; live operator fleet inventory and pricing are confirmed per itinerary before commitment.
             </div>
           </div>
 

@@ -477,6 +477,47 @@ export function AircraftDossierInteractive({
 
           <WeightEnvelopeCard aircraft={aircraft} unitSystem={unitSystem} />
 
+          {aircraft.researchNote && (
+            <div
+              data-testid="aircraft-research-note"
+              className="rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] p-5 sm:p-6"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--jc-line-light)] pb-3">
+                <h3 className="m-0 font-serif text-[20px] text-[var(--jc-ink)]">
+                  Verified technical reference, mission fit &amp; variant caveats
+                </h3>
+                <a
+                  href={aircraft.researchNote.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[13px] font-medium text-[var(--jc-teal)] underline underline-offset-4 hover:opacity-80"
+                >
+                  Source: {aircraft.researchNote.sourceLabel}
+                </a>
+              </div>
+              <dl className="mt-4 grid grid-cols-1 gap-4 text-[13.5px] leading-relaxed md:grid-cols-3">
+                <div>
+                  <dt className="font-semibold text-[var(--jc-ink)]">Reference figures</dt>
+                  <dd className="mt-1 m-0 text-[var(--jc-muted)]">
+                    {aircraft.researchNote.referenceFacts}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-[var(--jc-ink)]">Charter mission fit</dt>
+                  <dd className="mt-1 m-0 text-[var(--jc-muted)]">
+                    {aircraft.researchNote.missionFit}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-[var(--jc-ink)]">Variant &amp; inventory caveats</dt>
+                  <dd className="mt-1 m-0 text-[var(--jc-muted)]">
+                    {aircraft.researchNote.variantCaveats} Typical seat figures describe one reference cabin; live operator fleet count and tail availability are confirmed only when quoted.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          )}
+
           {/* Modern Web Guidance Responsive Table (@container stacked on <600px) */}
           <div
             tabIndex={0}

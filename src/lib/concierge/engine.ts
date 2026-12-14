@@ -1,4 +1,8 @@
 import type { PublicCatalogueAircraft } from "@/lib/aircraft-catalogue";
+import {
+  estimateIndicativeSector,
+  INDICATIVE_NONSTOP_RANGE_RATIO,
+} from "@/lib/route-calculator";
 import { detectSceneCommand, mergeTripWithInput } from "./parser";
 import type {
   ConciergeRecommendation,
@@ -227,6 +231,13 @@ export function evaluateConciergeTurn({
     const tradeoffs: string[] = [];
 
     if (longestLegKm !== null && maxRangeKm !== null) {
+      const sectorEstimate = estimateIndicativeSector({
+        distanceKm: longestLegKm,
+        maxRangeKm,
+        cruiseSpeedKmh: ac.performance.cruiseSpeedKmh,
+        isHelicopter: ac.isHelicopter,
+      });
+
       if (ac.isHelicopter && longestLegKm > maxRangeKm * 1.15) {
         addRejection(
           `Helicopter range (~${maxRangeKm} km) below ${longestLegKm} km sector`
@@ -246,20 +257,23 @@ export function evaluateConciergeTurn({
         continue;
       }
 
-      if (longestLegKm <= maxRangeKm * 0.85) {
+      const timeSuffix = sectorEstimate.flightTimeLabel
+        ? ` | Est. ${sectorEstimate.flightTimeLabel}`
+        : "";
+      if (sectorEstimate.feasibility === "nonstop") {
         fitReasons.push(
-          `Within published reference range (~${longestLegKm.toLocaleString("en-IN")} km great-circle vs ${ac.performance.rangeLabelMetric} max; operator confirms payload, winds & reserves)`
+          `Within published reference range (~${longestLegKm.toLocaleString("en-IN")} km great-circle vs ${ac.performance.rangeLabelMetric} max${timeSuffix}; operator confirms payload, winds & reserves)`
         );
-      } else if (longestLegKm <= maxRangeKm) {
+      } else if (sectorEstimate.feasibility === "reserve-dependent") {
         fitReasons.push(
-          `Within published range (${ac.performance.rangeLabelMetric} max vs ~${longestLegKm.toLocaleString("en-IN")} km leg)`
+          `Near reference range (${ac.performance.rangeLabelMetric} max vs ~${longestLegKm.toLocaleString("en-IN")} km leg${timeSuffix})`
         );
         unknownFlags.push(
-          "Sector uses >85% of published ferry range; confirm payload, winds, and IFR reserves."
+          "Sector uses >85% of published reference range; confirm payload, winds, and IFR reserves."
         );
       } else {
         tradeoffs.push(
-          `Requires technical fuel stop (~${longestLegKm.toLocaleString("en-IN")} km sector vs ${ac.performance.rangeLabelMetric} max range)`
+          `Requires est. ${sectorEstimate.suggestedStops} technical fuel stop${sectorEstimate.suggestedStops > 1 ? "s" : ""} (~${longestLegKm.toLocaleString("en-IN")} km sector vs ${ac.performance.rangeLabelMetric} max range)`
         );
       }
     } else if (longestLegKm === null && trip.unknownCities.length > 0) {
@@ -303,18 +317,29 @@ export function evaluateConciergeTurn({
       }
     }
 
-    // Seats fit note
+    // Seats fit note (distinguish reference seats per aircraft from unknown operator inventory)
     if (totalPax !== null) {
       fitReasons.push(
-        `Accommodates ${totalPax} passengers (${ac.seating.sellablePassengerRange} sellable)`
+        `Accommodates ${totalPax} passengers (${ac.seating.sellablePassengerRange} typical per aircraft; live operator inventory unconfirmed)`
       );
     } else {
-      fitReasons.push(`Seats ${ac.seating.sellablePassengerRange}`);
+      fitReasons.push(
+        `Typical reference cabin: ${ac.seating.sellablePassengerRange} (live operator inventory unconfirmed)`
+      );
+    }
+
+    if (ac.researchNote) {
+      fitReasons.push(`Mission fit: ${ac.researchNote.missionFit}`);
+      unknownFlags.push(`Variant caveat: ${ac.researchNote.variantCaveats}`);
     }
 
     if (ac.isHelicopter && ac.helicopterOps) {
       unknownFlags.push(
-        "Helipad NOC, landing surface, and daylight/weather minimums must be verified per site."
+        "Helipad NOC, landing surface, and daylight/weather minimums must be verified per site by the licensed operator."
+      );
+    } else {
+      unknownFlags.push(
+        "Operates from licensed airports only (no helipad landings); runway and slot availability confirmed by operator."
       );
     }
 
@@ -329,7 +354,7 @@ export function evaluateConciergeTurn({
 
     // Range margin bonus
     if (longestLegKm !== null && maxRangeKm !== null) {
-      if (longestLegKm <= maxRangeKm * 0.85) score += 20;
+      if (longestLegKm <= maxRangeKm * INDICATIVE_NONSTOP_RANGE_RATIO) score += 20;
       else if (longestLegKm <= maxRangeKm) score += 10;
       else score -= 12;
     }

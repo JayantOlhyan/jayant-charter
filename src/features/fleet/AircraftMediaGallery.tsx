@@ -269,10 +269,28 @@ export function AircraftMediaGallery({
 
             <figcaption className="border-t border-[var(--jc-line-dark)] bg-[var(--jc-teal)] px-4 py-3 text-[13px] leading-snug text-[var(--jc-ivory-soft)]">
               <span>{currentPhoto.caption}</span>
-              {currentPhoto.credit && (
+              {currentPhoto.referenceLabel && (
                 <span className="mt-1 block text-[12px] text-[var(--jc-ivory-muted)]">
-                  Photo credit: {currentPhoto.credit}
+                  {currentPhoto.referenceLabel}
+                </span>
+              )}
+              {(currentPhoto.credit || currentPhoto.sourceUrl) && (
+                <span className="mt-1 block text-[12px] text-[var(--jc-ivory-muted)]">
+                  {currentPhoto.credit ? `Photo credit: ${currentPhoto.credit}` : "Reference source"}
                   {currentPhoto.license ? ` (${currentPhoto.license})` : ""}
+                  {currentPhoto.sourceUrl && (
+                    <>
+                      {" · "}
+                      <a
+                        href={currentPhoto.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--jc-ivory)] underline underline-offset-2 hover:opacity-85"
+                      >
+                        Source
+                      </a>
+                    </>
+                  )}
                 </span>
               )}
             </figcaption>
@@ -342,10 +360,28 @@ export function AircraftMediaGallery({
                 className="max-h-[70dvh] w-full object-contain"
               />
             </div>
-            {currentPhoto.credit && (
+            {currentPhoto.referenceLabel && (
               <p className="m-0 text-[12px] text-[var(--jc-ivory-muted)]">
-                Credit: {currentPhoto.credit}
+                {currentPhoto.referenceLabel}
+              </p>
+            )}
+            {(currentPhoto.credit || currentPhoto.sourceUrl) && (
+              <p className="m-0 text-[12px] text-[var(--jc-ivory-muted)]">
+                {currentPhoto.credit ? `Credit: ${currentPhoto.credit}` : "Reference source"}
                 {currentPhoto.license ? ` (${currentPhoto.license})` : ""}
+                {currentPhoto.sourceUrl && (
+                  <>
+                    {" · "}
+                    <a
+                      href={currentPhoto.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[var(--jc-ivory)] underline underline-offset-2 hover:opacity-85"
+                    >
+                      Source
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </DialogContent>

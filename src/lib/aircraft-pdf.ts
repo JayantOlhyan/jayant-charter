@@ -277,8 +277,8 @@ export function generateAircraftDossierPdfBytes(
 
   builder.drawSectionTitle("Cabin, Seating & Baggage Reference");
   builder.drawKeyValueRow(
-    "Sellable seats",
-    `${aircraft.seating.sellablePassengerRange} (Listed: ${aircraft.seating.dgcaListedRange})`
+    "Typical seats (per aircraft)",
+    `${aircraft.seating.sellablePassengerRange} (Listed: ${aircraft.seating.dgcaListedRange}; operator fleet inventory unconfirmed)`
   );
   builder.drawKeyValueRow("Crew configuration", aircraft.seating.crewNote);
   builder.drawKeyValueRow(
@@ -342,16 +342,35 @@ export function generateAircraftDossierPdfBytes(
     builder.addGap(8);
   }
 
+  if (aircraft.researchNote) {
+    builder.drawSectionTitle("Technical Reference, Mission Fit & Variant Caveats");
+    builder.drawKeyValueRow("Reference source", aircraft.researchNote.sourceLabel);
+    builder.drawKeyValueRow("Source URL", aircraft.researchNote.sourceUrl);
+    builder.drawKeyValueRow("Reference figures", aircraft.researchNote.referenceFacts);
+    builder.drawKeyValueRow("Mission fit", aircraft.researchNote.missionFit);
+    builder.drawKeyValueRow("Variant caveats", aircraft.researchNote.variantCaveats);
+    builder.addGap(8);
+  }
+
   const primaryHub = aircraft.hubRoutes[0];
   if (primaryHub && primaryHub.routes.length > 0) {
     builder.drawSectionTitle(`Indicative Sectors from ${primaryHub.hubCity} (${primaryHub.hubCode})`);
     for (const r of primaryHub.routes.slice(0, 5)) {
       const m = reconcileHubRouteMetrics(primaryHub.hubCode, r, aircraft);
+      const tierLabel =
+        m.feasibility === "nonstop"
+          ? "Indicative non-stop"
+          : m.feasibility === "fuel-stop"
+            ? `Exceeds range (est. ${m.suggestedStops} stop)`
+            : "Verify payload / reserves";
       builder.drawKeyValueRow(
         `${primaryHub.hubCity} -> ${r.destination} (${r.iata})`,
-        `${m.distanceKm} km (${m.distanceNm} nm) | Est. ${m.flightTimeLabel} | ${m.feasibility === "nonstop" ? "Indicative non-stop" : "Verify payload / reserves"}`
+        `${m.distanceKm} km (${m.distanceNm} nm) | Est. ${m.flightTimeLabel} | ${tierLabel}`
       );
     }
+    builder.drawBullet(
+      "Sector times use great-circle distance and ~88% of published cruise as an indicative block speed plus climb/approach allowance; winds, payload, stops, and airport/helipad clearance are confirmed by the licensed operator."
+    );
     builder.addGap(8);
   }
 
