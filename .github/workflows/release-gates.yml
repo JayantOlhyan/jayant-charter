@@ -22,8 +22,17 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          NEXT_PUBLIC_INTAKE_CHANNEL: netlify-forms
       - run: npm run typecheck
       - run: node scripts/audit-built-seo.mjs
+      - name: Mock callback and test navigation in Chrome
+        run: |
+          node_modules/.bin/next start -H 127.0.0.1 -p 3187 > "$RUNNER_TEMP/next.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3187/inquire >/dev/null
+          CHROME_PATH="$(command -v google-chrome)" node scripts/check-callback.mjs
       - name: Enforce page and 3D budgets
         run: |
           node scripts/release-budget.mjs > "$RUNNER_TEMP/budget.json"

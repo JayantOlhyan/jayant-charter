@@ -4,13 +4,13 @@
 
 ## What counts
 
-Jayant owns commercial review. Engineering owns event quality. Use the server inquiry register as the source of truth for accepted inquiries. Count distinct receipt IDs, excluding tests and manually flagged duplicates. A qualified inquiry has reachable contact, route, date, party size and credible trip intent. Count a booking only when the actual carrier confirms it in writing. Report flown trips separately. Do not treat a brochure download or a form click as revenue.
+Jayant owns commercial review. Engineering owns event quality. Use the Netlify Forms verified inquiry register deduplicated by reference as the source of truth for accepted inquiries. Count distinct receipt IDs, excluding tests and manually flagged duplicates. A qualified inquiry has reachable contact, route, date, party size and credible trip intent. Count a booking only when the actual carrier confirms it in writing. Report flown trips separately. Do not treat a brochure download or a form click as revenue.
 
 | Event | Condition | Allowed fields beyond route family | Unit |
 |---|---|---|---|
 | page_view | First consented public page and each subsequent changed pathname | None | Page displays |
 | inquiry_started | Inquiry form starts an interaction | service_type | Starts |
-| generate_lead | HTTP 201 with status received and nonempty receipt ID | service_type, has_referral | New acceptances |
+| generate_lead | Netlify Forms successful non-redirected POST in production, or a new HTTP 201 receipt in API mode | service_type, has_referral | New acceptances |
 
 No checkout, purchase, phone conversion or cross-domain booking event is enabled. Do not sum browser events with server counts. A 200 replay can restore a receipt without producing another lead event. A lost 201 response can cause a missing browser event. The secondary Forms inbox is best effort. Analytics excludes full URLs, query strings, fragments, dynamic slugs, raw referrers, contact and receipt IDs. Unknown page families are omitted. Session attribution is separate from GA. The first landing path and campaign tuple stay together until the tab session ends. Never use customer names, aircraft registrations or personal identifiers as campaign tags.
 

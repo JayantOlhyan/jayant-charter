@@ -155,6 +155,7 @@ async function runGraph() {
         body: JSON.stringify({
           ok: true,
           inquiryId: inquiryMockConfig.inquiryId,
+          status: "received",
           duplicate: false,
         }),
       });
@@ -168,7 +169,7 @@ async function runGraph() {
       if (msg.type() === "error") errors.push(`[desktop console.error] ${msg.text()}`);
     });
     page.on("pageerror", (err) => {
-      errors.push(`[desktop pageerror] ${err.message}`);
+      errors.push(`[desktop pageerror] ${err.stack ?? err.message}`);
     });
 
     // =========================================================================

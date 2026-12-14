@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { formReference, submitToNetlifyForms } from "./netlify";
 import { hasInquiryReceipt } from "./receipt";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -57,69 +58,6 @@ function createSubmissionKey(): string {
     return crypto.randomUUID();
   }
   return `jc-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
-}
-
-async function submitToNetlifyForms(
-  payload: CreateInquiryInput,
-  inquiryId: string
-): Promise<boolean> {
-  try {
-    const routeSummary = payload.trip.legs
-      .map((leg) =>
-        [leg.from, leg.to, leg.localDate, leg.localTimeWindow]
-          .filter(Boolean)
-          .join(" -> ")
-      )
-      .filter(Boolean)
-      .join(" | ");
-
-    const body = new URLSearchParams();
-    body.set("form-name", "charter-inquiry");
-    body.set("bot-field", "");
-    body.set(
-      "subject",
-      `New Jayant Charter inquiry ${inquiryId} (${payload.trip.service})`
-    );
-    body.set("inquiryId", inquiryId);
-    body.set("name", payload.contact.name);
-    body.set("phone", payload.contact.phone);
-    body.set("email", payload.contact.email || "");
-    body.set("service", payload.trip.service);
-    body.set("tripType", payload.trip.type);
-    body.set("routeSummary", routeSummary);
-    body.set(
-      "returnDate",
-      payload.trip.type === "return" ? payload.trip.returnDate || "" : ""
-    );
-    body.set("flexibleDates", String(Boolean(payload.trip.flexibleDates)));
-    body.set("timezone", payload.trip.timezone || "");
-    body.set(
-      "passengers",
-      payload.trip.passengers != null ? String(payload.trip.passengers) : ""
-    );
-    body.set("venue", payload.trip.venue || "");
-    body.set("enginePreference", payload.trip.enginePreference || "");
-    body.set("aircraftPreference", payload.trip.aircraftPreferenceId || "");
-    body.set("notes", payload.trip.notes || "");
-    body.set("landingPath", payload.source.landingPath || "");
-    body.set("referralToken", payload.source.referralToken || "");
-    body.set("utmSource", payload.source.utmSource || "");
-    body.set("utmMedium", payload.source.utmMedium || "");
-    body.set("utmCampaign", payload.source.utmCampaign || "");
-    body.set("consentNoticeVersion", payload.consents.noticeVersion);
-    body.set("marketingConsent", String(Boolean(payload.consents.marketing)));
-
-    const res = await fetch("/__forms.html", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-      keepalive: true,
-      signal: AbortSignal.timeout(5000),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
 }
 
 const SERVICE_CHOICES: Array<{
@@ -435,6 +373,20 @@ export function ProgressiveInquiryForm({
     };
 
     try {
+      // Select exactly one transport. A stalled secondary API must never
+      // prevent the owner-selected inbox from receiving the original request.
+      if (process.env.NEXT_PUBLIC_INTAKE_CHANNEL === "netlify-forms") {
+        const inquiryId = formReference(submissionKey);
+        if (!(await submitToNetlifyForms(payload, inquiryId))) {
+          setSubmitState({ kind: "error", message: "We could not confirm delivery. Your details are still here. If you retry, keep this reference for follow-up " + inquiryId + "." });
+          focusErrorSummary();
+          return;
+        }
+        setSubmitState({ kind: "success", inquiryId });
+        trackSafeEvent({ name: "inquiry_submitted", service: values.trip.service, hasReferral: Boolean(values.source.referralToken) });
+        requestAnimationFrame(() => statusHeadingRef.current?.focus());
+        return;
+      }
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -455,7 +407,6 @@ export function ProgressiveInquiryForm({
         const inquiryId = data.inquiryId;
         setSubmitState({ kind: "success", inquiryId });
         if (isNewLead(response.status, data)) {
-          void submitToNetlifyForms(payload, inquiryId);
           trackSafeEvent({
             name: "inquiry_submitted",
             service: values.trip.service,

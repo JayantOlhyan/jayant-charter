@@ -90,7 +90,7 @@ export default function PrivacyPage() {
               4. Storage, analytics, and retention
             </h2>
             <p className="mt-3">
-              We use Netlify to host the site and store submitted inquiries. A copy may also reach our Netlify Forms inbox. We use your details to follow up on the trip. Optional analytics are off by default. To ask how long your record is kept or to request its deletion, contact us below.
+              We use Netlify to host the site and store submitted inquiries. The callback form sends your request to our Netlify Forms inbox. We use your details to follow up on the trip. Optional analytics are off by default. To ask how long your record is kept or to request its deletion, contact us below.
             </p>
           </section>
 

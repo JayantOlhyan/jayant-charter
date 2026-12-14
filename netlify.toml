@@ -9,6 +9,7 @@
   NETLIFY_NEXT_SKEW_PROTECTION = "true"
 
 [context.production.environment]
+  NEXT_PUBLIC_INTAKE_CHANNEL = "netlify-forms"
   SITE_INDEXABLE = "true"
 
 [context.deploy-preview.environment]

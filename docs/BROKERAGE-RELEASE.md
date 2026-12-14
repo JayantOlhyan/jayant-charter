@@ -4,7 +4,9 @@ Production target https://jayant-charter.netlify.app/ • fallback revision 7f9b
 
 ## Intake and continuity
 
-The contact form posts to the inquiry API. A 201 receipt triggers one secondary browser submission to Netlify Forms. The Forms copy can be missing after a network interruption. Replays return 200 and do not resend the copy or count another lead. The authoritative production record is the Netlify Blobs object under inquiries-prod / intake-v2. The object combines the receipt, payload hash, contact, permission and notification state. Never post client details in issues, analytics or CI logs.
+Production browser inquiries go straight to Netlify Forms under charter-inquiry. Keep Forms detection on. Check verified and spam lists. Reconcile by inquiryId before calling, especially if a browser lost the confirmation. Forms cannot guarantee deduplication across a network retry. No second browser copy is sent. A successful response confirms transport only. API health does not measure the inbox.
+
+The separate inquiry API remains available for server integrations. Its production record uses Netlify Blobs under inquiries-prod / intake-v2. The object combines the receipt, payload hash, contact, permission and notification state. Never post customer data in issues or CI.
 
 The owner webhook requires both OWNER_NOTIFICATION_WEBHOOK_URL and OWNER_NOTIFICATION_SECRET. Restrict the receiver to the owner. Verify the signature over the raw body and deduplicate by inquiryId. Use the private recordKey to read the object with authorized account access and match inquiryId before following up. Never forward to any operator without separate permission.
 
