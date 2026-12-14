@@ -1,0 +1,36 @@
+name: Release checks
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - run: node scripts/audit-built-seo.mjs
+      - name: Enforce page and 3D budgets
+        run: |
+          node scripts/release-budget.mjs > "$RUNNER_TEMP/budget.json"
+          node -e "console.table(require(process.env.RUNNER_TEMP+'/budget.json').peak)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-budget
+          path: ${{ runner.temp }}/budget.json
+          retention-days: 30
