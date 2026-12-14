@@ -43,15 +43,15 @@ export function MobileNavSheet({
       <SheetContent
         side="right"
         data-surface="dark"
-        className="w-[min(88vw,360px)] border-l border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] text-[var(--jc-ivory)]"
+        className="data-[side=right]:w-[min(94vw,360px)]! [&_[data-slot=sheet-close]]:size-11 [&_[data-slot=sheet-close]]:top-2 [&_[data-slot=sheet-close]]:right-2 border-l border-[var(--jc-line-dark)] bg-[var(--jc-teal-deep)] text-[var(--jc-ivory)]"
       >
-        <SheetHeader className="border-b border-[var(--jc-line-dark)] px-6 py-5 text-left">
+        <SheetHeader className="border-b border-[var(--jc-line-dark)] shrink-0 pl-5 pr-16 py-5 text-left">
           <SheetTitle className="flex items-center">
             <BrandLogo
               variant="horizontal"
               tone="on-dark"
               decorative
-              className="h-[20px] w-auto"
+              className="h-[20px] w-auto max-w-full object-contain"
             />
             <span className="sr-only">{brandName}</span>
           </SheetTitle>
@@ -59,7 +59,7 @@ export function MobileNavSheet({
 
         <nav
           aria-label="Mobile"
-          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4 sm:py-5"
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain [&>*]:shrink-0 px-4 py-4 sm:py-5"
         >
           <button
             type="button"
@@ -67,10 +67,9 @@ export function MobileNavSheet({
               closeSheet();
               onOpenSearch();
             }}
-            className="mb-2 flex min-h-11 items-center justify-between rounded-[6px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-3 text-[15px] font-medium text-[var(--jc-ivory)] cursor-pointer"
+            className="mb-2 flex py-3 min-h-12 items-center justify-between rounded-[6px] border border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-elevated)] px-3 text-[15px] font-medium text-[var(--jc-ivory)] cursor-pointer"
           >
-            <span>Search &amp; Charter Advisor</span>
-            <span className="text-[12px] text-[var(--jc-gold)]">Sandboxed</span>
+            <span>Search &amp; ask an advisor</span>
           </button>
 
           <Link

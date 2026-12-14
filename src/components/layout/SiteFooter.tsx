@@ -267,7 +267,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 className="mt-5 rounded-[3px] border border-[var(--jc-line-dark)] bg-[var(--jc-panel-dark)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--jc-ivory-soft)]"
               >
                 {settings.featureFlags.showPreviewBanner
-                  ? "Preview environment: inquiries are recorded locally while direct email and WhatsApp channels remain paused."
+                  ? "Use the callback form to request a call. Direct email and WhatsApp are currently unavailable."
                   : "Direct email and WhatsApp channels will appear here once public routing is activated."}
               </p>
             )}

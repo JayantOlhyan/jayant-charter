@@ -443,7 +443,7 @@ export function CallbackDrawerProvider({
               role="status"
               className="jc-drawer-banner mb-4 border-l-2 border-[var(--jc-gold-muted)] bg-[var(--jc-stone)] px-3.5 py-2 text-[12.5px] leading-relaxed text-[var(--jc-muted)] sm:mb-5 sm:px-4 sm:py-2 sm:text-[13px]"
             >
-              Preview environment: inquiries are recorded locally while direct email and WhatsApp channels remain paused.
+              Use the callback form to request a call. Direct email and WhatsApp are currently unavailable.
             </p>
           )}
 
