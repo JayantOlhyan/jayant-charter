@@ -11,7 +11,7 @@ interface JeskoCloudPhilosophyProps {
 }
 
 const LEAD_STATEMENT =
-  "Jayant Charter is a founder-led private aviation inquiry desk for custom jet, group charter, and helicopter itineraries. One direct conversation before suitability, range, and licensed carrier options are verified.";
+  "Jayant Charter is an independent private aviation brokerage for custom jet, group charter, and helicopter itineraries. One direct conversation before suitability, range, and licensed carrier options are verified.";
 
 const PILLARS = [
   {

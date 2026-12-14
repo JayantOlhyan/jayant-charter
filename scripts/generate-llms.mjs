@@ -43,7 +43,7 @@ const llmsLines = [
   `> ${site.roleDisclosure}`,
   "",
   "## Service Role & Operating Principles",
-  "- Jayant Charter receives every inquiry directly (founder-led desk in New Delhi, Delhi NCR) and verifies route, runway, slot, permit, and payload feasibility before written options are issued.",
+  "- Jayant Charter receives every inquiry directly (independent brokerage in New Delhi) and verifies route, runway, slot, permit, and payload feasibility before written options are issued.",
   "- Flights are quoted, contracted, and operated worldwide by licensed air carriers identified clearly before confirmation.",
   "- Aircraft displayed on the site (Hawker 4000, Dassault Falcon 2000 Classic) are illustrative exterior studies, never an owned fleet claim.",
   "",

@@ -41,7 +41,7 @@ const EXPERIENCE_ROWS = [
     summary:
       "Before anything is confirmed or paid, you review written aircraft options clearly naming the contracting party and the licensed air carrier operating the flight.",
     detail:
-      "Jayant Charter is a founder-led inquiry desk, not an aircraft owner or airline.",
+      "Jayant Charter is an independent private aviation brokerage. We compare options across licensed operators.",
     mediaId: "group-charter-editorial",
     mediaNote: "Written quotes name the confirmed aircraft class and licensed operating carrier.",
   },

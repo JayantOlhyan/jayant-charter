@@ -278,7 +278,7 @@ export function generateAircraftDossierPdfBytes(
   builder.drawSectionTitle("Cabin, Seating & Baggage Reference");
   builder.drawKeyValueRow(
     "Typical seats (per aircraft)",
-    `${aircraft.seating.sellablePassengerRange} (Listed: ${aircraft.seating.dgcaListedRange}; operator fleet inventory unconfirmed)`
+    `${aircraft.seating.sellablePassengerRange} (Listed: ${aircraft.seating.dgcaListedRange}; availability checked per trip)`
   );
   builder.drawKeyValueRow("Crew configuration", aircraft.seating.crewNote);
   builder.drawKeyValueRow(
@@ -374,7 +374,7 @@ export function generateAircraftDossierPdfBytes(
     builder.addGap(8);
   }
 
-  builder.drawSectionTitle("Unknowns & Operator Verification Checklist");
+  builder.drawSectionTitle("Details to confirm for your trip");
   for (const item of aircraft.unknownFields) {
     builder.drawBullet(item);
   }

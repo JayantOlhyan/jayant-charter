@@ -1,6 +1,6 @@
 # Jayant Charter - Complete Reference Context
 
-> Jayant Charter is a founder-led global private aviation inquiry service. Flights are quoted, contracted, and operated worldwide by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.
+> Jayant Charter is an independent private aviation brokerage. We source private jets, helicopters and group flights across operators for each trip. Flights are quoted, contracted, and operated worldwide by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.
 
 Operating Desk: New Delhi, Delhi NCR, IN (Asia/Kolkata)
 Founder: Jayant Olhyan (Founder, Jayant Charter)
@@ -951,7 +951,7 @@ Empty legs carry routing and schedule constraints because departure timing depen
 
 ### Charter Inquiry Desk vs. Direct Air Carrier
 A charter inquiry desk or broker sources suitable aircraft across multiple licensed operators, compares routing feasibility, and coordinates itinerary logistics for the client. A licensed air carrier owns or operates the aircraft under its Air Operator Certificate and holds direct operational control of the flight.
-Jayant Charter operates as a founder-led private aviation inquiry service, never as an aircraft owner or airline. Before any flight is confirmed or contracted, the written quote identifies both the contracting party and the licensed operating carrier.
+Jayant Charter is an independent private aviation brokerage. The selected carrier operates the flight. Before any flight is confirmed or contracted, the written quote identifies both the contracting party and the licensed operating carrier.
 
 ### DGCA NSOP (Non-Scheduled Operator Permit)
 A Non-Scheduled Operator Permit (NSOP) is the commercial charter license issued by India's Directorate General of Civil Aviation authorizing an operator to conduct domestic and international on-demand passenger or cargo charter flights. Only NSOP-endorsed aircraft can legally operate paid charter sectors in India.

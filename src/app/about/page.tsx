@@ -9,9 +9,9 @@ import { buildPageMetadata, buildWebPageJsonLd, getActiveSameAsUrls, getSiteUrl 
 const ogImage = getMediaAsset("hawker-hero-og");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Jayant Olhyan & Charter Desk",
+  title: "About Jayant Olhyan & Jayant Charter",
   description:
-    "Learn how Jayant Charter operates as a founder-led global private aviation inquiry desk in Delhi NCR for jets, group airliners, helicopters, and cargo.",
+    "Learn how Jayant Charter operates as an independent private aviation brokerage in Delhi NCR for jets, group airliners, helicopters, and cargo.",
   canonicalPath: "/about",
   ogImage,
 });
@@ -82,9 +82,9 @@ export default function AboutPage() {
 
   const profilePageLd = buildWebPageJsonLd({
     type: ["AboutPage", "ProfilePage"],
-    name: "About Jayant Olhyan & Charter Desk",
+    name: "About Jayant Olhyan & Jayant Charter",
     description:
-      "Learn how Jayant Charter operates as a founder-led global private aviation inquiry desk in Delhi NCR for jets, group airliners, helicopters, and cargo.",
+      "Learn how Jayant Charter operates as an independent private aviation brokerage in Delhi NCR for jets, group airliners, helicopters, and cargo.",
     path: "/about",
     dateModified: "2026-12-06",
     imagePath: ogImage.path,
@@ -102,7 +102,7 @@ export default function AboutPage() {
             items={[{ label: "Home", href: "/" }, { label: "About" }]}
           />
           <h1 className="jc-display-hero max-w-[18ch] text-[var(--jc-ivory)]">
-            A founder-led desk for private aviation inquiries.
+            Independent charter brokerage, led by Jayant Olhyan.
           </h1>
           <p className="mt-6 max-w-[54ch] text-[18px] leading-relaxed text-[var(--jc-ivory-soft)]">
             {settings.brandName} gives travellers, executive assistants, advisors, and event planners one calm point of contact to start a private jet, group charter, or helicopter request.
@@ -127,7 +127,7 @@ export default function AboutPage() {
         <div className="jc-container grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div className="space-y-6 text-[17px] leading-relaxed text-[var(--jc-muted)]">
             <h2 className="jc-display-section text-[var(--jc-ink)]">
-              Why the desk starts with {settings.founder?.name || "Jayant"}
+              Your point of contact is {settings.founder?.name || "Jayant"}
             </h2>
             <p data-speakable="true" className="m-0 max-w-[60ch]">
               {settings.founder?.bioSummary ||

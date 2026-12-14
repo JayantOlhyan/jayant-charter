@@ -126,7 +126,7 @@ export function buildOrganizationAndWebsiteJsonLd(
     image: og,
     description: settings.descriptor,
     disambiguatingDescription:
-      "Founder-led private jet, helicopter, and group airliner charter inquiry desk based in New Delhi, India, founded by Jayant Olhyan. Flights are contracted and operated worldwide by DGCA NSOP and international AOC licensed air carriers.",
+      "Independent private jet, helicopter and group charter brokerage based in New Delhi, India, founded by Jayant Olhyan. Flights are contracted and operated worldwide by DGCA NSOP and international AOC licensed air carriers.",
     slogan: "Worldwide private aviation arranged around your itinerary.",
     ...(settings.founder
       ? {
@@ -489,7 +489,7 @@ export function buildDestinationJsonLd(
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: serviceName,
-        serviceType: "Private Aviation Charter Inquiry Desk",
+        serviceType: "Independent Private Aviation Brokerage",
         description: destination.summary,
         url: pageUrl,
         ...(imageNode ? { image: imageNode } : {}),

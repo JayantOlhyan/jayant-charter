@@ -320,11 +320,11 @@ export function evaluateConciergeTurn({
     // Seats fit note (distinguish reference seats per aircraft from unknown operator inventory)
     if (totalPax !== null) {
       fitReasons.push(
-        `Accommodates ${totalPax} passengers (${ac.seating.sellablePassengerRange} typical per aircraft; live operator inventory unconfirmed)`
+        `Accommodates ${totalPax} passengers (${ac.seating.sellablePassengerRange} typical per aircraft; availability subject to operator confirmation)`
       );
     } else {
       fitReasons.push(
-        `Typical reference cabin: ${ac.seating.sellablePassengerRange} (live operator inventory unconfirmed)`
+        `Typical reference cabin: ${ac.seating.sellablePassengerRange} (availability subject to operator confirmation)`
       );
     }
 

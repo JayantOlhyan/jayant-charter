@@ -726,7 +726,7 @@ export function AircraftStudioExperience({
                 {aircraft.seating.sellablePassengerRange}
               </dd>
               <p className="mt-0.5 mb-0 text-[11px] text-[var(--jc-muted)]">
-                Operator fleet inventory unconfirmed
+                We check aircraft availability for your route and date.
               </p>
             </div>
             <div>
