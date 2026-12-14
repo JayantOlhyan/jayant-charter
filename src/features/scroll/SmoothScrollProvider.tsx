@@ -49,13 +49,12 @@ export function SmoothScrollProvider({
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const lockCountRef = useRef(0);
-  const prevOverflowRef = useRef<string | null>(null);
 
+  // Base UI restores body overflow after the modal exit animation. A second
+  // writer can leave overflow hidden and break sticky navigation. Only pause Lenis.
   const lockScroll = useCallback(() => {
     lockCountRef.current += 1;
     if (lockCountRef.current === 1 && typeof document !== "undefined") {
-      prevOverflowRef.current = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
       document.body.setAttribute("data-lenis-prevent", "");
       lenisRef.current?.stop();
     }
@@ -65,9 +64,7 @@ export function SmoothScrollProvider({
     if (lockCountRef.current <= 0) return;
     lockCountRef.current -= 1;
     if (lockCountRef.current === 0 && typeof document !== "undefined") {
-      document.body.style.overflow = prevOverflowRef.current ?? "";
       document.body.removeAttribute("data-lenis-prevent");
-      prevOverflowRef.current = null;
       lenisRef.current?.start();
     }
   }, []);
