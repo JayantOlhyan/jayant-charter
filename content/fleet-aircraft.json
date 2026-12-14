@@ -3239,17 +3239,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Bell 206L-4 LongRanger illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Bell 206L-4 LongRanger charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "Bell 206L-4 LongRanger illustrative cabin reference visual",
@@ -3259,17 +3248,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "Bell 206L-4 LongRanger illustrative flight reference visual",
-        "caption": "Illustrative flight visual for Bell 206L-4 LongRanger charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -4356,17 +4334,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Airbus AS350 B3 Ecureuil illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Airbus AS350 B3 Ecureuil charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "Airbus AS350 B3 Ecureuil illustrative cabin reference visual",
@@ -4376,17 +4343,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "Airbus AS350 B3 Ecureuil illustrative flight reference visual",
-        "caption": "Illustrative flight visual for Airbus AS350 B3 Ecureuil charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -4970,17 +4926,6 @@
         "height": 616,
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:FHUGO_03.JPG",
         "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
-      },
-      {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Dauphin 2 / SA365N illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Dauphin 2 / SA365N charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -5562,17 +5507,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Airbus AS365 N3 Dauphin illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Airbus AS365 N3 Dauphin charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "Airbus AS365 N3 Dauphin illustrative cabin reference visual",
@@ -5582,17 +5516,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "Airbus AS365 N3 Dauphin illustrative flight reference visual",
-        "caption": "Illustrative flight visual for Airbus AS365 N3 Dauphin charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -6673,17 +6596,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "HAL Dhruv ALH illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for HAL Dhruv ALH charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "HAL Dhruv ALH illustrative cabin reference visual",
@@ -6693,17 +6605,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "HAL Dhruv ALH illustrative flight reference visual",
-        "caption": "Illustrative flight visual for HAL Dhruv ALH charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -7217,17 +7118,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Mil Mi-172 illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Mil Mi-172 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "Mil Mi-172 illustrative cabin reference visual",
@@ -7237,17 +7127,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "Mil Mi-172 illustrative flight reference visual",
-        "caption": "Illustrative flight visual for Mil Mi-172 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -7780,17 +7659,6 @@
         "height": 1050,
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSP_AgustaWestland_AW139.jpg",
         "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
-      },
-      {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Leonardo AW139 illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Leonardo AW139 charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -8327,17 +8195,6 @@
         "height": 682,
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:G-FRZN_(8512083613).jpg",
         "referenceLabel": "Reference exterior photo; exact registration, livery, and cabin completion vary by assigned operator."
-      },
-      {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "AgustaWestland A109S Grand illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for AgustaWestland A109S Grand charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -8832,17 +8689,6 @@
     "heroMediaId": "helicopter-editorial",
     "gallery": [
       {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "HAL Dhruv NG illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for HAL Dhruv NG charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
-      },
-      {
         "mediaId": "cabin-editorial",
         "url": "/media/v1/cabin-editorial.webp",
         "alt": "HAL Dhruv NG illustrative cabin reference visual",
@@ -8852,17 +8698,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "sky-daylight",
-        "url": "/media/v1/sky-daylight.webp",
-        "alt": "HAL Dhruv NG illustrative flight reference visual",
-        "caption": "Illustrative flight visual for HAL Dhruv NG charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "flight",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -9370,17 +9205,6 @@
         "license": "CC BY 2.0",
         "width": 1024,
         "height": 683
-      },
-      {
-        "mediaId": "helicopter-editorial",
-        "url": "/media/v1/helicopter-arrival.webp",
-        "alt": "Bell 412 family illustrative exterior reference visual",
-        "caption": "Illustrative exterior visual for Bell 412 family charter inquiries. Assigned aircraft livery and cabin layout are confirmed per booking.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1376,
-        "height": 768
       }
     ],
     "model3d": {
@@ -9893,17 +9717,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "hawker-parked",
-        "url": "/media/v1/hawker-4000-parked.webp",
-        "alt": "Light jet parked on ramp reference",
-        "caption": "Illustrative ramp profile for regional private jet departures.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1025,
-        "height": 528
       }
     ],
     "model3d": {
@@ -10423,17 +10236,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "hawker-low-angle",
-        "url": "/media/v1/hawker-4000-low-angle.webp",
-        "alt": "Midsize jet forward fuselage profile",
-        "caption": "Illustrative ramp profile for regional and Middle East sectors.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1079,
-        "height": 476
       }
     ],
     "model3d": {
@@ -12026,17 +11828,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "falcon-parked",
-        "url": "/media/v1/falcon-2000-parked.webp",
-        "alt": "Regional charter ramp turnaround visual",
-        "caption": "Illustrative ramp turnaround visual for private group departures.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1231,
-        "height": 613
       }
     ],
     "model3d": {
@@ -12556,17 +12347,6 @@
         "license": "Proprietary illustrative asset",
         "width": 1200,
         "height": 896
-      },
-      {
-        "mediaId": "falcon-hero",
-        "url": "/media/v1/falcon-2000-hero.webp",
-        "alt": "International charter corridor aircraft visual",
-        "caption": "Illustrative airframe profile for domestic and international group charters.",
-        "role": "exterior",
-        "credit": "Jayant Charter illustrative visual",
-        "license": "Proprietary illustrative asset",
-        "width": 1237,
-        "height": 557
       }
     ],
     "model3d": {

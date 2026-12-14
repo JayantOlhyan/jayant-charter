@@ -122,7 +122,7 @@ Built to **Portfolio Website PRD v1.1** (`25 November 2026`), the REA technical 
 | Interactive 3D & Globe | Self-hosted pinned Google `model-viewer` v4.1.0 (Apache-2.0) + `meshopt_decoder.js` (MIT) + `globe.gl` + `world-atlas` + `topojson-client` |
 | Forms & Validation | `react-hook-form` + `zod` + `libphonenumber-js` |
 | Durable Storage | Drizzle ORM + SQLite (`better-sqlite3`, WAL mode) locally + `@netlify/blobs` (inquiries, Fleet CMS overrides & uploaded media) + awaited Netlify Forms shadow capture |
-| Testing | Vitest (`61/61` across 12 suites) + Playwright `qa-graph.mjs` + `audit:seo` / `seo:drift` |
+| Testing | Vitest (`62/62` across 12 suites) + Playwright `qa-graph.mjs` + `audit:seo` / `seo:drift` |
 
 ---
 

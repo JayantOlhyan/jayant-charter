@@ -229,8 +229,49 @@ const DETAILED_LOCAL_MODELS: Record<
   },
 };
 
+const SUPPRESSED_GENERIC_EXTERIOR_OR_FLIGHT = new Set([
+  "/media/v1/helicopter-arrival.webp",
+  "/media/v1/sky-daylight.webp",
+]);
+
+const CROSS_MODEL_SUPPRESSED: Record<string, Set<string>> = {
+  "airbus-a320-charter": new Set(["/media/v1/falcon-2000-hero.webp"]),
+  "atr-72-600": new Set(["/media/v1/falcon-2000-parked.webp"]),
+  "cessna-citation-cj2-plus": new Set(["/media/v1/hawker-4000-parked.webp"]),
+  "hawker-850xp": new Set(["/media/v1/hawker-4000-low-angle.webp"]),
+};
+
+export function isSuppressedGenericExteriorOrFlight(
+  url: string,
+  slug: string,
+  role?: FleetGalleryItem["role"]
+): boolean {
+  if (
+    (!role || role === "exterior" || role === "flight") &&
+    SUPPRESSED_GENERIC_EXTERIOR_OR_FLIGHT.has(url)
+  ) {
+    return true;
+  }
+  return Boolean(CROSS_MODEL_SUPPRESSED[slug]?.has(url));
+}
+
+export function getClientGalleryItems<
+  T extends { slug: string; gallery: FleetGalleryItem[] },
+>(aircraft: T): FleetGalleryItem[] {
+  return aircraft.gallery.filter(
+    (g) => !isSuppressedGenericExteriorOrFlight(g.url, aircraft.slug, g.role)
+  );
+}
+
+export function getVerifiedExteriorHeroPhoto<
+  T extends { slug: string; gallery: FleetGalleryItem[] },
+>(aircraft: T): FleetGalleryItem | null {
+  const items = getClientGalleryItems(aircraft);
+  return items.find((g) => g.role === "exterior") ?? null;
+}
+
 function resolve3DProfile(record: FleetAircraftRecord): Aircraft3DProfile {
-  const posterUrl = record.gallery[0]?.url || "/media/v1/hawker-4000-hero.webp";
+  const posterUrl = getVerifiedExteriorHeroPhoto(record)?.url ?? "";
   const archetype = resolveAirframeArchetype(record);
 
   if (record.slug === "hawker-4000") {
@@ -491,7 +532,7 @@ export function toPublicCatalogueAircraft(
     performance: record.performance,
     amenities: record.amenities,
     hubRoutes: record.hubRoutes,
-    gallery: record.gallery.slice(0, 4),
+    gallery: getClientGalleryItems(record).slice(0, 4),
     assets3d: resolve3DProfile(record),
     seats: buildIllustrativeSeats(record),
     helicopterOps: buildHelicopterOps(record),

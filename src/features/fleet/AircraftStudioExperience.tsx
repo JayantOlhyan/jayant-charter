@@ -19,7 +19,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { SiteSettings } from "@/content/schemas";
-import type { PublicCatalogueAircraft } from "@/lib/aircraft-catalogue";
+import {
+  getVerifiedExteriorHeroPhoto,
+  type PublicCatalogueAircraft,
+} from "@/lib/aircraft-catalogue";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { MediaPicture } from "@/components/media/MediaPicture";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +98,7 @@ export function AircraftStudioExperience({
   const [showStickyDock, setShowStickyDock] = useState(false);
 
   const shortlisted = isShortlisted(aircraft.slug);
-  const heroPhoto = aircraft.gallery[0];
+  const heroPhoto = getVerifiedExteriorHeroPhoto(aircraft);
 
   // Detect reduced motion preference
   useEffect(() => {
@@ -485,7 +488,20 @@ export function AircraftStudioExperience({
                         className="aspect-[16/9] w-full object-cover"
                       />
                     </div>
-                  ) : null}
+                  ) : (
+                    <div className="mx-auto flex aspect-[16/9] w-full max-w-[680px] flex-col items-center justify-center rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)]/95 px-6 text-center">
+                      <span
+                        aria-hidden="true"
+                        className="mb-3 h-[2px] w-12 rounded-full bg-[var(--jc-studio-champagne)]"
+                      />
+                      <p className="m-0 font-serif text-[22px] text-[var(--jc-studio-navy)]">
+                        {aircraft.displayTitle}
+                      </p>
+                      <p className="mt-1.5 mb-0 text-[13px] text-[var(--jc-muted)]">
+                        {aircraft.classification} · Dedicated 3D exterior study available in WebGL view; verified commercial exterior photo pending.
+                      </p>
+                    </div>
+                  )}
 
                   {reducedMotion && !userForced3D && !webglFailed && (
                     <button

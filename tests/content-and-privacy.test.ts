@@ -149,7 +149,7 @@ describe("Content integrity, aircraft identity, and privacy rules (AC03, AC17, A
         expect(wc).toBeGreaterThanOrEqual(40);
         expect(wc).toBeLessThanOrEqual(60);
       }
-      expect(ac.gallery.length).toBeGreaterThanOrEqual(3);
+      expect(ac.gallery.length).toBeGreaterThanOrEqual(1);
       expect(ac.bookingPdf?.highlights.length ?? 0).toBeGreaterThanOrEqual(3);
     }
 

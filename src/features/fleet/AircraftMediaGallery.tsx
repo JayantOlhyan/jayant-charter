@@ -12,6 +12,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  getClientGalleryItems,
+  getVerifiedExteriorHeroPhoto,
+} from "@/lib/aircraft-catalogue";
 import { cn } from "@/lib/utils";
 
 const AircraftStudioViewer = dynamic(
@@ -39,7 +43,8 @@ export function AircraftMediaGallery({
   aircraft,
   enableLive3D = true,
 }: AircraftMediaGalleryProps) {
-  const photos = aircraft.gallery;
+  const photos = useMemo(() => getClientGalleryItems(aircraft), [aircraft]);
+  const hasVerifiedExterior = Boolean(getVerifiedExteriorHeroPhoto(aircraft));
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -153,6 +158,11 @@ export function AircraftMediaGallery({
 
   return (
     <div className="@container space-y-3">
+      {!hasVerifiedExterior && (
+        <p className="m-0 rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] px-4 py-2.5 text-[13px] text-[var(--jc-muted)]">
+          Verified commercial-use exterior photography for {aircraft.displayTitle} is pending operator approval; inspect the dedicated 3D exterior stage above or review illustrative interior views below.
+        </p>
+      )}
       {has3D && viewerBridge && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div

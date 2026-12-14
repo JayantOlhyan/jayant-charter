@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,6 +7,10 @@ import {
   getPublicAircraftCatalogue,
   getPublicCatalogueAircraftBySlug,
 } from "@/content/repository";
+import {
+  getVerifiedExteriorHeroPhoto,
+  isSuppressedGenericExteriorOrFlight,
+} from "@/lib/aircraft-catalogue";
 import { generateAircraftDossierPdfBytes } from "@/lib/aircraft-pdf";
 import { evaluateConciergeTurn } from "@/lib/concierge/engine";
 import { createEmptyTripState } from "@/lib/concierge/parser";
@@ -277,5 +282,65 @@ describe("QA Pass 5: Verified Exterior Photos, Research Integration & Unified Es
     expect(llmsFull).not.toContain("Hawker 850XP (/fleet/hawker-850xp)\nMidsize twin-engine business jet | Category: midsize-jet | Verification: dgca-permit-listed\nProven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,893 km");
     expect(llmsFull).not.toContain("1,370 km (740 nm)");
     expect(llmsFull).not.toContain("6,100 km (3,300 nm)");
+  });
+
+  it("enforces zero reused generic/cross-model exterior or flight photos (SHA-256) while preserving source assets on disk", () => {
+    const catalogue = getPublicAircraftCatalogue();
+    const seenHashes = new Map<string, { slug: string; url: string }>();
+
+    for (const ac of catalogue) {
+      for (const g of ac.gallery) {
+        expect(
+          isSuppressedGenericExteriorOrFlight(g.url, ac.slug, g.role),
+          `Suppressed generic/cross-model image leaked on ${ac.slug}: ${g.url}`
+        ).toBe(false);
+
+        if (g.role === "exterior" || g.role === "flight") {
+          const fullPath = path.join(process.cwd(), "public", g.url.replace(/^\//, ""));
+          const hash = crypto
+            .createHash("sha256")
+            .update(fs.readFileSync(fullPath))
+            .digest("hex");
+          const prev = seenHashes.get(hash);
+          if (prev && prev.slug !== ac.slug) {
+            throw new Error(
+              `Duplicate exterior/flight SHA-256 ${hash} between ${prev.slug} (${prev.url}) and ${ac.slug} (${g.url})`
+            );
+          }
+          seenHashes.set(hash, { slug: ac.slug, url: g.url });
+        }
+      }
+    }
+
+    const pendingExteriorSlugs = new Set([
+      "bell-206l-4-longranger",
+      "airbus-as350-b3-ecureuil",
+      "airbus-as365-n3-dauphin",
+      "hal-dhruv-alh",
+      "mil-mi-172",
+    ]);
+
+    for (const ac of catalogue) {
+      const hero = getVerifiedExteriorHeroPhoto(ac);
+      if (pendingExteriorSlugs.has(ac.slug)) {
+        expect(hero, `Expected null exterior hero on ${ac.slug}`).toBeNull();
+      } else {
+        expect(hero, `Expected verified exterior hero on ${ac.slug}`).not.toBeNull();
+      }
+    }
+
+    // Confirm original source assets were NOT deleted
+    for (const rel of [
+      "public/media/v1/helicopter-arrival.webp",
+      "public/media/v1/sky-daylight.webp",
+      "public/media/v1/falcon-2000-hero.webp",
+      "public/media/v1/falcon-2000-parked.webp",
+      "public/media/v1/hawker-4000-parked.webp",
+      "public/media/v1/hawker-4000-low-angle.webp",
+    ]) {
+      expect(fs.existsSync(path.join(process.cwd(), rel)), `Deleted source asset: ${rel}`).toBe(
+        true
+      );
+    }
   });
 });

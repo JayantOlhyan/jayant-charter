@@ -9,6 +9,7 @@ import { MediaPicture } from "@/components/media/MediaPicture";
 import { InquiryTriggerButton } from "@/components/blocks/InquiryTriggerButton";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { getVerifiedExteriorHeroPhoto } from "@/lib/aircraft-catalogue";
 import { useFleetShortlist } from "./FleetShortlistProvider";
 import { cn } from "@/lib/utils";
 
@@ -234,7 +235,7 @@ export function FleetDirectoryClient({
       ) : (
         <div className="grid grid-cols-1 gap-6 @[540px]:grid-cols-2 @[980px]:grid-cols-3">
           {filteredAircraft.map((ac) => {
-            const heroPhoto = ac.gallery[0];
+            const heroPhoto = getVerifiedExteriorHeroPhoto(ac);
             const isSelected = shortlistSlugs.includes(ac.slug);
             const isPending = ac.verificationStatus !== "dgca-permit-listed";
 
@@ -247,7 +248,7 @@ export function FleetDirectoryClient({
                   href={`/fleet/${ac.slug}`}
                   className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)]"
                 >
-                  {heroPhoto && (
+                  {heroPhoto ? (
                     <MediaPicture
                       src={heroPhoto.url}
                       sizes="(max-width: 539px) 94vw, (max-width: 979px) 46vw, 420px"
@@ -258,6 +259,19 @@ export function FleetDirectoryClient({
                       decoding="async"
                       className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
+                  ) : (
+                    <div className="flex size-full flex-col items-center justify-center bg-[var(--jc-ivory)] px-5 text-center">
+                      <span
+                        aria-hidden="true"
+                        className="mb-2 h-[2px] w-10 rounded-full bg-[var(--jc-studio-champagne)]"
+                      />
+                      <span className="font-serif text-[20px] leading-tight text-[var(--jc-studio-navy)]">
+                        {ac.displayTitle}
+                      </span>
+                      <span className="mt-1.5 text-[12px] font-medium text-[var(--jc-muted)]">
+                        Interactive 3D exterior on page · Verified exterior photo pending
+                      </span>
+                    </div>
                   )}
                 </Link>
 

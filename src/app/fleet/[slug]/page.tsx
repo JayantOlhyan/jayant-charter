@@ -27,7 +27,10 @@ import { AircraftDossierInteractive } from "@/features/fleet/AircraftDossierInte
 import { DgcaVerificationDrawer } from "@/features/fleet/DgcaVerificationDrawer";
 import { AircraftStudioExperience } from "@/features/fleet/AircraftStudioExperience";
 import { HelicopterOperationsCard } from "@/features/fleet/HelicopterOperationsCard";
-import { toPublicCatalogueAircraft } from "@/lib/aircraft-catalogue";
+import {
+  getVerifiedExteriorHeroPhoto,
+  toPublicCatalogueAircraft,
+} from "@/lib/aircraft-catalogue";
 
 export const revalidate = 60;
 
@@ -188,15 +191,15 @@ export default async function FleetAircraftDetailPage({
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedAircraft.map((rel) => {
-                  const thumb = rel.gallery[0];
+                  const thumb = getVerifiedExteriorHeroPhoto(rel);
                   return (
                     <Link
                       key={rel.slug}
                       href={`/fleet/${rel.slug}`}
                       className="group flex flex-col overflow-hidden rounded-[4px] border border-[var(--jc-line-light)] bg-[var(--jc-paper)] transition-colors hover:border-[var(--jc-teal)]"
                     >
-                      {thumb && (
-                        <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)]">
+                      <div className="aspect-[16/10] w-full overflow-hidden border-b border-[var(--jc-line-light)] bg-[var(--jc-stone)]">
+                        {thumb ? (
                           <MediaPicture
                             src={thumb.url}
                             sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px"
@@ -207,8 +210,21 @@ export default async function FleetAircraftDetailPage({
                             decoding="async"
                             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                           />
-                        </div>
-                      )}
+                        ) : (
+                          <div className="flex size-full flex-col items-center justify-center bg-[var(--jc-ivory)] px-4 text-center">
+                            <span
+                              aria-hidden="true"
+                              className="mb-2 h-[2px] w-8 rounded-full bg-[var(--jc-studio-champagne)]"
+                            />
+                            <span className="font-serif text-[18px] leading-tight text-[var(--jc-studio-navy)]">
+                              {rel.displayTitle}
+                            </span>
+                            <span className="mt-1 text-[11.5px] font-medium text-[var(--jc-muted)]">
+                              Interactive 3D exterior on page · Verified exterior photo pending
+                            </span>
+                          </div>
+                        )}
+                      </div>
                       <div className="p-5">
                         <p className="m-0 text-[12.5px] font-medium text-[var(--jc-muted)]">
                           {rel.classification}
