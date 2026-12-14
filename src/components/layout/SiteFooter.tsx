@@ -268,7 +268,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
               >
                 {settings.featureFlags.showPreviewBanner
                   ? "Use the callback form to request a call. Direct email and WhatsApp are currently unavailable."
-                  : "Direct email and WhatsApp channels will appear here once public routing is activated."}
+                  : "Use the callback form to request a call about your trip."}
               </p>
             )}
           </div>
@@ -276,7 +276,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[var(--jc-line-dark)] pt-6 text-[13px] text-[var(--jc-ivory-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0">
-            2026 {settings.brandName}. Working public identity; flights operated worldwide by licensed carriers.
+            2026 {settings.brandName}. Flights are operated by licensed carriers.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <ReplayIntroButton />

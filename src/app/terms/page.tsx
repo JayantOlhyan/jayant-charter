@@ -23,7 +23,7 @@ export default function TermsPage() {
     description:
       "Terms governing use of the Jayant Charter website, illustrative 3D aircraft models, and transparent intermediary charter inquiry disclosures worldwide.",
     path: "/terms",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-15",
     imagePath: ogImage.path,
   });
 
@@ -93,10 +93,10 @@ export default function TermsPage() {
 
           <section>
             <h2 className="font-serif text-[26px] text-[var(--jc-ink)]">
-              5. Legal entity disclosures and updates
+              5. Who arranges and operates your flight
             </h2>
             <p className="mt-3">
-              {settings.legalEntity}. {settings.jurisdictionNotice} Before any charter confirmation or payment occurs, all contracting terms, cancellation schedules, and governing jurisdiction clauses are supplied in writing by the named booking party and operating carrier.
+              {settings.legalEntity}, acts as your independent broker. {settings.jurisdictionNotice} Before any charter confirmation or payment occurs, all contracting terms, cancellation schedules, and governing jurisdiction clauses are supplied in writing by the named booking party and operating carrier.
             </p>
           </section>
 

@@ -211,6 +211,13 @@ for (const ac of fleetAircraft) {
     `${ac.manufacturer} | ${ac.classification} | Category: ${ac.category} | Verification: ${ac.verificationStatus}`
   );
   fullLines.push(ac.summary);
+  if (ac.researchNote) {
+    const ref = ac.researchNote;
+    fullLines.push(
+      `- Reference: [${ref.sourceLabel}](${ref.sourceUrl}) — ${ref.referenceFacts}`,
+      `- Limits: ${ref.variantCaveats}`
+    );
+  }
   fullLines.push(
     `- Seating: ${ac.seating.sellablePassengerRange} (${ac.seating.layoutSummary})`
   );

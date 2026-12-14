@@ -101,6 +101,7 @@ function RollLink({
   return (
     <Link
       href={href}
+      aria-current={active ? "page" : undefined}
       className={cn(
         "group inline-flex min-h-11 items-center text-[14px] font-medium whitespace-nowrap transition-colors duration-200",
         lightTheme
@@ -461,6 +462,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
         <div className="flex items-center justify-start lg:hidden">
           <button
             type="button"
+            aria-haspopup="dialog"
             onClick={() => openDrawer()}
             className={cn(
               "inline-flex min-h-11 items-center rounded-full border px-3 text-[12.5px] font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer",
@@ -478,7 +480,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
           href="/"
           data-header-logo="true"
           aria-label={`${settings.brandName} - Home`}
-          className="relative inline-grid justify-self-center items-center py-1 transition-opacity duration-200 hover:opacity-90"
+          className="relative inline-grid min-h-11 justify-self-center items-center py-1 transition-opacity duration-200 hover:opacity-90"
         >
           <BrandLogo
             variant="horizontal"
@@ -530,7 +532,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
                 : "border-[var(--jc-line-dark-strong)] bg-[var(--jc-teal-deep)]/65 text-[var(--jc-ivory)] hover:border-[var(--jc-gold)]"
             )}
           >
-            <Compass aria-hidden="true" className="size-4 shrink-0 text-[var(--jc-studio-champagne)]" />
+            <Compass aria-hidden="true" className="size-4 shrink-0 text-current" />
             <span className="hidden lg:inline">Concierge</span>
           </button>
 
@@ -552,6 +554,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
 
           <button
             type="button"
+            aria-haspopup="dialog"
             onClick={() => openDrawer()}
             className={cn(
               "hidden min-h-11 items-center text-[14px] font-medium underline underline-offset-8 whitespace-nowrap transition-colors duration-200 cursor-pointer lg:inline-flex",
@@ -565,6 +568,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
 
           <button
             type="button"
+            data-menu-trigger=""
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
             onClick={() => {

@@ -112,7 +112,7 @@ export function buildOrganizationAndWebsiteJsonLd(
   const lb = settings.localBusiness;
 
   const organizationNode: Record<string, unknown> = {
-    "@type": ["Organization", "LocalBusiness"],
+    "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
     name: settings.brandName,
     alternateName: ["Jayant Charter Desk", "Jayant Prive"],
@@ -159,31 +159,7 @@ export function buildOrganizationAndWebsiteJsonLd(
             ...(lb.streetAddress ? { streetAddress: lb.streetAddress } : {}),
             ...(lb.postalCode ? { postalCode: lb.postalCode } : {}),
           },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: lb.latitude,
-            longitude: lb.longitude,
-          },
-          ...(settings.responseHoursConfigured
-            ? {
-                openingHoursSpecification: [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: [
-                      "Monday",
-                      "Tuesday",
-                      "Wednesday",
-                      "Thursday",
-                      "Friday",
-                      "Saturday",
-                      "Sunday",
-                    ],
-                    opens: "00:00",
-                    closes: "23:59",
-                  },
-                ],
-              }
-            : {}),
+          // Do not infer a public office pin or 24-hour service from a city.
           areaServed: lb.areaServed.map((place) => ({
             "@type": "Place",
             name: place,
@@ -675,23 +651,18 @@ export function buildAircraftJsonLd(
 
 export function buildFleetAircraftJsonLd(
   aircraft: FleetAircraftRecord,
-  heroImage?: MediaAsset
+  exterior: FleetAircraftRecord["gallery"][number] | null
 ) {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/fleet/${aircraft.slug}`;
-  const serviceName = `${aircraft.displayTitle} Private Charter`;
-  const imgUrl = aircraft.gallery[0]?.url
-    ? `${siteUrl}${aircraft.gallery[0].url}`
-    : heroImage
-      ? `${siteUrl}${heroImage.path}`
-      : `${siteUrl}/media/v1/og-default.jpg`;
-  const imageNode = {
+  const serviceName = `${aircraft.displayTitle} Charter Reference`;
+  const imageNode = exterior ? {
     "@type": "ImageObject",
-    url: imgUrl,
-    width: aircraft.gallery[0]?.width ?? heroImage?.width ?? 1400,
-    height: aircraft.gallery[0]?.height ?? heroImage?.height ?? 900,
-    caption: aircraft.gallery[0]?.caption ?? aircraft.displayTitle,
-  };
+    url: new URL(exterior.url, siteUrl).href,
+    width: exterior.width,
+    height: exterior.height,
+    caption: exterior.caption,
+  } : undefined;
 
   return {
     "@context": "https://schema.org",
@@ -703,7 +674,7 @@ export function buildFleetAircraftJsonLd(
         name: serviceName,
         description: aircraft.summary,
         inLanguage: "en",
-        dateModified: aircraft.reviewedAt || "2026-12-06",
+        dateModified: aircraft.reviewedAt || undefined,
         isPartOf: { "@id": `${siteUrl}/#website` },
         primaryImageOfPage: imageNode,
         mainEntity: { "@id": `${pageUrl}#service` },
@@ -721,26 +692,6 @@ export function buildFleetAircraftJsonLd(
           "@id": `${siteUrl}/#organization`,
           name: "Jayant Charter",
           url: siteUrl,
-        },
-        offers: {
-          "@type": "Offer",
-          url: pageUrl,
-          itemOffered: {
-            "@type": "Vehicle",
-            name: aircraft.displayTitle,
-            manufacturer: {
-              "@type": "Organization",
-              name: aircraft.manufacturer,
-            },
-            model: aircraft.model,
-            vehicleConfiguration: aircraft.classification,
-            vehicleSeatingCapacity: aircraft.seating.maxSeatsNumeric,
-            additionalProperty: aircraft.specifications.map((spec) => ({
-              "@type": "PropertyValue",
-              name: spec.label,
-              value: spec.metricValue,
-            })),
-          },
         },
       },
     ],

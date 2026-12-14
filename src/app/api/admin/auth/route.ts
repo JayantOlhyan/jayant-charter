@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error:
-          "ADMIN_CMS_PASSWORD is not configured on this server. Set ADMIN_CMS_PASSWORD in environment variables to enable CMS sign-in.",
+          "Administrative sign-in is unavailable. Contact the site administrator.",
       },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );

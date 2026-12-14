@@ -1,14 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSiteSettings } from "@/content/repository";
-import { getInquiryDb } from "@/server/db/client";
+import { checkInquiryStorage } from "@/server/inquiry-service";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const settings = getSiteSettings();
   try {
-    const { sqlite } = getInquiryDb();
-    sqlite.prepare("SELECT 1").get();
+    await checkInquiryStorage();
     return NextResponse.json(
       {
         status: "ok",

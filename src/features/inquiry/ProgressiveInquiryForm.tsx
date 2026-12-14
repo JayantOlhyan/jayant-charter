@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { hasInquiryReceipt } from "./receipt";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -23,7 +24,7 @@ import {
   type CreateInquiryInput,
 } from "@/server/inquiry-validation";
 import { readAttributionContext } from "./attribution";
-import { trackSafeEvent } from "@/lib/analytics";
+import { isNewLead, trackSafeEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { AircraftPreferenceOption, SiteSettings } from "@/content/schemas";
 
@@ -207,6 +208,7 @@ export function ProgressiveInquiryForm({
   const [submitState, setSubmitState] = useState<SubmissionState>({ kind: "idle" });
   const hasStartedRef = useRef<boolean>(false);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const inFlightRef = useRef(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
   const focusErrorSummary = () => {
@@ -223,6 +225,7 @@ export function ProgressiveInquiryForm({
   const form = useForm<CreateInquiryFormValues, unknown, CreateInquiryInput>({
     resolver: zodResolver(CreateInquiryPayloadSchema),
     mode: "onBlur",
+    shouldFocusError: false,
     defaultValues: {
       submissionKey,
       honeypot: "",
@@ -375,6 +378,8 @@ export function ProgressiveInquiryForm({
       return;
     }
 
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     setSubmitState({ kind: "submitting" });
 
     // Strip orphaned fields when user switches trip type or service
@@ -446,17 +451,23 @@ export function ProgressiveInquiryForm({
         retryAfterSeconds?: number;
       };
 
-      if (response.status === 201 || response.status === 200) {
-        const inquiryId = data.inquiryId || "RECORDED";
-        await submitToNetlifyForms(payload, inquiryId).catch(() => false);
+      if (hasInquiryReceipt(response.status, data)) {
+        const inquiryId = data.inquiryId;
         setSubmitState({ kind: "success", inquiryId });
-        trackSafeEvent({
-          name: "inquiry_submitted",
-          service: values.trip.service,
-          hasReferral: Boolean(values.source.referralToken),
-        });
+        if (isNewLead(response.status, data)) {
+          void submitToNetlifyForms(payload, inquiryId);
+          trackSafeEvent({
+            name: "inquiry_submitted",
+            service: values.trip.service,
+            hasReferral: Boolean(values.source.referralToken),
+          });
+        }
         requestAnimationFrame(() => statusHeadingRef.current?.focus());
         return;
+      }
+
+      if (response.ok || !data || typeof data !== "object") {
+        throw new Error("Missing inquiry receipt");
       }
 
       if (response.status === 422 && data.fieldErrors) {
@@ -500,21 +511,6 @@ export function ProgressiveInquiryForm({
         return;
       }
 
-      if (response.status === 503 && data.error !== "intake_unavailable") {
-        const fallbackId = `JC-NF-${Date.now().toString(36).toUpperCase()}`;
-        const capturedByNetlify = await submitToNetlifyForms(payload, fallbackId);
-        if (capturedByNetlify) {
-          setSubmitState({ kind: "success", inquiryId: fallbackId });
-          trackSafeEvent({
-            name: "inquiry_submitted",
-            service: values.trip.service,
-            hasReferral: Boolean(values.source.referralToken),
-          });
-          requestAnimationFrame(() => statusHeadingRef.current?.focus());
-          return;
-        }
-      }
-
       setSubmitState({
         kind: "error",
         message:
@@ -535,6 +531,8 @@ export function ProgressiveInquiryForm({
           : "Connection interrupted before confirmation arrived. Press Request a callback again to safely retry without creating a duplicate inquiry.",
       });
       focusErrorSummary();
+    } finally {
+      inFlightRef.current = false;
     }
   };
 
@@ -726,6 +724,7 @@ export function ProgressiveInquiryForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit, () => focusErrorSummary())}
+      aria-busy={submitState.kind === "submitting"}
       onFocusCapture={markStarted}
       noValidate
       className={cn(embedded ? "" : "jc-editorial-card p-5 sm:p-10")}
@@ -770,17 +769,15 @@ export function ProgressiveInquiryForm({
                       <a
                         href={`#${err.id}`}
                         onClick={(e) => {
-                          if (err.inDetails && !detailsOpen) {
-                            e.preventDefault();
-                            setDetailsOpen(true);
-                            requestAnimationFrame(() => {
-                              const el = document.getElementById(err.id);
-                              el?.scrollIntoView({ block: "center" });
-                              el?.focus();
-                            });
-                          }
+                          e.preventDefault();
+                          if (err.inDetails && !detailsOpen) setDetailsOpen(true);
+                          requestAnimationFrame(() => {
+                            const el = document.getElementById(err.id);
+                            el?.focus({ preventScroll: true });
+                            el?.scrollIntoView({ block: "nearest", behavior: "instant" });
+                          });
                         }}
-                        className="underline underline-offset-2"
+                        className="inline-flex min-h-7 items-center underline underline-offset-2"
                       >
                         {err.text}
                       </a>

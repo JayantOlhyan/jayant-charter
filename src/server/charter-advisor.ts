@@ -161,7 +161,7 @@ export function buildDecisionRecommendation(
 
   if (input.mission === "medical-evacuation") {
     aircraftClass = "Accredited ICU Air Ambulance (Turboprop or Medevac Jet)";
-    programMatch = "24/7 Bed-to-Bed Medevac Coordination";
+    programMatch = "Bed-to-Bed Medevac Coordination";
     indicativeBudget = "Custom urgent medical quote (plus 18% GST as applicable)";
     serviceKey = "decide";
     topic = "Air Ambulance & Medevac (Urgent)";

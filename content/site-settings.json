@@ -3,14 +3,14 @@
   "brandMarkFirst": "Jayant",
   "brandMarkSecond": "Charter",
   "descriptor": "Worldwide private jets, group airliners, helicopters, medevac, cargo, and custom charter around your itinerary.",
-  "legalEntity": "Jayant Charter (working public brand; final entity registration details to be confirmed prior to public launch)",
-  "jurisdictionNotice": "Operating entity, retention schedule, and local regulatory disclosures are finalized when live contact channels are activated.",
+  "legalEntity": "Jayant Charter, led by Jayant Olhyan",
+  "jurisdictionNotice": "Jayant Charter coordinates inquiries from New Delhi, India. The carrier named in your written offer operates the flight.",
   "roleDisclosure": "Jayant Charter is an independent private aviation brokerage. We source private jets, helicopters and group flights across operators for each trip. Flights are quoted, contracted, and operated worldwide by licensed air carriers identified before any booking is confirmed. Aircraft shown on this website are illustrative examples.",
   "corridorsNote": "Custom itineraries, urgent missions, and multi-stop routes are arranged worldwide across Europe, North America, the Middle East, Asia-Pacific, South Asia, and beyond.",
   "timezone": "Asia/Kolkata",
   "responseHoursConfigured": false,
   "responseHoursLabel": null,
-  "contactNoticeVersion": "2026-11-25-v1",
+  "contactNoticeVersion": "2026-12-15-v1",
   "founder": {
     "name": "Jayant Olhyan",
     "role": "Founder, Jayant Charter",
@@ -33,7 +33,7 @@
       "India",
       "Worldwide"
     ],
-    "openingHoursLabel": "Online inquiry desk open daily; live direct phone hours published on launch",
+    "openingHoursLabel": "Submit a request online at any time. Response times vary.",
     "mapEmbedUrl": null
   },
   "channels": {

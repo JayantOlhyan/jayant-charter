@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import {
@@ -62,11 +62,26 @@ interface AircraftStudioExperienceProps {
   settings: SiteSettings;
 }
 
+// Only the optional deep-link listener depends on client search params.
+// Keep the heading, breadcrumbs and aircraft reference text in the static HTML.
+function SceneQuery({ activate }: {
+  activate: (scene: StudioSceneId, focus?: CutawayFocus) => void;
+}) {
+  const params = useSearchParams();
+  useEffect(() => {
+    const scene = STUDIO_STAGES.find(stage => stage.id === params.get("scene"));
+    const focus = params.get("focus");
+    if (scene) activate(scene.id,
+      focus === "seating" || focus === "baggage" || focus === "amenities" ? focus : undefined
+    );
+  }, [params, activate]);
+  return null;
+}
+
 export function AircraftStudioExperience({
   aircraft,
   settings,
 }: AircraftStudioExperienceProps) {
-  const searchParams = useSearchParams();
   const { openDrawer } = useCallbackDrawer();
   const {
     isShortlisted,
@@ -125,29 +140,6 @@ export function AircraftStudioExperience({
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-
-  // Activate scene from URL query params (e.g. navigated from Concierge)
-  useEffect(() => {
-    const sceneParam = searchParams.get("scene");
-    const focusParam = searchParams.get("focus");
-    if (
-      sceneParam === "exterior" ||
-      sceneParam === "profile" ||
-      sceneParam === "cutaway" ||
-      sceneParam === "flight" ||
-      sceneParam === "reassembly"
-    ) {
-      setManualLock(true);
-      setActiveScene(sceneParam);
-      if (
-        focusParam === "seating" ||
-        focusParam === "baggage" ||
-        focusParam === "amenities"
-      ) {
-        setCutawayFocus(focusParam);
-      }
-    }
-  }, [searchParams]);
 
   const activateScene = useCallback(
     (scene: StudioSceneId, focus?: CutawayFocus, lockManual = true) => {
@@ -284,6 +276,9 @@ export function AircraftStudioExperience({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SceneQuery activate={activateScene} />
+      </Suspense>
       <section
         id="aircraft-studio"
         ref={studioSectionRef}

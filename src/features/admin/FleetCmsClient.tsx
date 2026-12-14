@@ -393,13 +393,13 @@ export function FleetCmsClient({
 
         {!config.configured && (
           <div className="mt-4 rounded-[4px] border border-[var(--jc-danger-border)] bg-[var(--jc-danger-bg)] p-3.5 text-[13px] text-[var(--jc-danger)]">
-            <strong>Server setup required:</strong> Set <code>ADMIN_CMS_PASSWORD</code> in your environment variables before signing in on production.
+            <strong>Server setup required:</strong> Configure the admin password and a separate session secret of at least 32 characters before signing in.
           </div>
         )}
 
         {config.isDevFallback && (
           <div className="mt-4 rounded-[4px] border border-[var(--jc-line-strong)] bg-[var(--jc-stone)] p-3.5 text-[13px] text-[var(--jc-ink)]">
-            Local development mode detected with no <code>ADMIN_CMS_PASSWORD</code> set. Default dev password: <code>jayant-dev-cms</code>
+            Local development mode detected with no <code>ADMIN_CMS_PASSWORD</code> set. Use the local development credentials.
           </div>
         )}
 

@@ -503,7 +503,7 @@
 .jc-field {
   min-height: 52px;
   border-radius: 12px;
-  border: 1px solid var(--jc-line-strong);
+  border: 1px solid #867d74;
   background-color: var(--jc-paper);
   color: var(--jc-ink);
   box-shadow: var(--jc-field-shadow);
@@ -859,7 +859,7 @@ model-viewer {
   scroll-target-group: auto;
 }
 
-.jc-scrollspy-link:is(:target-current, .target-current) {
+.jc-scrollspy-link:is([aria-current="location"], .target-current) {
   color: var(--jc-teal);
   border-bottom-color: var(--jc-teal);
   background-color: var(--jc-stone);
@@ -905,5 +905,25 @@ model-viewer {
   .surface-dark *,
   .jc-dark-espresso * {
     color: var(--jc-ink) !important;
+  }
+}
+
+/* Preserve visible focus on both the transparent header and opaque sheets. */
+:is(header, [data-slot="sheet-content"]) :is(a, button):focus-visible {
+  outline: 2px solid var(--jc-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--jc-paper);
+}
+.jc-drawer-sheet {
+  scroll-padding-block: 1rem;
+  overscroll-behavior: contain;
+}
+.jc-field::placeholder {
+  color: var(--jc-muted);
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  :is(header, [data-slot="sheet-content"]) :is(a, button):focus-visible {
+    outline-color: Highlight;
   }
 }

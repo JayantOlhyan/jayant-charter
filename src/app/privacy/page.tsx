@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     description:
       "Read how Jayant Charter collects, stores, and protects contact and itinerary details submitted through charter callback requests with staged onward consent.",
     path: "/privacy",
-    dateModified: "2026-12-06",
+    dateModified: "2026-12-15",
     imagePath: ogImage.path,
   });
 
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               1. Who receives your inquiry
             </h2>
             <p className="mt-3">
-              Inquiries submitted on this website are received directly by {settings.brandName} ({settings.legalEntity}). Your initial contact permission authorizes Jayant to reach out to you regarding the trip you submitted.
+              {settings.legalEntity}, receives your request through this website. Your initial contact permission authorizes Jayant to reach out to you regarding the trip you submitted.
             </p>
           </section>
 
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
               4. Storage, analytics, and retention
             </h2>
             <p className="mt-3">
-              Personal inquiry drafts are not stored in your browser&apos;s local storage. Non-essential advertising trackers are disabled by default. Phone numbers, email addresses, and itinerary notes are excluded from diagnostic analytics and application logs so operational telemetry remains strictly free of personally identifiable information. {settings.jurisdictionNotice}
+              We use Netlify to host the site and store submitted inquiries. A copy may also reach our Netlify Forms inbox. We use your details to follow up on the trip. Optional analytics are off by default. To ask how long your record is kept or to request its deletion, contact us below.
             </p>
           </section>
 
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
               5. Questions, corrections, or deletion requests
             </h2>
             <p className="mt-3">
-              Every inquiry submission receives a unique reference identifier confirming receipt. As per applicable Indian privacy frameworks including the Information Technology Act, 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, you have the right to access, update, or correct your personal information, withdraw consent for non-essential processing, or request deletion subject to statutory obligations.
+              Keep the reference shown after a successful submission. As per applicable Indian privacy frameworks including the Information Technology Act, 2000 and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, you have the right to access, update, or correct your personal information, withdraw consent for non-essential processing, or request deletion subject to statutory obligations.
             </p>
           </section>
 

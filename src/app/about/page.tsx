@@ -39,7 +39,7 @@ const AUDIENCE_NOTES = [
   },
   {
     title: "Emergency & medical evacuation",
-    body: "24/7 coordination with accredited aeromedical ICU carriers, disaster relief teams, and rapid rescue operations.",
+    body: "Coordination with accredited aeromedical ICU carriers, disaster relief teams, and rapid rescue operations.",
   },
 ];
 

@@ -55,10 +55,10 @@ interface CallbackDrawerProviderProps {
 }
 
 /**
- * Jesko-inspired global Floating Magnetic Pill CTA + Slide-Up Callback Drawer:
- * - Magnetic cursor pull (power4.out follow, elastic.out(1, 0.3) return)
+ * Floating callback action and slide-up drawer
+ * - The tap target stays fixed while its contents animate
  * - Dual-layer character-stagger vertical roll & diagonal plane takeoff on hover
- * - Smooth slide-up bottom sheet drawer wired to the durable SQLite inquiry API
+ * - Smooth slide-up bottom sheet drawer wired to the inquiry API
  * - Auto-hides on /inquire and over the interactive 3D showroom controls
  */
 export function CallbackDrawerProvider({
@@ -87,7 +87,7 @@ export function CallbackDrawerProvider({
   const [hoverTick, setHoverTick] = useState(0);
 
   const { lockScroll, unlockScroll } = useSmoothScroll();
-  const magneticRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement>(null);
   const labelRow1Ref = useRef<HTMLSpanElement>(null);
   const labelRow2Ref = useRef<HTMLSpanElement>(null);
   const plane1Ref = useRef<HTMLSpanElement>(null);
@@ -95,6 +95,10 @@ export function CallbackDrawerProvider({
   const hoverAnimatingRef = useRef(false);
 
   const openDrawer = useCallback((opts?: InquiryPrefillOptions) => {
+    const active = document.activeElement;
+    openerRef.current = active instanceof HTMLElement && active !== document.body
+      ? active
+      : null;
     setDefaultService(opts?.service ?? "decide");
     setDefaultAircraftId(opts?.aircraftId ?? null);
     setDefaultTopic(opts?.topic ?? null);
@@ -174,60 +178,6 @@ export function CallbackDrawerProvider({
     return () => observer.disconnect();
   }, [isPillSuppressedRoute, pathname]);
 
-  // Jesko-style magnetic pointer pull on desktop fine pointers
-  useEffect(() => {
-    const btn = magneticRef.current;
-    if (!btn) return;
-    const finePointer = window.matchMedia(
-      "(min-width: 1024px) and (pointer: fine)"
-    ).matches;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (!finePointer || prefersReduced) return;
-
-    let cancelled = false;
-    let gsapRef: typeof import("gsap").default | null = null;
-    import("gsap")
-      .then((m) => {
-        if (!cancelled) gsapRef = m.default;
-      })
-      .catch(() => {});
-
-    const onMove = (e: MouseEvent) => {
-      if (!gsapRef) return;
-      const rect = btn.getBoundingClientRect();
-      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 12;
-      gsapRef.to(btn, {
-        x: dx,
-        y: dy,
-        duration: 0.9,
-        ease: "power4.out",
-        overwrite: "auto",
-      });
-    };
-
-    const onLeave = () => {
-      if (!gsapRef) return;
-      gsapRef.to(btn, {
-        x: 0,
-        y: 0,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.35)",
-        overwrite: "auto",
-      });
-    };
-
-    btn.addEventListener("mousemove", onMove);
-    btn.addEventListener("mouseleave", onLeave);
-    return () => {
-      cancelled = true;
-      btn.removeEventListener("mousemove", onMove);
-      btn.removeEventListener("mouseleave", onLeave);
-    };
-  }, [pathname, isPillSuppressedRoute]);
-
   // Jesko exact hover animation: vertical character roll + diagonal plane takeoff
   const handlePillEnter = () => {
     setHoverTick((n) => n + 1);
@@ -297,7 +247,7 @@ export function CallbackDrawerProvider({
     <CallbackDrawerContext.Provider value={{ openDrawer, closeDrawer, isOpen }}>
       {children}
 
-      {/* Persistent Jesko-style Magnetic Floating Pill CTA on Homepage (z-30 so Header z-45, Mobile Sheet z-50, and Drawer z-55 always sit cleanly above) */}
+      {/* Persistent floating CTA on Homepage (z-30 so Header z-45, Mobile Sheet z-50, and Drawer z-55 always sit cleanly above) */}
       {!isPillSuppressedRoute && (
         <div
           data-floating-pill="true"
@@ -310,11 +260,12 @@ export function CallbackDrawerProvider({
           )}
         >
           <button
-            ref={magneticRef}
             type="button"
             data-hover-tick={hoverTick}
             onMouseEnter={handlePillEnter}
             onClick={() => (isOpen ? closeDrawer() : openDrawer())}
+            aria-label="Request a callback"
+            aria-haspopup="dialog"
             aria-expanded={isOpen}
             aria-controls="jayant-callback-drawer"
             aria-hidden={!showPill}
@@ -400,6 +351,13 @@ export function CallbackDrawerProvider({
         <SheetContent
           side="bottom"
           showCloseButton={false}
+          finalFocus={() => {
+            // A mobile menu item may have unmounted before the callback closes.
+            const source = openerRef.current;
+            if (source?.isConnected && source.getClientRects().length) return source;
+            const menu = document.querySelector<HTMLElement>("[data-menu-trigger]");
+            return menu?.getClientRects().length ? menu : true;
+          }}
           id="jayant-callback-drawer"
           data-surface="light"
           className="jc-drawer-sheet mx-auto max-h-[92svh] w-full max-w-[820px] gap-0 overflow-y-auto rounded-t-[26px] border border-[var(--jc-line-light)] bg-[var(--jc-ivory)] px-5 pb-7 pt-4 text-[var(--jc-ink)] sm:bottom-6 sm:rounded-[24px] sm:px-9 sm:pb-8 sm:pt-7"

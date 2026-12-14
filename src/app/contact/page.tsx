@@ -168,7 +168,7 @@ export default function ContactPage() {
                 </ul>
               ) : (
                 <p className="mt-4 rounded-[6px] border border-[var(--jc-line-light)] bg-[var(--jc-stone)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--jc-muted)]">
-                  Preview environment: direct email and WhatsApp lines publish here upon live channel activation. Use the message form below to reach {settings.founder?.name || "Jayant"} directly.
+                  Use the form below to request a call from {settings.founder?.name || "Jayant"}. Please leave out passport details and payment information.
                 </p>
               )}
             </div>
@@ -242,7 +242,7 @@ export default function ContactPage() {
           <EditorialByline
             settings={settings}
             reviewedAt="2026-12-06"
-            sourceNote="Founder desk contact flow, permissioned operator handoff, and 24/7 dispatch coverage reviewed for 2026-27."
+            sourceNote="We review your request before sharing contact details with an operator. We ask for your permission first."
           />
         </div>
       </section>

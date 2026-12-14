@@ -163,7 +163,7 @@ export default function FaqPage() {
               Still have a specific route or aircraft question?
             </h2>
             <p className="mt-2 m-0 text-[15.5px] leading-relaxed text-[var(--jc-muted)]">
-              Our charter desk is available around the clock. Share your itinerary in the Inquiry Center or contact our New Delhi team directly.
+              Share your itinerary in the Inquiry Center. You can submit a request at any time. Response times vary.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

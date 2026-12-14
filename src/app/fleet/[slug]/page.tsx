@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,8 +77,7 @@ export default async function FleetAircraftDetailPage({
   const relatedShowroomAircraft = aircraft.related3dShowroomSlug
     ? getAircraftBySlug(aircraft.related3dShowroomSlug)
     : undefined;
-  const heroMedia = getMediaAsset(aircraft.heroMediaId);
-  const aircraftLd = buildFleetAircraftJsonLd(aircraft, heroMedia);
+  const aircraftLd = buildFleetAircraftJsonLd(aircraft, getVerifiedExteriorHeroPhoto(aircraft));
 
   const relatedAircraft = aircraft.relatedFleetSlugs
     .map((relSlug) => allFleet.find((item) => item.slug === relSlug))
@@ -91,12 +89,7 @@ export default async function FleetAircraftDetailPage({
       <JsonLd data={aircraftLd} />
 
       {/* Section 1: Mobile-First Ivory Studio 3D Showcase & Reversible Scroll Choreography */}
-      <Suspense fallback={null}>
-        <AircraftStudioExperience
-          aircraft={publicAircraft}
-          settings={settings}
-        />
-      </Suspense>
+      <AircraftStudioExperience aircraft={publicAircraft} settings={settings} />
 
       {/* Helicopter Transfers, Access & Landing Considerations (rotary-wing only) */}
       <HelicopterOperationsCard aircraft={publicAircraft} />

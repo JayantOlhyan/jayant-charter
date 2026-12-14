@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const CONSENT_STORAGE_KEY = "jc_analytics_consent";
+import { CONSENT_STORAGE_KEY } from "@/lib/analytics";
 
 interface ConsentBannerProps {
   measurementId?: string;
@@ -39,12 +39,7 @@ export function ConsentBanner({ measurementId }: ConsentBannerProps) {
     } catch {
       // ignore storage errors
     }
-    window.gtag?.("consent", "update", {
-      analytics_storage: choice,
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-    });
+    window.dispatchEvent(new CustomEvent("jc:consent", { detail: choice }));
     setOpen(false);
   };
 

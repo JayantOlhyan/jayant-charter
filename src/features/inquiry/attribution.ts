@@ -13,75 +13,55 @@ export interface AttributionContext {
 
 const STORAGE_KEY = "jc_attribution_v1";
 
-function sanitizeToken(raw: string | null, maxLen: number): string {
-  if (!raw) return "";
-  return raw.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, maxLen);
+function token(raw: unknown, maxLen: number): string {
+  return typeof raw === "string" && raw.length <= maxLen &&
+    /^[a-zA-Z0-9_-]+$/.test(raw) && !/\d{7}/.test(raw) ? raw : "";
 }
 
-function sanitizeParam(raw: string | null, maxLen: number): string {
-  if (!raw) return "";
-  return raw.trim().slice(0, maxLen);
+export function cleanAttribution(input: Partial<AttributionContext>): AttributionContext {
+  const path = input.landingPath;
+  const sanitize = (value: unknown, max = 64) => token(value, max).toLowerCase();
+  return {
+    landingPath: typeof path === "string" && path.length > 0 && path.length <= 160 &&
+      /^(?:\/[a-z0-9-]+)*\/?$/.test(path) && !/\d{7}/.test(path) ? path : "/",
+    referralToken: token(input.referralToken, 64),
+    utmSource: sanitize(input.utmSource),
+    utmMedium: sanitize(input.utmMedium),
+    utmCampaign: sanitize(input.utmCampaign, 80),
+  };
 }
 
 export function readAttributionContext(): AttributionContext {
-  if (typeof window === "undefined") {
-    return {
-      landingPath: "/",
-      referralToken: "",
-      utmSource: "",
-      utmMedium: "",
-      utmCampaign: "",
-    };
-  }
+  if (typeof window === "undefined") return cleanAttribution({});
   try {
     const stored = window.sessionStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const parsed = JSON.parse(stored) as Partial<AttributionContext>;
-      return {
-        landingPath: parsed.landingPath || window.location.pathname || "/",
-        referralToken: parsed.referralToken || "",
-        utmSource: parsed.utmSource || "",
-        utmMedium: parsed.utmMedium || "",
-        utmCampaign: parsed.utmCampaign || "",
-      };
-    }
+    if (stored) return cleanAttribution(JSON.parse(stored));
   } catch {
-    // Ignore storage unavailability
+    // Session storage may be unavailable.
   }
-  return {
-    landingPath: window.location.pathname || "/",
-    referralToken: "",
-    utmSource: "",
-    utmMedium: "",
-    utmCampaign: "",
-  };
+  return cleanAttribution({ landingPath: window.location.pathname });
 }
 
 export function AttributionTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-
   useEffect(() => {
     try {
-      const existing = readAttributionContext();
-      const ref = sanitizeToken(searchParams.get("ref"), 64);
-      const utmSource = sanitizeParam(searchParams.get("utm_source"), 64);
-      const utmMedium = sanitizeParam(searchParams.get("utm_medium"), 64);
-      const utmCampaign = sanitizeParam(searchParams.get("utm_campaign"), 80);
-
-      const alreadySet = Boolean(window.sessionStorage.getItem(STORAGE_KEY));
-      const next: AttributionContext = {
-        landingPath: alreadySet ? existing.landingPath : pathname || "/",
-        referralToken: ref || existing.referralToken,
-        utmSource: utmSource || existing.utmSource,
-        utmMedium: utmMedium || existing.utmMedium,
-        utmCampaign: utmCampaign || existing.utmCampaign,
+      // First touch only. Later links must never splice fields into an earlier campaign.
+      if (window.sessionStorage.getItem(STORAGE_KEY)) return;
+      const one = (key: string) => {
+        const values = searchParams.getAll(key);
+        return values.length === 1 ? values[0] : "";
       };
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      const context = cleanAttribution({
+        landingPath: pathname, referralToken: one("ref"),
+        utmSource: one("utm_source"), utmMedium: one("utm_medium"),
+        utmCampaign: one("utm_campaign"),
+      });
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(context));
     } catch {
-      // Session attribution is progressive; never block rendering
+      // Never block the inquiry.
     }
   }, [pathname, searchParams]);
-
   return null;
 }

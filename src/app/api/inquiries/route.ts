@@ -55,14 +55,14 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json(
       { error: "invalid_body", message: "Unable to read the submitted request." },
-      { status: 400 }
+      { status: 400, headers: NO_STORE_HEADERS }
     );
   }
 
   if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) {
     return NextResponse.json(
       { error: "payload_too_large", message: "Request payload exceeds the maximum allowed size." },
-      { status: 413 }
+      { status: 413, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json(
       { error: "invalid_json", message: "Submitted request must be valid JSON." },
-      { status: 400 }
+      { status: 400, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
         message: "Please review the highlighted fields and try again.",
         fieldErrors,
       },
-      { status: 422 }
+      { status: 422, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
         error: "validation_failed",
         message: "We could not accept this request. Please reload the page and try again.",
       },
-      { status: 422 }
+      { status: 422, headers: NO_STORE_HEADERS }
     );
   }
 

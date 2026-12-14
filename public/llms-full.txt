@@ -684,6 +684,8 @@ Disclaimer: Illustrative Falcon 2000 Classic display model. Seating, range, payl
 ### Dassault Falcon 2000LX (/fleet/dassault-falcon-2000lx)
 Dassault Aviation | Large-cabin twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
 Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m stand-up cabin, forward galley, enclosed aft lavatory, and 4,000 nm range.
+- Reference: [Dassault Aviation](https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2013/05/CP_220312_GB.pdf#page=17) — Published 4,000 nm (7,410 km) reference range carrying eight passengers under Dassault LX conditions.
+- Limits: Figures apply to the Falcon 2000LX variant; exact baggage allowance, headwinds, and payload reserves are confirmed for the chosen sector.
 - Seating: 8 to 9 passengers (Double-club executive seating and dining conference group across a flat-floor wide cabin; enclosed aft lavatory.)
 - Cabin dimensions: 1.88 m (stand-up) (6 ft 2 in (stand-up)) H x 2.34 m W x 9.45 m approx. L | Volume: 29.1 m3
 - Baggage: 3.7 m3 approx., Confirmed per mission payload
@@ -696,6 +698,8 @@ Wide-cabin long-range executive jet seating 9 listed passengers with a 1.88 m st
 ### Embraer Legacy EMB-135BJ (/fleet/embraer-legacy-emb-135bj)
 Embraer | Three-zone twin-engine heavy business jet | Category: business-jet | Verification: dgca-permit-listed
 A 13-seat three-zone executive jet offering six convertible sleeping beds, full galley, enclosed lavatory, and a class-leading 8.1 m3 total baggage hold.
+- Reference: [Embraer Legacy 600 brochure via Global Aircraft](https://globalaircraft.us/wp-content/uploads/2024/09/Legacy600_Brochure.pdf#page=12) — Long-range cruise with NBAA IFR reserves is listed at 3,250 nm with eight passengers or 3,400 nm with four.
+- Limits: Brochure figures apply to the Legacy 600 reference; the assigned EMB-135BJ configuration and fuel capacity are confirmed before quoting.
 - Seating: 13 passengers (Three-zone executive layout: forward club seating, mid conference dining suite, and aft private lounge with divans converting into 6 beds.)
 - Cabin dimensions: 1.82 m (stand-up) (6 ft 0 in (stand-up)) H x 2.10 m W x 12.9 m ref (confirm tail) L | Volume: 46.9 m3 approx.
 - Baggage: 8.1 m3 total, Confirmed per tail MTOW
@@ -708,6 +712,8 @@ A 13-seat three-zone executive jet offering six convertible sleeping beds, full 
 ### Bombardier Challenger 350 (/fleet/bombardier-challenger-350)
 Bombardier | Super-midsize twin-engine business jet | Category: business-jet | Verification: dgca-permit-listed
 Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 nm range with 8 passengers, 1,542 kg max payload, and 1,474 m takeoff performance.
+- Reference: [Silver Air fleet example](https://www.silverair.com/fleet/challenger-350/) — Example operator specification lists nine cabin seats and 3,200 nm published range separately.
+- Limits: Seat count and maximum published range are separate reference values rather than a combined nine-passenger non-stop guarantee.
 - Seating: 8 to 9 passengers (Flat-floor double-club executive seating for 8 to 9 passengers with fold-out conference tables and aft enclosed lavatory.)
 - Cabin dimensions: 1.83 m (stand-up) (6 ft 0 in (stand-up)) H x 2.19 m W x 7.68 m L | Volume: 26.3 m3
 - Baggage: 3.0 m3, Included in 1,542 kg max payload
@@ -720,6 +726,8 @@ Nine-seat flat-floor super-midsize jet combining a 1.83 m stand-up cabin, 3,200 
 ### Hawker 4000 (/fleet/hawker-4000)
 Hawker Beechcraft | Super-midsize composite business jet | Category: business-jet | Verification: dgca-permit-listed
 Composite-fuselage super-midsize jet seating 8 to 10 passengers with a 1.83 m flat-floor stand-up cabin, 6,075 km range, full galley, and 3.31 m3 baggage hold.
+- Reference: [ATSJETS model reference](https://www.atsjetsgroup.com/sales/models/hawker-4000) — Planning reference cites 3,100 nm seats-full at long-range cruise with NBAA IFR reserves and a 200 nm alternate (up to 3,280 nm max published).
+- Limits: Seats-full range differs from four-passenger figures; actual tail weight-and-balance and reserves are confirmed per itinerary.
 - Seating: 8 to 10 passengers (Double-club eight-seat executive arrangement (or club plus three-place divan), full forward galley, and enclosed aft lavatory.)
 - Cabin dimensions: 1.83 m (stand-up) (6 ft 0 in (stand-up)) H x 1.97 m W x 7.62 m L | Volume: 20.6 m3
 - Baggage: 3.31 m3 total, Confirmed per tail payload
@@ -732,6 +740,8 @@ Composite-fuselage super-midsize jet seating 8 to 10 passengers with a 1.83 m fl
 ### Embraer ERJ-135LR (/fleet/embraer-erj-135lr)
 Embraer | Twin-engine 37-seat regional group charter jet | Category: group-jet | Verification: dgca-permit-listed
 A 37-seat twin-engine regional jet tailored to wedding parties, corporate delegations, and sports groups with zero middle seats (1+2 layout) and 4,499 kg max payload.
+- Reference: [Embraer - ERJ 135](https://www.embraer.com/erjs/erj135/en/) — ERJ 135LR full-passenger range up to 1,750 nm (3,243 km) in standard single-class layout under still-air ISA conditions; three seats per row with no middle seat.
+- Limits: Figures apply to the ERJ 135LR variant; installed seat map, baggage capacity, airfield suitability, and block flight times are confirmed by the operator.
 - Seating: Up to 37 passengers (Single-class 37-seat regional jet layout in 1+2 abreast rows (one window seat left, two right, zero middle seats), ~31-inch seat pitch reference.)
 - Cabin dimensions: 1.82 m (stand-up) (6 ft 0 in (stand-up)) H x 2.10 m W x 12.95 m (operator ref) L | Volume: 39.4 m3 approx.
 - Baggage: 9.2 m3 approx., ~1,000 kg type ref (confirm per tail)
@@ -744,6 +754,8 @@ A 37-seat twin-engine regional jet tailored to wedding parties, corporate delega
 ### Bombardier Global 6000 (/fleet/bombardier-global-6000)
 Bombardier | Ultra-long-range intercontinental jet | Category: ultra-long-range | Verification: dgca-permit-listed
 Flagship intercontinental three-zone jet seating 13 to 14 passengers with a 1.88 m stand-up cabin, private aft stateroom, full galley, and 11,112 km non-stop range.
+- Reference: [Bombardier Global 6000](https://bombardier.com/en/media/2516/download#page=2) — Published 6,000 nm maximum range and typical Mach 0.85 cruise under reference conditions.
+- Limits: Maximum range assumes manufacturer reference conditions; seasonal winds and full passenger/baggage payload are reviewed per flight.
 - Seating: 13 to 14 passengers (Three-zone executive cabin: forward 4-club suite, mid 4-place conference/dining group, and private aft stateroom with dual divans; dual lavatories.)
 - Cabin dimensions: 1.88 m (stand-up) (6 ft 2 in (stand-up)) H x 2.41 m W x 13.18 m L | Volume: 57.3 m3
 - Baggage: 5.52 m3 walk-in, 794 kg approx.
@@ -756,6 +768,8 @@ Flagship intercontinental three-zone jet seating 13 to 14 passengers with a 1.88
 ### Pilatus PC-12/47E (/fleet/pilatus-pc-12-47e)
 Pilatus Aircraft | Single-engine pressurized executive turboprop | Category: turboprop | Verification: dgca-permit-listed
 Versatile eight-seat Swiss turboprop featuring a pressurized cabin, enclosed forward lavatory, short-strip capability, and a massive 1.35 m x 1.32 m rear cargo door.
+- Reference: [CFS Jets comparison, PC-12 NG column](https://cfsjets.com/wp-content/uploads/2022/11/Pilatus-PC-12-Pilatus-PC-24-Pilatus-PC-12-NGX-operating-costs.pdf#page=12) — PC-12 NG long-range cruise comparison lists 1,638 nm under reference conditions.
+- Limits: Exact variant (NG vs NGX) and specific airfield approval are confirmed per sector by the operating carrier; brochure figures do not imply runway clearance.
 - Seating: 6 to 8 passengers (Executive 6-seat club arrangement plus optional 2 rear commuter seats, fold-out work tables, and enclosed forward lavatory.)
 - Cabin dimensions: 1.45 m (stoop entry) (4 ft 9 in (stoop entry)) H x 1.52 m W x 5.16 m max (4.68 m floor) L | Volume: 9.3 m3 approx.
 - Baggage: 0.97 m3, 180 kg structural limit
@@ -768,6 +782,8 @@ Versatile eight-seat Swiss turboprop featuring a pressurized cabin, enclosed for
 ### Bell 206L-4 LongRanger (/fleet/bell-206l-4-longranger)
 Bell Textron | Single-engine light utility helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
 Proven single-engine light helicopter for short venue hops and aerial transfers, offering a 2.3 m3 aft cabin, 113 kg baggage limit, and 600 km max range.
+- Reference: [West Virginia Aviation - Bell 206 Series, p. 1](https://aviation.wv.gov/media/266/download#page=1) — Reference 206L-4 configuration seats five passengers with one pilot, 110 kt (204 km/h) normal cruise, and 260 nm stated range.
+- Limits: Range reserve assumptions vary by operator; exact passenger seats and baggage weight are confirmed per assigned tail.
 - Seating: 5 to 6 passengers (Two front stations (including pilot) plus a five-seat aft cabin arranged as two rear-facing seats and a three-place forward-facing rear bench.)
 - Cabin dimensions: 1.28 m approx. (seated) (4 ft 2 in approx. (seated)) H x 1.28 m forward W x 1.43 m listed aft L | Volume: 2.3 m3 aft cabin
 - Baggage: 0.45 m3, 113 kg structural limit
@@ -780,6 +796,8 @@ Proven single-engine light helicopter for short venue hops and aerial transfers,
 ### Bell 407 (/fleet/bell-407)
 Bell Textron | Single-engine light executive helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
 Fast, smooth four-blade light helicopter cruising at 246 km/h with a 2.4 m3 aft club cabin, 0.45 m3 baggage hold, and 5 to 6 sellable passenger seats.
+- Reference: [Superior Air - charter brochure, p. 7](https://www.superior-air.gr/wp-content/uploads/2026/01/charter-brochure.pdf#page=7) — Reference operator specification lists up to six passengers, one or two crew, and a 240 km/h cruise reference.
+- Limits: Available passenger seats depend on single-pilot vs two-pilot crew requirements and luggage load; confirmed per tail.
 - Seating: 5 to 6 passengers (Two front cockpit seats plus a five-seat rear club cabin (two aft-facing and three forward-facing seats).)
 - Cabin dimensions: 1.20 m centre (407GXi ref) (4 ft 0 in centre (407GXi ref)) H x 1.50 m (407GXi ref) W x Confirm tail L L | Volume: 2.4 m3 aft cabin
 - Baggage: 0.45 m3 (407GXi ref), Confirmed with passenger load
@@ -792,6 +810,8 @@ Fast, smooth four-blade light helicopter cruising at 246 km/h with a 2.4 m3 aft 
 ### Airbus AS350 B3 Ecureuil (/fleet/airbus-as350-b3-ecureuil)
 Airbus Helicopters (Eurocopter) | Single-engine high-altitude light helicopter | Category: single-engine-helicopter | Verification: dgca-permit-listed
 Renowned hot-and-high mountain performer seating 5 guests behind dual sliding doors with a 1.65 m wide unobstructed cabin and 2,250 kg max gross weight.
+- Reference: [HeliPortugal - AS350 B3](https://heliportugal.pt/en/as350-b3/) — Reference passenger configuration lists one pilot, five passengers, and 240 km/h economy cruise.
+- Limits: Published range and full-fuel payload figures vary across editions and are confirmed per tail by the licensed operator.
 - Seating: 4 to 5 passengers (Unobstructed 1.65 m wide cabin with forward-facing rear bench and dual side sliding doors.)
 - Cabin dimensions: 1.30 m approx. (4 ft 3 in approx.) H x 1.65 m W x Confirm usable L L | Volume: ~3.0 m3 type ref
 - Baggage: ~0.43 to 0.99 m3 type ref, Confirmed per mountain/altitude load
@@ -804,6 +824,8 @@ Renowned hot-and-high mountain performer seating 5 guests behind dual sliding do
 ### Dauphin 2 / SA365N (/fleet/dauphin-2-sa365n)
 Aerospatiale / Eurocopter | Twin-engine medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Twin-engine IFR-capable medium helicopter with 8 to 13 DGCA seats across 10 permit tails, 5.00 m3 cabin, 2.20 m3 baggage hold, and shrouded Fenestron tail rotor.
+- Reference: [Pawan Hans - FY 2023-24 report, p. 12](https://pawanhans.co.in/english/upload/Bilingual-Annual-Report-FY-2023-24.pdf#page=12) — Public annual reports document civil SA365N operations in India, though current bookable inventory, airspeed, and cabin seating are not standardized publicly.
+- Limits: SA365N data is distinct from the AS365 N3 variant; assigned seating, speed, and helipad suitability are confirmed in writing by the operator.
 - Seating: 8 to 12 passengers (tail-dependent) (Medium twin-engine cabin configured between 8 and 13 total seats depending on tail deployment (VIP vs offshore/shuttle).)
 - Cabin dimensions: 1.40 m max (stoop entry) (4 ft 7 in max (stoop entry)) H x Confirm tail W W x Confirm tail L L | Volume: 5.00 m3 (historical ref)
 - Baggage: 2.20 m3 (historical ref), Confirmed per tail & route
@@ -816,6 +838,8 @@ Twin-engine IFR-capable medium helicopter with 8 to 13 DGCA seats across 10 perm
 ### Airbus AS365 N3 Dauphin (/fleet/airbus-as365-n3-dauphin)
 Airbus Helicopters (Eurocopter) | Twin-engine medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Upgraded FADEC-powered twin Dauphin with 4,300 kg MTOW, 1.40 m H x 1.98 m W cabin (5.10 m3), 11 to 13 listed seats, and 791 km no-reserve reference range.
+- Reference: [Western Australia DFES - AS365-N3 fact sheet](https://uploads-ssl.webflow.com/61ad53c6fcc4032e0c4d7e1b/61ad53c6fcc4030c5a4d7f4e_Quick-Fact-Sheet-AS365-Firebird-661.pdf#page=1) — Reference N3 airframe dimensions measure 13.7 m overall length with an 11.9 m main rotor diameter.
+- Limits: Airframe dimensions alone cannot qualify a helipad, and civil charter seating and range are confirmed separately from special-mission examples.
 - Seating: 8 to 12 passengers (tail-dependent) (Medium twin cabin with 4.20 m2 floor area; DGCA permit entries span 11, 12, and 13 total seats depending on tail.)
 - Cabin dimensions: 1.40 m (stoop entry) (4 ft 7 in (stoop entry)) H x 1.98 m (2.00 to 2.20 m span) W x 2.35 m approx. L | Volume: 5.10 m3 (4.20 m2 floor)
 - Baggage: ~1.1 m3 type ref (confirm tail), Confirmed per tail & payload
@@ -828,6 +852,8 @@ Upgraded FADEC-powered twin Dauphin with 4,300 kg MTOW, 1.40 m H x 1.98 m W cabi
 ### Sikorsky S-76D (/fleet/sikorsky-s-76d)
 Sikorsky (Lockheed Martin) | Twin-engine medium executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Executive twin-engine helicopter featuring Active Vibration Control, Silencer acoustic cabin (5.78 m3), 12 listed seats, 1.1 m3 baggage, and 287 km/h max cruise.
+- Reference: [Sikorsky - S-76D VIP brochure, p. 19](https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-76/Sikorsky-S76D-VIP-Brochure.pdf#page=19) — Executive reference lists 282 km/h long-range cruise and 737 km range at 4,000 ft with a 30-minute reserve.
+- Limits: Higher 874 km brochure range excludes fuel reserves; assigned passenger layout and sector reserves are confirmed by the operator.
 - Seating: 6 to 12 passengers (interior-dependent) (12 listed seats on DGCA permit; executive type brochures typically configure 6 to 8 VIP seats or up to 12 in high-density shuttle layout.)
 - Cabin dimensions: 1.37 m approx. (seated) (4 ft 6 in approx. (seated)) H x 1.92 m W x 2.68 m L | Volume: 5.78 m3
 - Baggage: 1.1 m3, Confirmed per mission fuel
@@ -840,6 +866,8 @@ Executive twin-engine helicopter featuring Active Vibration Control, Silencer ac
 ### HAL Dhruv ALH (/fleet/hal-dhruv-alh)
 Hindustan Aeronautics Limited (HAL) | Twin-engine civil medium helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Indigenous 5,500 kg twin-engine helicopter featuring a 7.33 m3 cabin, 2.16 m3 cargo hold, 9-seat VIP configuration, and 6,000 m high-altitude ceiling.
+- Reference: [HAL - upgraded civil Dhruv, p. 2](https://hal-india.co.in/backend/wp-content/uploads/2023/03/310_Download_ALH-DHRUV-UPGRADED-CIVIL.pdf#page=2) — Upgraded civil Dhruv reference lists two crew and nine or fourteen passenger seats, with 630 km ferry range including a 20-minute reserve.
+- Limits: Ferry range does not establish loaded passenger reach; specific civil variant, seating, and payload are verified by the operator.
 - Seating: Up to 9 passengers (VIP ref) (HAL civil brochure lists 9-seat VIP and 14-seat utility layouts; the assigned aircraft is permit-listed at 9 seats.)
 - Cabin dimensions: ~1.42 m ref (confirm tail) (~4 ft 8 in ref (confirm tail)) H x ~1.95 m ref (confirm tail) W x ~2.68 m ref (confirm tail) L | Volume: 7.33 m3 (HAL civil ref)
 - Baggage: 2.16 m3, Confirmed per tail payload
@@ -852,6 +880,8 @@ Indigenous 5,500 kg twin-engine helicopter featuring a 7.33 m3 cabin, 2.16 m3 ca
 ### Mil Mi-172 (/fleet/mil-mi-172)
 Kazan Helicopters (Russian Helicopters) | Twin-engine 26-seat heavy transport helicopter | Category: heavy-helicopter | Verification: dgca-permit-listed
 Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m cabin height, 13,000 kg Cat B MTOW, and up to 1,065 km aux-tank range.
+- Reference: [Russian Helicopters - Mi-172 passenger manual, p. 9](https://www.rhc.ru/upload/iblock/3f1/sn1vrmlubiu8h43rcbwkjivikeuv12yb.pdf#page=9) — At 1,000 m pressure altitude, the passenger manual lists 220 km/h indicated airspeed up to 11,100 kg and 205 km/h above that weight.
+- Limits: Indicated airspeeds are not groundspeeds for block-time estimates; actual seats, baggage volume, and loading limits are confirmed per tail.
 - Seating: Up to 26 passengers (Kazan 26-seat airline-style passenger layout drawing; VIP conversions seat 9 to 13 guests depending on interior.)
 - Cabin dimensions: ~1.80 m ref (stand-up) (~5 ft 11 in ref (stand-up)) H x ~2.34 m ref W x ~5.34 m ref (confirm tail) L | Volume: ~23.0 m3 ref
 - Baggage: Rear cabin stowage (confirm tail), 4,000 kg total max payload ref
@@ -864,6 +894,8 @@ Heavy 26-seat twin-engine helicopter with 4,000 kg max payload, stand-up ~1.80 m
 ### Leonardo AW139 (/fleet/leonardo-aw139)
 Leonardo Helicopters | Twin-engine intermediate executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-floor cabin (2.10 m W x 2.70 m L), 12 listed seats, 306 km/h max cruise, and 1,187 km range.
+- Reference: [Leonardo - AW139 Energy brochure, p. 5](https://helicopters.leonardo.com/documents/16114711/0/Brochure%20Energy%20AW139.pdf?t=1742373720091#page=5) — Typical offshore configuration seats twelve, with 306 km/h maximum cruise at 5,000 ft under manufacturer reference conditions.
+- Limits: The 1,187 km maximum figure assumes auxiliary fuel and zero reserves; VIP executive seating and payload range differ per tail.
 - Seating: 8 to 12 passengers (Unobstructed flat-floor cabin supporting 6 to 10 luxury VIP armchairs or up to 12 corporate shuttle seats.)
 - Cabin dimensions: 1.42 m (stoop entry) (4 ft 8 in (stoop entry)) H x 2.10 m W x 2.70 m L | Volume: 8.00 m3
 - Baggage: ~3.4 m3 family ref (confirm tail), Confirmed per weight kit
@@ -876,6 +908,8 @@ Class-leading intermediate twin helicopter with an unobstructed 8.00 m3 flat-flo
 ### AgustaWestland A109S Grand (/fleet/agustawestland-a109s-grand)
 AgustaWestland (Leonardo) | Twin-engine light executive helicopter | Category: twin-engine-helicopter | Verification: dgca-permit-listed
 Agile six-seat twin-engine VIP helicopter built for executive transfers and luxury wedding arrivals, reaching 287 km/h max cruise and 800 km range.
+- Reference: [Volare Aviation - Agusta 109S Grand](https://volareaviation.co.uk/wp-content/uploads/2026/01/LUGS-1-PAGER-1.pdf#page=1) — Reference operator sheet lists five passenger seats (six in alternate layouts), 168 mph cruise, and up to 300 nm range.
+- Limits: Seating varies between five and six passengers depending on cabin completion; exact seats and baggage fit are confirmed per tail.
 - Seating: 5 to 6 passengers (Lengthened Grand cabin with two opposing rows of leather executive seats (up to 6 passengers behind dual-pilot cockpit).)
 - Cabin dimensions: 1.28 m (example ref) (4 ft 2 in (example ref)) H x ~1.64 m type ref (confirm tail) W x ~2.30 m type ref (confirm tail) L | Volume: ~3.8 m3 type ref
 - Baggage: ~0.95 m3 type ref (confirm tail), Confirmed per tail
@@ -888,6 +922,8 @@ Agile six-seat twin-engine VIP helicopter built for executive transfers and luxu
 ### Cessna Citation CJ2+ (/fleet/cessna-citation-cj2-plus)
 Cessna (Textron Aviation) | Light twin-engine business jet | Category: light-jet | Verification: dgca-permit-listed
 Agile 6 to 7 passenger light jet combining short-runway regional access, 2,987 km non-stop range, an enclosed aft lavatory, and 1.81 m3 external luggage capacity.
+- Reference: [AOPA Pilot](https://www.aopa.org/news-and-media/all-news/2018/august/pilot/turbine-sweet-spot-cj2) — Published 1,613 nm range under NBAA IFR assumptions at maximum takeoff weight with full fuel.
+- Limits: Full fuel load can constrain passenger and luggage payload; sector payload balance is verified by the operator.
 - Seating: 6 to 7 passengers (Four-place forward club seating, two forward-facing aft seats, forward refreshment center, and enclosed rear lavatory.)
 - Cabin dimensions: 1.45 m (stoop entry) (4 ft 9 in (stoop entry)) H x 1.47 m W x 4.14 m L | Volume: 6.9 m3
 - Baggage: 1.81 m3 total, 499 kg combined nose & tail
@@ -900,6 +936,8 @@ Agile 6 to 7 passenger light jet combining short-runway regional access, 2,987 k
 ### Hawker 850XP (/fleet/hawker-850xp)
 Hawker Beechcraft | Midsize twin-engine business jet | Category: midsize-jet | Verification: dgca-permit-listed
 Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,843 km reference range, forward galley, enclosed aft lavatory, and indicative India-to-Middle East reach.
+- Reference: [Business Jet Traveler comparison](https://www.bjtonline.com/sites/bjtonline.com/files/pdfs/specification_charts_hawker_850xp.pdf#page=1) — Published 2,615 nm (4,843 km) range with four passengers at 200 lb each including bags under NBAA IFR assumptions; 430 kt (796 km/h) maximum cruise reference.
+- Limits: Maximum cruise speed is a reference ceiling rather than an average journey speed; payload and winds adjust sector time.
 - Seating: 8 passengers (Four-place forward club, three-place aft divan opposite a single executive chair, forward galley, and enclosed aft lavatory.)
 - Cabin dimensions: 1.75 m (aisle fit) (5 ft 9 in (aisle fit)) H x 1.83 m W x 6.50 m L | Volume: 17.1 m3
 - Baggage: 1.41 m3 in-flight, Confirmed per sector payload
@@ -912,6 +950,8 @@ Proven 8-passenger midsize jet featuring a 1.75 m near-stand-up cabin, 4,843 km 
 ### ATR 72-600 (/fleet/atr-72-600)
 ATR | Regional twin-turboprop group airliner | Category: chartered-airliner | Verification: dgca-permit-listed
 Short-runway 68 to 72 seat regional group charter turboprop suited for destination weddings, corporate offsites, and regional airports with 1,341 km reference range.
+- Reference: [ATR - ATR 72-600 specifications](https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-72-600/) — 72 seats at 29 in pitch (or 78 at 28 in), 724 nm (1,341 km) max-passenger range, 7,250 kg max payload, 1,304 m takeoff ref (MTOW, ISA, SL), and 915 m landing ref (MLW, SL).
+- Limits: Reference field lengths are not airport admission rules, and maximum passenger seating cannot be combined with combi cargo allowances; carrier confirms all limits.
 - Seating: 68 to 72 passengers (17 to 18 rows in 2+2 abreast commercial charter seating with overhead luggage bins, rear lavatory, and forward/aft galley service.)
 - Cabin dimensions: 1.91 m (stand-up) (6 ft 3 in (stand-up)) H x 2.57 m W x 19.21 m L | Volume: 76.0 m3
 - Baggage: 10.6 m3 cargo hold, Confirmed per sector load
@@ -924,6 +964,8 @@ Short-runway 68 to 72 seat regional group charter turboprop suited for destinati
 ### Airbus A320 (Group Charter) (/fleet/airbus-a320-charter)
 Airbus | Narrowbody 150-180 seat group airliner | Category: chartered-airliner | Verification: dgca-permit-listed
 Full-size 150 to 180 seat narrowbody airliner for destination weddings, corporate conventions, sports leagues, and group airlift (6,200 km A320ceo / 6,400 km A320neo).
+- Reference: [Airbus - A320 Family facts and figures, November 2025, page 5](https://www.airbus.com/sites/default/files/2025-11/Airbus-A320-Family-Facts-and-Figures-November-2025.pdf#page=5) — A320ceo lists 150 two-class (180 max) seats and 6,200 km brochure range; A320neo lists 150-180 two-class (194 max) seats and 6,400 km brochure range; both 35.8 m span.
+- Limits: A320ceo and A320neo performance differ and are tracked separately; actual seat map, slots, stands, handling, and payload are verified with the carrier.
 - Seating: 150 to 180 passengers (3+3 single-aisle narrowbody layout (or two-class business + economy charter fit where available), dual galleys, and 3 lavatories.)
 - Cabin dimensions: 2.22 m (stand-up) (7 ft 3 in (stand-up)) H x 3.70 m W x 27.51 m L | Volume: 139.0 m3
 - Baggage: 37.4 m3 underfloor, Confirmed per sector load
@@ -1052,13 +1094,13 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 - **What charter services do you offer?**: We arrange Private Helicopter Charters for business travel, political campaigns, temple circuits, weddings, and aerial filming; Private Jet Charters from light to large-cabin jets for domestic and international routes; Chartered Airliners for 50 to 180 guests; plus Cargo and Special Missions including urgent medical evacuation.
 - **Who typically uses your charter services?**: Our clients include political leaders and party delegations requiring DGCA-mandated twin-engine helicopters, corporate boards and executive teams executing multi-city roadshows, destination wedding planners coordinating guest lifts, sports franchises, diplomatic missions, and families seeking private, schedule-certain air travel across India and global corridors.
 - **How are charter prices calculated?**: Helicopter and jet charters start from INR 1.7 Lac per hour, with every quote built transparently around aircraft type, flight hours, fuel, crew availability, airport handling, base-to-departure ferry positioning, and any requested value-added services. Government of India 18% GST applies as specified on your written quote.
-- **Can I book a charter for same-day travel?**: Yes, same-day departures are possible across India and key international hubs, subject to nearby aircraft positioning, pilot flight duty limits, and runway slot clearances. Our charter desk operates 24/7 year-round so urgent business trips, medical transfers, and last-minute itineraries are assessed immediately for written feasibility.
+- **Can I book a charter for same-day travel?**: Yes, same-day departures are possible across India and key international hubs, subject to nearby aircraft positioning, pilot flight duty limits, and runway slot clearances. You can request a callback at any time. An urgent request does not guarantee an immediate response or a confirmed departure.
 - **Can charters operate from any location?**: Flights operate to and from DGCA-approved airports and licensed landing sites, or equivalent civil aviation approved airfields internationally. When a mission requires a private helipad, resort pad, or smaller regional airstrip, we coordinate with licensed operators to verify dimensions and arrange necessary permissions in advance.
 - **What about onboard services and special requests?**: Customisable in-flight catering, Wi-Fi and entertainment, ground transfers at arrival and departure, concierge coordination, aircraft branding, and tailored seating layouts are available on request. Ceremonial requests such as aerial flower showers or religious pilgrimage offerings can also be accommodated with advance notice.
 - **Are pets allowed on private charters?**: Yes, dogs, cats, and companion animals can fly inside the passenger cabin on private charters subject to advance carrier approval, aircraft owner consent, and destination veterinary border rules. Share pet count, breed, and approximate weight during inquiry so we match verified pet-friendly tails and approved entry airfields.
 - **Is passenger and crew insurance included?**: Yes. Every flight arranged through Jayant Charter operates under comprehensive passenger, crew, and third-party aviation liability policies held by the licensed air carrier. Coverage complies with DGCA Indian civil aviation mandates and international treaty standards across boarding, in-flight sectors, and ramp disembarkation.
 - **What safety measures do you follow for charters?**: Every aircraft coordinated through Jayant Charter is operated by NSOP-licensed or equivalent certified carriers complying with strict DGCA safety protocols, including digital component tracking, scheduled maintenance at DGCA-approved MRO facilities, experienced dual-crew or captain oversight, and full pre-flight weather and runway checks.
-- **How do I request a charter quote?**: Submit your route, travel dates, passenger count, and cabin or helicopter preferences through the Inquiry Center callback form on this website. Our 24/7 charter desk reviews operational feasibility with licensed operators, verifies slots and positioning, and returns a clear, itemized written quotation for approval.
+- **How do I request a charter quote?**: Submit your route, travel dates, passenger count, and cabin or helicopter preferences through the Inquiry Center callback form on this website. Our charter desk reviews operational feasibility with licensed operators, verifies slots and positioning, and returns a clear, itemized written quotation for approval.
 - **Is there a minimum daily flying-hour charge on private charters?**: Yes. Most Indian NSOP and international charter operators apply a minimum daily billing threshold, commonly around two flying hours per calendar day on multi-day or return itineraries, to cover crew readiness and aircraft commitment. Your itemized written quotation always confirms any daily hour minimums upfront before booking.
 - **How do base-to-base ferry and repositioning charges work?**: When no suitable aircraft is already parked at your departure city, the operator must fly empty from its home base to pick you up and reposition afterward. On ad-hoc charters, those positioning hours are priced into your all-inclusive quote, whereas Jayant Prive memberships absorb empty ferry hours.
 - **Does 18% GST apply to private jet and helicopter charters in India?**: Yes. Non-scheduled domestic private jet and helicopter charters in India generally attract 18% Goods and Services Tax (GST) as mandated by the Government of India. Corporate entities can furnish their GSTIN prior to contracting so tax invoices are issued accurately by the billing entity.
@@ -1104,7 +1146,7 @@ Before dispatching any domestic or regional charter flight, NSOP operators must 
 - **What notice windows govern private charter schedule withdrawals?**: Under Jayant Charter's published policy, written trip withdrawals submitted more than 72 hours prior to takeoff qualify for 80% return (20% retained as service fee), 48 to 72 hours receive 50% back, and under 48 hours or passenger no-shows retain zero balance unless carrier contracts state otherwise.
 - **How long do approved charter refunds take to process?**: Where a cancellation qualifies for a full or partial refund, funds are returned within 7 to 14 working days directly to the original payment method. Standard bank wire charges, payment gateway transaction fees, and applicable non-recoverable statutory GST components are deducted as disclosed.
 - **What happens if weather, DGCA restrictions, or force majeure cancels a flight?**: If flights are grounded due to adverse weather, airspace closures, DGCA regulatory directives, or force majeure events outside client control, Jayant Charter coordinates with the licensed carrier to rebook at zero extra fee or issue an appropriate refund or credit note in full compliance.
-- **What happens if the assigned aircraft develops a technical issue before departure?**: If your assigned aircraft encounters an unscheduled technical snag or AOG issue before boarding, the licensed carrier and our 24/7 charter desk work immediately to source a comparable or upgraded recovery aircraft across the network or issue a full refund if delivery is impossible.
+- **What happens if the assigned aircraft develops a technical issue before departure?**: If your assigned aircraft encounters an unscheduled technical snag or AOG issue before boarding, we can ask the carrier about alternative aircraft and departure times. A replacement depends on availability. Refunds and additional charges depend on the terms of your written agreement.
 - **Can I change departure times or update passenger names after booking?**: Minor passenger manifest substitutions and modest schedule adjustments are usually accommodated smoothly when notified well before FBO cutoff deadlines, subject to airport slot revisions, crew duty rules, and international permit updates. Major date shifts within 48 hours may be treated under rescheduling fees.
 - **Are my inquiry details shared with brokers or operators automatically?**: No. Your initial inquiry goes solely to Jayant Olhyan's founder desk to clarify timing, route, and privacy expectations. Personal contact numbers and sensitive details are only shared with sourcing partners or the specific operating carrier once you confirm permission for your active trip.
 - **How do 50 to 180-seat chartered airliners work for weddings and corporate offsites?**: For large wedding entourages, corporate conferences, or dealer incentives, we charter whole regional turboprops, narrowbody Boeing or Airbus aircraft, or widebody airliners. Guests board through dedicated group check-in counters, with custom headrest covers, tailored meal service, and synchronized ground coaches arranged together.

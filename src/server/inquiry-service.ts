@@ -1,3 +1,4 @@
+import { acceptCloudInquiry } from "./inquiry-outbox";
 import crypto from "node:crypto";
 import { and, desc, eq, gte } from "drizzle-orm";
 import { getDeployStore, getStore } from "@netlify/blobs";
@@ -32,6 +33,15 @@ function getInquiryBlobsStore() {
   return getStore({ name: "inquiries-prod", consistency: "strong" });
 }
 
+export async function checkInquiryStorage() {
+  if (isNetlifyBlobsInquiryRuntime()) {
+    // A missing sentinel is expected. Only the strong metadata request needs to succeed.
+    await getInquiryBlobsStore().getMetadata("health/read-probe", { consistency: "strong" });
+    return;
+  }
+  getInquiryDb().sqlite.prepare("SELECT 1").get();
+}
+
 export type CreateInquiryResult =
   | { kind: "created"; inquiryId: string; status: "received"; deliveryJobId: string }
   | { kind: "idempotent_replay"; inquiryId: string; status: "received" }
@@ -60,38 +70,12 @@ export async function createDurableInquiry(
 ): Promise<CreateInquiryResult> {
   const normalizedPhone = normalizePhoneE164(input.contact.phone);
   const payloadHash = hashCanonicalPayload(input, normalizedPhone);
-  const { db, sqlite } = getInquiryDb();
-
-  // Check durable Netlify Blobs idempotency first in serverless runtime
   if (isNetlifyBlobsInquiryRuntime()) {
-    try {
-      const store = getInquiryBlobsStore();
-      const existingBlob = (await store.get(`key/${input.submissionKey}`, {
-        type: "json",
-        consistency: "strong",
-      })) as { inquiryId: string; payloadHash: string } | null;
-      if (existingBlob) {
-        if (existingBlob.payloadHash === payloadHash) {
-          safeOperationalLog("inquiry_idempotent_replay", {
-            inquiryId: existingBlob.inquiryId,
-          });
-          return {
-            kind: "idempotent_replay",
-            inquiryId: existingBlob.inquiryId,
-            status: "received",
-          };
-        }
-        return {
-          kind: "conflict",
-          message:
-            "This submission key was already used for a different request. Please submit again.",
-        };
-      }
-    } catch {
-      // Proceed to transactional SQLite guard if Blobs read fails transiently
-    }
+    const preview = process.env.CONTEXT === "deploy-preview" || process.env.CONTEXT === "branch-deploy";
+    return acceptCloudInquiry(getInquiryBlobsStore(), input, normalizedPhone, payloadHash,
+      generateInquiryId(), preview ? undefined : options.dispatcher ?? defaultDispatcher);
   }
-
+  const { db, sqlite } = getInquiryDb();
   const nowIso = new Date().toISOString();
   const inquiryId = generateInquiryId();
   const eventId = `EVT-${crypto.randomBytes(6).toString("hex")}`;
@@ -225,7 +209,7 @@ export async function createDurableInquiry(
 
   let txResult: { outcome: CreateInquiryResult; possibleDuplicate: boolean };
   try {
-    txResult = tx();
+    txResult = tx.immediate();
   } catch (err) {
     // Defensive handling if a concurrent process raced on UNIQUE(submission_key)
     const msg = err instanceof Error ? err.message : "";
@@ -258,32 +242,6 @@ export async function createDurableInquiry(
 
   if (txResult.outcome.kind === "conflict") {
     return txResult.outcome;
-  }
-
-  // Persist durable serverless record to Netlify Blobs so inquiries survive Lambda recycles
-  if (isNetlifyBlobsInquiryRuntime()) {
-    const store = getInquiryBlobsStore();
-    await Promise.all([
-      store.setJSON(`key/${input.submissionKey}`, {
-        inquiryId,
-        payloadHash,
-        submittedAt: nowIso,
-      }),
-      store.setJSON(`inquiry/${inquiryId}`, {
-        inquiryId,
-        submittedAt: nowIso,
-        contact: {
-          name: input.contact.name,
-          phoneNormalized: normalizedPhone,
-          email: input.contact.email || null,
-        },
-        trip: input.trip,
-        consents: input.consents,
-        source: input.source,
-        currentStage: "received",
-        ownerId: "jayant",
-      }),
-    ]);
   }
 
   safeOperationalLog("inquiry_persisted", {

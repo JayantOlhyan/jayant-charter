@@ -92,7 +92,7 @@
   {
     "id": "charter-same-day-booking",
     "question": "Can I book a charter for same-day travel?",
-    "answer": "Yes, same-day departures are possible across India and key international hubs, subject to nearby aircraft positioning, pilot flight duty limits, and runway slot clearances. Our charter desk operates 24/7 year-round so urgent business trips, medical transfers, and last-minute itineraries are assessed immediately for written feasibility.",
+    "answer": "Yes, same-day departures are possible across India and key international hubs, subject to nearby aircraft positioning, pilot flight duty limits, and runway slot clearances. You can request a callback at any time. An urgent request does not guarantee an immediate response or a confirmed departure.",
     "scopes": ["faq", "faq-services", "faq-routes", "pricing", "contact"]
   },
   {
@@ -128,7 +128,7 @@
   {
     "id": "charter-how-to-request",
     "question": "How do I request a charter quote?",
-    "answer": "Submit your route, travel dates, passenger count, and cabin or helicopter preferences through the Inquiry Center callback form on this website. Our 24/7 charter desk reviews operational feasibility with licensed operators, verifies slots and positioning, and returns a clear, itemized written quotation for approval.",
+    "answer": "Submit your route, travel dates, passenger count, and cabin or helicopter preferences through the Inquiry Center callback form on this website. Our charter desk reviews operational feasibility with licensed operators, verifies slots and positioning, and returns a clear, itemized written quotation for approval.",
     "scopes": ["faq", "faq-pricing", "pricing", "cancellation", "contact"]
   },
   {
@@ -404,7 +404,7 @@
   {
     "id": "cancellation-mechanical-aog-backup",
     "question": "What happens if the assigned aircraft develops a technical issue before departure?",
-    "answer": "If your assigned aircraft encounters an unscheduled technical snag or AOG issue before boarding, the licensed carrier and our 24/7 charter desk work immediately to source a comparable or upgraded recovery aircraft across the network or issue a full refund if delivery is impossible.",
+    "answer": "If your assigned aircraft encounters an unscheduled technical snag or AOG issue before boarding, we can ask the carrier about alternative aircraft and departure times. A replacement depends on availability. Refunds and additional charges depend on the terms of your written agreement.",
     "scopes": ["faq", "faq-cancellations", "faq-safety", "cancellation"]
   },
   {

@@ -17,6 +17,14 @@ function getEffectiveAdminSecret(): {
   const configuredPassword = process.env.ADMIN_CMS_PASSWORD?.trim();
   const isProd = process.env.NODE_ENV === "production";
 
+  if (isProd) {
+    const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+    if (!configuredPassword || !secret || secret.length < 32 || secret === configuredPassword) {
+      return { password: null, signingSecret: null, isDevFallback: false };
+    }
+    return { password: configuredPassword, signingSecret: secret, isDevFallback: false };
+  }
+
   if (configuredPassword) {
     const signing =
       process.env.ADMIN_SESSION_SECRET?.trim() ||
@@ -112,7 +120,7 @@ export function verifyAdminSessionToken(token: string | undefined | null): {
     ) as { actor?: string; exp?: number };
     if (
       typeof decoded.exp !== "number" ||
-      decoded.exp < Math.floor(Date.now() / 1000)
+      decoded.exp <= Math.floor(Date.now() / 1000)
     ) {
       return { valid: false };
     }
@@ -145,33 +153,13 @@ export function verifyAdminOrigin(req: Request): boolean {
   }
 
   const origin = req.headers.get("origin")?.trim();
-  if (!origin) {
-    // Non-browser API/test clients without Origin header rely on SameSite cookies;
-    // reject if a foreign Referer is explicitly present.
-    const referer = req.headers.get("referer")?.trim();
-    if (!referer) return true;
-    try {
-      const refUrl = new URL(referer);
-      const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
-      return Boolean(host && refUrl.host === host);
-    } catch {
-      return false;
-    }
-  }
-
+  const source = origin || req.headers.get("referer")?.trim();
+  if (!source) return process.env.NODE_ENV !== "production";
   try {
-    const originHost = new URL(origin).host;
-    const host =
-      req.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
-      req.headers.get("host")?.trim();
-    if (host && originHost === host) return true;
-
-    const configuredSiteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "";
-    if (configuredSiteUrl) {
-      return new URL(configuredSiteUrl).host === originHost;
-    }
-    return false;
+    const supplied = new URL(source);
+    const requested = new URL(req.url);
+    if (process.env.NODE_ENV === "production" && supplied.protocol !== "https:") return false;
+    return supplied.origin === requested.origin;
   } catch {
     return false;
   }
@@ -182,7 +170,7 @@ export function buildSessionCookieOptions(
   req?: Request
 ) {
   let isHttps = process.env.NODE_ENV === "production";
-  if (req) {
+  if (req && !isHttps) {
     const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
     const host = (
       req.headers.get("x-forwarded-host") ||
